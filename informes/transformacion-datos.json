@@ -1,0 +1,1910 @@
+{
+  "metodo": "transformacion-datos",
+  "version_metodo": "20/11/2026",
+  "script": "scripts/05_transformacion_datos.py",
+  "fecha_datos": "2026-10-31",
+  "fecha_ejecucion": "2026-11-28T20:25:06",
+  "entradas": [
+    {
+      "ruta": "data/processed/centros_coste_corregido.parquet",
+      "sha256": "a09509f02c7b0f776badc779a608c377028042c8a6a999cd61b4e162975ebb35",
+      "filas": 10,
+      "columnas": 12
+    },
+    {
+      "ruta": "data/processed/cuentas_corregido.parquet",
+      "sha256": "f462db51ca58af54b90c9f0e699aedfcbfd369c0d4de07200cef6e8e4d17cba0",
+      "filas": 20,
+      "columnas": 5
+    },
+    {
+      "ruta": "data/processed/clientes_corregido.parquet",
+      "sha256": "4444b7adcdb43b89f5119c007c639add82a243ecad96e52e203795e3ea325194",
+      "filas": 521,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/proveedores_corregido.parquet",
+      "sha256": "8c97a097ed6197e371bbb268596812811e6de9c97661b2119e0fd50d2f0f0a29",
+      "filas": 60,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/comerciales_corregido.parquet",
+      "sha256": "642afbe0e537125ac14d67015b9ad78a9cf0eb3237c39f774ce823ff188368fb",
+      "filas": 3,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/proyectos_corregido.parquet",
+      "sha256": "b6d73e982671e83d99dd22c594988a94d16b63f644669b684d1ca75600949559",
+      "filas": 7,
+      "columnas": 8
+    },
+    {
+      "ruta": "data/processed/elementos_pep_corregido.parquet",
+      "sha256": "4729c412353e327ee9e6a9d3c3927c1e25464a117726f50bc40d728b81a74852",
+      "filas": 583,
+      "columnas": 4
+    },
+    {
+      "ruta": "data/processed/proyecto_flujos_corregido.parquet",
+      "sha256": "cad5605cd12d8c901a7b51295f2af5e302a07e0cce030e3e5abe89b3fbea4ec5",
+      "filas": 11,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/activos_fijos_corregido.parquet",
+      "sha256": "45c6d98f774b011e23b7539d780f78af21594add63f5a943c0aad004e9974ccc",
+      "filas": 66,
+      "columnas": 14
+    },
+    {
+      "ruta": "data/processed/extracto_sap_corregido.parquet",
+      "sha256": "0a6498045236f2d91d8b04cab5e85b219feb09b3bb7c7f5fceb79d713f8a5ecd",
+      "filas": 11067,
+      "columnas": 21
+    },
+    {
+      "ruta": "data/processed/presupuesto_corregido.parquet",
+      "sha256": "5cc750891e8806958f60d0fd3bfd1a95db8733923cf572eb63b2a1b7d0fef277",
+      "filas": 2292,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/presupuesto_mantenimiento_corregido.parquet",
+      "sha256": "5f796e11ba0ca0183c40cfba57c06d8548a7973b6895857635db789eb0c000cc",
+      "filas": 144,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/pedidos_corregido.parquet",
+      "sha256": "ef00d25d3b22b22ae5936def185ddcbaa9f810c2a6ff27a5135b2429b3f26fe7",
+      "filas": 4782,
+      "columnas": 14
+    },
+    {
+      "ruta": "data/processed/actividad_corregido.parquet",
+      "sha256": "4d7aee5f66eda63874bed0579ae44c92ab94ed91abd6e7d3460994ebdf090cf6",
+      "filas": 368,
+      "columnas": 5
+    },
+    {
+      "ruta": "data/processed/consumos_corregido.parquet",
+      "sha256": "d93ee3184896e5d522af1c24cc947328e610ec65a3818025f2d9ffb778a6d35a",
+      "filas": 92,
+      "columnas": 8
+    },
+    {
+      "ruta": "data/processed/energia_corregido.parquet",
+      "sha256": "5abd088f30c9f4ffc514cd8bf04a1293c08b8d116d72894108eef61b73150b9a",
+      "filas": 368,
+      "columnas": 6
+    },
+    {
+      "ruta": "data/processed/claves_reparto_corregido.parquet",
+      "sha256": "982bd80b4cf7850dc07f4cbac04d0766996db8b1ed31321b155f13ca5997bdc6",
+      "filas": 736,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/sucesos_mantenimiento_corregido.parquet",
+      "sha256": "262949a03a17c15c1d5b9d6215b096cb3be79f537afbbe20f360150576dbf9a1",
+      "filas": 860,
+      "columnas": 10
+    },
+    {
+      "ruta": "data/processed/obras_solares_corregido.parquet",
+      "sha256": "85f3804a51e282a9fcca391fc44ee66a7456379d4a7e1379bb4a8c77da9c611c",
+      "filas": 571,
+      "columnas": 22
+    },
+    {
+      "ruta": "data/processed/amortizaciones_corregido.parquet",
+      "sha256": "46a19a3d3a403200d2ecc7c3c098150a392419e29fac7de099a318b4861e21d3",
+      "filas": 1978,
+      "columnas": 6
+    },
+    {
+      "ruta": "data/processed/balance_inmovilizado_corregido.parquet",
+      "sha256": "5741045d4371e129ad25aea41316cff49849c63b93d34951362abe57008d25fa",
+      "filas": 46,
+      "columnas": 4
+    },
+    {
+      "ruta": "data/processed/mayor_contable_corregido.parquet",
+      "sha256": "2ba7f6274b4e88db2246c23d1796409710e447c862b72185eac48555f69234ad",
+      "filas": 669,
+      "columnas": 8
+    },
+    {
+      "ruta": "data/processed/calendario.parquet",
+      "sha256": "efdd5f432108b7c837ac9a2cd9485510f865429d14bfe38422dd0c6b3892d297",
+      "filas": 1461,
+      "columnas": 5
+    }
+  ],
+  "resultado": {
+    "estado": "OK",
+    "riesgo": "bajo",
+    "resumen": "23 tablas guardadas; 7 cruces; 65 de 65 validaciones pasan; 0 fichas nuevas en el registro.",
+    "artefactos": [
+      "informes/transformacion-datos.json",
+      "informes/transformacion-datos.md",
+      "data/processed/dim_centro_coste.parquet",
+      "data/processed/dim_cuenta.parquet",
+      "data/processed/dim_proyecto.parquet",
+      "data/processed/dim_activo.parquet",
+      "data/processed/dim_proveedor.parquet",
+      "data/processed/dim_cliente.parquet",
+      "data/processed/dim_comercial.parquet",
+      "data/processed/hechos_partidas.parquet",
+      "data/processed/hechos_presupuesto.parquet",
+      "data/processed/hechos_presupuesto_mantenimiento.parquet",
+      "data/processed/hechos_mayor.parquet",
+      "data/processed/hechos_pedidos.parquet",
+      "data/processed/hechos_actividad.parquet",
+      "data/processed/hechos_consumos.parquet",
+      "data/processed/hechos_energia.parquet",
+      "data/processed/hechos_balance_inmovilizado.parquet",
+      "data/processed/hechos_sucesos_mantenimiento.parquet",
+      "data/processed/hechos_obras.parquet",
+      "data/processed/hechos_flujos_proyecto.parquet",
+      "data/processed/hechos_amortizacion_contable.parquet",
+      "data/processed/hechos_amortizacion_fiscal.parquet",
+      "data/processed/claves_reparto.parquet",
+      "data/processed/real_presupuesto_mes.parquet"
+    ],
+    "siguiente": "el equipo de análisis rehace las cifras principales; después, la carga en Power BI y el análisis de las preguntas con los cruces 8 a 23",
+    "fallos": []
+  },
+  "pendientes": [],
+  "entorno": {
+    "python": "python.exe",
+    "version_python": "3.13.15",
+    "pandas": "3.0.6",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.3"
+  },
+  "parametros": {
+    "actividad_anual": {
+      "valor": 1200000.0,
+      "fuente": "reglas D4 punto 3 (briefing); D7"
+    },
+    "actividad_presupuestada": {
+      "valor": {
+        "peso_agosto": 0.7300000648408335,
+        "peso_desviacion_maxima": 0.0,
+        "peso_meses_comparados": 44,
+        "rendimiento": {
+          "TRIT": 1.0,
+          "MOLI": 0.9310955162921029,
+          "FLOT": 0.8701282695327498,
+          "EXPE": 0.014633547133055593
+        },
+        "toneladas": {
+          "TRIT": {
+            "anual": 1200000.0,
+            "normal": 102301.78971582836,
+            "agosto": 74680.31312588802
+          },
+          "MOLI": {
+            "anual": 1117314.6195505233,
+            "normal": 95252.73771306533,
+            "agosto": 69534.5047068046
+          },
+          "FLOT": {
+            "anual": 1044153.9234392998,
+            "normal": 89015.67925553699,
+            "agosto": 64981.45162839284
+          },
+          "EXPE": {
+            "anual": 17560.256559666712,
+            "normal": 1497.0380616025163,
+            "agosto": 1092.8378820390326
+          }
+        }
+      },
+      "fuente": "calculada con los datos, sin redondear; reglas de negocio 1.12, D4 punto 3"
+    },
+    "anios_rendimiento": {
+      "valor": [
+        2023,
+        2025
+      ],
+      "fuente": "reglas D4 punto 3"
+    },
+    "centro_medida_auxiliares": {
+      "valor": "TRIT",
+      "fuente": "reglas D4 punto 2"
+    },
+    "cuenta_energia": {
+      "valor": "628",
+      "fuente": "reglas D4 punto 1"
+    },
+    "tipos_d16": {
+      "valor": [
+        "avería",
+        "mantenimiento"
+      ],
+      "fuente": "reglas D16"
+    },
+    "areas_amortizacion": {
+      "valor": [
+        "1",
+        "15"
+      ],
+      "fuente": "diseño, decisión 1"
+    }
+  },
+  "salidas": [
+    {
+      "tabla": "dim_centro_coste",
+      "ruta": "data/processed/dim_centro_coste.parquet",
+      "sha256": "633234c69c6d5c884aa3bad0428d056df8f28c209757adcb67541fcb0a37eaa3",
+      "filas": 10,
+      "columnas": 14,
+      "que_es_una_fila": "un centro de coste"
+    },
+    {
+      "tabla": "dim_cuenta",
+      "ruta": "data/processed/dim_cuenta.parquet",
+      "sha256": "c739bb176a639106d1cba1576cfa7571d6c30cf531770472f0de913da22a163b",
+      "filas": 20,
+      "columnas": 6,
+      "que_es_una_fila": "una cuenta"
+    },
+    {
+      "tabla": "dim_proyecto",
+      "ruta": "data/processed/dim_proyecto.parquet",
+      "sha256": "8382d52816cc5d0eba2ab4ef5d645cefd4dec684990f0c2b21cc2d1c6615b1fc",
+      "filas": 583,
+      "columnas": 11,
+      "que_es_una_fila": "un elemento de proyecto con los atributos de su proyecto"
+    },
+    {
+      "tabla": "dim_activo",
+      "ruta": "data/processed/dim_activo.parquet",
+      "sha256": "45c6d98f774b011e23b7539d780f78af21594add63f5a943c0aad004e9974ccc",
+      "filas": 66,
+      "columnas": 14,
+      "que_es_una_fila": "un activo"
+    },
+    {
+      "tabla": "dim_proveedor",
+      "ruta": "data/processed/dim_proveedor.parquet",
+      "sha256": "8c97a097ed6197e371bbb268596812811e6de9c97661b2119e0fd50d2f0f0a29",
+      "filas": 60,
+      "columnas": 3,
+      "que_es_una_fila": "un proveedor"
+    },
+    {
+      "tabla": "dim_cliente",
+      "ruta": "data/processed/dim_cliente.parquet",
+      "sha256": "4444b7adcdb43b89f5119c007c639add82a243ecad96e52e203795e3ea325194",
+      "filas": 521,
+      "columnas": 3,
+      "que_es_una_fila": "un cliente de la división solar"
+    },
+    {
+      "tabla": "dim_comercial",
+      "ruta": "data/processed/dim_comercial.parquet",
+      "sha256": "642afbe0e537125ac14d67015b9ad78a9cf0eb3237c39f774ce823ff188368fb",
+      "filas": 3,
+      "columnas": 3,
+      "que_es_una_fila": "un comercial"
+    },
+    {
+      "tabla": "hechos_partidas",
+      "ruta": "data/processed/hechos_partidas.parquet",
+      "sha256": "0ad66ed61d60c9a7f668743d417bc4ca6794a425822470c41b12ecae95154969",
+      "filas": 11067,
+      "columnas": 25,
+      "que_es_una_fila": "una partida"
+    },
+    {
+      "tabla": "hechos_presupuesto",
+      "ruta": "data/processed/hechos_presupuesto.parquet",
+      "sha256": "a3d1c6af1f4f3c292cd93ad5bcfcae4c19028004340a235e81df4164af13365e",
+      "filas": 2292,
+      "columnas": 8,
+      "que_es_una_fila": "un centro, una cuenta y un mes de presupuesto"
+    },
+    {
+      "tabla": "hechos_presupuesto_mantenimiento",
+      "ruta": "data/processed/hechos_presupuesto_mantenimiento.parquet",
+      "sha256": "576cc509c6210a7cf5a5c0d009f991174e0fd79c5263a195fde19d876534eef8",
+      "filas": 144,
+      "columnas": 8,
+      "que_es_una_fila": "un mes y una clase del presupuesto de repuestos de mantenimiento"
+    },
+    {
+      "tabla": "hechos_mayor",
+      "ruta": "data/processed/hechos_mayor.parquet",
+      "sha256": "5285513b551f501c065553b303562fba022255b5dfe4c9d52417155a6ac6cefb",
+      "filas": 669,
+      "columnas": 9,
+      "que_es_una_fila": "una cuenta, un mes y un origen de la financiera"
+    },
+    {
+      "tabla": "hechos_pedidos",
+      "ruta": "data/processed/hechos_pedidos.parquet",
+      "sha256": "20847dfa6eec67781223ca7a768639152fba74440bae6be6266e174186212f7a",
+      "filas": 4782,
+      "columnas": 17,
+      "que_es_una_fila": "un pedido"
+    },
+    {
+      "tabla": "hechos_actividad",
+      "ruta": "data/processed/hechos_actividad.parquet",
+      "sha256": "1558f7578a1a6c1f38ccdde793c0c56793eedcb94ebff821e61ecd8f75528c35",
+      "filas": 368,
+      "columnas": 6,
+      "que_es_una_fila": "un centro, una medida y un mes"
+    },
+    {
+      "tabla": "hechos_consumos",
+      "ruta": "data/processed/hechos_consumos.parquet",
+      "sha256": "7bf3083e504309b467fac2326d132fd294531626f557b1adf2e4fe1105a8bb1a",
+      "filas": 92,
+      "columnas": 9,
+      "que_es_una_fila": "un centro, un material y un mes"
+    },
+    {
+      "tabla": "hechos_energia",
+      "ruta": "data/processed/hechos_energia.parquet",
+      "sha256": "1a8448672a60da9ef265ef746547565cd8c15bc1c3f84756d44ce3b61356bbd8",
+      "filas": 368,
+      "columnas": 7,
+      "que_es_una_fila": "un centro de la planta y un mes"
+    },
+    {
+      "tabla": "hechos_balance_inmovilizado",
+      "ruta": "data/processed/hechos_balance_inmovilizado.parquet",
+      "sha256": "3decca6d7829a7e320d088ad89046f10d9f4f62cfedc329c9a727561196a13ad",
+      "filas": 46,
+      "columnas": 5,
+      "que_es_una_fila": "un mes, con los saldos a su último día"
+    },
+    {
+      "tabla": "hechos_sucesos_mantenimiento",
+      "ruta": "data/processed/hechos_sucesos_mantenimiento.parquet",
+      "sha256": "a87aea376384207e9df60e59a4e4f16868a04941e1bd2bfbcd6bd0733d4e9268",
+      "filas": 860,
+      "columnas": 11,
+      "que_es_una_fila": "una parada de un equipo"
+    },
+    {
+      "tabla": "hechos_obras",
+      "ruta": "data/processed/hechos_obras.parquet",
+      "sha256": "bf73d2377e7888f16e81ebb6710718cc63ac3f4e82312eb5f1ca501525029490",
+      "filas": 571,
+      "columnas": 23,
+      "que_es_una_fila": "una obra solar"
+    },
+    {
+      "tabla": "hechos_flujos_proyecto",
+      "ruta": "data/processed/hechos_flujos_proyecto.parquet",
+      "sha256": "cad5605cd12d8c901a7b51295f2af5e302a07e0cce030e3e5abe89b3fbea4ec5",
+      "filas": 11,
+      "columnas": 3,
+      "que_es_una_fila": "un año, de 0 a 10, del proyecto propuesto"
+    },
+    {
+      "tabla": "hechos_amortizacion_contable",
+      "ruta": "data/processed/hechos_amortizacion_contable.parquet",
+      "sha256": "a8790b32dd296330466b4e15a1e63c3d2ef699c6005adda95208f77283cc84bb",
+      "filas": 1844,
+      "columnas": 7,
+      "que_es_una_fila": "un activo y un mes del área 1"
+    },
+    {
+      "tabla": "hechos_amortizacion_fiscal",
+      "ruta": "data/processed/hechos_amortizacion_fiscal.parquet",
+      "sha256": "d52685e4b05941cc2e833a21dc79f5e189b685c865aa7e5ef7a05482c2839b99",
+      "filas": 134,
+      "columnas": 7,
+      "que_es_una_fila": "un activo y un año cerrado del área 15"
+    },
+    {
+      "tabla": "claves_reparto",
+      "ruta": "data/processed/claves_reparto.parquet",
+      "sha256": "affcb3121d1453f14f34f705db62d117a8855a5e0389c72f474214df92f0cfa5",
+      "filas": 736,
+      "columnas": 8,
+      "que_es_una_fila": "un auxiliar, un principal y un mes"
+    },
+    {
+      "tabla": "real_presupuesto_mes",
+      "ruta": "data/processed/real_presupuesto_mes.parquet",
+      "sha256": "83218735cd144a82e8eee45d0e375fb9ba04d291a544e737772a076a0ce49b4c",
+      "filas": 2336,
+      "columnas": 13,
+      "que_es_una_fila": "un centro, una cuenta y un mes"
+    }
+  ],
+  "transformaciones": [
+    {
+      "id": "T-01",
+      "transformacion": "siete dimensiones; clase_centro, medida_actividad y flexibiliza",
+      "columnas": [
+        "clase_centro",
+        "medida_actividad",
+        "flexibiliza"
+      ],
+      "regla": "reglas-transformacion §1",
+      "ficha": "R-004",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-02",
+      "transformacion": "dim_proyecto: elementos con su proyecto (cruce 1)",
+      "columnas": [
+        "atributos de proyectos"
+      ],
+      "regla": "reglas-transformacion §1",
+      "ficha": "R-004",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-03",
+      "transformacion": "tablas de hechos con su mes",
+      "columnas": [
+        "mes"
+      ],
+      "regla": "reglas-transformacion §2",
+      "ficha": "R-005",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-04",
+      "transformacion": "amortización partida en contable y fiscal",
+      "columnas": [
+        "mes",
+        "anio"
+      ],
+      "regla": "reglas-transformacion §2; diseño, decisión 1",
+      "ficha": "R-005",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-05",
+      "transformacion": "clase D16 de cada pedido (cruce 2)",
+      "columnas": [
+        "clase_d16"
+      ],
+      "regla": "reglas-transformacion §3; D16",
+      "ficha": "R-006",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-06",
+      "transformacion": "pedido avisado",
+      "columnas": [
+        "avisado"
+      ],
+      "regla": "reglas-transformacion §3; D17",
+      "ficha": "R-006",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-07",
+      "transformacion": "fecha de pedido, clase D16 y avisado de cada partida (cruce 3)",
+      "columnas": [
+        "fecha_pedido",
+        "clase_d16",
+        "avisado"
+      ],
+      "regla": "reglas-transformacion §3",
+      "ficha": "R-006",
+      "resultado": "aplicada"
+    },
+    {
+      "id": "T-08",
+      "transformacion": "real_presupuesto_mes (cruces 4 a 7)",
+      "columnas": [
+        "presupuesto",
+        "real",
+        "mes_cerrado",
+        "toneladas_reales",
+        "toneladas_presupuestadas"
+      ],
+      "regla": "reglas-transformacion §4",
+      "ficha": "R-009",
+      "resultado": "aplicada"
+    }
+  ],
+  "variables_generadas": [
+    {
+      "columna": "clase_centro",
+      "tablas": [
+        "dim_centro_coste",
+        "real_presupuesto_mes"
+      ],
+      "formula": "principal, auxiliar o division_solar según el nodo (np.select; SIN_REGLA para)",
+      "columnas_origen": [
+        "nodo_jerarquia"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "medida_actividad",
+      "tablas": [
+        "dim_centro_coste",
+        "real_presupuesto_mes"
+      ],
+      "formula": "medida de D4 del centro; vacía en la división solar",
+      "columnas_origen": [
+        "centro_coste",
+        "clase_centro"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "flexibiliza",
+      "tablas": [
+        "dim_cuenta",
+        "real_presupuesto_mes"
+      ],
+      "formula": "gasto de comportamiento variable o cuenta 628",
+      "columnas_origen": [
+        "naturaleza",
+        "comportamiento",
+        "cuenta"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "mes",
+      "tablas": [
+        "hechos_partidas",
+        "hechos_presupuesto",
+        "hechos_presupuesto_mantenimiento",
+        "hechos_mayor",
+        "hechos_pedidos",
+        "hechos_actividad",
+        "hechos_consumos",
+        "hechos_energia",
+        "claves_reparto",
+        "hechos_balance_inmovilizado",
+        "hechos_sucesos_mantenimiento",
+        "hechos_obras",
+        "hechos_amortizacion_contable",
+        "real_presupuesto_mes"
+      ],
+      "formula": "primer día del mes de la fecha del hecho",
+      "columnas_origen": [
+        "la fecha de cada tabla (reglas de transformación §2)"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "anio",
+      "tablas": [
+        "hechos_amortizacion_fiscal"
+      ],
+      "formula": "año del periodo, el año cerrado",
+      "columnas_origen": [
+        "periodo"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "clase_d16",
+      "tablas": [
+        "hechos_pedidos",
+        "hechos_partidas"
+      ],
+      "formula": "correctivo si la parada es avería, preventivo si es mantenimiento, resto en lo demás",
+      "columnas_origen": [
+        "id_suceso",
+        "tipo (cruce 2)",
+        "pedido (cruce 3)"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "avisado",
+      "tablas": [
+        "hechos_pedidos",
+        "hechos_partidas"
+      ],
+      "formula": "fecha_pedido anterior al primer día del mes de fecha_recepcion; vacío sin recibir",
+      "columnas_origen": [
+        "fecha_pedido",
+        "fecha_recepcion"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "fecha_pedido",
+      "tablas": [
+        "hechos_partidas"
+      ],
+      "formula": "la del pedido de la partida (cruce 3)",
+      "columnas_origen": [
+        "pedido"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "presupuesto",
+      "tablas": [
+        "real_presupuesto_mes"
+      ],
+      "formula": "suma del presupuesto de centro, cuenta y mes; vacío sin fila",
+      "columnas_origen": [
+        "hechos_presupuesto.importe"
+      ],
+      "unidad": "euros",
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "real",
+      "tablas": [
+        "real_presupuesto_mes"
+      ],
+      "formula": "suma de las partidas de gasto con centro; cero en mes cerrado sin partidas; vacío sin cerrar",
+      "columnas_origen": [
+        "hechos_partidas.importe"
+      ],
+      "unidad": "euros",
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "mes_cerrado",
+      "tablas": [
+        "real_presupuesto_mes"
+      ],
+      "formula": "la del Calendario para ese mes (D8)",
+      "columnas_origen": [
+        "calendario.mes_cerrado"
+      ],
+      "unidad": null,
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "toneladas_reales",
+      "tablas": [
+        "real_presupuesto_mes"
+      ],
+      "formula": "cantidad de la medida de D4 del centro ese mes (cruce 7)",
+      "columnas_origen": [
+        "hechos_actividad.cantidad"
+      ],
+      "unidad": "toneladas",
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    },
+    {
+      "columna": "toneladas_presupuestadas",
+      "tablas": [
+        "real_presupuesto_mes"
+      ],
+      "formula": "cifra de D4 punto 3 de un mes normal o de agosto; la propia en molienda y flotación",
+      "columnas_origen": [
+        "medida_actividad",
+        "centro_coste",
+        "mes"
+      ],
+      "unidad": "toneladas",
+      "informacion_posterior": false,
+      "sale_del_objetivo": false,
+      "suma_de_otras": false
+    }
+  ],
+  "cambios_granularidad": [
+    {
+      "antes": "las partidas de gasto con centro y las filas de presupuesto",
+      "despues": "un centro, una cuenta y un mes en real_presupuesto_mes",
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 71965509.65,
+          "despues": 71965509.65,
+          "coincide": true
+        },
+        {
+          "magnitud": "real",
+          "antes": 67993228.88,
+          "despues": 67993228.88,
+          "coincide": true
+        }
+      ]
+    }
+  ],
+  "cruces": [
+    {
+      "orden": 1,
+      "partida": "elementos_pep",
+      "se_une": "proyectos",
+      "clave": [
+        "proyecto"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 0,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 0,
+        "filas": 0,
+        "peso": [
+          {
+            "magnitud": "presupuesto",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 0
+      },
+      "filas_antes": 583,
+      "filas_se_une": 7,
+      "indicator": {
+        "ambos": 583,
+        "solo_partida": 0,
+        "solo_se_une": 0
+      },
+      "filas_despues": 583,
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 7748067.38,
+          "despues": 7748067.38,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    },
+    {
+      "orden": 2,
+      "partida": "hechos_pedidos",
+      "se_une": "hechos_sucesos_mantenimiento",
+      "clave": [
+        "id_suceso"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 4242,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 0,
+        "filas": 0,
+        "peso": [
+          {
+            "magnitud": "importe_pedido",
+            "pct": 0.0
+          },
+          {
+            "magnitud": "importe_recibido",
+            "pct": 0.0
+          },
+          {
+            "magnitud": "importe_facturado",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 320
+      },
+      "filas_antes": 4782,
+      "filas_se_une": 860,
+      "indicator": {
+        "ambos": 540,
+        "solo_partida": 4242,
+        "solo_se_une": 0
+      },
+      "filas_despues": 4782,
+      "sumas_control": [
+        {
+          "magnitud": "importe_pedido",
+          "antes": 38002855.83,
+          "despues": 38002855.83,
+          "coincide": true
+        },
+        {
+          "magnitud": "importe_recibido",
+          "antes": 36837341.16,
+          "despues": 36837341.16,
+          "coincide": true
+        },
+        {
+          "magnitud": "importe_facturado",
+          "antes": 35447153.07,
+          "despues": 35447153.07,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null,
+      "sin_regla": 0
+    },
+    {
+      "orden": 3,
+      "partida": "hechos_partidas",
+      "se_une": "hechos_pedidos",
+      "clave": [
+        "pedido"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 6358,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 0,
+        "filas": 0,
+        "peso": [
+          {
+            "magnitud": "importe",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 73
+      },
+      "filas_antes": 11067,
+      "filas_se_une": 4782,
+      "indicator": {
+        "ambos": 4709,
+        "solo_partida": 6358,
+        "solo_se_une": 0
+      },
+      "filas_despues": 11067,
+      "sumas_control": [
+        {
+          "magnitud": "importe",
+          "antes": 66245899.53,
+          "despues": 66245899.53,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    },
+    {
+      "orden": 4,
+      "partida": "hechos_presupuesto",
+      "se_une": "partidas de gasto con centro",
+      "clave": [
+        "centro_coste",
+        "cuenta",
+        "mes"
+      ],
+      "tipo_cruce": "outer",
+      "cardinalidad_esperada": "1:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "repetidas_partida": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 0,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "1:1",
+      "huerfanas_partida": {
+        "claves": 103,
+        "filas": 103,
+        "peso": [
+          {
+            "magnitud": "presupuesto",
+            "pct": 4.3881
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 44
+      },
+      "filas_antes": 2292,
+      "filas_se_une": 2233,
+      "indicator": {
+        "ambos": 2189,
+        "solo_partida": 103,
+        "solo_se_une": 44
+      },
+      "filas_despues": 2336,
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 71965509.65,
+          "despues": 71965509.65,
+          "coincide": true
+        },
+        {
+          "magnitud": "real",
+          "antes": 67993228.88,
+          "despues": 67993228.88,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    },
+    {
+      "orden": 5,
+      "partida": "real_presupuesto_mes",
+      "se_une": "dim_cuenta",
+      "clave": [
+        "cuenta"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 0,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 0,
+        "filas": 0,
+        "peso": [
+          {
+            "magnitud": "presupuesto",
+            "pct": 0.0
+          },
+          {
+            "magnitud": "real",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 11
+      },
+      "filas_antes": 2336,
+      "filas_se_une": 20,
+      "indicator": {
+        "ambos": 2336,
+        "solo_partida": 0,
+        "solo_se_une": 0
+      },
+      "filas_despues": 2336,
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 71965509.65,
+          "despues": 71965509.65,
+          "coincide": true
+        },
+        {
+          "magnitud": "real",
+          "antes": 67993228.88,
+          "despues": 67993228.88,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    },
+    {
+      "orden": 6,
+      "partida": "real_presupuesto_mes",
+      "se_une": "dim_centro_coste",
+      "clave": [
+        "centro_coste"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 0,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 0,
+        "filas": 0,
+        "peso": [
+          {
+            "magnitud": "presupuesto",
+            "pct": 0.0
+          },
+          {
+            "magnitud": "real",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 0
+      },
+      "filas_antes": 2336,
+      "filas_se_une": 10,
+      "indicator": {
+        "ambos": 2336,
+        "solo_partida": 0,
+        "solo_se_une": 0
+      },
+      "filas_despues": 2336,
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 71965509.65,
+          "despues": 71965509.65,
+          "coincide": true
+        },
+        {
+          "magnitud": "real",
+          "antes": 67993228.88,
+          "despues": 67993228.88,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    },
+    {
+      "orden": 7,
+      "partida": "real_presupuesto_mes",
+      "se_une": "hechos_actividad",
+      "clave": [
+        "centro_medida",
+        "medida_actividad",
+        "mes"
+      ],
+      "tipo_cruce": "left",
+      "cardinalidad_esperada": "N:1",
+      "repetidas_maestro": {
+        "claves": 0,
+        "filas": 0
+      },
+      "claves_nulas": {
+        "partida": 429,
+        "se_une": 0
+      },
+      "formato_igual": true,
+      "cardinalidad_observada": "N:1",
+      "huerfanas_partida": {
+        "claves": 8,
+        "filas": 78,
+        "peso": [
+          {
+            "magnitud": "presupuesto",
+            "pct": 4.2451
+          },
+          {
+            "magnitud": "real",
+            "pct": 0.0
+          }
+        ]
+      },
+      "huerfanas_maestro": {
+        "claves": 0
+      },
+      "filas_antes": 2336,
+      "filas_se_une": 184,
+      "indicator": {
+        "ambos": 1829,
+        "solo_partida": 507,
+        "solo_se_une": 0
+      },
+      "filas_despues": 2336,
+      "sumas_control": [
+        {
+          "magnitud": "presupuesto",
+          "antes": 71965509.65,
+          "despues": 71965509.65,
+          "coincide": true
+        },
+        {
+          "magnitud": "real",
+          "antes": 67993228.88,
+          "despues": 67993228.88,
+          "coincide": true
+        }
+      ],
+      "huerfanas_cuadran": true,
+      "hecho": true,
+      "motivo_parada": null
+    }
+  ],
+  "validaciones": [
+    {
+      "validacion": "dim_centro_coste: filas de centros_coste y clave centro_coste única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 10
+      }
+    },
+    {
+      "validacion": "dim_cuenta: filas de cuentas y clave cuenta única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 20
+      }
+    },
+    {
+      "validacion": "dim_activo: filas de activos_fijos y clave activo única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 66
+      }
+    },
+    {
+      "validacion": "dim_proveedor: filas de proveedores y clave proveedor única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 60
+      }
+    },
+    {
+      "validacion": "dim_cliente: filas de clientes y clave cliente única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 521
+      }
+    },
+    {
+      "validacion": "dim_comercial: filas de comerciales y clave comercial única",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 3
+      }
+    },
+    {
+      "validacion": "dim_proyecto: filas de elementos_pep, elemento único, ninguno sin proyecto",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 583
+      }
+    },
+    {
+      "validacion": "hechos_partidas: filas y columnas de extracto_sap sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 11067
+      }
+    },
+    {
+      "validacion": "hechos_partidas.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 66245899.53
+      }
+    },
+    {
+      "validacion": "hechos_partidas.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto: filas y columnas de presupuesto sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 2292
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 71965509.65
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto_mantenimiento: filas y columnas de presupuesto_mantenimiento sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 144
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto_mantenimiento.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 5172000.08
+      }
+    },
+    {
+      "validacion": "hechos_presupuesto_mantenimiento.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_mayor: filas y columnas de mayor_contable sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 669
+      }
+    },
+    {
+      "validacion": "hechos_mayor.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 66852332.87
+      }
+    },
+    {
+      "validacion": "hechos_mayor.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_pedidos: filas y columnas de pedidos sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 4782
+      }
+    },
+    {
+      "validacion": "hechos_pedidos.importe_pedido: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 38002855.83
+      }
+    },
+    {
+      "validacion": "hechos_pedidos.importe_recibido: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 36837341.16
+      }
+    },
+    {
+      "validacion": "hechos_pedidos.importe_facturado: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 35447153.07
+      }
+    },
+    {
+      "validacion": "hechos_pedidos.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 73
+      }
+    },
+    {
+      "validacion": "hechos_actividad: filas y columnas de actividad sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 368
+      }
+    },
+    {
+      "validacion": "hechos_actividad.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_consumos: filas y columnas de consumos sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 92
+      }
+    },
+    {
+      "validacion": "hechos_consumos.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 10024990.21
+      }
+    },
+    {
+      "validacion": "hechos_consumos.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_energia: filas y columnas de energia sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 368
+      }
+    },
+    {
+      "validacion": "hechos_energia.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 12857225.47
+      }
+    },
+    {
+      "validacion": "hechos_energia.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "claves_reparto: filas y columnas de claves_reparto sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 736
+      }
+    },
+    {
+      "validacion": "claves_reparto.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_balance_inmovilizado: filas y columnas de balance_inmovilizado sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 46
+      }
+    },
+    {
+      "validacion": "hechos_balance_inmovilizado.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_sucesos_mantenimiento: filas y columnas de sucesos_mantenimiento sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 860
+      }
+    },
+    {
+      "validacion": "hechos_sucesos_mantenimiento.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 0
+      }
+    },
+    {
+      "validacion": "hechos_obras: filas y columnas de obras_solares sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 571
+      }
+    },
+    {
+      "validacion": "hechos_obras.importe: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 3866482.88
+      }
+    },
+    {
+      "validacion": "hechos_obras.mes: vacío solo donde falta la fecha y dentro del Calendario",
+      "resultado": "pasa",
+      "detalle": {
+        "vacias": 13
+      }
+    },
+    {
+      "validacion": "hechos_flujos_proyecto: filas y columnas de proyecto_flujos sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas": 11
+      }
+    },
+    {
+      "validacion": "hechos_flujos_proyecto.flujo: suma igual al céntimo",
+      "resultado": "pasa",
+      "detalle": {
+        "suma": 1420000.0
+      }
+    },
+    {
+      "validacion": "amortización: contable más fiscal son las filas y la dotación de la corrección",
+      "resultado": "pasa",
+      "detalle": {
+        "contable": 1844,
+        "fiscal": 134
+      }
+    },
+    {
+      "validacion": "amortización: ninguna fila del área fiscal en la contable ni al revés",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "clase_d16: ninguna fila con SIN_REGLA",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "avisado: vacío exactamente en los pedidos sin recibir",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "partidas: columnas de pedido vacías exactamente en las partidas sin pedido",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "cruce 1: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 583,
+        "filas_despues": 583
+      }
+    },
+    {
+      "validacion": "cruce 2: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 4782,
+        "filas_despues": 4782
+      }
+    },
+    {
+      "validacion": "cruce 3: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 11067,
+        "filas_despues": 11067
+      }
+    },
+    {
+      "validacion": "cruce 4: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 2292,
+        "filas_despues": 2336
+      }
+    },
+    {
+      "validacion": "cruce 5: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 2336,
+        "filas_despues": 2336
+      }
+    },
+    {
+      "validacion": "cruce 6: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 2336,
+        "filas_despues": 2336
+      }
+    },
+    {
+      "validacion": "cruce 7: hecho, filas y sumas de control sin cambios",
+      "resultado": "pasa",
+      "detalle": {
+        "filas_antes": 2336,
+        "filas_despues": 2336
+      }
+    },
+    {
+      "validacion": "real_presupuesto_mes: clave centro, cuenta y mes sin repetir",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "real_presupuesto_mes: presupuesto y real cuadran al céntimo con su origen",
+      "resultado": "pasa",
+      "detalle": {
+        "real": 67993228.88,
+        "presupuesto": 71965509.65
+      }
+    },
+    {
+      "validacion": "real_presupuesto_mes: real vacío solo y siempre en los meses sin cerrar",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "real_presupuesto_mes: toneladas vacías en la división solar y en los meses sin cerrar",
+      "resultado": "pasa",
+      "detalle": null
+    },
+    {
+      "validacion": "real_presupuesto_mes: ninguna partida de gasto fuera de los meses cerrados",
+      "resultado": "pasa",
+      "detalle": {
+        "partidas": 0
+      }
+    },
+    {
+      "validacion": "peso de agosto: el mismo en los cuatro años y en los once meses normales",
+      "resultado": "pasa",
+      "detalle": {
+        "peso": 0.7300000648408335,
+        "meses_comparados": 44
+      }
+    },
+    {
+      "validacion": "toneladas presupuestadas de TRIT: once meses normales y agosto dan 1,2 millones por su rendimiento",
+      "resultado": "pasa",
+      "detalle": {
+        "anual": 1200000.0,
+        "rendimiento": 1.0
+      }
+    },
+    {
+      "validacion": "toneladas presupuestadas de MOLI: once meses normales y agosto dan 1,2 millones por su rendimiento",
+      "resultado": "pasa",
+      "detalle": {
+        "anual": 1117314.6195505233,
+        "rendimiento": 0.9310955162921029
+      }
+    },
+    {
+      "validacion": "toneladas presupuestadas de FLOT: once meses normales y agosto dan 1,2 millones por su rendimiento",
+      "resultado": "pasa",
+      "detalle": {
+        "anual": 1044153.9234392997,
+        "rendimiento": 0.8701282695327498
+      }
+    },
+    {
+      "validacion": "toneladas presupuestadas de EXPE: once meses normales y agosto dan 1,2 millones por su rendimiento",
+      "resultado": "pasa",
+      "detalle": {
+        "anual": 17560.256559666712,
+        "rendimiento": 0.014633547133055593
+      }
+    }
+  ],
+  "pendiente_modelo": [],
+  "particion": null,
+  "controles": {
+    "dim_filas": {
+      "dim_centro_coste": 10,
+      "dim_cuenta": 20,
+      "dim_proyecto": 583,
+      "dim_activo": 66,
+      "dim_proveedor": 60,
+      "dim_cliente": 521,
+      "dim_comercial": 3
+    },
+    "dim_claves_repetidas": 0,
+    "clases_centro": {
+      "auxiliar": [
+        "ADMI",
+        "ENER",
+        "LABO",
+        "MANT"
+      ],
+      "division_solar": [
+        "GGSO",
+        "MONT"
+      ],
+      "principal": [
+        "EXPE",
+        "FLOT",
+        "MOLI",
+        "TRIT"
+      ]
+    },
+    "cuentas_flexibiliza": [
+      "602",
+      "607",
+      "624",
+      "628"
+    ],
+    "dim_proyecto_sin_proyecto": 0,
+    "hechos_filas": {
+      "hechos_partidas": 11067,
+      "hechos_presupuesto": 2292,
+      "hechos_presupuesto_mantenimiento": 144,
+      "hechos_mayor": 669,
+      "hechos_pedidos": 4782,
+      "hechos_actividad": 368,
+      "hechos_consumos": 92,
+      "hechos_energia": 368,
+      "claves_reparto": 736,
+      "hechos_balance_inmovilizado": 46,
+      "hechos_sucesos_mantenimiento": 860,
+      "hechos_obras": 571,
+      "hechos_flujos_proyecto": 11,
+      "hechos_amortizacion_contable": 1844,
+      "hechos_amortizacion_fiscal": 134
+    },
+    "hechos_partidas_importe": 66245899.53,
+    "hechos_partidas_sin_pedido": 6358,
+    "hechos_presupuesto_importe": 71965509.65,
+    "hechos_obras_sin_mes": 13,
+    "amortizacion_contable_filas": 1844,
+    "amortizacion_contable_dotacion": 9776298.67,
+    "amortizacion_fiscal_filas": 134,
+    "amortizacion_fiscal_dotacion": 7061037.52,
+    "amortizacion_juntas_filas": 1978,
+    "amortizacion_juntas_dotacion": 16837336.19,
+    "pedidos_por_clase": {
+      "correctivo": 312,
+      "preventivo": 223,
+      "resto": 4247
+    },
+    "pedidos_avisados": 2826,
+    "pedidos_sin_avisar": 1883,
+    "pedidos_sin_recibir": 73,
+    "mant_602_por_clase": {
+      "correctivo": {
+        "partidas": 312,
+        "importe": 2742462.51
+      },
+      "preventivo": {
+        "partidas": 223,
+        "importe": 2007973.16
+      },
+      "resto": {
+        "partidas": 2712,
+        "importe": 1478303.21
+      }
+    },
+    "mant_602_sin_pedido": 0,
+    "rpm_filas": 2336,
+    "rpm_claves_repetidas": 0,
+    "rpm_con_presupuesto_y_real": 2189,
+    "rpm_solo_presupuesto": 103,
+    "rpm_solo_presupuesto_sin_cerrar": 96,
+    "rpm_solo_presupuesto_cerrados": 7,
+    "rpm_solo_real": 44,
+    "rpm_filas_cerradas": 2240,
+    "rpm_filas_sin_cerrar": 96,
+    "rpm_presupuesto": 71965509.65,
+    "rpm_real": 67993228.88,
+    "rpm_partidas_real": 7380,
+    "rpm_toneladas_reales_con_dato": 1829,
+    "rpm_peso_agosto": 0.7300000648408335,
+    "rpm_toneladas_mes": "TRIT, 102301.7897 y 74680.3131; MOLI, 95252.7377 y 69534.5047; FLOT, 89015.6793 y 64981.4516; EXPE, 1497.0381 y 1092.8379",
+    "rpm_filas_division_solar": 429
+  },
+  "exclusiones": [
+    {
+      "id": "EX-01",
+      "filas": 0,
+      "importe": 0.0,
+      "que_sale": "partidas fuera de enero de 2023 a octubre de 2026",
+      "de_que_calculo": "todo el gasto (reglas de negocio §7, población)",
+      "recuperable": "no: fuera del alcance del caso",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-02",
+      "filas": 96,
+      "importe": 3157930.6,
+      "filas_presupuesto_mantenimiento": 6,
+      "importe_presupuesto_mantenimiento": 198923.08,
+      "que_sale": "presupuesto de noviembre y diciembre de 2026, meses sin cerrar",
+      "de_que_calculo": "desviación, ejecución y disponible (preguntas 4 y 5; D8)",
+      "recuperable": "sí: con el real de cada mes cuando se cierre",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-03",
+      "filas": 3687,
+      "importe": -1747329.35,
+      "que_sale": "partidas sin centro o de una cuenta que no es de gasto",
+      "de_que_calculo": "real de un centro: desviación, ejecución, disponible, reparto y coste por tonelada",
+      "recuperable": "no se pierden: se usan en las preguntas 7, 9, 10 y 11 y en D14",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-04",
+      "filas": 49,
+      "importe": 120244.61,
+      "combinaciones": 9,
+      "que_sale": "partidas de gasto en un centro y una cuenta sin presupuesto, o con presupuesto cero, ese año",
+      "de_que_calculo": "desviación en porcentaje y umbral de D1",
+      "recuperable": "con su responsable: si el presupuesto estaba en otro centro (D10)",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-05",
+      "centros": 6,
+      "filas": 5449,
+      "filas_auxiliares": 4939,
+      "importe_auxiliares": 25283959.48,
+      "filas_division_solar": 510,
+      "importe_division_solar": 2004516.28,
+      "que_sale": "centros que no son principales",
+      "de_que_calculo": "coste por tonelada (pregunta 6)",
+      "recuperable": "auxiliares: sí, por el reparto; división solar: no, no es de la planta",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-06",
+      "filas": 0,
+      "por_centro": {
+        "TRIT": 0,
+        "MOLI": 0,
+        "FLOT": 0,
+        "EXPE": 0
+      },
+      "que_sale": "meses de un centro principal sin toneladas",
+      "de_que_calculo": "coste por tonelada (pregunta 6)",
+      "recuperable": "con la actividad del mes de administración",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-07",
+      "filas": 13,
+      "importe": 95883.18,
+      "que_sale": "obras sin terminar a 31/10/2026",
+      "de_que_calculo": "margen directo y horas de más (preguntas 5 y 11)",
+      "recuperable": "sí: cuando terminen",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-08",
+      "filas": 11,
+      "importe": -1520644.0,
+      "que_sale": "partidas de liquidación con elemento de proyecto",
+      "de_que_calculo": "real de un elemento en la previsión a terminación (pregunta 7)",
+      "recuperable": "no se pierden: son el paso al activo y entran en el cuadre del inmovilizado (pregunta 9)",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-09",
+      "filas": 571,
+      "importe": 1948067.38,
+      "que_sale": "elementos de proyecto de las obras solares",
+      "de_que_calculo": "previsión a terminación (pregunta 7)",
+      "recuperable": "no se pierden: entran en la pregunta 11",
+      "coincide": true,
+      "distintas": {}
+    },
+    {
+      "id": "EX-10",
+      "filas": 830,
+      "pares": 3036,
+      "vivos": 2114,
+      "antes_del_alta": 384,
+      "despues_de_la_baja": 446,
+      "en_curso": 92,
+      "bajas_en_el_periodo": 17,
+      "activos_en_curso": 2,
+      "que_sale": "pares activo y mes en que el activo no está vivo a fin de mes",
+      "de_que_calculo": "cuadre del inmovilizado y amortización sobre gasto (preguntas 9 y 10)",
+      "recuperable": "no aplica: ese mes no estaban en el balance",
+      "coincide": true,
+      "distintas": {}
+    }
+  ],
+  "fichas_nuevas": [],
+  "teoria_aplicada": [
+    {
+      "apartado": "clases con np.select",
+      "por_que": "clase_centro y clase_d16 con np.select y SIN_REGLA por defecto: si alguna fila lo recibe falta una condición y el script para"
+    },
+    {
+      "apartado": "agregación",
+      "por_que": "al pasar las partidas a centro, cuenta y mes se suman los flujos (importes) y se cuadran antes y después; las toneladas son un nivel que no se suma entre centros"
+    },
+    {
+      "apartado": "el mes de cada hecho",
+      "por_que": "el mes de cada hecho es su fecha llevada al periodo mes (to_period) y a su primer día, que es como se une al Calendario"
+    }
+  ],
+  "datos_personales": {
+    "proteccion_existe": false,
+    "texto": "No existe `docs/fuentes/proteccion-datos.json`: los datos no pasaron por la protección porque no hay datos personales (reglas de negocio §9). Clientes, proveedores y comerciales llegan con código; los responsables de cada centro, por su cargo. Esta fase no usa ni deja ninguna columna de datos personales. El código de comercial sigue como atributo en `dim_comercial` y `hechos_obras`; no se presentan resultados por comercial."
+  },
+  "huellas_iguales_al_final": true,
+  "tiempos_segundos": {
+    "lectura": 0.14,
+    "dimensiones": 0.04,
+    "hechos": 0.1,
+    "cruces_2_y_3": 0.13,
+    "real_presupuesto_mes": 0.22,
+    "exclusiones_y_validaciones": 0.24,
+    "guardado_y_registro": 0.11
+  },
+  "duracion_segundos": 0.98
+}

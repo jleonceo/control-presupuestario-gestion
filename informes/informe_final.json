@@ -1,0 +1,36 @@
+{
+  "fecha_datos": "2026-10-31",
+  "fecha_ejecucion": "2026-11-28T20:25:28",
+  "paginas_sin_anexo": 15,
+  "paginas_anexo": 6,
+  "decisiones": 7,
+  "cifras_de_graficos": 83,
+  "altos": {
+    "Resumen": 529,
+    "La ampliación": 582,
+    "Mantenimiento": 541,
+    "Los avisos": 632,
+    "Los pedidos antiguos": 560,
+    "El cierre de 2026": 618,
+    "Reactivos y bolas": 544,
+    "Las desviaciones": 630,
+    "El presupuesto de 2027": 641,
+    "El coste por tonelada": 648,
+    "La inversión": 508,
+    "El inmovilizado": 566,
+    "Las obras solares": 628,
+    "Límites": 600,
+    "Decisiones": 641,
+    "Las once preguntas": 464,
+    "Las once preguntas, sigue": 452,
+    "Periodos y términos": 469,
+    "Método": 539,
+    "Método, sigue": 437,
+    "Origen y comprobación": 466
+  },
+  "artefactos": [
+    "informes/informe_final.html",
+    "informes/informe_final_graficos.csv"
+  ],
+  "estado": "OK"
+}

@@ -1,0 +1,2534 @@
+{
+  "metodo": "modelado-datos",
+  "version_metodo": "20/11/2026",
+  "script": "scripts/04_modelado_datos.py",
+  "fecha_datos": "2026-10-31",
+  "fecha_ejecucion": "2026-11-28T20:25:04",
+  "entradas": [
+    {
+      "ruta": "data/processed/centros_coste_corregido.parquet",
+      "sha256": "a09509f02c7b0f776badc779a608c377028042c8a6a999cd61b4e162975ebb35",
+      "filas": 10,
+      "columnas": 12
+    },
+    {
+      "ruta": "data/processed/cuentas_corregido.parquet",
+      "sha256": "f462db51ca58af54b90c9f0e699aedfcbfd369c0d4de07200cef6e8e4d17cba0",
+      "filas": 20,
+      "columnas": 5
+    },
+    {
+      "ruta": "data/processed/clientes_corregido.parquet",
+      "sha256": "4444b7adcdb43b89f5119c007c639add82a243ecad96e52e203795e3ea325194",
+      "filas": 521,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/proveedores_corregido.parquet",
+      "sha256": "8c97a097ed6197e371bbb268596812811e6de9c97661b2119e0fd50d2f0f0a29",
+      "filas": 60,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/comerciales_corregido.parquet",
+      "sha256": "642afbe0e537125ac14d67015b9ad78a9cf0eb3237c39f774ce823ff188368fb",
+      "filas": 3,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/proyectos_corregido.parquet",
+      "sha256": "b6d73e982671e83d99dd22c594988a94d16b63f644669b684d1ca75600949559",
+      "filas": 7,
+      "columnas": 8
+    },
+    {
+      "ruta": "data/processed/elementos_pep_corregido.parquet",
+      "sha256": "4729c412353e327ee9e6a9d3c3927c1e25464a117726f50bc40d728b81a74852",
+      "filas": 583,
+      "columnas": 4
+    },
+    {
+      "ruta": "data/processed/proyecto_flujos_corregido.parquet",
+      "sha256": "cad5605cd12d8c901a7b51295f2af5e302a07e0cce030e3e5abe89b3fbea4ec5",
+      "filas": 11,
+      "columnas": 3
+    },
+    {
+      "ruta": "data/processed/activos_fijos_corregido.parquet",
+      "sha256": "45c6d98f774b011e23b7539d780f78af21594add63f5a943c0aad004e9974ccc",
+      "filas": 66,
+      "columnas": 14
+    },
+    {
+      "ruta": "data/processed/extracto_sap_corregido.parquet",
+      "sha256": "0a6498045236f2d91d8b04cab5e85b219feb09b3bb7c7f5fceb79d713f8a5ecd",
+      "filas": 11067,
+      "columnas": 21
+    },
+    {
+      "ruta": "data/processed/presupuesto_corregido.parquet",
+      "sha256": "5cc750891e8806958f60d0fd3bfd1a95db8733923cf572eb63b2a1b7d0fef277",
+      "filas": 2292,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/presupuesto_mantenimiento_corregido.parquet",
+      "sha256": "5f796e11ba0ca0183c40cfba57c06d8548a7973b6895857635db789eb0c000cc",
+      "filas": 144,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/pedidos_corregido.parquet",
+      "sha256": "ef00d25d3b22b22ae5936def185ddcbaa9f810c2a6ff27a5135b2429b3f26fe7",
+      "filas": 4782,
+      "columnas": 14
+    },
+    {
+      "ruta": "data/processed/actividad_corregido.parquet",
+      "sha256": "4d7aee5f66eda63874bed0579ae44c92ab94ed91abd6e7d3460994ebdf090cf6",
+      "filas": 368,
+      "columnas": 5
+    },
+    {
+      "ruta": "data/processed/consumos_corregido.parquet",
+      "sha256": "d93ee3184896e5d522af1c24cc947328e610ec65a3818025f2d9ffb778a6d35a",
+      "filas": 92,
+      "columnas": 8
+    },
+    {
+      "ruta": "data/processed/energia_corregido.parquet",
+      "sha256": "5abd088f30c9f4ffc514cd8bf04a1293c08b8d116d72894108eef61b73150b9a",
+      "filas": 368,
+      "columnas": 6
+    },
+    {
+      "ruta": "data/processed/claves_reparto_corregido.parquet",
+      "sha256": "982bd80b4cf7850dc07f4cbac04d0766996db8b1ed31321b155f13ca5997bdc6",
+      "filas": 736,
+      "columnas": 7
+    },
+    {
+      "ruta": "data/processed/sucesos_mantenimiento_corregido.parquet",
+      "sha256": "262949a03a17c15c1d5b9d6215b096cb3be79f537afbbe20f360150576dbf9a1",
+      "filas": 860,
+      "columnas": 10
+    },
+    {
+      "ruta": "data/processed/obras_solares_corregido.parquet",
+      "sha256": "85f3804a51e282a9fcca391fc44ee66a7456379d4a7e1379bb4a8c77da9c611c",
+      "filas": 571,
+      "columnas": 22
+    },
+    {
+      "ruta": "data/processed/amortizaciones_corregido.parquet",
+      "sha256": "46a19a3d3a403200d2ecc7c3c098150a392419e29fac7de099a318b4861e21d3",
+      "filas": 1978,
+      "columnas": 6
+    },
+    {
+      "ruta": "data/processed/balance_inmovilizado_corregido.parquet",
+      "sha256": "5741045d4371e129ad25aea41316cff49849c63b93d34951362abe57008d25fa",
+      "filas": 46,
+      "columnas": 4
+    },
+    {
+      "ruta": "data/processed/mayor_contable_corregido.parquet",
+      "sha256": "2ba7f6274b4e88db2246c23d1796409710e447c862b72185eac48555f69234ad",
+      "filas": 669,
+      "columnas": 8
+    }
+  ],
+  "resultado": {
+    "estado": "OK",
+    "riesgo": "bajo",
+    "resumen": "22 tablas con 25254 filas; 22 claves de grano únicas de 22; 28 relaciones, 23 cruces en el plan y 0 cuestiones de negocio abiertas. ",
+    "artefactos": [
+      "informes/modelado-datos.json",
+      "informes/modelado-datos.md",
+      "data/processed/calendario.parquet"
+    ],
+    "siguiente": "reglas de transformación y transformacion-datos con este plan de cruces",
+    "fallos": []
+  },
+  "pendientes": [],
+  "entorno": {
+    "python": "python.exe",
+    "version_python": "3.13.15",
+    "pandas": "3.0.6",
+    "pyarrow": "24.0.0"
+  },
+  "diseno": "docs/modelo/modelo-datos.md",
+  "aprobado": {
+    "aprobado": true,
+    "fecha": "2026-11-27",
+    "quien": "dirección financiera"
+  },
+  "total_filas": 25254,
+  "tablas": [
+    {
+      "tabla": "centros_coste",
+      "fichero": "data/processed/centros_coste_corregido.parquet",
+      "nombre_modelo": "dim_centro_coste",
+      "tipo": "dimension",
+      "grano": "un centro de coste",
+      "clave_grano": [
+        "centro_coste"
+      ],
+      "clave_modelo": [
+        "centro_coste"
+      ],
+      "filas": 10,
+      "columnas": 12,
+      "claves": [
+        "centro_coste"
+      ],
+      "medidas": [],
+      "atributos": [
+        "nombre",
+        "valido_desde",
+        "valido_hasta",
+        "responsable",
+        "area_funcional",
+        "categoria",
+        "tipo_funcion",
+        "nodo_jerarquia",
+        "centro_beneficio",
+        "personas",
+        "metros_cuadrados"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "cuentas",
+      "fichero": "data/processed/cuentas_corregido.parquet",
+      "nombre_modelo": "dim_cuenta",
+      "tipo": "dimension",
+      "grano": "una cuenta del plan contable, más la de coste secundario de las horas de montaje",
+      "clave_grano": [
+        "cuenta"
+      ],
+      "clave_modelo": [
+        "cuenta"
+      ],
+      "filas": 20,
+      "columnas": 5,
+      "claves": [
+        "cuenta"
+      ],
+      "medidas": [],
+      "atributos": [
+        "nombre",
+        "grupo_pgc",
+        "naturaleza",
+        "comportamiento"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "clientes",
+      "fichero": "data/processed/clientes_corregido.parquet",
+      "nombre_modelo": "dim_cliente",
+      "tipo": "dimension",
+      "grano": "un cliente de la división solar",
+      "clave_grano": [
+        "cliente"
+      ],
+      "clave_modelo": [
+        "cliente"
+      ],
+      "filas": 521,
+      "columnas": 3,
+      "claves": [
+        "cliente"
+      ],
+      "medidas": [],
+      "atributos": [
+        "tipo_cliente",
+        "fecha_alta"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "proveedores",
+      "fichero": "data/processed/proveedores_corregido.parquet",
+      "nombre_modelo": "dim_proveedor",
+      "tipo": "dimension",
+      "grano": "un proveedor",
+      "clave_grano": [
+        "proveedor"
+      ],
+      "clave_modelo": [
+        "proveedor"
+      ],
+      "filas": 60,
+      "columnas": 3,
+      "claves": [
+        "proveedor"
+      ],
+      "medidas": [],
+      "atributos": [
+        "nombre",
+        "categoria"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "comerciales",
+      "fichero": "data/processed/comerciales_corregido.parquet",
+      "nombre_modelo": "dim_comercial",
+      "tipo": "dimension",
+      "grano": "un comercial de la división solar",
+      "clave_grano": [
+        "comercial"
+      ],
+      "clave_modelo": [
+        "comercial"
+      ],
+      "filas": 3,
+      "columnas": 3,
+      "claves": [
+        "comercial"
+      ],
+      "medidas": [],
+      "atributos": [
+        "centro_coste",
+        "fecha_alta"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "proyectos",
+      "fichero": "data/processed/proyectos_corregido.parquet",
+      "nombre_modelo": "dim_proyecto",
+      "tipo": "dimension",
+      "grano": "un proyecto: tres de inversión y uno de obras por año",
+      "clave_grano": [
+        "proyecto"
+      ],
+      "clave_modelo": [
+        "elemento_pep"
+      ],
+      "filas": 7,
+      "columnas": 8,
+      "claves": [
+        "proyecto"
+      ],
+      "medidas": [
+        "importe_aprobado"
+      ],
+      "atributos": [
+        "nombre",
+        "tipo",
+        "estado",
+        "fecha_inicio",
+        "fecha_fin_prevista",
+        "fecha_fin_real"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "elementos_pep",
+      "fichero": "data/processed/elementos_pep_corregido.parquet",
+      "nombre_modelo": "dim_proyecto",
+      "tipo": "dimension",
+      "grano": "un elemento de proyecto; cada obra solar es uno",
+      "clave_grano": [
+        "elemento_pep"
+      ],
+      "clave_modelo": [
+        "elemento_pep"
+      ],
+      "filas": 583,
+      "columnas": 4,
+      "claves": [
+        "elemento_pep",
+        "proyecto"
+      ],
+      "medidas": [
+        "presupuesto"
+      ],
+      "atributos": [
+        "nombre"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "proyecto_flujos",
+      "fichero": "data/processed/proyecto_flujos_corregido.parquet",
+      "nombre_modelo": "hechos_flujos_proyecto",
+      "tipo": "hechos",
+      "grano": "un año, de 0 a 10, de la vida del proyecto propuesto",
+      "clave_grano": [
+        "proyecto",
+        "anio"
+      ],
+      "clave_modelo": [
+        "proyecto",
+        "anio"
+      ],
+      "filas": 11,
+      "columnas": 3,
+      "claves": [
+        "proyecto"
+      ],
+      "medidas": [
+        "flujo"
+      ],
+      "atributos": [
+        "anio"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "activos_fijos",
+      "fichero": "data/processed/activos_fijos_corregido.parquet",
+      "nombre_modelo": "dim_activo",
+      "tipo": "dimension",
+      "grano": "un activo del registro",
+      "clave_grano": [
+        "activo"
+      ],
+      "clave_modelo": [
+        "activo"
+      ],
+      "filas": 66,
+      "columnas": 14,
+      "claves": [
+        "activo"
+      ],
+      "medidas": [
+        "coste",
+        "acumulada_inicial",
+        "acumulada_fiscal_inicial"
+      ],
+      "atributos": [
+        "sociedad",
+        "clase_activo",
+        "centro_coste",
+        "descripcion",
+        "renglon_fiscal",
+        "cuenta",
+        "fecha_alta",
+        "vida_util_anios",
+        "coef_fiscal_max",
+        "fecha_baja"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "extracto_sap",
+      "fichero": "data/processed/extracto_sap_corregido.parquet",
+      "nombre_modelo": "hechos_partidas",
+      "tipo": "hechos",
+      "grano": "una partida: una posición de un documento",
+      "clave_grano": [
+        "id_apunte"
+      ],
+      "clave_modelo": [
+        "id_apunte"
+      ],
+      "filas": 11067,
+      "columnas": 21,
+      "claves": [
+        "id_apunte",
+        "fecha_contabilizacion",
+        "cuenta",
+        "centro_coste",
+        "elemento_pep",
+        "activo",
+        "pedido",
+        "pedido_venta"
+      ],
+      "medidas": [
+        "importe"
+      ],
+      "atributos": [
+        "sociedad",
+        "area_costes",
+        "ejercicio",
+        "periodo",
+        "documento",
+        "posicion",
+        "centro_beneficio",
+        "proyecto",
+        "texto",
+        "moneda",
+        "origen",
+        "id_origen"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "presupuesto",
+      "fichero": "data/processed/presupuesto_corregido.parquet",
+      "nombre_modelo": "hechos_presupuesto",
+      "tipo": "hechos",
+      "grano": "un centro, una cuenta y un mes de presupuesto",
+      "clave_grano": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta"
+      ],
+      "clave_modelo": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta"
+      ],
+      "filas": 2292,
+      "columnas": 7,
+      "claves": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta"
+      ],
+      "medidas": [
+        "importe"
+      ],
+      "atributos": [
+        "id_presupuesto",
+        "categoria_plan"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "presupuesto_mantenimiento",
+      "fichero": "data/processed/presupuesto_mantenimiento_corregido.parquet",
+      "nombre_modelo": "hechos_presupuesto_mantenimiento",
+      "tipo": "hechos",
+      "grano": "un mes y una clase del presupuesto de repuestos de mantenimiento",
+      "clave_grano": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta",
+        "clase"
+      ],
+      "clave_modelo": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta",
+        "clase"
+      ],
+      "filas": 144,
+      "columnas": 7,
+      "claves": [
+        "ejercicio",
+        "periodo",
+        "centro_coste",
+        "cuenta"
+      ],
+      "medidas": [
+        "importe"
+      ],
+      "atributos": [
+        "id_presupuesto_mant",
+        "clase"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "pedidos",
+      "fichero": "data/processed/pedidos_corregido.parquet",
+      "nombre_modelo": "hechos_pedidos",
+      "tipo": "hechos",
+      "grano": "un pedido de compra, con lo recibido y lo facturado a 31/10/2026",
+      "clave_grano": [
+        "pedido"
+      ],
+      "clave_modelo": [
+        "pedido"
+      ],
+      "filas": 4782,
+      "columnas": 14,
+      "claves": [
+        "pedido",
+        "fecha_pedido",
+        "fecha_recepcion",
+        "fecha_factura",
+        "proveedor",
+        "centro_coste",
+        "elemento_pep",
+        "activo",
+        "id_suceso",
+        "cuenta"
+      ],
+      "medidas": [
+        "importe_pedido",
+        "importe_recibido",
+        "importe_facturado"
+      ],
+      "atributos": [
+        "estado"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "actividad",
+      "fichero": "data/processed/actividad_corregido.parquet",
+      "nombre_modelo": "hechos_actividad",
+      "tipo": "hechos",
+      "grano": "un centro, una medida y un mes",
+      "clave_grano": [
+        "periodo",
+        "centro_coste",
+        "medida"
+      ],
+      "clave_modelo": [
+        "periodo",
+        "centro_coste",
+        "medida"
+      ],
+      "filas": 368,
+      "columnas": 5,
+      "claves": [
+        "periodo",
+        "centro_coste"
+      ],
+      "medidas": [
+        "cantidad"
+      ],
+      "atributos": [
+        "id_actividad",
+        "medida"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "consumos",
+      "fichero": "data/processed/consumos_corregido.parquet",
+      "nombre_modelo": "hechos_consumos",
+      "tipo": "hechos",
+      "grano": "un centro, un material y un mes",
+      "clave_grano": [
+        "periodo",
+        "centro_coste",
+        "material"
+      ],
+      "clave_modelo": [
+        "periodo",
+        "centro_coste",
+        "material"
+      ],
+      "filas": 92,
+      "columnas": 8,
+      "claves": [
+        "periodo",
+        "centro_coste"
+      ],
+      "medidas": [
+        "cantidad",
+        "importe",
+        "precio_estandar"
+      ],
+      "atributos": [
+        "id_consumo",
+        "material",
+        "unidad"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "energia",
+      "fichero": "data/processed/energia_corregido.parquet",
+      "nombre_modelo": "hechos_energia",
+      "tipo": "hechos",
+      "grano": "un centro de la planta y un mes",
+      "clave_grano": [
+        "periodo",
+        "centro_coste"
+      ],
+      "clave_modelo": [
+        "periodo",
+        "centro_coste"
+      ],
+      "filas": 368,
+      "columnas": 6,
+      "claves": [
+        "periodo",
+        "centro_coste"
+      ],
+      "medidas": [
+        "kwh",
+        "precio_kwh",
+        "importe"
+      ],
+      "atributos": [
+        "id_energia"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "claves_reparto",
+      "fichero": "data/processed/claves_reparto_corregido.parquet",
+      "nombre_modelo": "claves_reparto",
+      "tipo": "auxiliar",
+      "grano": "un centro auxiliar, un centro principal y un mes",
+      "clave_grano": [
+        "periodo",
+        "centro_emisor",
+        "centro_receptor"
+      ],
+      "clave_modelo": [
+        "periodo",
+        "centro_emisor",
+        "centro_receptor"
+      ],
+      "filas": 736,
+      "columnas": 7,
+      "claves": [
+        "periodo",
+        "centro_emisor",
+        "centro_receptor"
+      ],
+      "medidas": [
+        "cantidad",
+        "porcentaje"
+      ],
+      "atributos": [
+        "id_clave",
+        "base"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "sucesos_mantenimiento",
+      "fichero": "data/processed/sucesos_mantenimiento_corregido.parquet",
+      "nombre_modelo": "hechos_sucesos_mantenimiento",
+      "tipo": "hechos",
+      "grano": "una parada de un equipo",
+      "clave_grano": [
+        "id_suceso"
+      ],
+      "clave_modelo": [
+        "id_suceso"
+      ],
+      "filas": 860,
+      "columnas": 10,
+      "claves": [
+        "id_suceso",
+        "fecha_inicio",
+        "activo",
+        "centro_coste"
+      ],
+      "medidas": [
+        "horas_paradas",
+        "coste_repuesto",
+        "t_dia_equipo",
+        "perdida_produccion"
+      ],
+      "atributos": [
+        "tipo",
+        "familia_pieza"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "obras_solares",
+      "fichero": "data/processed/obras_solares_corregido.parquet",
+      "nombre_modelo": "hechos_obras",
+      "tipo": "hechos",
+      "grano": "una obra solar",
+      "clave_grano": [
+        "id_obra"
+      ],
+      "clave_modelo": [
+        "id_obra"
+      ],
+      "filas": 571,
+      "columnas": 22,
+      "claves": [
+        "id_obra",
+        "elemento_pep",
+        "pedido_venta",
+        "cliente",
+        "comercial",
+        "fecha_venta",
+        "fecha_inicio",
+        "fecha_fin"
+      ],
+      "medidas": [
+        "paneles",
+        "w_panel",
+        "kw",
+        "precio_kw",
+        "descuento",
+        "importe",
+        "dias",
+        "operarios",
+        "horas_presupuestadas",
+        "horas_reales",
+        "coste_hora",
+        "coste_mano_obra",
+        "coste_materiales",
+        "margen_directo"
+      ],
+      "atributos": [],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "amortizaciones",
+      "fichero": "data/processed/amortizaciones_corregido.parquet",
+      "nombre_modelo": "hechos_amortizacion_contable y hechos_amortizacion_fiscal",
+      "tipo": "hechos",
+      "grano": "un activo y un mes en el área 1, contable; un activo y un año cerrado en el área 15, fiscal",
+      "clave_grano": [
+        "activo",
+        "periodo",
+        "area_amortizacion"
+      ],
+      "clave_modelo": [
+        "activo",
+        "periodo",
+        "area_amortizacion"
+      ],
+      "filas": 1978,
+      "columnas": 6,
+      "claves": [
+        "activo",
+        "periodo"
+      ],
+      "medidas": [
+        "dotacion",
+        "acumulada"
+      ],
+      "atributos": [
+        "id_amortizacion",
+        "area_amortizacion"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "balance_inmovilizado",
+      "fichero": "data/processed/balance_inmovilizado_corregido.parquet",
+      "nombre_modelo": "hechos_balance_inmovilizado",
+      "tipo": "hechos",
+      "grano": "un mes, con los saldos a su último día",
+      "clave_grano": [
+        "periodo"
+      ],
+      "clave_modelo": [
+        "periodo"
+      ],
+      "filas": 46,
+      "columnas": 4,
+      "claves": [
+        "periodo"
+      ],
+      "medidas": [
+        "inmovilizado_bruto",
+        "amortizacion_acumulada",
+        "inmovilizado_en_curso"
+      ],
+      "atributos": [],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    },
+    {
+      "tabla": "mayor_contable",
+      "fichero": "data/processed/mayor_contable_corregido.parquet",
+      "nombre_modelo": "hechos_mayor",
+      "tipo": "hechos",
+      "grano": "una cuenta, un mes y un origen de la contabilidad financiera",
+      "clave_grano": [
+        "id_mayor"
+      ],
+      "clave_modelo": [
+        "id_mayor"
+      ],
+      "filas": 669,
+      "columnas": 8,
+      "claves": [
+        "ejercicio",
+        "periodo",
+        "cuenta"
+      ],
+      "medidas": [
+        "importe"
+      ],
+      "atributos": [
+        "id_mayor",
+        "sociedad",
+        "origen",
+        "texto"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0,
+      "faltan": [],
+      "sin_clasificar": []
+    }
+  ],
+  "claves_unicas_extra": [
+    {
+      "tabla": "extracto_sap",
+      "clave": [
+        "documento",
+        "posicion"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0
+    },
+    {
+      "tabla": "obras_solares",
+      "clave": [
+        "pedido_venta"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0
+    },
+    {
+      "tabla": "obras_solares",
+      "clave": [
+        "elemento_pep"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0
+    },
+    {
+      "tabla": "mayor_contable",
+      "clave": [
+        "ejercicio",
+        "periodo",
+        "cuenta",
+        "origen"
+      ],
+      "clave_unica": true,
+      "filas_repetidas": 0,
+      "claves_nulas": 0
+    }
+  ],
+  "relaciones": [
+    {
+      "desde": "hechos_partidas",
+      "hacia": "dim_cuenta",
+      "tabla_desde": "extracto_sap",
+      "tabla_hacia": "cuentas",
+      "clave_desde": [
+        "cuenta"
+      ],
+      "clave_hacia": [
+        "cuenta"
+      ],
+      "maestro": "dim_cuenta",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §4 (cuenta); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_partidas",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "extracto_sap",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §3, la partida va a un solo objeto real; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_partidas",
+      "hacia": "dim_proyecto",
+      "tabla_desde": "extracto_sap",
+      "tabla_hacia": "elementos_pep",
+      "clave_desde": [
+        "elemento_pep"
+      ],
+      "clave_hacia": [
+        "elemento_pep"
+      ],
+      "maestro": "dim_proyecto",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §3, la partida va a un solo objeto real; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_partidas",
+      "hacia": "dim_activo",
+      "tabla_desde": "extracto_sap",
+      "tabla_hacia": "activos_fijos",
+      "clave_desde": [
+        "activo"
+      ],
+      "clave_hacia": [
+        "activo"
+      ],
+      "maestro": "dim_activo",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5, amortización por activo; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_presupuesto",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "presupuesto",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §6, presupuesto por centro, cuenta y mes; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_presupuesto",
+      "hacia": "dim_cuenta",
+      "tabla_desde": "presupuesto",
+      "tabla_hacia": "cuentas",
+      "clave_desde": [
+        "cuenta"
+      ],
+      "clave_hacia": [
+        "cuenta"
+      ],
+      "maestro": "dim_cuenta",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §6, presupuesto por centro, cuenta y mes; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_presupuesto_mantenimiento",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "presupuesto_mantenimiento",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 y D16; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_presupuesto_mantenimiento",
+      "hacia": "dim_cuenta",
+      "tabla_desde": "presupuesto_mantenimiento",
+      "tabla_hacia": "cuentas",
+      "clave_desde": [
+        "cuenta"
+      ],
+      "clave_hacia": [
+        "cuenta"
+      ],
+      "maestro": "dim_cuenta",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 y D16; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_mayor",
+      "hacia": "dim_cuenta",
+      "tabla_desde": "mayor_contable",
+      "tabla_hacia": "cuentas",
+      "clave_desde": [
+        "cuenta"
+      ],
+      "clave_hacia": [
+        "cuenta"
+      ],
+      "maestro": "dim_cuenta",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5, el mayor apunta cada cuenta y cada mes, y §4 (cuenta); el diccionario no la declara",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "dim_proveedor",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "proveedores",
+      "clave_desde": [
+        "proveedor"
+      ],
+      "clave_hacia": [
+        "proveedor"
+      ],
+      "maestro": "dim_proveedor",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 (pedido); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 (pedido); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "dim_proyecto",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "elementos_pep",
+      "clave_desde": [
+        "elemento_pep"
+      ],
+      "clave_hacia": [
+        "elemento_pep"
+      ],
+      "maestro": "dim_proyecto",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 (pedido); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "dim_activo",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "activos_fijos",
+      "clave_desde": [
+        "activo"
+      ],
+      "clave_hacia": [
+        "activo"
+      ],
+      "maestro": "dim_activo",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "dim_cuenta",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "cuentas",
+      "clave_desde": [
+        "cuenta"
+      ],
+      "clave_hacia": [
+        "cuenta"
+      ],
+      "maestro": "dim_cuenta",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_actividad",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "actividad",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas D4, medida por centro; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_consumos",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "consumos",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 (consumos); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_energia",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "energia",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5 (energía); diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "claves_reparto",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "claves_reparto",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_receptor"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas D5; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "claves_reparto",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "claves_reparto",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_emisor"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas D5; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "inactiva",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_sucesos_mantenimiento",
+      "hacia": "dim_activo",
+      "tabla_desde": "sucesos_mantenimiento",
+      "tabla_hacia": "activos_fijos",
+      "clave_desde": [
+        "activo"
+      ],
+      "clave_hacia": [
+        "activo"
+      ],
+      "maestro": "dim_activo",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_sucesos_mantenimiento",
+      "hacia": "dim_centro_coste",
+      "tabla_desde": "sucesos_mantenimiento",
+      "tabla_hacia": "centros_coste",
+      "clave_desde": [
+        "centro_coste"
+      ],
+      "clave_hacia": [
+        "centro_coste"
+      ],
+      "maestro": "dim_centro_coste",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_obras",
+      "hacia": "dim_proyecto",
+      "tabla_desde": "obras_solares",
+      "tabla_hacia": "elementos_pep",
+      "clave_desde": [
+        "elemento_pep"
+      ],
+      "clave_hacia": [
+        "elemento_pep"
+      ],
+      "maestro": "dim_proyecto",
+      "cardinalidad": "1:1",
+      "procedencia": "reglas de negocio §3, cada obra solar es un elemento de proyecto; diccionario de la organización, «uno a uno»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_obras",
+      "hacia": "dim_cliente",
+      "tabla_desde": "obras_solares",
+      "tabla_hacia": "clientes",
+      "clave_desde": [
+        "cliente"
+      ],
+      "clave_hacia": [
+        "cliente"
+      ],
+      "maestro": "dim_cliente",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_obras",
+      "hacia": "dim_comercial",
+      "tabla_desde": "obras_solares",
+      "tabla_hacia": "comerciales",
+      "clave_desde": [
+        "comercial"
+      ],
+      "clave_hacia": [
+        "comercial"
+      ],
+      "maestro": "dim_comercial",
+      "cardinalidad": "N:1",
+      "procedencia": "diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_amortizacion_contable y hechos_amortizacion_fiscal",
+      "hacia": "dim_activo",
+      "tabla_desde": "amortizaciones",
+      "tabla_hacia": "activos_fijos",
+      "clave_desde": [
+        "activo"
+      ],
+      "clave_hacia": [
+        "activo"
+      ],
+      "maestro": "dim_activo",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5, dotación de cada activo; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "activa",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "dim_proyecto",
+      "hacia": "dim_proyecto",
+      "tabla_desde": "elementos_pep",
+      "tabla_hacia": "proyectos",
+      "clave_desde": [
+        "proyecto"
+      ],
+      "clave_hacia": [
+        "proyecto"
+      ],
+      "maestro": "dim_proyecto",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §3, un proyecto se divide en elementos; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "se junta en dim_proyecto",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_pedidos",
+      "hacia": "hechos_sucesos_mantenimiento",
+      "tabla_desde": "pedidos",
+      "tabla_hacia": "sucesos_mantenimiento",
+      "clave_desde": [
+        "id_suceso"
+      ],
+      "clave_hacia": [
+        "id_suceso"
+      ],
+      "maestro": "hechos_sucesos_mantenimiento",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas D16, pedido ligado a una parada; diccionario de la organización, «suceso al que corresponde el repuesto»",
+      "power_bi": "columna de la transformación",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    },
+    {
+      "desde": "hechos_partidas",
+      "hacia": "hechos_pedidos",
+      "tabla_desde": "extracto_sap",
+      "tabla_hacia": "pedidos",
+      "clave_desde": [
+        "pedido"
+      ],
+      "clave_hacia": [
+        "pedido"
+      ],
+      "maestro": "hechos_pedidos",
+      "cardinalidad": "N:1",
+      "procedencia": "reglas de negocio §5, el real nace con la entrada del pedido; diccionario de la organización (data/raw/diccionario.md), columna «Relación»",
+      "power_bi": "columna de la transformación",
+      "tipo_desde": "large_string",
+      "tipo_hacia": "large_string",
+      "mismo_tipo": true
+    }
+  ],
+  "fechas": {
+    "extracto_sap.fecha_contabilizacion": {
+      "evento": "la partida; en el gasto, la entrada de mercancías (reglas de negocio §5)",
+      "granularidad": "día",
+      "papel": "activa",
+      "se_forma": "su propio día",
+      "min": "2023-01-03",
+      "max": "2026-10-31",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "presupuesto.ejercicio+periodo": {
+      "evento": "el mes presupuestado",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "primer día del mes formado con ejercicio y periodo, que llegan como texto",
+      "min": "2023-01-01",
+      "max": "2026-12-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "presupuesto_mantenimiento.ejercicio+periodo": {
+      "evento": "el mes presupuestado",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "primer día del mes formado con ejercicio y periodo, que llegan como texto",
+      "min": "2023-01-01",
+      "max": "2026-12-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "mayor_contable.ejercicio+periodo": {
+      "evento": "el mes del apunte de la financiera",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "primer día del mes formado con ejercicio y periodo, que llegan como texto",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "pedidos.fecha_recepcion": {
+      "evento": "la entrada de mercancías: nace el real (reglas de negocio §5, D2)",
+      "granularidad": "día",
+      "papel": "activa",
+      "se_forma": "su propio día",
+      "min": "2023-01-03",
+      "max": "2026-10-31",
+      "vacias": 73,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "pedidos.fecha_pedido": {
+      "evento": "el pedido: antigüedad (D3) y pedido avisado (D17)",
+      "granularidad": "día",
+      "papel": "inactiva",
+      "se_forma": "su propio día",
+      "min": "2023-01-01",
+      "max": "2026-10-31",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "pedidos.fecha_factura": {
+      "evento": "la factura: no mueve el coste (reglas de negocio §5)",
+      "granularidad": "día",
+      "papel": "inactiva",
+      "se_forma": "su propio día",
+      "min": "2023-01-17",
+      "max": "2026-10-31",
+      "vacias": 170,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "actividad.periodo": {
+      "evento": "el mes de la actividad",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "su valor, que ya es el día 1 del mes",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "consumos.periodo": {
+      "evento": "el mes de los kilos recibidos",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "su valor, que ya es el día 1 del mes",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "energia.periodo": {
+      "evento": "el mes de la energía comprada",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "su valor, que ya es el día 1 del mes",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "claves_reparto.periodo": {
+      "evento": "el mes de la clave",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "su valor, que ya es el día 1 del mes",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "sucesos_mantenimiento.fecha_inicio": {
+      "evento": "el inicio de la parada; se une por su día",
+      "granularidad": "día y hora",
+      "papel": "activa",
+      "se_forma": "su propio día",
+      "min": "2023-01-01",
+      "max": "2026-10-31",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "obras_solares.fecha_fin": {
+      "evento": "el fin del montaje: el ingreso se apunta el mes en que termina (reglas de negocio §5)",
+      "granularidad": "día",
+      "papel": "activa",
+      "se_forma": "su propio día",
+      "min": "2023-01-31",
+      "max": "2026-10-30",
+      "vacias": 13,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "obras_solares.fecha_venta": {
+      "evento": "la venta",
+      "granularidad": "día",
+      "papel": "inactiva",
+      "se_forma": "su propio día",
+      "min": "2023-01-10",
+      "max": "2026-10-31",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "obras_solares.fecha_inicio": {
+      "evento": "el inicio del montaje",
+      "granularidad": "día",
+      "papel": "inactiva",
+      "se_forma": "su propio día",
+      "min": "2023-01-30",
+      "max": "2026-12-02",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "amortizaciones.periodo": {
+      "evento": "el mes de la dotación contable; el 1 de diciembre del año en la fiscal",
+      "granularidad": "mes o año",
+      "papel": "activa",
+      "se_forma": "su propio día",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "balance_inmovilizado.periodo": {
+      "evento": "el mes; el saldo es a su último día",
+      "granularidad": "mes",
+      "papel": "activa",
+      "se_forma": "su valor, que ya es el día 1 del mes",
+      "min": "2023-01-01",
+      "max": "2026-10-01",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": 0
+    },
+    "centros_coste.valido_desde": {
+      "evento": "inicio de la validez del centro",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2008-01-01",
+      "max": "2008-01-01",
+      "vacias": 0,
+      "fuera_del_calendario": 10,
+      "no_dia_1": null
+    },
+    "centros_coste.valido_hasta": {
+      "evento": "fin de la validez; 9999-12-31 si sigue",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "9999-12-31",
+      "max": "9999-12-31",
+      "vacias": 0,
+      "fuera_del_calendario": 10,
+      "no_dia_1": null
+    },
+    "clientes.fecha_alta": {
+      "evento": "primera venta del cliente",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2023-01-10",
+      "max": "2026-10-31",
+      "vacias": 0,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "comerciales.fecha_alta": {
+      "evento": "alta del comercial",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2019-03-01",
+      "max": "2022-04-01",
+      "vacias": 0,
+      "fuera_del_calendario": 3,
+      "no_dia_1": null
+    },
+    "proyectos.fecha_inicio": {
+      "evento": "inicio del proyecto",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2023-01-01",
+      "max": "2027-01-04",
+      "vacias": 0,
+      "fuera_del_calendario": 1,
+      "no_dia_1": null
+    },
+    "proyectos.fecha_fin_prevista": {
+      "evento": "fin previsto del proyecto",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2023-12-31",
+      "max": "2027-12-31",
+      "vacias": 0,
+      "fuera_del_calendario": 2,
+      "no_dia_1": null
+    },
+    "proyectos.fecha_fin_real": {
+      "evento": "fin real del proyecto",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2024-02-29",
+      "max": "2026-03-31",
+      "vacias": 3,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    },
+    "activos_fijos.fecha_alta": {
+      "evento": "alta del activo",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2008-01-31",
+      "max": "2026-05-29",
+      "vacias": 0,
+      "fuera_del_calendario": 45,
+      "no_dia_1": null
+    },
+    "activos_fijos.fecha_baja": {
+      "evento": "baja del activo",
+      "granularidad": "día",
+      "papel": "atributo",
+      "se_forma": "su propio día",
+      "min": "2023-05-31",
+      "max": "2026-05-29",
+      "vacias": 48,
+      "fuera_del_calendario": 0,
+      "no_dia_1": null
+    }
+  },
+  "extracto_mes_distinto": 0,
+  "presupuesto_ejercicios": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "calendario": {
+    "periodo": "día",
+    "desde": "2023-01-01",
+    "hasta": "2026-12-31",
+    "dias": 1461,
+    "meses": 48,
+    "meses_cerrados": 46,
+    "columnas": [
+      "fecha",
+      "anio",
+      "mes",
+      "inicio_mes",
+      "mes_cerrado"
+    ],
+    "primer_periodo_completo": true,
+    "ultimo_periodo_completo": false,
+    "ultimo_mes_con_real": "2026-10-01",
+    "fichero": "data/processed/calendario.parquet"
+  },
+  "forma_entrega": "tablas_separadas",
+  "quien_cruza": "integracion-datos no cruza nada antes: cada cruce del plan lo hace transformacion-datos con los controles de integracion-datos, porque casi todos necesitan antes una variable (el mes, la clase D16, la medida de D4) o una agregación al grano común.",
+  "plan_cruces": [
+    {
+      "orden": 1,
+      "partida": "elementos_pep",
+      "se_une": "proyectos",
+      "clave_partida": [
+        "proyecto"
+      ],
+      "clave_une": [
+        "proyecto"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "presupuesto"
+      ],
+      "agregar_antes": null,
+      "resultado": "dim_proyecto",
+      "preguntas": [
+        7,
+        11
+      ]
+    },
+    {
+      "orden": 2,
+      "partida": "hechos_pedidos",
+      "se_une": "hechos_sucesos_mantenimiento",
+      "clave_partida": [
+        "id_suceso"
+      ],
+      "clave_une": [
+        "id_suceso"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe_pedido",
+        "importe_recibido",
+        "importe_facturado"
+      ],
+      "agregar_antes": null,
+      "resultado": "clase D16 de cada pedido (tipo del suceso)",
+      "preguntas": [
+        5
+      ]
+    },
+    {
+      "orden": 3,
+      "partida": "hechos_partidas",
+      "se_une": "hechos_pedidos",
+      "clave_partida": [
+        "pedido"
+      ],
+      "clave_une": [
+        "pedido"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe"
+      ],
+      "agregar_antes": null,
+      "resultado": "fecha de pedido (D17) y clase D16 de cada partida de pedido",
+      "preguntas": [
+        5,
+        "cifra que mide valor"
+      ]
+    },
+    {
+      "orden": 4,
+      "partida": "hechos_presupuesto",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "centro_coste",
+        "cuenta",
+        "mes"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "cuenta",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "outer",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": "partidas de gasto con centro, sumadas por centro, cuenta y primer día del mes de fecha_contabilizacion; presupuesto con su mes formado de ejercicio y periodo",
+      "resultado": "real y presupuesto por centro, cuenta y mes",
+      "preguntas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        "cifra que mide valor"
+      ]
+    },
+    {
+      "orden": 5,
+      "partida": "real y presupuesto por centro, cuenta y mes",
+      "se_une": "dim_cuenta",
+      "clave_partida": [
+        "cuenta"
+      ],
+      "clave_une": [
+        "cuenta"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": null,
+      "resultado": "comportamiento y naturaleza de cada cuenta (D4, D7)",
+      "preguntas": [
+        1,
+        5
+      ]
+    },
+    {
+      "orden": 6,
+      "partida": "real y presupuesto por centro, cuenta y mes",
+      "se_une": "dim_centro_coste",
+      "clave_partida": [
+        "centro_coste"
+      ],
+      "clave_une": [
+        "centro_coste"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": null,
+      "resultado": "clase del centro (reglas de negocio §3) y centro de beneficio",
+      "preguntas": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        "cifra que mide valor"
+      ]
+    },
+    {
+      "orden": 7,
+      "partida": "real y presupuesto por centro, cuenta y mes",
+      "se_une": "hechos_actividad",
+      "clave_partida": [
+        "centro_de_medida",
+        "mes"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "periodo"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": "actividad filtrada a la medida de D4 de cada centro: tratadas en TRIT, MOLI y FLOT; concentrado en EXPE, con 17.560 t de concentrado presupuestadas al año (CP-002, reglas 1.7); los auxiliares toman las tratadas de TRIT",
+      "resultado": "toneladas reales del mes para el presupuesto flexible",
+      "preguntas": [
+        1,
+        5
+      ]
+    },
+    {
+      "orden": 8,
+      "partida": "hechos_consumos",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "centro_coste",
+        "periodo"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe",
+        "cantidad",
+        "importe real"
+      ],
+      "agregar_antes": "partidas de la cuenta 602 de FLOT y MOLI, sumadas por centro y primer día del mes",
+      "resultado": "kilos, precio estándar e importe real de reactivos y bolas",
+      "preguntas": [
+        5
+      ]
+    },
+    {
+      "orden": 9,
+      "partida": "hechos_energia",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "centro_coste",
+        "periodo"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "kwh",
+        "importe",
+        "importe real"
+      ],
+      "agregar_antes": "partidas de origen energía de la cuenta 628, sumadas por centro y primer día del mes",
+      "resultado": "energía comprada frente a su partida",
+      "preguntas": [
+        5,
+        8
+      ]
+    },
+    {
+      "orden": 10,
+      "partida": "hechos_presupuesto_mantenimiento",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "mes",
+        "clase"
+      ],
+      "clave_une": [
+        "mes",
+        "clase"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": "partidas de la 602 de MANT con su clase D16 (cruce 3), sumadas por primer día del mes y clase; el presupuesto, solo en meses cerrados",
+      "resultado": "real y presupuesto de mantenimiento por clase",
+      "preguntas": [
+        5
+      ]
+    },
+    {
+      "orden": 11,
+      "partida": "hechos_presupuesto_mantenimiento",
+      "se_une": "hechos_presupuesto",
+      "clave_partida": [
+        "mes"
+      ],
+      "clave_une": [
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe"
+      ],
+      "agregar_antes": "las tres clases sumadas por mes; el presupuesto, filtrado a MANT y 602",
+      "resultado": "las tres partes suman el presupuesto (D16)",
+      "preguntas": [
+        5
+      ]
+    },
+    {
+      "orden": 12,
+      "partida": "claves_reparto",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "centro_emisor",
+        "periodo"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "mes"
+      ],
+      "cardinalidad": "N:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "porcentaje",
+        "cantidad",
+        "real × porcentaje = real de los auxiliares"
+      ],
+      "agregar_antes": "real de gasto de los cuatro auxiliares, sumado por centro y primer día del mes",
+      "resultado": "real de cada auxiliar repartido a cada principal (D5)",
+      "preguntas": [
+        6
+      ]
+    },
+    {
+      "orden": 13,
+      "partida": "coste de los principales tras el reparto",
+      "se_une": "hechos_actividad",
+      "clave_partida": [
+        "centro_coste",
+        "mes"
+      ],
+      "clave_une": [
+        "centro_coste",
+        "periodo"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "coste tras el reparto"
+      ],
+      "agregar_antes": "real propio de cada principal más lo recibido en el reparto, por centro y mes; actividad filtrada a la medida de D4 de cada principal",
+      "resultado": "coste por tonelada",
+      "preguntas": [
+        6
+      ]
+    },
+    {
+      "orden": 14,
+      "partida": "hechos_amortizacion_contable",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "activo",
+        "periodo"
+      ],
+      "clave_une": [
+        "activo",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "dotacion",
+        "importe real"
+      ],
+      "agregar_antes": "partidas de origen amortización de la cuenta 681, sumadas por activo y primer día del mes",
+      "resultado": "registro frente a extracto",
+      "preguntas": [
+        10
+      ]
+    },
+    {
+      "orden": 15,
+      "partida": "hechos_amortizacion_contable",
+      "se_une": "hechos_mayor",
+      "clave_partida": [
+        "mes"
+      ],
+      "clave_une": [
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "dotacion",
+        "importe"
+      ],
+      "agregar_antes": "dotación contable sumada por mes; mayor de origen amortización de la 681, sumado por mes",
+      "resultado": "registro frente a la financiera",
+      "preguntas": [
+        10
+      ]
+    },
+    {
+      "orden": 16,
+      "partida": "hechos_amortizacion_fiscal",
+      "se_une": "hechos_amortizacion_contable",
+      "clave_partida": [
+        "activo",
+        "anio"
+      ],
+      "clave_une": [
+        "activo",
+        "anio"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "dotacion fiscal",
+        "dotacion contable"
+      ],
+      "agregar_antes": "dotación contable sumada por activo y año, de 2023 a 2025",
+      "resultado": "diferencia contable y fiscal por clase",
+      "preguntas": [
+        10
+      ]
+    },
+    {
+      "orden": 17,
+      "partida": "hechos_balance_inmovilizado",
+      "se_une": "dim_activo",
+      "clave_partida": [
+        "periodo"
+      ],
+      "clave_une": [
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "inmovilizado_bruto",
+        "amortizacion_acumulada",
+        "inmovilizado_en_curso"
+      ],
+      "agregar_antes": "activos sin la 232 vivos al último día de cada mes cerrado (Calendario): su coste y su acumulada contable del mes, sumados por mes; las partidas de la 232 acumuladas a fin de mes",
+      "resultado": "cuadre del inmovilizado",
+      "preguntas": [
+        9
+      ]
+    },
+    {
+      "orden": 18,
+      "partida": "hechos_mayor",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "cuenta",
+        "mes"
+      ],
+      "clave_une": [
+        "cuenta",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "outer",
+      "magnitudes_control": [
+        "importe financiera",
+        "importe analítica"
+      ],
+      "agregar_antes": "las dos sumadas por cuenta y mes (el mayor, con su mes formado de ejercicio y periodo); el veredicto de D14 se da por año y cuenta",
+      "resultado": "conciliación de la financiera con la analítica (D14)",
+      "preguntas": [
+        "D14, previa de todas"
+      ]
+    },
+    {
+      "orden": 19,
+      "partida": "elementos de inversión por fin de mes",
+      "se_une": "hechos_partidas",
+      "clave_partida": [
+        "elemento_pep",
+        "mes"
+      ],
+      "clave_une": [
+        "elemento_pep",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": "elementos de dim_proyecto de tipo inversión por cada mes cerrado; partidas con elemento sin las de liquidación, acumuladas por elemento a fin de mes",
+      "resultado": "real acumulado de cada elemento",
+      "preguntas": [
+        7
+      ]
+    },
+    {
+      "orden": 20,
+      "partida": "elementos de inversión por fin de mes",
+      "se_une": "hechos_pedidos",
+      "clave_partida": [
+        "elemento_pep",
+        "mes"
+      ],
+      "clave_une": [
+        "elemento_pep",
+        "mes"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "presupuesto",
+        "comprometido"
+      ],
+      "agregar_antes": "pedidos con elemento pedidos hasta fin de mes y sin recibir a esa fecha (pedido − recibido), sumados por elemento y mes",
+      "resultado": "comprometido de cada elemento a fin de mes",
+      "preguntas": [
+        7
+      ]
+    },
+    {
+      "orden": 21,
+      "partida": "dim_centro_coste",
+      "se_une": "real y presupuesto por centro, cuenta y mes",
+      "clave_partida": [
+        "centro_coste"
+      ],
+      "clave_une": [
+        "centro_coste"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "importe presupuesto",
+        "importe real"
+      ],
+      "agregar_antes": "presupuesto y real de enero a octubre de 2026, sumados por centro",
+      "resultado": "presupuesto y real acumulados de cada centro",
+      "preguntas": [
+        4
+      ]
+    },
+    {
+      "orden": 22,
+      "partida": "dim_centro_coste",
+      "se_une": "hechos_pedidos",
+      "clave_partida": [
+        "centro_coste"
+      ],
+      "clave_une": [
+        "centro_coste"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "comprometido"
+      ],
+      "agregar_antes": "comprometido de los pedidos abiertos a 31/10/2026, antiguos incluidos, sumado por centro",
+      "resultado": "comprometido de cada centro",
+      "preguntas": [
+        4
+      ]
+    },
+    {
+      "orden": 23,
+      "partida": "hechos_energia",
+      "se_une": "hechos_actividad",
+      "clave_partida": [
+        "mes"
+      ],
+      "clave_une": [
+        "periodo"
+      ],
+      "cardinalidad": "1:1",
+      "tipo_cruce": "left",
+      "magnitudes_control": [
+        "kwh"
+      ],
+      "agregar_antes": "kWh de los ocho centros sumados por mes, de abril a octubre de 2025 y de 2026; toneladas tratadas de TRIT, las que entran en la planta (CP-001, reglas 1.7)",
+      "resultado": "energía comprada por tonelada tratada",
+      "preguntas": [
+        8
+      ]
+    }
+  ],
+  "exclusiones": [
+    {
+      "id": "EX-01",
+      "que_sale": "partidas fuera de enero de 2023 a octubre de 2026",
+      "de_que_calculo": "todo el gasto (reglas de negocio §7, población)",
+      "como_se_trata": "sale de todo cálculo",
+      "por_que": "fuera del alcance (ficha §1.5)",
+      "recuperable": "no: fuera del alcance del caso",
+      "filas": 0,
+      "importe": 0.0
+    },
+    {
+      "id": "EX-02",
+      "que_sale": "presupuesto de noviembre y diciembre de 2026, meses sin cerrar",
+      "de_que_calculo": "desviación, ejecución y disponible (preguntas 4 y 5; D8)",
+      "como_se_trata": "sale de la desviación; entra en el cierre previsto (preguntas 1 y 2)",
+      "por_que": "no tienen real: no son un gasto de cero ni una desviación del −100 % (reglas de negocio §5)",
+      "recuperable": "sí: con el real de cada mes cuando se cierre",
+      "filas": 96,
+      "importe": 3157930.6,
+      "filas_presupuesto_mantenimiento": 6,
+      "importe_presupuesto_mantenimiento": 198923.08
+    },
+    {
+      "id": "EX-03",
+      "que_sale": "partidas sin centro o de una cuenta que no es de gasto",
+      "de_que_calculo": "real de un centro: desviación, ejecución, disponible, reparto y coste por tonelada",
+      "como_se_trata": "entran en su cálculo: elemento de proyecto (7 y 11), inmovilizado (9 y 10), coste secundario e ingreso (D14)",
+      "por_que": "la partida va a un solo objeto real (reglas de negocio §3); el gasto de un centro son sus partidas de gasto (diccionario del origen, filtros de negocio)",
+      "recuperable": "no se pierden: se usan en las preguntas 7, 9, 10 y 11 y en D14",
+      "filas": 3687,
+      "importe": -1747329.35
+    },
+    {
+      "id": "EX-04",
+      "que_sale": "partidas de gasto en un centro y una cuenta sin presupuesto, o con presupuesto cero, ese año",
+      "de_que_calculo": "desviación en porcentaje y umbral de D1",
+      "como_se_trata": "punto de revisión de D10; siguen en la ejecución y en el disponible",
+      "por_que": "sin presupuesto no hay porcentaje (D1, D10)",
+      "recuperable": "con su responsable: si el presupuesto estaba en otro centro (D10)",
+      "filas": 49,
+      "importe": 120244.61,
+      "combinaciones": 9
+    },
+    {
+      "id": "EX-05",
+      "que_sale": "centros que no son principales",
+      "de_que_calculo": "coste por tonelada (pregunta 6)",
+      "como_se_trata": "los auxiliares entran por el reparto (D5); los de la división solar salen",
+      "por_que": "el coste por tonelada es de los centros principales (reglas de negocio §7); la división solar no entra en el reparto (reglas de negocio §3)",
+      "recuperable": "auxiliares: sí, por el reparto; división solar: no, no es de la planta",
+      "centros": 6,
+      "filas": 5449,
+      "filas_auxiliares": 4939,
+      "importe_auxiliares": 25283959.48,
+      "filas_division_solar": 510,
+      "importe_division_solar": 2004516.28
+    },
+    {
+      "id": "EX-06",
+      "que_sale": "meses de un centro principal sin toneladas",
+      "de_que_calculo": "coste por tonelada (pregunta 6)",
+      "como_se_trata": "el mes sale del coste por tonelada",
+      "por_que": "solo en meses con toneladas (reglas de negocio §7)",
+      "recuperable": "con la actividad del mes de administración",
+      "filas": 0,
+      "por_centro": {
+        "TRIT": 0,
+        "MOLI": 0,
+        "FLOT": 0,
+        "EXPE": 0
+      }
+    },
+    {
+      "id": "EX-07",
+      "que_sale": "obras sin terminar a 31/10/2026",
+      "de_que_calculo": "margen directo y horas de más (preguntas 5 y 11)",
+      "como_se_trata": "salen",
+      "por_que": "solo las terminadas (reglas de negocio §7); fecha de fin, horas reales, costes y margen vacíos son normales (reglas de negocio §5)",
+      "recuperable": "sí: cuando terminen",
+      "filas": 13,
+      "importe": 95883.18
+    },
+    {
+      "id": "EX-08",
+      "que_sale": "partidas de liquidación con elemento de proyecto",
+      "de_que_calculo": "real de un elemento en la previsión a terminación (pregunta 7)",
+      "como_se_trata": "salen",
+      "por_que": "el real de un elemento son sus partidas sin las de liquidación (reglas de negocio §6)",
+      "recuperable": "no se pierden: son el paso al activo y entran en el cuadre del inmovilizado (pregunta 9)",
+      "filas": 11,
+      "importe": -1520644.0
+    },
+    {
+      "id": "EX-09",
+      "que_sale": "elementos de proyecto de las obras solares",
+      "de_que_calculo": "previsión a terminación (pregunta 7)",
+      "como_se_trata": "salen; se miden por su margen",
+      "por_que": "las obras solares no entran (reglas de negocio §6)",
+      "recuperable": "no se pierden: entran en la pregunta 11",
+      "filas": 571,
+      "importe": 1948067.38
+    },
+    {
+      "id": "EX-10",
+      "que_sale": "pares activo y mes en que el activo no está vivo a fin de mes",
+      "de_que_calculo": "cuadre del inmovilizado y amortización sobre gasto (preguntas 9 y 10)",
+      "como_se_trata": "salen del bruto y de la acumulada de ese mes; la 232 va aparte, al inmovilizado en curso; las bajas se dan en su mes",
+      "por_que": "solo el vivo está en el balance (reglas de negocio §3 y §7); el saldo es a fin de mes (diccionario de la organización, balance_inmovilizado)",
+      "recuperable": "no aplica: ese mes no estaban en el balance",
+      "filas": 830,
+      "pares": 3036,
+      "vivos": 2114,
+      "antes_del_alta": 384,
+      "despues_de_la_baja": 446,
+      "en_curso": 92,
+      "bajas_en_el_periodo": 17,
+      "activos_en_curso": 2
+    }
+  ],
+  "teoria_aplicada": [
+    {
+      "apartado": "granularidad",
+      "por_que": "granularidad y cardinalidad: la cardinalidad sale del negocio, no de los datos; dos hechos de grano distinto no se cruzan fila a fila"
+    },
+    {
+      "apartado": "cambio de nivel",
+      "por_que": "subir de nivel es agregar: flujos se suman; niveles (saldos, leyes, precios) no; las sumas se cuadran antes y después"
+    },
+    {
+      "apartado": "saldos y movimientos",
+      "por_que": "saldos frente a movimientos: el balance y la acumulada son niveles; el real de un mes cerrado sin partidas es cero (reglas de negocio §5), el de un mes sin cerrar no consta"
+    }
+  ],
+  "datos_personales": {
+    "proteccion_existe": false,
+    "texto": "No existe docs/fuentes/proteccion-datos.json: los datos no pasaron por la protección porque no hay datos personales (reglas de negocio §9). Clientes, proveedores y comerciales llegan con código y los responsables, por su cargo. Este paso no usa ni deja ninguna columna de datos personales; el código de comercial queda como atributo y no se presentan resultados por comercial."
+  },
+  "limites": [
+    "El script comprueba el grano y los tipos de las claves; si las claves casan entre tablas lo mide integracion-datos (o la transformación con sus controles) con el plan aprobado.",
+    "En pandas, a diferencia de SQL, las claves vacías se emparejan entre sí al cruzar: cada cruce del plan con claves vacías en la partida (pedido, suceso, elemento) las deja sin pareja a propósito; ningún maestro tiene claves vacías.",
+    "Un maestro que cambia con el tiempo se modela con la versión que hay: el estado de los proyectos y de los pedidos solo consta a 31/10/2026.",
+    "Las medidas de CP-001 y CP-002 sirven para decidir; no son las respuestas de las preguntas."
+  ],
+  "huellas_iguales_al_final": true,
+  "duracion_segundos": 0.5
+}

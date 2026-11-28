@@ -1,0 +1,1926 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ampliación del área de flotación costará 350.000 € más de lo aprobado si se confirma un pedido de 700.000 €</title>
+<style>
+/* Hoja de estilos de los informes de los casos de uso. Valores de reglas_de_salida.md §7 (E1 a E8).
+   informe.py la mete dentro del HTML: el informe no carga nada de fuera.
+   Plantilla copiada el 04/10/2026 de fuentes con licencia abierta: la ficha de gráficos de la ONS (título, subtítulo,
+   dibujo y fuente en su propia línea debajo), la escala de espacios de GOV.UK (30 px entre bloques), los huecos del CSS
+   de Observable Framework (4 px bajo el título, 16 antes del dibujo) y las tablas del Gobierno británico (sin rayas
+   entre filas). */
+
+/* E1: fondo siempre blanco. E3: texto #0b0b0b. */
+html, body { margin: 0; background: #ffffff; color: #0b0b0b; }
+
+/* E4: letra. E5: texto a 15 px con interlineado 1,5. TB2: cifras de ancho fijo. */
+body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+/* S1: panel fijo a la izquierda con la lista de páginas; compacto para que quepa entero en 650 px. */
+nav { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #e1e0d9; overflow-y: auto; background: #ffffff; }
+.informe-titulo { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.informe-fecha { font-size: 13px; color: #52514e; margin: 0 0 12px; }
+nav button { display: block; width: 100%; text-align: left; font: 15px "Segoe UI", system-ui, sans-serif; line-height: 1.3; color: #0b0b0b; background: #ffffff; border: 0; padding: 3px 0; cursor: pointer; }
+nav button[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+/* S2: las páginas de cada pregunta, los límites y la decisión van juntas bajo su rótulo, sin número delante. */
+nav .grupo { font-size: 13px; font-weight: 700; color: #52514e; margin: 8px 0 0; }
+nav button.sub { padding-left: 12px; }
+
+/* Zona de las páginas. */
+main { margin-left: 240px; padding: 24px 40px 0; max-width: 1100px; }
+/* Un solo ancho para todo lo de la página, el de dos gráficos en fila. */
+.pagina { max-width: 1024px; }
+/* El documento acaba donde acaba el contenido: sin margen debajo del último bloque, la página no se desplaza. */
+.pagina > :last-child { margin-bottom: 0; }
+
+/* E5: título de página 28 px y sección 20 px, en negrita. */
+h1 { font-size: 28px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; }
+h2 { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 20px 0 8px; }
+
+/* T2: párrafos cortos, unos 75 caracteres por línea. */
+.pagina p { max-width: 75ch; margin: 0 0 12px; }
+
+/* S2: la pregunta que contesta la página, debajo del título, en negro y seminegrita para que se vea. */
+.pagina p.pregunta { color: #0b0b0b; font-weight: 600; }
+
+/* C1 y C2: cifras clave en fila, sin icono, borde ni fondo. E5: número a 28 px en negrita, etiqueta a 13.
+   Cuatro casillas iguales: con dos o tres cifras quedan juntas a la izquierda. */
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 15px 0 30px; }
+.cifra-clave p { margin: 0; }
+.cifra-clave .numero { font-size: 28px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.cifra-clave .etiqueta { font-size: 13px; }
+.cifra-clave .contexto { font-size: 13px; color: #52514e; }
+
+/* G1 y G2, como la ficha de gráficos de la ONS: título que dice la conclusión a 20 px, subtítulo con la medida a 16,
+   el dibujo y la fuente en su propia línea debajo, a 13. 30 px entre bloques (GOV.UK). G7: el SVG va dentro. */
+.grafico { margin: 30px 0; }
+.g-titulo { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
+.g-subtitulo { font-size: 16px; color: #52514e; line-height: 1.5; margin: 0 0 16px; }
+.g-fuente { font-size: 13px; color: #52514e; line-height: 1.5; margin: 8px 0 0; }
+.grafico svg { display: block; max-width: 100%; height: auto; }
+
+/* S3: dos gráficos lado a lado, de 500 px cada uno; con el mismo subtítulo y la misma fuente, van una vez. */
+.fila-bloque { margin: 30px 0; }
+.fila { display: grid; grid-template-columns: repeat(2, minmax(0, 500px)); gap: 24px; }
+.fila .grafico { margin: 0; }
+
+/* Texto con un solo gráfico o una sola tabla: el texto a la izquierda y lo otro a la derecha, con el ancho que le
+   pone informe.py en --ancho-otro. */
+.lado { display: grid; grid-template-columns: minmax(0, 1fr) var(--ancho-otro); gap: 32px; align-items: start; margin: 30px 0; }
+.lado .grafico { margin: 0; }
+.lado table { margin-top: 0; }
+.lado .fuente { margin-bottom: 0; }
+/* Un apartado que abre la columna de texto empieza a la altura del gráfico o de la tabla de al lado. */
+.lado-texto > h2:first-child { margin-top: 0; }
+
+/* TB2 y TB4, como las tablas del Gobierno británico: números y sus cabeceras a la derecha, una línea bajo la cabecera
+   y sobre el total, sin rayas entre filas, total en negrita. E5: tabla a 13 px. */
+table { border-collapse: collapse; font-size: 13px; margin: 30px 0 0; }
+th { text-align: left; font-weight: 700; padding: 6px 16px 6px 0; border-bottom: 1px solid #0b0b0b; vertical-align: bottom; }
+td { text-align: left; padding: 6px 16px 6px 0; vertical-align: top; }
+th.num, td.num { text-align: right; }
+tr.total td { font-weight: 700; border-top: 1px solid #0b0b0b; }
+/* Una tabla sin cifras es texto para leer: a 15 px y a todo el ancho. */
+table.texto { font-size: 15px; width: 100%; }
+table.texto td:first-child { font-weight: 600; }
+
+/* F1: la fuente debajo de la tabla, a 13 px. */
+.fuente { font-size: 13px; color: #52514e; margin: 8px 0 30px; }
+
+/* G20: la etiqueta de cada valor al pasar el ratón o con el tabulador. Fondo blanco, borde fino, sin sombra (E6, E8).
+   Los valores reciben el ratón aunque su marca no se vea (los puntos de una línea). */
+svg g.dato { pointer-events: all; }
+svg g.dato:focus { outline: 2px solid #0b0b0b; }
+.etiqueta-dato { position: fixed; z-index: 10; max-width: 320px; padding: 4px 8px; font-size: 13px; line-height: 1.4; color: #0b0b0b; background: #ffffff; border: 1px solid #0b0b0b; pointer-events: none; }
+.etiqueta-dato[hidden] { display: none; }
+
+/* En una ventana estrecha, lo lado a lado y los gráficos en fila van uno debajo de otro, y las cifras, de dos en dos. */
+@media (max-width: 1180px) {
+  .lado { grid-template-columns: 1fr; }
+  .fila { grid-template-columns: 1fr; }
+  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Al imprimir, sin panel, con todas las páginas y cada una en su hoja. */
+@media print {
+  nav { display: none; }
+  .etiqueta-dato { display: none; }
+  main { margin-left: 0; }
+  section[hidden] { display: block; }
+  section + section { break-before: page; }
+}
+</style>
+</head>
+<body>
+<nav><p class="informe-titulo">La ampliación del área de flotación costará 350.000 € más de lo aprobado si se confirma un pedido de 700.000 €</p><p class="informe-fecha">Para la dirección financiera. Datos de enero de 2023 a octubre de 2026; el mes que se cierra es octubre de 2026. Preparado por control de gestión. Junto a cada comparación con el presupuesto, F es favorable y D, desfavorable.</p><button data-pagina="p1" aria-current="page">1. Resumen</button><button data-pagina="p2">2. La ampliación</button><button data-pagina="p3">3. Mantenimiento</button><button data-pagina="p4">4. Los avisos</button><button data-pagina="p5">5. Los pedidos antiguos</button><button data-pagina="p6">6. El cierre de 2026</button><button data-pagina="p7">7. Reactivos y bolas</button><button data-pagina="p8">8. Las desviaciones</button><button data-pagina="p9">9. El presupuesto de 2027</button><button data-pagina="p10">10. El coste por tonelada</button><button data-pagina="p11">11. La inversión</button><button data-pagina="p12">12. El inmovilizado</button><button data-pagina="p13">13. Las obras solares</button><button data-pagina="p14">14. Límites</button><button data-pagina="p15">15. Decisiones</button><p class="grupo">Anexo</p><button data-pagina="p16" class="sub">Las once preguntas</button><button data-pagina="p17" class="sub">Las once preguntas, sigue</button><button data-pagina="p18" class="sub">Periodos y términos</button><button data-pagina="p19" class="sub">Método</button><button data-pagina="p20" class="sub">Método, sigue</button><button data-pagina="p21" class="sub">Origen y comprobación</button></nav>
+<main>
+<section id="p1" class="pagina"><h1>Un pedido de 700.000 € requiere decisión este mes y mantenimiento tiene que explicar su sobrecoste</h1><div class="cifras"><div class="cifra-clave"><p class="numero">350.000 €</p><p class="etiqueta">Por encima de lo aprobado en la ampliación del área de flotación (D)</p><p class="contexto">Si se confirma un pedido de 700.000 €</p></div><div class="cifra-clave"><p class="numero">394.487 €</p><p class="etiqueta">Sobrecoste de mantenimiento (D)</p><p class="contexto">De enero a octubre</p></div><div class="cifra-clave"><p class="numero">17.230.580 €</p><p class="etiqueta">Presupuesto de 2027 para la planta</p><p class="contexto">Con 1,2 millones de toneladas</p></div><div class="cifra-clave"><p class="numero">324.173 €</p><p class="etiqueta">Valor actual neto de la inversión propuesta de 1.800.000 €</p><p class="contexto">Con una tasa del 8,20 %</p></div></div><h2>Análisis ejecutivo</h2><p>El cierre previsto de la planta para 2026 queda un 1,5 % por debajo de su presupuesto (F), pero no es ahorro. La cantidad de reactivos y bolas va 243.795 € por debajo de un consumo estándar que lleva años sin cumplirse. El dinero en riesgo está en un pedido de la ampliación y en las reparaciones de mantenimiento. El inmovilizado y la amortización cuadran con la contabilidad todos los meses. Tres límites pesan en las decisiones: el presupuesto de 2027 supone más toneladas que cualquier año de 2023 a 2025, no lleva la amortización de la ampliación y las horas de las obras se calculan sin fichar.</p><h2>Próximo paso</h2><p>Dirección financiera: aprueba este mes las siete decisiones de la página 15. La primera es comprobar ese pedido.</p></section><section id="p2" class="pagina" hidden><h1>Un pedido de 700.000 € sin recibir deja la ampliación 350.000 € por encima de lo aprobado</h1><h2>Métricas clave</h2><div class="lado" style="--ancho-otro: 480px"><div class="lado-texto"><table><thead><tr><th>Equipos de flotación</th><th class="num">Euros</th></tr></thead><tbody><tr><td>Presupuesto</td><td class="num">1.000.000</td></tr><tr><td>Recibido el 02/03/2026</td><td class="num">650.000</td></tr><tr><td>Pedido el mismo día, sin recibir</td><td class="num">700.000</td></tr><tr><td>Previsión a terminación (D)</td><td class="num">1.350.000</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Previsión a terminación menos lo aprobado de cada proyecto, en euros, a 31/10/2026.</div><svg role="img" aria-label="Previsión a terminación menos lo aprobado de cada proyecto, en euros, a 31/10/2026." xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="148" viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="ga1da55_figure_1">
+  <g id="ga1da55_patch_1">
+   <path d="M 0 148 
+L 480 148 
+L 480 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="ga1da55_axes_1">
+   <g id="ga1da55_patch_2">
+    <path d="M 196.5 144 
+L 443.698559 144 
+L 443.698559 4 
+L 196.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ga1da55_dato0" class="dato" tabindex="0"><title>Instalación fotovoltaica · sobre lo aprobado: −79.356 €</title>
+    <path d="M 320.099279 52 
+L 300.08225 52 
+L 300.08225 28 
+L 320.099279 28 
+z
+" clip-path="url(#ga1da55_p6b8860cbe1)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga1da55_dato1" class="dato" tabindex="0"><title>Ampliación del área de flotación · sobre lo aprobado: +350.000 €</title>
+    <path d="M 320.099279 92 
+L 408.384479 92 
+L 408.384479 68 
+L 320.099279 68 
+z
+" clip-path="url(#ga1da55_p6b8860cbe1)" style="fill: #eb6834"/>
+   </g>
+   <g id="ga1da55_dato2" class="dato" tabindex="0"><title>Inversión propuesta · sobre lo aprobado: 0 €</title>
+    <path d="M 320.099279 132 
+L 320.099279 132 
+L 320.099279 108 
+L 320.099279 108 
+z
+" clip-path="url(#ga1da55_p6b8860cbe1)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga1da55_matplotlib.axis_1">
+    <g id="ga1da55_ytick_1">
+     <g id="ga1da55_line2d_1"/>
+     <g id="ga1da55_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="193" y="44.906484" transform="rotate(-0 193 44.906484)">Instalación fotovoltaica</text>
+     </g>
+    </g>
+    <g id="ga1da55_ytick_2">
+     <g id="ga1da55_line2d_2"/>
+     <g id="ga1da55_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="193" y="84.906484" transform="rotate(-0 193 84.906484)">Ampliación del área de flotación</text>
+     </g>
+    </g>
+    <g id="ga1da55_ytick_3">
+     <g id="ga1da55_line2d_3"/>
+     <g id="ga1da55_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="193" y="124.906484" transform="rotate(-0 193 124.906484)">Inversión propuesta</text>
+     </g>
+    </g>
+   </g>
+   <g id="ga1da55_line2d_4">
+    <path d="M 320.099279 144 
+L 320.099279 4 
+" clip-path="url(#ga1da55_p6b8860cbe1)" style="fill: none; stroke: #0b0b0b; stroke-linecap: square"/>
+   </g>
+   <g id="ga1da55_text_4">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="297.433694" y="43.364258" transform="rotate(-0 297.433694 43.364258)">−79.356 €</text>
+   </g>
+   <g id="ga1da55_text_5">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="411.033035" y="83.364258" transform="rotate(-0 411.033035 83.364258)">+350.000 €</text>
+   </g>
+   <g id="ga1da55_text_6">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="322.747835" y="123.364258" transform="rotate(-0 322.747835 123.364258)">0 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ga1da55_p6b8860cbe1">
+   <rect x="196.5" y="4" width="247.198559" height="140"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div><h2>Análisis ejecutivo</h2><p>El área de flotación es la etapa que separa el cobre del mineral. Las otras tres partidas de la ampliación acaban en su presupuesto. Si ese pedido no hace falta o está duplicado, la ampliación acaba en lo aprobado, 2.400.000 €.</p><h2>Próximo paso</h2><p>Comprueba con compras si ese pedido sigue vivo antes de que llegue el material.</p></section><section id="p3" class="pagina" hidden><h1>El cierre previsto de mantenimiento para 2026 supera su presupuesto en 394.487 €</h1><div class="cifras"><div class="cifra-clave"><p class="numero">−698.454 €</p><p class="etiqueta">Disponible a 31/10/2026 (D)</p><p class="contexto">El presupuesto de enero a octubre menos lo gastado y lo comprometido</p></div><div class="cifra-clave"><p class="numero">282.136 €</p><p class="etiqueta">Por encima del presupuesto en reparaciones y conservación (D)</p><p class="contexto">De enero a octubre</p></div><div class="cifra-clave"><p class="numero">115.307 €</p><p class="etiqueta">Por encima en repuestos del mantenimiento correctivo, el de averías (D)</p><p class="contexto">De enero a octubre</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>Reparaciones y repuestos son cuentas distintas. Los repuestos del correctivo pasan de su presupuesto los cuatro años; de 2023 a 2025 el exceso bajó cada año. El preventivo de 2026 va 97.823 € por debajo (F). Mantenimiento es el único centro con pedidos que acaba con sobrecoste.</p><h2>Próximo paso</h2><p>Pide al responsable de mantenimiento que explique el sobrecoste, empezando por las reparaciones.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Desviación de los repuestos del mantenimiento correctivo frente a su presupuesto, en euros (D). 2026 lleva diez meses y no se compara con los años completos.</div><svg role="img" aria-label="Desviación de los repuestos del mantenimiento correctivo frente a su presupuesto, en euros (D). 2026 lleva diez meses y no se compara con los años completos." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="182" viewBox="0 0 640 182" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="g572182_figure_1">
+  <g id="g572182_patch_1">
+   <path d="M 0 182 
+L 640 182 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="g572182_axes_1">
+   <g id="g572182_patch_2">
+    <path d="M 136.5 178 
+L 636 178 
+L 636 4 
+L 136.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="g572182_dato0" class="dato" tabindex="0"><title>2023 · desviación: 461.682 €</title>
+    <path d="M 136.5 42.524927 
+L 552.75 42.524927 
+L 552.75 11.909091 
+L 136.5 11.909091 
+z
+" clip-path="url(#g572182_p912474c733)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g572182_dato1" class="dato" tabindex="0"><title>2024 · desviación: 275.789 €</title>
+    <path d="M 136.5 85.046921 
+L 385.149995 85.046921 
+L 385.149995 54.431085 
+L 136.5 54.431085 
+z
+" clip-path="url(#g572182_p912474c733)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g572182_dato2" class="dato" tabindex="0"><title>2025 · desviación: 149.108 €</title>
+    <path d="M 136.5 127.568915 
+L 270.934558 127.568915 
+L 270.934558 96.953079 
+L 136.5 96.953079 
+z
+" clip-path="url(#g572182_p912474c733)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g572182_dato3" class="dato" tabindex="0"><title>2026, enero a octubre · desviación: 115.307 €</title>
+    <path d="M 136.5 170.090909 
+L 240.460291 170.090909 
+L 240.460291 139.475073 
+L 136.5 139.475073 
+z
+" clip-path="url(#g572182_p912474c733)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g572182_matplotlib.axis_1">
+    <g id="g572182_ytick_1">
+     <g id="g572182_line2d_1"/>
+     <g id="g572182_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133" y="31.949187" transform="rotate(-0 133 31.949187)">2023</text>
+     </g>
+    </g>
+    <g id="g572182_ytick_2">
+     <g id="g572182_line2d_2"/>
+     <g id="g572182_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133" y="74.471181" transform="rotate(-0 133 74.471181)">2024</text>
+     </g>
+    </g>
+    <g id="g572182_ytick_3">
+     <g id="g572182_line2d_3"/>
+     <g id="g572182_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133" y="116.993175" transform="rotate(-0 133 116.993175)">2025</text>
+     </g>
+    </g>
+    <g id="g572182_ytick_4">
+     <g id="g572182_line2d_4"/>
+     <g id="g572182_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133" y="159.595022" transform="rotate(-0 133 159.595022)">2026, enero a octubre</text>
+     </g>
+    </g>
+   </g>
+   <g id="g572182_patch_3">
+    <path d="M 136.5 178 
+L 136.5 4 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="g572182_text_5">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="556.9125" y="30.581267" transform="rotate(-0 556.9125 30.581267)">461.682 €</text>
+   </g>
+   <g id="g572182_text_6">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="389.312495" y="73.103261" transform="rotate(-0 389.312495 73.103261)">275.789 €</text>
+   </g>
+   <g id="g572182_text_7">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="275.097058" y="115.625255" transform="rotate(-0 275.097058 115.625255)">149.108 €</text>
+   </g>
+   <g id="g572182_text_8">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="244.622791" y="158.147249" transform="rotate(-0 244.622791 158.147249)">115.307 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="g572182_p912474c733">
+   <rect x="136.5" y="4" width="499.5" height="174"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p4" class="pagina" hidden><h1>De cada 100 € de sobrecoste de mantenimiento, 39 estaban avisados antes de llegar</h1><div class="cifras"><div class="cifra-clave"><p class="numero">38,9 %</p><p class="etiqueta">Del sobrecoste de 2026 estaba avisado</p><p class="contexto">153.607 € de 394.487 €</p></div><div class="cifra-clave"><p class="numero">4,5 %</p><p class="etiqueta">Falsas alarmas: lo avisado en centros que acabaron sin sobrecoste</p><p class="contexto">46.290 € de 1.020.448 € avisados en la planta</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>Un sobrecoste está avisado si viene de un pedido hecho antes del mes en que llegó. Ese pedido se pudo parar o recortar con el disponible a la vista. Energía y administración no compran con pedidos y van aparte. Su sobrecoste neto es de 71.145 € (D). Lo empujan 98.025 € de amortización de activos dados de alta en marzo, que el presupuesto no llevaba; el resto de sus cuentas va por debajo y lo compensa en parte.</p><h2>Próximo paso</h2><p>Revisa el disponible de mantenimiento antes de aprobar cada pedido nuevo.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Parte avisada del sobrecoste en cada cierre de 2026, en %. Empieza en febrero porque en enero de 2026 no hubo sobrecoste. Va del 35,3 % al 43,8 %.</div><svg role="img" aria-label="Parte avisada del sobrecoste en cada cierre de 2026, en %. Empieza en febrero porque en enero de 2026 no hubo sobrecoste. Va del 35,3 % al 43,8 %." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="300" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="ga0c81d_figure_1">
+  <g id="ga0c81d_patch_1">
+   <path d="M 0 300 
+L 640 300 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="ga0c81d_axes_1">
+   <g id="ga0c81d_patch_2">
+    <path d="M 4 279.5 
+L 636 279.5 
+L 636 4 
+L 4 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ga0c81d_dato0" class="dato" tabindex="0"><title>feb 26 · parte avisada: 35,3 %</title>
+    <path d="M 32.727273 279.5 
+L 72.811839 279.5 
+L 72.811839 108.531297 
+L 32.727273 108.531297 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato1" class="dato" tabindex="0"><title>mar 26 · parte avisada: 36,8 %</title>
+    <path d="M 99.534884 279.5 
+L 139.61945 279.5 
+L 139.61945 101.423457 
+L 99.534884 101.423457 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato2" class="dato" tabindex="0"><title>abr 26 · parte avisada: 38,6 %</title>
+    <path d="M 166.342495 279.5 
+L 206.427061 279.5 
+L 206.427061 92.664841 
+L 166.342495 92.664841 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato3" class="dato" tabindex="0"><title>may 26 · parte avisada: 41,9 %</title>
+    <path d="M 233.150106 279.5 
+L 273.234672 279.5 
+L 273.234672 76.721674 
+L 233.150106 76.721674 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato4" class="dato" tabindex="0"><title>jun 26 · parte avisada: 42,7 %</title>
+    <path d="M 299.957717 279.5 
+L 340.042283 279.5 
+L 340.042283 73.124429 
+L 299.957717 73.124429 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato5" class="dato" tabindex="0"><title>jul 26 · parte avisada: 43,8 %</title>
+    <path d="M 366.765328 279.5 
+L 406.849894 279.5 
+L 406.849894 67.576923 
+L 366.765328 67.576923 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato6" class="dato" tabindex="0"><title>ago 26 · parte avisada: 40,4 %</title>
+    <path d="M 433.572939 279.5 
+L 473.657505 279.5 
+L 473.657505 84.001626 
+L 433.572939 84.001626 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato7" class="dato" tabindex="0"><title>sep 26 · parte avisada: 39,8 %</title>
+    <path d="M 500.38055 279.5 
+L 540.465116 279.5 
+L 540.465116 86.819115 
+L 500.38055 86.819115 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_dato8" class="dato" tabindex="0"><title>oct 26 · parte avisada: 38,9 %</title>
+    <path d="M 567.188161 279.5 
+L 607.272727 279.5 
+L 607.272727 91.106895 
+L 567.188161 91.106895 
+z
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: #2a78d6"/>
+   </g>
+   <g id="ga0c81d_matplotlib.axis_1">
+    <g id="ga0c81d_xtick_1">
+     <g id="ga0c81d_line2d_1"/>
+     <g id="ga0c81d_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="52.769556" y="292.762187" transform="rotate(-0 52.769556 292.762187)">feb 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_2">
+     <g id="ga0c81d_line2d_2"/>
+     <g id="ga0c81d_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="119.577167" y="292.464355" transform="rotate(-0 119.577167 292.464355)">mar 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_3">
+     <g id="ga0c81d_line2d_3"/>
+     <g id="ga0c81d_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="186.384778" y="292.624062" transform="rotate(-0 186.384778 292.624062)">abr 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_4">
+     <g id="ga0c81d_line2d_4"/>
+     <g id="ga0c81d_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="253.192389" y="292.464355" transform="rotate(-0 253.192389 292.464355)">may 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_5">
+     <g id="ga0c81d_line2d_5"/>
+     <g id="ga0c81d_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="320" y="292.502187" transform="rotate(-0 320 292.502187)">jun 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_6">
+     <g id="ga0c81d_line2d_6"/>
+     <g id="ga0c81d_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="386.807611" y="292.624062" transform="rotate(-0 386.807611 292.624062)">jul 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_7">
+     <g id="ga0c81d_line2d_7"/>
+     <g id="ga0c81d_text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="453.615222" y="292.464355" transform="rotate(-0 453.615222 292.464355)">ago 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_8">
+     <g id="ga0c81d_line2d_8"/>
+     <g id="ga0c81d_text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="520.422833" y="292.464355" transform="rotate(-0 520.422833 292.464355)">sep 26</text>
+     </g>
+    </g>
+    <g id="ga0c81d_xtick_9">
+     <g id="ga0c81d_line2d_9"/>
+     <g id="ga0c81d_text_9">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="587.230444" y="292.464355" transform="rotate(-0 587.230444 292.464355)">oct 26</text>
+     </g>
+    </g>
+   </g>
+   <g id="ga0c81d_line2d_10">
+    <path d="M 4 279.5 
+L 636 279.5 
+" clip-path="url(#ga0c81d_pdeb3905096)" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="ga0c81d_text_10">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="52.769556" y="99.437764" transform="rotate(-0 52.769556 99.437764)">35,3 %</text>
+   </g>
+   <g id="ga0c81d_text_11">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="119.577167" y="92.329925" transform="rotate(-0 119.577167 92.329925)">36,8 %</text>
+   </g>
+   <g id="ga0c81d_text_12">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="186.384778" y="83.571309" transform="rotate(-0 186.384778 83.571309)">38,6 %</text>
+   </g>
+   <g id="ga0c81d_text_13">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="253.192389" y="67.628142" transform="rotate(-0 253.192389 67.628142)">41,9 %</text>
+   </g>
+   <g id="ga0c81d_text_14">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="320" y="64.030897" transform="rotate(-0 320 64.030897)">42,7 %</text>
+   </g>
+   <g id="ga0c81d_text_15">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="386.807611" y="58.483391" transform="rotate(-0 386.807611 58.483391)">43,8 %</text>
+   </g>
+   <g id="ga0c81d_text_16">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="453.615222" y="74.908094" transform="rotate(-0 453.615222 74.908094)">40,4 %</text>
+   </g>
+   <g id="ga0c81d_text_17">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="520.422833" y="77.725583" transform="rotate(-0 520.422833 77.725583)">39,8 %</text>
+   </g>
+   <g id="ga0c81d_text_18">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="587.230444" y="82.013363" transform="rotate(-0 587.230444 82.013363)">38,9 %</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ga0c81d_pdeb3905096">
+   <rect x="4" y="4" width="632" height="275.5"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p5" class="pagina" hidden><h1>El 82,6 % de lo comprometido está en pedidos de más de seis meses</h1><div class="cifras"><div class="cifra-clave"><p class="numero">26</p><p class="etiqueta">Pedidos antiguos</p><p class="contexto">Con 962.471 €, de 98 pedidos abiertos con 1.165.515 €</p></div><div class="cifra-clave"><p class="numero">700.000 €</p><p class="etiqueta">Son el pedido de la ampliación</p><p class="contexto"></p></div><div class="cifra-clave"><p class="numero">262.471 €</p><p class="etiqueta">En 25 pedidos de centros recibidos en parte una sola vez y sin nada después</p><p class="contexto">De ellos, 22 son de mantenimiento, con 235.344 €</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>Comprometido es lo pedido y todavía sin recibir; un pedido antiguo lleva más de seis meses. Los 25 pedidos recibidos en parte llegaron a recibir entre el 41,1 % y el 68,8 % de lo pedido. Su comprometido resta hoy del disponible de los centros, aunque puede que no llegue nunca. Los de mantenimiento están dentro de su disponible negativo de la página 3.</p><h2>Próximo paso</h2><p>Pide a compras que confirme con cada proveedor si esos 25 pedidos siguen vivos o se cierran.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Comprometido de los pedidos abiertos, en euros, a 31/10/2026.</div><svg role="img" aria-label="Comprometido de los pedidos abiertos, en euros, a 31/10/2026." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="182" viewBox="0 0 640 182" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gf6f5eb_figure_1">
+  <g id="gf6f5eb_patch_1">
+   <path d="M 0 182 
+L 640 182 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gf6f5eb_axes_1">
+   <g id="gf6f5eb_patch_2">
+    <path d="M 123.5 178 
+L 636 178 
+L 636 4 
+L 123.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gf6f5eb_dato0" class="dato" tabindex="0"><title>Proyectos, antiguos · comprometido: 700.000 €</title>
+    <path d="M 123.5 42.524927 
+L 550.583333 42.524927 
+L 550.583333 11.909091 
+L 123.5 11.909091 
+z
+" clip-path="url(#gf6f5eb_p5863010d46)" style="fill: #eb6834"/>
+   </g>
+   <g id="gf6f5eb_dato1" class="dato" tabindex="0"><title>Proyectos, recientes · comprometido: 134.421 €</title>
+    <path d="M 123.5 85.046921 
+L 205.51255 85.046921 
+L 205.51255 54.431085 
+L 123.5 54.431085 
+z
+" clip-path="url(#gf6f5eb_p5863010d46)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gf6f5eb_dato2" class="dato" tabindex="0"><title>Centros, antiguos · comprometido: 262.471 €</title>
+    <path d="M 123.5 127.568915 
+L 283.638508 127.568915 
+L 283.638508 96.953079 
+L 123.5 96.953079 
+z
+" clip-path="url(#gf6f5eb_p5863010d46)" style="fill: #eb6834"/>
+   </g>
+   <g id="gf6f5eb_dato3" class="dato" tabindex="0"><title>Centros, recientes · comprometido: 68.623 €</title>
+    <path d="M 123.5 170.090909 
+L 165.368309 170.090909 
+L 165.368309 139.475073 
+L 123.5 139.475073 
+z
+" clip-path="url(#gf6f5eb_p5863010d46)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gf6f5eb_matplotlib.axis_1">
+    <g id="gf6f5eb_ytick_1">
+     <g id="gf6f5eb_line2d_1"/>
+     <g id="gf6f5eb_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="120" y="31.968103" transform="rotate(-0 120 31.968103)">Proyectos, antiguos</text>
+     </g>
+    </g>
+    <g id="gf6f5eb_ytick_2">
+     <g id="gf6f5eb_line2d_2"/>
+     <g id="gf6f5eb_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="120" y="74.490097" transform="rotate(-0 120 74.490097)">Proyectos, recientes</text>
+     </g>
+    </g>
+    <g id="gf6f5eb_ytick_3">
+     <g id="gf6f5eb_line2d_3"/>
+     <g id="gf6f5eb_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="120" y="117.012091" transform="rotate(-0 120 117.012091)">Centros, antiguos</text>
+     </g>
+    </g>
+    <g id="gf6f5eb_ytick_4">
+     <g id="gf6f5eb_line2d_4"/>
+     <g id="gf6f5eb_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="120" y="159.534085" transform="rotate(-0 120 159.534085)">Centros, recientes</text>
+     </g>
+    </g>
+   </g>
+   <g id="gf6f5eb_patch_3">
+    <path d="M 123.5 178 
+L 123.5 4 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gf6f5eb_text_5">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="554.854167" y="30.581267" transform="rotate(-0 554.854167 30.581267)">700.000 €</text>
+   </g>
+   <g id="gf6f5eb_text_6">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="209.783383" y="73.103261" transform="rotate(-0 209.783383 73.103261)">134.421 €</text>
+   </g>
+   <g id="gf6f5eb_text_7">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="287.909341" y="115.625255" transform="rotate(-0 287.909341 115.625255)">262.471 €</text>
+   </g>
+   <g id="gf6f5eb_text_8">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="169.639143" y="158.147249" transform="rotate(-0 169.639143 158.147249)">68.623 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gf6f5eb_p5863010d46">
+   <rect x="123.5" y="4" width="512.5" height="174"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p6" class="pagina" hidden><h1>El cierre previsto de 2026 deja la planta un 1,5 % por debajo del presupuesto</h1><h2>Métricas clave</h2><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><table><thead><tr><th>Planta</th><th class="num">Euros</th></tr></thead><tbody><tr><td>Presupuesto de 2026</td><td class="num">17.660.734</td></tr><tr><td>Cierre previsto de 2026</td><td class="num">17.399.390</td></tr><tr><td>Diferencia (F)</td><td class="num">−261.343</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Cierre previsto menos presupuesto de 2026 de los cuatro centros que más se separan, en euros.</div><svg role="img" aria-label="Cierre previsto menos presupuesto de 2026 de los cuatro centros que más se separan, en euros." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="184" viewBox="0 0 640 184" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="g8da606_figure_1">
+  <g id="g8da606_patch_1">
+   <path d="M 0 184 
+L 640 184 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="g8da606_axes_1">
+   <g id="g8da606_patch_2">
+    <path d="M 120 180 
+L 636 180 
+L 636 4 
+L 120 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="g8da606_dato0" class="dato" tabindex="0"><title>Mantenimiento · cierre − presupuesto: +394.487 €</title>
+    <path d="M 378 50.933333 
+L 562.285714 50.933333 
+L 562.285714 27.466667 
+L 378 27.466667 
+z
+" clip-path="url(#g8da606_pcc83cae0b1)" style="fill: #eb6834"/>
+   </g>
+   <g id="g8da606_dato1" class="dato" tabindex="0"><title>Molienda · cierre − presupuesto: −296.890 €</title>
+    <path d="M 378 90.044444 
+L 239.30708 90.044444 
+L 239.30708 66.577778 
+L 378 66.577778 
+z
+" clip-path="url(#g8da606_pcc83cae0b1)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g8da606_dato2" class="dato" tabindex="0"><title>Flotación · cierre − presupuesto: −198.012 €</title>
+    <path d="M 378 129.155556 
+L 285.49819 129.155556 
+L 285.49819 105.688889 
+L 378 105.688889 
+z
+" clip-path="url(#g8da606_pcc83cae0b1)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g8da606_dato3" class="dato" tabindex="0"><title>Expedición · cierre − presupuesto: −132.205 €</title>
+    <path d="M 378 168.266667 
+L 316.240222 168.266667 
+L 316.240222 144.8 
+L 378 144.8 
+z
+" clip-path="url(#g8da606_pcc83cae0b1)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g8da606_matplotlib.axis_1">
+    <g id="g8da606_ytick_1">
+     <g id="g8da606_line2d_1"/>
+     <g id="g8da606_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="43.951094" transform="rotate(-0 116.5 43.951094)">Mantenimiento</text>
+     </g>
+    </g>
+    <g id="g8da606_ytick_2">
+     <g id="g8da606_line2d_2"/>
+     <g id="g8da606_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="83.123142" transform="rotate(-0 116.5 83.123142)">Molienda</text>
+     </g>
+    </g>
+    <g id="g8da606_ytick_3">
+     <g id="g8da606_line2d_3"/>
+     <g id="g8da606_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="122.328707" transform="rotate(-0 116.5 122.328707)">Flotación</text>
+     </g>
+    </g>
+    <g id="g8da606_ytick_4">
+     <g id="g8da606_line2d_4"/>
+     <g id="g8da606_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="161.439818" transform="rotate(-0 116.5 161.439818)">Expedición</text>
+     </g>
+    </g>
+   </g>
+   <g id="g8da606_line2d_5">
+    <path d="M 378 180 
+L 378 4 
+" clip-path="url(#g8da606_pcc83cae0b1)" style="fill: none; stroke: #0b0b0b; stroke-linecap: square"/>
+   </g>
+   <g id="g8da606_text_5">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="567.814286" y="42.564258" transform="rotate(-0 567.814286 42.564258)">+394.487 €</text>
+   </g>
+   <g id="g8da606_text_6">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="233.778509" y="81.675369" transform="rotate(-0 233.778509 81.675369)">−296.890 €</text>
+   </g>
+   <g id="g8da606_text_7">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="279.969618" y="120.78648" transform="rotate(-0 279.969618 120.78648)">−198.012 €</text>
+   </g>
+   <g id="g8da606_text_8">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="310.711651" y="159.897591" transform="rotate(-0 310.711651 159.897591)">−132.205 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="g8da606_pcc83cae0b1">
+   <rect x="120" y="4" width="516" height="176"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div><h2>Análisis ejecutivo</h2><p>El cierre previsto suma lo gastado de enero a octubre y el presupuesto de noviembre y diciembre. Calculado a cierre de junio de 2023 a 2025, este método se desvió como máximo un 1,2 % en la planta. En un centro, la desviación llegó al 7,1 %.</p><h2>Próximo paso</h2><p>Usa este cierre como base del presupuesto de 2027.</p></section><section id="p7" class="pagina" hidden><h1>Flotación lleva 46 meses seguidos consumiendo menos reactivos que su estándar</h1><div class="cifras"><div class="cifra-clave"><p class="numero">243.795 €</p><p class="etiqueta">Por debajo del estándar en cantidad de reactivos y bolas en 2026 (F)</p><p class="contexto">De enero a octubre</p></div><div class="cifra-clave"><p class="numero">111.684 €</p><p class="etiqueta">Por encima del estándar en precio en 2026 (D)</p><p class="contexto">De enero a octubre</p></div><div class="cifra-clave"><p class="numero">−12,2 %</p><p class="etiqueta">Kilos por tonelada en flotación frente al estándar en 2026 (F)</p><p class="contexto">En molienda, −6,4 % (F)</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>El consumo estándar son los kilos de reactivos y bolas que el presupuesto asigna a las toneladas tratadas de verdad. Flotación está por debajo 46 meses seguidos; molienda, 11. Una desviación de ocho meses seguidos con el mismo signo es estructural: se busca su causa; si es el estándar, se corrige. Ese menor consumo no es un ahorro que se pueda atribuir a los centros.</p><h2>Próximo paso</h2><p>Revisa el consumo estándar de flotación y de molienda antes de aprobar el presupuesto de 2027.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Kilos por tonelada reales y estándar de flotación y molienda; 2026, de enero a octubre.</div><svg role="img" aria-label="Kilos por tonelada reales y estándar de flotación y molienda; 2026, de enero a octubre." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="240" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gebb624_figure_1">
+  <g id="gebb624_patch_1">
+   <path d="M 0 240 
+L 640 240 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gebb624_axes_1">
+   <g id="gebb624_patch_2">
+    <path d="M 72.5 220.299805 
+L 607.26584 220.299805 
+L 607.26584 4 
+L 72.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gebb624_matplotlib.axis_1">
+    <g id="gebb624_xtick_1">
+     <g id="gebb624_line2d_1"/>
+     <g id="gebb624_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="95.750689" y="233.26416" transform="rotate(-0 95.750689 233.26416)">2023</text>
+     </g>
+    </g>
+    <g id="gebb624_xtick_2">
+     <g id="gebb624_line2d_2"/>
+     <g id="gebb624_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="212.004132" y="233.26416" transform="rotate(-0 212.004132 233.26416)">2024</text>
+     </g>
+    </g>
+    <g id="gebb624_xtick_3">
+     <g id="gebb624_line2d_3"/>
+     <g id="gebb624_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="328.257576" y="233.26416" transform="rotate(-0 328.257576 233.26416)">2025</text>
+     </g>
+    </g>
+    <g id="gebb624_xtick_4">
+     <g id="gebb624_line2d_4"/>
+     <g id="gebb624_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="444.511019" y="233.26416" transform="rotate(-0 444.511019 233.26416)">2026, ene a oct</text>
+     </g>
+    </g>
+   </g>
+   <g id="gebb624_matplotlib.axis_2">
+    <g id="gebb624_ytick_1">
+     <g id="gebb624_line2d_5">
+      <path d="M 72.5 212.051828 
+L 607.26584 212.051828 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gebb624_line2d_6"/>
+     <g id="gebb624_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="69" y="216.863859" transform="rotate(-0 69 216.863859)">0,7500 kg/t</text>
+     </g>
+    </g>
+    <g id="gebb624_ytick_2">
+     <g id="gebb624_line2d_7">
+      <path d="M 72.5 164.380949 
+L 607.26584 164.380949 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gebb624_line2d_8"/>
+     <g id="gebb624_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="69" y="169.192981" transform="rotate(-0 69 169.192981)">0,8000 kg/t</text>
+     </g>
+    </g>
+    <g id="gebb624_ytick_3">
+     <g id="gebb624_line2d_9">
+      <path d="M 72.5 116.710071 
+L 607.26584 116.710071 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gebb624_line2d_10"/>
+     <g id="gebb624_text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="69" y="121.522102" transform="rotate(-0 69 121.522102)">0,8500 kg/t</text>
+     </g>
+    </g>
+    <g id="gebb624_ytick_4">
+     <g id="gebb624_line2d_11">
+      <path d="M 72.5 69.039192 
+L 607.26584 69.039192 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gebb624_line2d_12"/>
+     <g id="gebb624_text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="69" y="73.851224" transform="rotate(-0 69 73.851224)">0,9000 kg/t</text>
+     </g>
+    </g>
+    <g id="gebb624_ytick_5">
+     <g id="gebb624_line2d_13">
+      <path d="M 72.5 21.368314 
+L 607.26584 21.368314 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gebb624_line2d_14"/>
+     <g id="gebb624_text_9">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="69" y="26.180345" transform="rotate(-0 69 26.180345)">0,9500 kg/t</text>
+     </g>
+    </g>
+   </g>
+   <g id="gebb624_line2d_15">
+    <path d="M 95.750689 127.812683 
+L 212.004132 130.434549 
+L 328.257576 135.863209 
+L 444.511019 124.900624 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gebb624_dato0" class="dato" tabindex="0"><title>2023 · Flotación, real · kilos por tonelada: 0,8384 kg/t</title>
+    <defs>
+     <path id="gebb624_me6bf60eb94" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #2a78d6; stroke-opacity: 0"/>
+    </defs>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="95.750689" y="127.812683" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato1" class="dato" tabindex="0"><title>2024 · Flotación, real · kilos por tonelada: 0,8356 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="212.004132" y="130.434549" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato2" class="dato" tabindex="0"><title>2025 · Flotación, real · kilos por tonelada: 0,8299 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="328.257576" y="135.863209" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato3" class="dato" tabindex="0"><title>2026, ene a oct · Flotación, real · kilos por tonelada: 0,8414 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="444.511019" y="124.900624" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_line2d_16">
+    <path d="M 95.750689 13.831809 
+L 212.004132 13.831811 
+L 328.257576 13.831811 
+L 444.511019 13.831812 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gebb624_dato4" class="dato" tabindex="0"><title>2023 · Flotación, estándar · kilos por tonelada: 0,9579 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="95.750689" y="13.831809" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato5" class="dato" tabindex="0"><title>2024 · Flotación, estándar · kilos por tonelada: 0,9579 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="212.004132" y="13.831811" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato6" class="dato" tabindex="0"><title>2025 · Flotación, estándar · kilos por tonelada: 0,9579 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="328.257576" y="13.831811" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato7" class="dato" tabindex="0"><title>2026, ene a oct · Flotación, estándar · kilos por tonelada: 0,9579 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="444.511019" y="13.831812" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_line2d_17">
+    <path d="M 95.750689 210.467995 
+L 212.004132 196.449157 
+L 328.257576 202.370322 
+L 444.511019 201.538006 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gebb624_dato8" class="dato" tabindex="0"><title>2023 · Molienda, real · kilos por tonelada: 0,7517 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="95.750689" y="210.467995" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato9" class="dato" tabindex="0"><title>2024 · Molienda, real · kilos por tonelada: 0,7664 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="212.004132" y="196.449157" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato10" class="dato" tabindex="0"><title>2025 · Molienda, real · kilos por tonelada: 0,7602 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="328.257576" y="202.370322" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato11" class="dato" tabindex="0"><title>2026, ene a oct · Molienda, real · kilos por tonelada: 0,7610 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="444.511019" y="201.538006" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_line2d_18">
+    <path d="M 95.750689 151.687454 
+L 212.004132 151.687454 
+L 328.257576 151.687454 
+L 444.511019 151.687454 
+" clip-path="url(#gebb624_p63a13d9506)" style="fill: none; stroke: #eda100; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gebb624_dato12" class="dato" tabindex="0"><title>2023 · Molienda, estándar · kilos por tonelada: 0,8133 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="95.750689" y="151.687454" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato13" class="dato" tabindex="0"><title>2024 · Molienda, estándar · kilos por tonelada: 0,8133 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="212.004132" y="151.687454" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato14" class="dato" tabindex="0"><title>2025 · Molienda, estándar · kilos por tonelada: 0,8133 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="328.257576" y="151.687454" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_dato15" class="dato" tabindex="0"><title>2026, ene a oct · Molienda, estándar · kilos por tonelada: 0,8133 kg/t</title>
+    <g clip-path="url(#gebb624_p63a13d9506)">
+     <use xlink:href="#gebb624_me6bf60eb94" x="444.511019" y="151.687454" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gebb624_patch_3">
+    <path d="M 72.5 220.299805 
+L 607.26584 220.299805 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gebb624_text_10">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="453.811295" y="204.820506" transform="rotate(-0 453.811295 204.820506)">Molienda, real 0,7610 kg/t</text>
+   </g>
+   <g id="gebb624_text_11">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="453.811295" y="155.064407" transform="rotate(-0 453.811295 155.064407)">Molienda, estándar 0,8133 kg/t</text>
+   </g>
+   <g id="gebb624_text_12">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="453.811295" y="128.277577" transform="rotate(-0 453.811295 128.277577)">Flotación, real 0,8414 kg/t</text>
+   </g>
+   <g id="gebb624_text_13">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="453.811295" y="17.208765" transform="rotate(-0 453.811295 17.208765)">Flotación, estándar 0,9579 kg/t</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gebb624_p63a13d9506">
+   <rect x="72.5" y="4" width="534.76584" height="216.299805"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p8" class="pagina" hidden><h1>297 desviaciones mensuales superan el umbral y la mayor parte se debe a la actividad</h1><h2>Métricas clave</h2><table><thead><tr><th>Parte de la desviación</th><th class="num">Euros, 211 desviaciones de enero de 2023 a octubre de 2026</th><th>Quién responde</th></tr></thead><tbody><tr><td>Actividad, más o menos toneladas (F)</td><td class="num">−1.472.966</td><td>Nadie: es efecto del volumen</td></tr><tr><td>Cantidad (F)</td><td class="num">−1.041.033</td><td>El responsable del centro</td></tr><tr><td>Precio (D)</td><td class="num">207.971</td><td>Compras</td></tr><tr><td>Global, cuentas sin cantidades (D)</td><td class="num">170.835</td><td>El responsable del centro</td></tr><tr class="total"><td>Total</td><td class="num">−2.135.193</td><td></td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div><h2>Análisis ejecutivo</h2><p>Una desviación supera el umbral si pasa a la vez del 5 % de su presupuesto y de 5.000 €. Lo superan 297 de 2.189 combinaciones de centro, cuenta y mes: 96 D y 201 F. Las otras 86, de cuentas que no dependen de las toneladas, no se parten: cada una se explica por su causa. Las que más se repiten son las de mantenimiento en reparaciones y en aprovisionamientos.</p><h2>Próximo paso</h2><p>Pide a cada responsable que explique sus desviaciones en cantidad y global; a compras, las de precio.</p></section><section id="p9" class="pagina" hidden><h1>El presupuesto de 2027 baja 168.811 € porque baja la amortización</h1><h2>Métricas clave</h2><div class="lado" style="--ancho-otro: 600px"><div class="lado-texto"><table><thead><tr><th>De 2026 a 2027, planta</th><th class="num">Euros</th></tr></thead><tbody><tr><td>Cierre previsto de 2026</td><td class="num">17.399.390</td></tr><tr><td>Amortización (F)</td><td class="num">−511.906</td></tr><tr><td>Cuentas por toneladas (D)</td><td class="num">380.510</td></tr><tr><td>Gasto sin presupuesto, aparte</td><td class="num">−37.415</td></tr><tr><td>Presupuesto de 2027</td><td class="num">17.230.580</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Presupuesto de 2027 menos cierre previsto de 2026 de los cuatro centros que más cambian, en euros.</div><svg role="img" aria-label="Presupuesto de 2027 menos cierre previsto de 2026 de los cuatro centros que más cambian, en euros." xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="184" viewBox="0 0 600 184" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="g5153cd_figure_1">
+  <g id="g5153cd_patch_1">
+   <path d="M 0 184 
+L 600 184 
+L 600 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="g5153cd_axes_1">
+   <g id="g5153cd_patch_2">
+    <path d="M 120 180 
+L 596 180 
+L 596 4 
+L 120 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="g5153cd_dato0" class="dato" tabindex="0"><title>Molienda · 2027 − cierre 2026: −206.753 €</title>
+    <path d="M 358 50.933333 
+L 188 50.933333 
+L 188 27.466667 
+L 358 27.466667 
+z
+" clip-path="url(#g5153cd_p6d25b7d5dc)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g5153cd_dato1" class="dato" tabindex="0"><title>Flotación · 2027 − cierre 2026: −139.754 €</title>
+    <path d="M 358 90.044444 
+L 243.088644 90.044444 
+L 243.088644 66.577778 
+L 358 66.577778 
+z
+" clip-path="url(#g5153cd_p6d25b7d5dc)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g5153cd_dato2" class="dato" tabindex="0"><title>Mantenimiento · 2027 − cierre 2026: +73.679 €</title>
+    <path d="M 358 129.155556 
+L 418.582016 129.155556 
+L 418.582016 105.688889 
+L 358 105.688889 
+z
+" clip-path="url(#g5153cd_p6d25b7d5dc)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g5153cd_dato3" class="dato" tabindex="0"><title>Energía y servicios · 2027 − cierre 2026: +33.394 €</title>
+    <path d="M 358 168.266667 
+L 385.457775 168.266667 
+L 385.457775 144.8 
+L 358 144.8 
+z
+" clip-path="url(#g5153cd_p6d25b7d5dc)" style="fill: #2a78d6"/>
+   </g>
+   <g id="g5153cd_matplotlib.axis_1">
+    <g id="g5153cd_ytick_1">
+     <g id="g5153cd_line2d_1"/>
+     <g id="g5153cd_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="44.012031" transform="rotate(-0 116.5 44.012031)">Molienda</text>
+     </g>
+    </g>
+    <g id="g5153cd_ytick_2">
+     <g id="g5153cd_line2d_2"/>
+     <g id="g5153cd_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="83.217595" transform="rotate(-0 116.5 83.217595)">Flotación</text>
+     </g>
+    </g>
+    <g id="g5153cd_ytick_3">
+     <g id="g5153cd_line2d_3"/>
+     <g id="g5153cd_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="122.173316" transform="rotate(-0 116.5 122.173316)">Mantenimiento</text>
+     </g>
+    </g>
+    <g id="g5153cd_ytick_4">
+     <g id="g5153cd_line2d_4"/>
+     <g id="g5153cd_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="116.5" y="161.439818" transform="rotate(-0 116.5 161.439818)">Energía y servicios</text>
+     </g>
+    </g>
+   </g>
+   <g id="g5153cd_line2d_5">
+    <path d="M 358 180 
+L 358 4 
+" clip-path="url(#g5153cd_p6d25b7d5dc)" style="fill: none; stroke: #0b0b0b; stroke-linecap: square"/>
+   </g>
+   <g id="g5153cd_text_5">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="182.9" y="42.564258" transform="rotate(-0 182.9 42.564258)">−206.753 €</text>
+   </g>
+   <g id="g5153cd_text_6">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #0b0b0b" x="237.988644" y="81.675369" transform="rotate(-0 237.988644 81.675369)">−139.754 €</text>
+   </g>
+   <g id="g5153cd_text_7">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="423.682016" y="120.78648" transform="rotate(-0 423.682016 120.78648)">+73.679 €</text>
+   </g>
+   <g id="g5153cd_text_8">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="390.557775" y="159.897591" transform="rotate(-0 390.557775 159.897591)">+33.394 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="g5153cd_p6d25b7d5dc">
+   <rect x="120" y="4" width="476" height="176"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div><h2>Análisis ejecutivo</h2><p>El presupuesto supone 1,2 millones de toneladas; de 2023 a 2025 la planta trató entre 1,12 y 1,16 millones. No incluye subida de precios. La amortización sale del registro de activos, activo a activo. El gasto de 2026 sin presupuesto queda aparte. Tampoco entra la amortización de la ampliación, que lleva 1.930.000 € en curso.</p><h2>Próximo paso</h2><p>Aprueba el presupuesto antes del 01/01/2027, después de revisar el consumo estándar.</p></section><section id="p10" class="pagina" hidden><h1>La molienda cuesta 6,3401 € por tonelada, más del doble que la trituración</h1><h2>Métricas clave</h2><div class="lado" style="--ancho-otro: 480px"><div class="lado-texto"><table><thead><tr><th>Centro</th><th class="num">2025, €/t</th><th class="num">2026, enero a octubre, €/t</th></tr></thead><tbody><tr><td>Trituración</td><td class="num">2,5042</td><td class="num">2,6182</td></tr><tr><td>Molienda</td><td class="num">6,6270</td><td class="num">6,3401</td></tr><tr><td>Flotación</td><td class="num">5,3273</td><td class="num">5,4850</td></tr><tr><td>Expedición, por tonelada de concentrado</td><td class="num">127,5366</td><td class="num">131,9326</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Coste por tonelada tras el reparto de trituración, molienda y flotación, en euros; 2026, de enero a octubre.</div><svg role="img" aria-label="Coste por tonelada tras el reparto de trituración, molienda y flotación, en euros; 2026, de enero a octubre." xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="190" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gc8547a_figure_1">
+  <g id="gc8547a_patch_1">
+   <path d="M 0 190 
+L 480 190 
+L 480 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gc8547a_axes_1">
+   <g id="gc8547a_patch_2">
+    <path d="M 65.5 170.299805 
+L 468.663775 170.299805 
+L 468.663775 4 
+L 65.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gc8547a_matplotlib.axis_1">
+    <g id="gc8547a_xtick_1">
+     <g id="gc8547a_line2d_1"/>
+     <g id="gc8547a_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="83.02886" y="183.26416" transform="rotate(-0 83.02886 183.26416)">2023</text>
+     </g>
+    </g>
+    <g id="gc8547a_xtick_2">
+     <g id="gc8547a_line2d_2"/>
+     <g id="gc8547a_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="170.673159" y="183.26416" transform="rotate(-0 170.673159 183.26416)">2024</text>
+     </g>
+    </g>
+    <g id="gc8547a_xtick_3">
+     <g id="gc8547a_line2d_3"/>
+     <g id="gc8547a_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="258.317457" y="183.26416" transform="rotate(-0 258.317457 183.26416)">2025</text>
+     </g>
+    </g>
+    <g id="gc8547a_xtick_4">
+     <g id="gc8547a_line2d_4"/>
+     <g id="gc8547a_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="345.961756" y="183.26416" transform="rotate(-0 345.961756 183.26416)">2026, ene a oct</text>
+     </g>
+    </g>
+   </g>
+   <g id="gc8547a_matplotlib.axis_2">
+    <g id="gc8547a_ytick_1">
+     <g id="gc8547a_line2d_5">
+      <path d="M 65.5 144.558671 
+L 468.663775 144.558671 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gc8547a_line2d_6"/>
+     <g id="gc8547a_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="62" y="149.290848" transform="rotate(-0 62 149.290848)">3,0000 €/t</text>
+     </g>
+    </g>
+    <g id="gc8547a_ytick_2">
+     <g id="gc8547a_line2d_7">
+      <path d="M 65.5 107.889022 
+L 468.663775 107.889022 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gc8547a_line2d_8"/>
+     <g id="gc8547a_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="62" y="112.6212" transform="rotate(-0 62 112.6212)">4,0000 €/t</text>
+     </g>
+    </g>
+    <g id="gc8547a_ytick_3">
+     <g id="gc8547a_line2d_9">
+      <path d="M 65.5 71.219373 
+L 468.663775 71.219373 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gc8547a_line2d_10"/>
+     <g id="gc8547a_text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="62" y="75.951551" transform="rotate(-0 62 75.951551)">5,0000 €/t</text>
+     </g>
+    </g>
+    <g id="gc8547a_ytick_4">
+     <g id="gc8547a_line2d_11">
+      <path d="M 65.5 34.549724 
+L 468.663775 34.549724 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gc8547a_line2d_12"/>
+     <g id="gc8547a_text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="62" y="39.281902" transform="rotate(-0 62 39.281902)">6,0000 €/t</text>
+     </g>
+    </g>
+   </g>
+   <g id="gc8547a_line2d_13">
+    <path d="M 83.02886 158.924448 
+L 170.673159 153.629323 
+L 258.317457 162.740723 
+L 345.961756 158.560354 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gc8547a_dato0" class="dato" tabindex="0"><title>2023 · Trituración · coste por tonelada: 2,6082 €/t</title>
+    <defs>
+     <path id="gc8547a_me6bf60eb94" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #2a78d6; stroke-opacity: 0"/>
+    </defs>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="83.02886" y="158.924448" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato1" class="dato" tabindex="0"><title>2024 · Trituración · coste por tonelada: 2,7526 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="170.673159" y="153.629323" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato2" class="dato" tabindex="0"><title>2025 · Trituración · coste por tonelada: 2,5042 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="258.317457" y="162.740723" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato3" class="dato" tabindex="0"><title>2026, ene a oct · Trituración · coste por tonelada: 2,6182 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="345.961756" y="158.560354" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_line2d_14">
+    <path d="M 83.02886 36.454123 
+L 170.673159 27.707344 
+L 258.317457 11.559082 
+L 345.961756 22.078364 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gc8547a_dato4" class="dato" tabindex="0"><title>2023 · Molienda · coste por tonelada: 5,9481 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="83.02886" y="36.454123" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato5" class="dato" tabindex="0"><title>2024 · Molienda · coste por tonelada: 6,1866 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="170.673159" y="27.707344" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato6" class="dato" tabindex="0"><title>2025 · Molienda · coste por tonelada: 6,6270 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="258.317457" y="11.559082" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato7" class="dato" tabindex="0"><title>2026, ene a oct · Molienda · coste por tonelada: 6,3401 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="345.961756" y="22.078364" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_line2d_15">
+    <path d="M 83.02886 45.836695 
+L 170.673159 49.29075 
+L 258.317457 59.219072 
+L 345.961756 53.435101 
+" clip-path="url(#gc8547a_pdc64a2d26a)" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="gc8547a_dato8" class="dato" tabindex="0"><title>2023 · Flotación · coste por tonelada: 5,6922 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="83.02886" y="45.836695" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato9" class="dato" tabindex="0"><title>2024 · Flotación · coste por tonelada: 5,5980 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="170.673159" y="49.29075" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato10" class="dato" tabindex="0"><title>2025 · Flotación · coste por tonelada: 5,3273 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="258.317457" y="59.219072" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_dato11" class="dato" tabindex="0"><title>2026, ene a oct · Flotación · coste por tonelada: 5,4850 €/t</title>
+    <g clip-path="url(#gc8547a_pdc64a2d26a)">
+     <use xlink:href="#gc8547a_me6bf60eb94" x="345.961756" y="53.435101" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="gc8547a_patch_3">
+    <path d="M 65.5 170.299805 
+L 468.663775 170.299805 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gc8547a_text_9">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="352.9733" y="162.098918" transform="rotate(-0 352.9733 162.098918)">Trituración 2,6182 €/t</text>
+   </g>
+   <g id="gc8547a_text_10">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="352.9733" y="56.973665" transform="rotate(-0 352.9733 56.973665)">Flotación 5,4850 €/t</text>
+   </g>
+   <g id="gc8547a_text_11">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="352.9733" y="25.522475" transform="rotate(-0 352.9733 25.522475)">Molienda 6,3401 €/t</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gc8547a_pdc64a2d26a">
+   <rect x="65.5" y="4" width="403.163775" height="166.299805"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div><h2>Análisis ejecutivo</h2><p>El coste incluye el de los centros auxiliares, repartido con la clave de cada mes. La suma de los cuatro centros principales da el gasto de la planta. Expedición se mide por tonelada de concentrado y no se compara con los otros tres.</p><h2>Próximo paso</h2><p>Usa estas cifras como referencia del coste por tonelada en el presupuesto de 2027.</p></section><section id="p11" class="pagina" hidden><h1>La inversión propuesta es rentable mientras la tasa exigida quede por debajo del 12 %</h1><div class="cifras"><div class="cifra-clave"><p class="numero">324.173 €</p><p class="etiqueta">Valor actual neto</p><p class="contexto">Con una tasa del 8,20 %</p></div><div class="cifra-clave"><p class="numero">12,0 %</p><p class="etiqueta">Tasa interna de rentabilidad sobre 10 años</p><p class="contexto">Sin redondear, 11,98 %</p></div><div class="cifra-clave"><p class="numero">7,98 años</p><p class="etiqueta">Para recuperar la inversión con los flujos descontados</p><p class="contexto">5,74 sin descontar</p></div><div class="cifra-clave"><p class="numero">−12,1 %</p><p class="etiqueta">Energía comprada por tonelada, en kWh, tras la fotovoltaica (F)</p><p class="contexto">De abril a octubre de 2026 frente a los mismos meses de 2025</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>Al 12 % el valor actual neto ya es negativo, −1.316 €. Los flujos los ha facilitado la empresa. La fotovoltaica lleva siete meses en marcha, menos del año que piden las políticas para revisarla.</p><h2>Próximo paso</h2><p>Decide la inversión antes del 04/01/2027, su inicio previsto.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Valor actual neto de la inversión propuesta según la tasa, en euros, del 6 % al 14 %.</div><svg role="img" aria-label="Valor actual neto de la inversión propuesta según la tasa, en euros, del 6 % al 14 %." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="200" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="g84068c_figure_1">
+  <g id="g84068c_patch_1">
+   <path d="M 0 200 
+L 640 200 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="g84068c_axes_1">
+   <g id="g84068c_patch_2">
+    <path d="M 63.5 180.299805 
+L 533.599841 180.299805 
+L 533.599841 4 
+L 63.5 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="g84068c_matplotlib.axis_1">
+    <g id="g84068c_xtick_1">
+     <g id="g84068c_line2d_1"/>
+     <g id="g84068c_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="73.293747" y="193.26416" transform="rotate(-0 73.293747 193.26416)">6 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_2">
+     <g id="g84068c_line2d_2"/>
+     <g id="g84068c_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="122.26248" y="193.26416" transform="rotate(-0 122.26248 193.26416)">7 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_3">
+     <g id="g84068c_line2d_3"/>
+     <g id="g84068c_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="171.231214" y="193.26416" transform="rotate(-0 171.231214 193.26416)">8 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_4">
+     <g id="g84068c_line2d_4"/>
+     <g id="g84068c_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="220.199947" y="193.26416" transform="rotate(-0 220.199947 193.26416)">9 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_5">
+     <g id="g84068c_line2d_5"/>
+     <g id="g84068c_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="269.16868" y="193.26416" transform="rotate(-0 269.16868 193.26416)">10 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_6">
+     <g id="g84068c_line2d_6"/>
+     <g id="g84068c_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="318.137414" y="193.26416" transform="rotate(-0 318.137414 193.26416)">11 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_7">
+     <g id="g84068c_line2d_7"/>
+     <g id="g84068c_text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="367.106147" y="193.26416" transform="rotate(-0 367.106147 193.26416)">12 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_8">
+     <g id="g84068c_line2d_8"/>
+     <g id="g84068c_text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="416.074881" y="193.26416" transform="rotate(-0 416.074881 193.26416)">13 %</text>
+     </g>
+    </g>
+    <g id="g84068c_xtick_9">
+     <g id="g84068c_line2d_9"/>
+     <g id="g84068c_text_9">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="465.043614" y="193.26416" transform="rotate(-0 465.043614 193.26416)">14 %</text>
+     </g>
+    </g>
+   </g>
+   <g id="g84068c_matplotlib.axis_2">
+    <g id="g84068c_ytick_1">
+     <g id="g84068c_line2d_10">
+      <path d="M 63.5 139.612867 
+L 533.599841 139.612867 
+" clip-path="url(#g84068c_p6f35d75d4d)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="g84068c_line2d_11"/>
+     <g id="g84068c_text_10">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="60" y="144.345045" transform="rotate(-0 60 144.345045)">0 €</text>
+     </g>
+    </g>
+    <g id="g84068c_ytick_2">
+     <g id="g84068c_line2d_12">
+      <path d="M 63.5 93.703601 
+L 533.599841 93.703601 
+" clip-path="url(#g84068c_p6f35d75d4d)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="g84068c_line2d_13"/>
+     <g id="g84068c_text_11">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="60" y="98.435778" transform="rotate(-0 60 98.435778)">200.000 €</text>
+     </g>
+    </g>
+    <g id="g84068c_ytick_3">
+     <g id="g84068c_line2d_14">
+      <path d="M 63.5 47.794334 
+L 533.599841 47.794334 
+" clip-path="url(#g84068c_p6f35d75d4d)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="g84068c_line2d_15"/>
+     <g id="g84068c_text_12">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="60" y="52.526512" transform="rotate(-0 60 52.526512)">400.000 €</text>
+     </g>
+    </g>
+   </g>
+   <g id="g84068c_line2d_16">
+    <path d="M 73.293747 12.013627 
+L 122.26248 37.228088 
+L 171.231214 60.701249 
+L 220.199947 82.580007 
+L 269.16868 102.997067 
+L 318.137414 122.072465 
+L 367.106147 139.914914 
+L 416.074881 156.622988 
+L 465.043614 172.286177 
+" clip-path="url(#g84068c_p6f35d75d4d)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="g84068c_dato0" class="dato" tabindex="0"><title>6 % · Valor actual neto · valor actual neto: 555.876 €</title>
+    <defs>
+     <path id="g84068c_me6bf60eb94" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #2a78d6; stroke-opacity: 0"/>
+    </defs>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="73.293747" y="12.013627" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato1" class="dato" tabindex="0"><title>7 % · Valor actual neto · valor actual neto: 446.031 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="122.26248" y="37.228088" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato2" class="dato" tabindex="0"><title>8 % · Valor actual neto · valor actual neto: 343.772 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="171.231214" y="60.701249" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato3" class="dato" tabindex="0"><title>9 % · Valor actual neto · valor actual neto: 248.459 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="220.199947" y="82.580007" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato4" class="dato" tabindex="0"><title>10 % · Valor actual neto · valor actual neto: 159.514 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="269.16868" y="102.997067" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato5" class="dato" tabindex="0"><title>11 % · Valor actual neto · valor actual neto: 76.413 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="318.137414" y="122.072465" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato6" class="dato" tabindex="0"><title>12 % · Valor actual neto · valor actual neto: −1.316 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="367.106147" y="139.914914" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato7" class="dato" tabindex="0"><title>13 % · Valor actual neto · valor actual neto: −74.103 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="416.074881" y="156.622988" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_dato8" class="dato" tabindex="0"><title>14 % · Valor actual neto · valor actual neto: −142.339 €</title>
+    <g clip-path="url(#g84068c_p6f35d75d4d)">
+     <use xlink:href="#g84068c_me6bf60eb94" x="465.043614" y="172.286177" style="fill: #2a78d6; fill-opacity: 0; stroke: #2a78d6; stroke-opacity: 0"/>
+    </g>
+   </g>
+   <g id="g84068c_patch_3">
+    <path d="M 63.5 180.299805 
+L 533.599841 180.299805 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="g84068c_text_13">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="468.961113" y="175.730289" transform="rotate(-0 468.961113 175.730289)">Valor actual neto −142.339 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="g84068c_p6f35d75d4d">
+   <rect x="63.5" y="4" width="470.099841" height="176.299805"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p12" class="pagina" hidden><h1>El registro de activos cuadra al céntimo con el balance y con la contabilidad</h1><div class="cifras"><div class="cifra-clave"><p class="numero">46 meses</p><p class="etiqueta">De 46 cuadran al céntimo con el balance</p><p class="contexto"></p></div><div class="cifra-clave"><p class="numero">0 €</p><p class="etiqueta">Diferencia entre la amortización del registro y la contabilidad</p><p class="contexto">De 2023 a 2026</p></div><div class="cifra-clave"><p class="numero">380.272 €</p><p class="etiqueta">Más de base imponible de 2023 a 2025</p><p class="contexto">Por la diferencia entre amortización fiscal y contable</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>La amortización fiscal de los molinos es un 16 % menor que la contable. Por eso aumenta la base imponible del impuesto sobre sociedades. El ajuste de 2026 no se puede calcular hasta cerrar el año.</p><h2>Próximo paso</h2><p>Calcula el ajuste de 2026 con el cierre de diciembre.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Amortización contable menos fiscal de cada clase de activo, de 2023 a 2025, en euros.</div><svg role="img" aria-label="Amortización contable menos fiscal de cada clase de activo, de 2023 a 2025, en euros." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="258" viewBox="0 0 640 258" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gb3bac2_figure_1">
+  <g id="gb3bac2_patch_1">
+   <path d="M 0 258 
+L 640 258 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gb3bac2_axes_1">
+   <g id="gb3bac2_patch_2">
+    <path d="M 137.125 254 
+L 636 254 
+L 636 4 
+L 137.125 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gb3bac2_dato0" class="dato" tabindex="0"><title>Edificios industriales · contable − fiscal: 0 €</title>
+    <path d="M 137.125 163.170375 
+L 137.125 163.170375 
+L 137.125 134.562619 
+L 137.125 134.562619 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_dato1" class="dato" tabindex="0"><title>Equipos informáticos · contable − fiscal: 24.062 €</title>
+    <path d="M 137.125 83.704387 
+L 165.451797 83.704387 
+L 165.451797 55.096631 
+L 137.125 55.096631 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_dato2" class="dato" tabindex="0"><title>Maquinaria general · contable − fiscal: 0 €</title>
+    <path d="M 137.125 202.903369 
+L 137.125 202.903369 
+L 137.125 174.295613 
+L 137.125 174.295613 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_dato3" class="dato" tabindex="0"><title>Molinos · contable − fiscal: 353.143 €</title>
+    <path d="M 137.125 43.971392 
+L 552.854167 43.971392 
+L 552.854167 15.363636 
+L 137.125 15.363636 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_dato4" class="dato" tabindex="0"><title>Resto de instalaciones · contable − fiscal: 0 €</title>
+    <path d="M 137.125 242.636364 
+L 137.125 242.636364 
+L 137.125 214.028608 
+L 137.125 214.028608 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_dato5" class="dato" tabindex="0"><title>Transporte externo · contable − fiscal: 3.066 €</title>
+    <path d="M 137.125 123.437381 
+L 140.734775 123.437381 
+L 140.734775 94.829625 
+L 137.125 94.829625 
+z
+" clip-path="url(#gb3bac2_p409487fd66)" style="fill: #2a78d6"/>
+   </g>
+   <g id="gb3bac2_matplotlib.axis_1">
+    <g id="gb3bac2_ytick_1">
+     <g id="gb3bac2_line2d_1"/>
+     <g id="gb3bac2_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="153.747591" transform="rotate(-0 133.625 153.747591)">Edificios industriales</text>
+     </g>
+    </g>
+    <g id="gb3bac2_ytick_2">
+     <g id="gb3bac2_line2d_2"/>
+     <g id="gb3bac2_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="74.306993" transform="rotate(-0 133.625 74.306993)">Equipos informáticos</text>
+     </g>
+    </g>
+    <g id="gb3bac2_ytick_3">
+     <g id="gb3bac2_line2d_3"/>
+     <g id="gb3bac2_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="193.411523" transform="rotate(-0 133.625 193.411523)">Maquinaria general</text>
+     </g>
+    </g>
+    <g id="gb3bac2_ytick_4">
+     <g id="gb3bac2_line2d_4"/>
+     <g id="gb3bac2_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="34.479546" transform="rotate(-0 133.625 34.479546)">Molinos</text>
+     </g>
+    </g>
+    <g id="gb3bac2_ytick_5">
+     <g id="gb3bac2_line2d_5"/>
+     <g id="gb3bac2_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="233.144517" transform="rotate(-0 133.625 233.144517)">Resto de instalaciones</text>
+     </g>
+    </g>
+    <g id="gb3bac2_ytick_6">
+     <g id="gb3bac2_line2d_6"/>
+     <g id="gb3bac2_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: end; fill: #52514e" x="133.625" y="113.865681" transform="rotate(-0 133.625 113.865681)">Transporte externo</text>
+     </g>
+    </g>
+   </g>
+   <g id="gb3bac2_patch_3">
+    <path d="M 137.125 254 
+L 137.125 4 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gb3bac2_text_7">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="141.282292" y="152.230755" transform="rotate(-0 141.282292 152.230755)">0 €</text>
+   </g>
+   <g id="gb3bac2_text_8">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="169.609089" y="72.764766" transform="rotate(-0 169.609089 72.764766)">24.062 €</text>
+   </g>
+   <g id="gb3bac2_text_9">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="141.282292" y="191.963749" transform="rotate(-0 141.282292 191.963749)">0 €</text>
+   </g>
+   <g id="gb3bac2_text_10">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="557.011458" y="33.031772" transform="rotate(-0 557.011458 33.031772)">353.143 €</text>
+   </g>
+   <g id="gb3bac2_text_11">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="141.282292" y="231.696744" transform="rotate(-0 141.282292 231.696744)">0 €</text>
+   </g>
+   <g id="gb3bac2_text_12">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: start; fill: #0b0b0b" x="144.892066" y="112.497761" transform="rotate(-0 144.892066 112.497761)">3.066 €</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gb3bac2_p409487fd66">
+   <rect x="137.125" y="4" width="498.875" height="250"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p13" class="pagina" hidden><h1>320 de las 558 obras terminadas superan en más de un 10 % sus horas presupuestadas</h1><div class="cifras"><div class="cifra-clave"><p class="numero">1.824.293 €</p><p class="etiqueta">Margen directo de las obras terminadas</p><p class="contexto">El 48,4 % de su importe</p></div><div class="cifra-clave"><p class="numero">10,1 %</p><p class="etiqueta">Horas de más sobre las presupuestadas (D)</p><p class="contexto">47.380 € de sobrecoste en horas, a 22,58 € la hora</p></div><div class="cifra-clave"><p class="numero">112.538 €</p><p class="etiqueta">Margen que se cede en descuentos</p><p class="contexto">Sin ellos, el margen sería del 49,9 %</p></div></div><div class="lado" style="--ancho-otro: 640px"><div class="lado-texto"><h2>Análisis ejecutivo</h2><p>Las horas reales salen de los días, los operarios y ocho horas por día. Las horas de más miden lo que el presupuesto se queda corto frente a esa cuenta. Además, las nóminas de montaje superan en 241.723 € a la mano de obra cargada a las obras de 2023 a 2026. El margen no las incluye.</p><h2>Próximo paso</h2><p>Pide al jefe de montaje que revise las horas presupuestadas y explique la mano de obra sin cargar.</p></div><div class="lado-otro"><div class="grafico"><div class="g-subtitulo">Obras terminadas según sus horas de más, en %; las que pasan del 10 % se revisan.</div><svg role="img" aria-label="Obras terminadas según sus horas de más, en %; las que pasan del 10 % se revisan." xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="320" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gde9567_figure_1">
+  <g id="gde9567_patch_1">
+   <path d="M 0 320 
+L 640 320 
+L 640 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gde9567_axes_1">
+   <g id="gde9567_patch_2">
+    <path d="M 23 283.299805 
+L 621.5 283.299805 
+L 621.5 4 
+L 23 4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gde9567_dato0" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de −40 a −30 % · obras: 2</title>
+    <path d="M 23 283.299805 
+L 72.875 283.299805 
+L 72.875 278.843486 
+L 23 278.843486 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato1" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de −30 a −20 % · obras: 34</title>
+    <path d="M 72.875 283.299805 
+L 122.75 283.299805 
+L 122.75 207.542379 
+L 72.875 207.542379 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato2" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de −20 a −10 % · obras: 46</title>
+    <path d="M 122.75 283.299805 
+L 172.625 283.299805 
+L 172.625 180.804464 
+L 122.75 180.804464 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato3" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de −10 a 0 % · obras: 64</title>
+    <path d="M 172.625 283.299805 
+L 222.5 283.299805 
+L 222.5 140.697591 
+L 172.625 140.697591 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato4" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 0 a 10 % · obras: 92</title>
+    <path d="M 222.5 283.299805 
+L 272.375 283.299805 
+L 272.375 78.309122 
+L 222.5 78.309122 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato5" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 10 a 20 % · obras: 109</title>
+    <path d="M 272.375 283.299805 
+L 322.25 283.299805 
+L 322.25 40.430409 
+L 272.375 40.430409 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato6" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 20 a 30 % · obras: 76</title>
+    <path d="M 322.25 283.299805 
+L 372.125 283.299805 
+L 372.125 113.959676 
+L 322.25 113.959676 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato7" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 30 a 40 % · obras: 63</title>
+    <path d="M 372.125 283.299805 
+L 422 283.299805 
+L 422 142.92575 
+L 372.125 142.92575 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato8" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 40 a 50 % · obras: 44</title>
+    <path d="M 422 283.299805 
+L 471.875 283.299805 
+L 471.875 185.260783 
+L 422 185.260783 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato9" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 50 a 60 % · obras: 15</title>
+    <path d="M 471.875 283.299805 
+L 521.75 283.299805 
+L 521.75 249.877411 
+L 471.875 249.877411 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato10" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 60 a 70 % · obras: 9</title>
+    <path d="M 521.75 283.299805 
+L 571.625 283.299805 
+L 571.625 263.246368 
+L 521.75 263.246368 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_dato11" class="dato" tabindex="0"><title>Horas de más sobre las presupuestadas, en % de 70 a 80 % · obras: 4</title>
+    <path d="M 571.625 283.299805 
+L 621.5 283.299805 
+L 621.5 274.387166 
+L 571.625 274.387166 
+z
+" clip-path="url(#gde9567_p5808971327)" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="gde9567_matplotlib.axis_1">
+    <g id="gde9567_xtick_1">
+     <g id="gde9567_line2d_1"/>
+     <g id="gde9567_text_1">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="23" y="296.26416" transform="rotate(-0 23 296.26416)">−40 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_2">
+     <g id="gde9567_line2d_2"/>
+     <g id="gde9567_text_2">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="72.875" y="296.26416" transform="rotate(-0 72.875 296.26416)">−30 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_3">
+     <g id="gde9567_line2d_3"/>
+     <g id="gde9567_text_3">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="122.75" y="296.26416" transform="rotate(-0 122.75 296.26416)">−20 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_4">
+     <g id="gde9567_line2d_4"/>
+     <g id="gde9567_text_4">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="172.625" y="296.26416" transform="rotate(-0 172.625 296.26416)">−10 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_5">
+     <g id="gde9567_line2d_5"/>
+     <g id="gde9567_text_5">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="222.5" y="296.26416" transform="rotate(-0 222.5 296.26416)">0 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_6">
+     <g id="gde9567_line2d_6"/>
+     <g id="gde9567_text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="272.375" y="296.26416" transform="rotate(-0 272.375 296.26416)">10 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_7">
+     <g id="gde9567_line2d_7"/>
+     <g id="gde9567_text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="322.25" y="296.26416" transform="rotate(-0 322.25 296.26416)">20 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_8">
+     <g id="gde9567_line2d_8"/>
+     <g id="gde9567_text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="372.125" y="296.26416" transform="rotate(-0 372.125 296.26416)">30 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_9">
+     <g id="gde9567_line2d_9"/>
+     <g id="gde9567_text_9">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="422" y="296.26416" transform="rotate(-0 422 296.26416)">40 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_10">
+     <g id="gde9567_line2d_10"/>
+     <g id="gde9567_text_10">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="471.875" y="296.26416" transform="rotate(-0 471.875 296.26416)">50 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_11">
+     <g id="gde9567_line2d_11"/>
+     <g id="gde9567_text_11">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="521.75" y="296.26416" transform="rotate(-0 521.75 296.26416)">60 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_12">
+     <g id="gde9567_line2d_12"/>
+     <g id="gde9567_text_12">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="571.625" y="296.26416" transform="rotate(-0 571.625 296.26416)">70 %</text>
+     </g>
+    </g>
+    <g id="gde9567_xtick_13">
+     <g id="gde9567_line2d_13"/>
+     <g id="gde9567_text_13">
+      <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="621.5" y="296.26416" transform="rotate(-0 621.5 296.26416)">80 %</text>
+     </g>
+    </g>
+    <g id="gde9567_text_14">
+     <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #52514e" x="322.25" y="312.812969" transform="rotate(-0 322.25 312.812969)">Horas de más sobre las presupuestadas, en %</text>
+    </g>
+   </g>
+   <g id="gde9567_patch_3">
+    <path d="M 23 283.299805 
+L 621.5 283.299805 
+" style="fill: none; stroke: #898781; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gde9567_text_15">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="47.9375" y="271.250258" transform="rotate(-0 47.9375 271.250258)">2</text>
+   </g>
+   <g id="gde9567_text_16">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="97.8125" y="199.949151" transform="rotate(-0 97.8125 199.949151)">34</text>
+   </g>
+   <g id="gde9567_text_17">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="147.6875" y="173.211236" transform="rotate(-0 147.6875 173.211236)">46</text>
+   </g>
+   <g id="gde9567_text_18">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="197.5625" y="133.104363" transform="rotate(-0 197.5625 133.104363)">64</text>
+   </g>
+   <g id="gde9567_text_19">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="247.4375" y="70.715895" transform="rotate(-0 247.4375 70.715895)">92</text>
+   </g>
+   <g id="gde9567_text_20">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="297.3125" y="32.837182" transform="rotate(-0 297.3125 32.837182)">109</text>
+   </g>
+   <g id="gde9567_text_21">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="347.1875" y="106.366448" transform="rotate(-0 347.1875 106.366448)">76</text>
+   </g>
+   <g id="gde9567_text_22">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="397.0625" y="135.332523" transform="rotate(-0 397.0625 135.332523)">63</text>
+   </g>
+   <g id="gde9567_text_23">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="446.9375" y="177.667555" transform="rotate(-0 446.9375 177.667555)">44</text>
+   </g>
+   <g id="gde9567_text_24">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="496.8125" y="242.284183" transform="rotate(-0 496.8125 242.284183)">15</text>
+   </g>
+   <g id="gde9567_text_25">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="546.6875" y="255.653141" transform="rotate(-0 546.6875 255.653141)">9</text>
+   </g>
+   <g id="gde9567_text_26">
+    <text style="font-size: 13px; font-family: 'Segoe UI', system-ui, sans-serif; text-anchor: middle; fill: #0b0b0b" x="596.5625" y="266.793939" transform="rotate(-0 596.5625 266.793939)">4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gde9567_p5808971327">
+   <rect x="23" y="4" width="598.5" height="279.299805"/>
+  </clipPath>
+ </defs>
+</svg>
+<div class="g-fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></div></div></div></section><section id="p14" class="pagina" hidden><h1>Siete límites pueden cambiar estas decisiones</h1><table class="texto"><thead><tr><th>Decisión</th><th>Límite</th></tr></thead><tbody><tr><td>Pedido de 700.000 € y pedidos antiguos</td><td>Ningún pedido indica si está anulado; lo sabrá compras con cada proveedor</td></tr><tr><td>Sobrecoste de mantenimiento</td><td>Las reparaciones no indican si son por avería</td></tr><tr><td>Presupuesto de 2027: amortización</td><td>No lleva la de la ampliación, que acaba el 31/03/2027: falta fijar su vida útil</td></tr><tr><td>Presupuesto de 2027: punto de partida</td><td>El cierre previsto lleva noviembre y diciembre presupuestados; en un centro se desvió hasta un 7,1 %</td></tr><tr><td>Presupuesto de 2027: toneladas</td><td>Supone 1,2 millones, las del briefing; en 2026 lleva 941.520 t de enero a octubre</td></tr><tr><td>Inversión propuesta</td><td>Los flujos, el horizonte y el valor residual los facilita la empresa</td></tr><tr><td>Horas de montaje</td><td>Las horas reales no se fichan: son días por operarios por ocho horas</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div><h2>Análisis ejecutivo</h2><p>El estado de cada proyecto solo consta a 31/10/2026.</p><h2>Próximo paso</h2><p>Fija la vida útil de la ampliación para el presupuesto de 2027.</p></section><section id="p15" class="pagina" hidden><h1>Siete decisiones para la dirección financiera</h1><p>La dirección financiera aprueba estas siete decisiones, por este orden.</p><table><thead><tr><th>Decisión</th><th>Quién</th><th>Plazo</th><th>Por qué</th></tr></thead><tbody><tr><td>Comprobar el pedido de 700.000 € de la ampliación; si no hace falta, anularlo; si hace falta, ampliar lo aprobado o recortar alcance</td><td>Dirección financiera; lo comprueba compras</td><td>Este mes</td><td>350.000 € por encima de lo aprobado (pág. 2)</td></tr><tr><td>Explicar el sobrecoste de mantenimiento, sobre todo en reparaciones; mientras su disponible sea negativo, cada pedido nuevo pasa por la dirección financiera</td><td>Responsable de mantenimiento</td><td>Pendiente de la dirección financiera</td><td>394.487 € de sobrecoste (pág. 3)</td></tr><tr><td>Aprobar el presupuesto de 2027</td><td>Dirección financiera</td><td>Antes del 01/01/2027</td><td>17.230.580 € para la planta (pág. 9)</td></tr><tr><td>Decidir la inversión propuesta</td><td>Dirección financiera</td><td>Antes del 04/01/2027</td><td>Valor actual neto de 324.173 € (pág. 11)</td></tr><tr><td>Revisar los pedidos antiguos de los centros</td><td>Compras</td><td>Pendiente de la dirección financiera</td><td>262.471 € que restan del disponible y pueden no llegar (pág. 5)</td></tr><tr><td>Revisar el consumo estándar de reactivos y bolas</td><td>Control de gestión</td><td>Pendiente de la dirección financiera</td><td>243.795 € por debajo del estándar en 2026 (pág. 7)</td></tr><tr><td>Revisar las horas presupuestadas de montaje y explicar la mano de obra sin cargar a las obras</td><td>Jefe de montaje</td><td>Pendiente de la dirección financiera</td><td>320 de 558 obras superan en más de un 10 % sus horas; 241.723 € de nóminas sin cargar (pág. 13)</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></section><section id="p16" class="pagina" hidden><h1>Anexo</h1><h2>A · Las once preguntas y su respuesta</h2><table><thead><tr><th>Pregunta</th><th>Respuesta</th><th>Qué se recomienda</th></tr></thead><tbody><tr><td>1. Presupuesto de 2027</td><td>17.230.580 € para la planta, 168.811 € menos que el cierre previsto de 2026</td><td>Aprobar el presupuesto de 2027</td></tr><tr><td>2. Cierre de 2026</td><td>17.399.390 € en la planta, 261.343 € por debajo del presupuesto (F)</td><td>Usar este cierre como base del presupuesto de 2027</td></tr><tr><td>3. Pedidos antiguos y gasto sin presupuesto</td><td>26 pedidos con 962.471 €; 120.245 € de gasto sin presupuesto de 2023 a 2026</td><td>Revisar los pedidos antiguos y el gasto sin presupuesto con su responsable</td></tr><tr><td>4. Disponible de cada centro</td><td>−74.622 € en los diez centros; mantenimiento, −698.454 € (D)</td><td>Explicar el sobrecoste de mantenimiento</td></tr><tr><td>5. Desviaciones que superan el umbral</td><td>297 de 2.189; en reactivos y bolas, la cantidad va 243.795 € por debajo (F) en 2026</td><td>Revisar el consumo estándar de reactivos y bolas</td></tr><tr><td>6. Coste por tonelada</td><td>De 2,6182 € en trituración a 6,3401 € en molienda en 2026</td><td>Ninguna decisión: sirve de referencia</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></section><section id="p17" class="pagina" hidden><h1>Anexo</h1><h2>A · Las once preguntas y su respuesta, sigue</h2><table><thead><tr><th>Pregunta</th><th>Respuesta</th><th>Qué se recomienda</th></tr></thead><tbody><tr><td>7. Proyecto por encima de lo aprobado</td><td>La ampliación del área de flotación, 350.000 € (D)</td><td>Comprobar el pedido de 700.000 €</td></tr><tr><td>8. Inversión propuesta y fotovoltaica</td><td>Valor actual neto de 324.173 €, tasa interna del 12,0 %; 12,1 % menos kWh comprados por tonelada (F)</td><td>Decidir la inversión propuesta</td></tr><tr><td>9. Cuadre del inmovilizado</td><td>Cuadra al céntimo los 46 meses</td><td>Ninguna decisión: está cuadrado</td></tr><tr><td>10. Amortización contable y fiscal</td><td>Cuadra con la contabilidad; la base del impuesto de 2023 a 2025 sube 380.272 €</td><td>Ninguna decisión: el ajuste de 2026 se calcula al cerrar el año</td></tr><tr><td>11. Obras solares</td><td>Margen directo del 48,4 %; 320 de 558 obras superan en más de un 10 % sus horas presupuestadas</td><td>Revisar las horas presupuestadas de montaje y explicar la mano de obra sin cargar a las obras</td></tr></tbody></table><div class="fuente">Fuente: control presupuestario de Coureval, datos a 31/10/2026</div></section><section id="p18" class="pagina" hidden><h1>Anexo</h1><h2>B · Periodos y términos</h2><p>De enero de 2023 a octubre de 2026. 2026 lleva diez meses cerrados.</p><table class="texto"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td>Comprometido</td><td>Lo pedido y todavía sin recibir</td></tr><tr><td>Pedido antiguo</td><td>El que lleva más de seis meses abierto</td></tr><tr><td>Disponible</td><td>Presupuesto de enero a octubre menos lo gastado y lo comprometido</td></tr><tr><td>Cierre previsto</td><td>Lo gastado más el presupuesto de los meses que quedan</td></tr><tr><td>Umbral</td><td>Más del 5 % del presupuesto y más de 5.000 € a la vez</td></tr><tr><td>Desviación estructural</td><td>Ocho meses cerrados seguidos con el mismo signo</td></tr><tr><td>Sobrecoste avisado</td><td>El que viene de un pedido hecho antes del mes en que llegó</td></tr></tbody></table><div class="fuente">Fuente: reglas de negocio del caso</div></section><section id="p19" class="pagina" hidden><h1>Anexo</h1><h2>C · Cómo se calcula cada pregunta</h2><table class="texto"><thead><tr><th>Pregunta</th><th>Cómo se calcula</th></tr></thead><tbody><tr><td>1. Presupuesto de 2027</td><td>El cierre previsto de 2026 de cada centro y cuenta; las cuentas que dependen de las toneladas, movidas por las de 2027; cada mes, con su peso en el real de 2023 a 2025; la amortización, del registro de activos</td></tr><tr><td>2. Cierre de 2026</td><td>Real de los meses cerrados más el presupuesto de los que quedan</td></tr><tr><td>3. Pedidos antiguos</td><td>Pedidos abiertos hechos el 30/04/2026 o antes; gasto sin presupuesto: real en un centro y una cuenta sin presupuesto ese año</td></tr><tr><td>4. Disponible</td><td>Presupuesto de enero a octubre menos lo comprometido en todos sus pedidos abiertos menos lo gastado</td></tr><tr><td>5. Desviaciones</td><td>Las que superan el umbral se parten en actividad, precio, cantidad y global, cada parte con quien responde; el correctivo de mantenimiento, por la clase de su pedido</td></tr><tr><td>6. Coste por tonelada</td><td>Coste de cada centro principal con lo que le reparten los auxiliares, con la clave de cada mes, entre sus toneladas</td></tr></tbody></table><div class="fuente">Fuente: planteamientos y reglas de negocio del caso</div></section><section id="p20" class="pagina" hidden><h1>Anexo</h1><h2>C · Cómo se calcula cada pregunta, sigue</h2><table class="texto"><thead><tr><th>Pregunta</th><th>Cómo se calcula</th></tr></thead><tbody><tr><td>7. Proyectos</td><td>Previsión a terminación: lo gastado, lo comprometido y lo que queda por contratar de cada partida; frente a lo aprobado</td></tr><tr><td>8. Inversión y fotovoltaica</td><td>Valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo de recuperación; kWh comprados por tonelada tratada</td></tr><tr><td>9. Inmovilizado</td><td>Registro de activos frente al balance, mes a mes</td></tr><tr><td>10. Amortización</td><td>Contable y fiscal por separado, mes a mes desde el mes siguiente al alta</td></tr><tr><td>11. Obras solares</td><td>Margen directo: importe menos materiales y mano de obra a 22,58 € la hora; horas reales frente a las presupuestadas</td></tr></tbody></table><div class="fuente">Fuente: planteamientos y reglas de negocio del caso</div></section><section id="p21" class="pagina" hidden><h1>Anexo</h1><h2>D · Origen de cada cifra</h2><table class="texto"><thead><tr><th>Páginas</th><th>Cifra</th><th>Fichero</th><th>Fecha de los datos</th></tr></thead><tbody><tr><td>pág. 1 a 13</td><td>Cada cifra de las once preguntas y la cifra que mide valor</td><td>informes/indicadores.json</td><td>31/10/2026</td></tr><tr><td>pág. 3</td><td>Reparaciones y conservación de mantenimiento</td><td>data/processed/, por dos vías</td><td>31/10/2026</td></tr><tr><td>Gráficos</td><td>Cada cifra de cada gráfico</td><td>informes/informe_final_graficos.csv</td><td>31/10/2026</td></tr></tbody></table><div class="fuente">Fuente: informes de trabajo del caso</div><h2>E · Comprobación y datos personales</h2><p>Cada cifra se calculó en Python y se comprobó por una segunda vía en Power Query y Power BI; la de pedidos, también en Access.</p><p>No hay datos personales. Clientes, proveedores y comerciales llegan con código; los responsables, por su cargo. Los datos del caso son ficticios.</p></section>
+</main>
+<div class="etiqueta-dato" role="tooltip" hidden></div>
+<script>
+function mostrar(id) {
+  var boton = document.querySelector('nav button[data-pagina="' + id + '"]');
+  if (!boton) { return; }
+  document.querySelectorAll('section.pagina').forEach(function (pagina) { pagina.hidden = pagina.id !== id; });
+  document.querySelectorAll('nav button').forEach(function (otro) { otro.removeAttribute('aria-current'); });
+  boton.setAttribute('aria-current', 'page');
+  boton.scrollIntoView({block: 'nearest'});
+}
+document.querySelectorAll('nav button').forEach(function (boton) {
+  boton.addEventListener('click', function () {
+    mostrar(boton.dataset.pagina);
+    history.replaceState(null, '', '#' + boton.dataset.pagina);
+    window.scrollTo(0, 0);
+  });
+});
+if (location.hash) { mostrar(location.hash.slice(1)); }
+
+// G20: cada valor de un gráfico enseña su etiqueta con el ratón y con el tabulador. El texto pasa del <title> a
+// aria-label, para que el navegador no saque además su propia etiqueta y el lector de pantalla lo siga leyendo.
+var caja = document.querySelector('.etiqueta-dato');
+document.querySelectorAll('svg g.dato').forEach(function (dato) {
+  var titulo = dato.querySelector('title');
+  if (!titulo) { return; }
+  dato.dataset.etiqueta = titulo.textContent;
+  dato.setAttribute('aria-label', titulo.textContent);
+  titulo.remove();
+});
+function enseñar(dato, x, y) {
+  caja.textContent = dato.dataset.etiqueta;
+  caja.hidden = false;
+  var ancho = caja.offsetWidth, alto = caja.offsetHeight;
+  // Al lado del ratón; si no cabe a la derecha o abajo, al otro lado
+  var izquierda = x + 12 + ancho > window.innerWidth ? x - 12 - ancho : x + 12;
+  var arriba = y + 12 + alto > window.innerHeight ? y - 12 - alto : y + 12;
+  caja.style.left = Math.max(0, izquierda) + 'px';
+  caja.style.top = Math.max(0, arriba) + 'px';
+}
+function esconder() { caja.hidden = true; }
+document.addEventListener('mouseover', function (e) {
+  var dato = e.target.closest ? e.target.closest('g.dato') : null;
+  if (dato && dato.dataset.etiqueta) { enseñar(dato, e.clientX, e.clientY); } else { esconder(); }
+});
+document.addEventListener('mousemove', function (e) {
+  var dato = e.target.closest ? e.target.closest('g.dato') : null;
+  if (dato && dato.dataset.etiqueta) { enseñar(dato, e.clientX, e.clientY); }
+});
+document.addEventListener('focusin', function (e) {
+  var dato = e.target.closest ? e.target.closest('g.dato') : null;
+  if (!dato || !dato.dataset.etiqueta) { esconder(); return; }
+  var r = dato.getBoundingClientRect();
+  enseñar(dato, r.right, r.top);
+});
+document.addEventListener('focusout', esconder);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { esconder(); } });
+</script>
+</body>
+</html>

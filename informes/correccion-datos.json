@@ -1,0 +1,4482 @@
+{
+ "metodo": "correccion-datos",
+ "version_metodo": "20/11/2026",
+ "script": "scripts/03_correccion_datos.py",
+ "fecha_datos": "2026-10-31",
+ "fecha_ejecucion": "2026-11-28T20:24:57",
+ "entradas": [
+  {
+   "ruta": "data/raw/centros_coste.csv",
+   "sha256": "f627833e41dc82e10b685a9fec5ef5e2140c93f864b5a5950719b62804342c5e",
+   "filas": 10,
+   "columnas": 12
+  },
+  {
+   "ruta": "data/raw/cuentas.csv",
+   "sha256": "598e275320bac808587275e63ef4a85f0081d3a856eecd383dea2b7e95cf5517",
+   "filas": 20,
+   "columnas": 5
+  },
+  {
+   "ruta": "data/raw/clientes.csv",
+   "sha256": "9cf76b65afd077a14e6b7fee90e4114982ef7e886edc9adf877d4aeff4d5ae01",
+   "filas": 521,
+   "columnas": 3
+  },
+  {
+   "ruta": "data/raw/proveedores.csv",
+   "sha256": "d8205b98def96512e58beb514d5f4c451ae30d8cd0fb81a1f0be1f4cc65bb1ac",
+   "filas": 60,
+   "columnas": 3
+  },
+  {
+   "ruta": "data/raw/comerciales.csv",
+   "sha256": "315bb764132a1d5e7901752814759d107220155143d1d16c00f58c64ce2801be",
+   "filas": 3,
+   "columnas": 3
+  },
+  {
+   "ruta": "data/raw/proyectos.csv",
+   "sha256": "93d357c2ca03ad167bca4196069bea8e0d9cda636d044dfb30f4d346b47ea183",
+   "filas": 7,
+   "columnas": 8
+  },
+  {
+   "ruta": "data/raw/elementos_pep.csv",
+   "sha256": "c5f4d8f9ec7a3e53cb00aed66bc44da2ecc2b571b096f602a4dd4e92afb2ee31",
+   "filas": 583,
+   "columnas": 4
+  },
+  {
+   "ruta": "data/raw/proyecto_flujos.csv",
+   "sha256": "e26a0ecda50b124326e3a6fac1f0cf45682ce7adbe29e6d17c28e736e7558822",
+   "filas": 11,
+   "columnas": 3
+  },
+  {
+   "ruta": "data/raw/activos_fijos.csv",
+   "sha256": "095308611da76334beeb265957517b0ad6dc8337bbad3dce766ea0448ddeb88c",
+   "filas": 66,
+   "columnas": 14
+  },
+  {
+   "ruta": "data/raw/extracto_sap.csv",
+   "sha256": "489dfb36fa5f33731956ed19d05c39636080ad39401ec7b1351f5ee23b1b06e4",
+   "filas": 11067,
+   "columnas": 21
+  },
+  {
+   "ruta": "data/raw/presupuesto.csv",
+   "sha256": "c495ca2919fc4fcb0d6e31a7a4927ebce31b44b41ea649a888ad04edc3c8e391",
+   "filas": 2292,
+   "columnas": 7
+  },
+  {
+   "ruta": "data/raw/presupuesto_mantenimiento.csv",
+   "sha256": "013e6570a4e530470982367a96dbb18d5e368510c574e1967fb6aedf6d88769b",
+   "filas": 144,
+   "columnas": 7
+  },
+  {
+   "ruta": "data/raw/pedidos.csv",
+   "sha256": "b9768d371b3dacd1396c46f6a7f3986e918c7eb28e6ff64909199be5b21fbd45",
+   "filas": 4782,
+   "columnas": 14
+  },
+  {
+   "ruta": "data/raw/actividad.csv",
+   "sha256": "97dc81f181a05ce75908f839e45a585b5246535cf9b16373bd0c44fc2b17c84a",
+   "filas": 368,
+   "columnas": 5
+  },
+  {
+   "ruta": "data/raw/consumos.csv",
+   "sha256": "add9594b01b23373dd9615e283f105d25641fa9512f28aa90dcec5907e95c061",
+   "filas": 92,
+   "columnas": 8
+  },
+  {
+   "ruta": "data/raw/energia.csv",
+   "sha256": "7d5a2bd535d9bfdcbf47c584df47b8d0a404829fd0bf5c641abd7134b5c30733",
+   "filas": 368,
+   "columnas": 6
+  },
+  {
+   "ruta": "data/raw/claves_reparto.csv",
+   "sha256": "9fe117fd772945179f22c6bc4355cb66eebbd77a10a18a1db5dcbe8c5250e787",
+   "filas": 736,
+   "columnas": 7
+  },
+  {
+   "ruta": "data/raw/sucesos_mantenimiento.csv",
+   "sha256": "37f7551b67b658ecca68c20b6fe22728f1a36457c35fb79a02c2e6f7e4ca1e38",
+   "filas": 860,
+   "columnas": 10
+  },
+  {
+   "ruta": "data/raw/obras_solares.csv",
+   "sha256": "eb477446997a1bd64bbaf6f5af47c030fd802d9d0d475718ad292fff27e484e9",
+   "filas": 571,
+   "columnas": 22
+  },
+  {
+   "ruta": "data/raw/amortizaciones.csv",
+   "sha256": "632fd17890ba9bbd23fdf26cafda25551246fec9217f627eaca6dc919345acf6",
+   "filas": 1978,
+   "columnas": 6
+  },
+  {
+   "ruta": "data/raw/balance_inmovilizado.csv",
+   "sha256": "4a53912f44720c9f6b9fdf7bcf93a39b13c5bce8567ee3772a375c25bc23b6ce",
+   "filas": 46,
+   "columnas": 4
+  },
+  {
+   "ruta": "data/raw/mayor_contable.csv",
+   "sha256": "f32c144cfa6da58d163868c884d33d68113d890e3be2b5c31c2d50219c6eb3bd",
+   "filas": 669,
+   "columnas": 8
+  }
+ ],
+ "resultado": {
+  "estado": "OK",
+  "riesgo": "bajo",
+  "resumen": "22 tablas corregidas sin perder filas: 73 correcciones, ninguna suma cambia; 35 problemas sin cambios y 15 cuestiones decididas.",
+  "artefactos": [
+   "informes/correccion-datos.json",
+   "informes/correccion-datos.md",
+   "data/processed/centros_coste_corregido.parquet",
+   "data/processed/cuentas_corregido.parquet",
+   "data/processed/clientes_corregido.parquet",
+   "data/processed/proveedores_corregido.parquet",
+   "data/processed/comerciales_corregido.parquet",
+   "data/processed/proyectos_corregido.parquet",
+   "data/processed/elementos_pep_corregido.parquet",
+   "data/processed/proyecto_flujos_corregido.parquet",
+   "data/processed/activos_fijos_corregido.parquet",
+   "data/processed/extracto_sap_corregido.parquet",
+   "data/processed/presupuesto_corregido.parquet",
+   "data/processed/presupuesto_mantenimiento_corregido.parquet",
+   "data/processed/pedidos_corregido.parquet",
+   "data/processed/actividad_corregido.parquet",
+   "data/processed/consumos_corregido.parquet",
+   "data/processed/energia_corregido.parquet",
+   "data/processed/claves_reparto_corregido.parquet",
+   "data/processed/sucesos_mantenimiento_corregido.parquet",
+   "data/processed/obras_solares_corregido.parquet",
+   "data/processed/amortizaciones_corregido.parquet",
+   "data/processed/balance_inmovilizado_corregido.parquet",
+   "data/processed/mayor_contable_corregido.parquet"
+  ],
+  "siguiente": "modelado-datos: el diseño del modelo de datos, que aprueba la persona responsable",
+  "fallos": []
+ },
+ "pendientes": [],
+ "entorno": {
+  "python": "3.13.15",
+  "pandas": "3.0.6",
+  "pyarrow": "24.0.0",
+  "ejecutable": "python.exe"
+ },
+ "contexto": {
+  "calidad": "informes/calidad-datos.json",
+  "calidad_fecha": "2026-11-28T20:24:53",
+  "calidad_estado": "AVISO",
+  "diccionario": "docs/fuentes/diccionario-datos-origen.json"
+ },
+ "datos_personales": {
+  "proteccion_existe": false,
+  "columnas_revisadas": 108,
+  "encontrados": []
+ },
+ "correcciones": [
+  {
+   "tabla": "centros_coste",
+   "columna": "valido_desde",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 10,
+   "despues": 10,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-01",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "centros_coste",
+   "columna": "valido_hasta",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 10,
+   "despues": 10,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-02",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "centros_coste",
+   "columna": "personas",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 10,
+   "despues": 10,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-03",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "centros_coste",
+   "columna": "metros_cuadrados",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 10,
+   "despues": 10,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-04",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "clientes",
+   "columna": "fecha_alta",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 521,
+   "despues": 521,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-05",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "comerciales",
+   "columna": "fecha_alta",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 3,
+   "despues": 3,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-06",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "proyectos",
+   "columna": "importe_aprobado",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 7,
+   "despues": 7,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-07",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "proyectos",
+   "columna": "fecha_inicio",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 7,
+   "despues": 7,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-08",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "proyectos",
+   "columna": "fecha_fin_prevista",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 7,
+   "despues": 7,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-09",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "proyectos",
+   "columna": "fecha_fin_real",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4,
+   "despues": 4,
+   "vacios_antes": 3,
+   "vacios_despues": 3,
+   "id": "K-10",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "elementos_pep",
+   "columna": "presupuesto",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 583,
+   "despues": 583,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-11",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "proyecto_flujos",
+   "columna": "flujo",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 11,
+   "despues": 11,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-12",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "fecha_alta",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-13",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "coste",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-14",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "vida_util_anios",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-15",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "coef_fiscal_max",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-16",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "acumulada_inicial",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-17",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "acumulada_fiscal_inicial",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 66,
+   "despues": 66,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-18",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "activos_fijos",
+   "columna": "fecha_baja",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 18,
+   "despues": 18,
+   "vacios_antes": 48,
+   "vacios_despues": 48,
+   "id": "K-19",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "extracto_sap",
+   "columna": "fecha_contabilizacion",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 11067,
+   "despues": 11067,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-20",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "extracto_sap",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 11067,
+   "despues": 11067,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-21",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "presupuesto",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 2292,
+   "despues": 2292,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-22",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 144,
+   "despues": 144,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-23",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "fecha_pedido",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4782,
+   "despues": 4782,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-24",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "importe_pedido",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4782,
+   "despues": 4782,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-25",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "importe_recibido",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4782,
+   "despues": 4782,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-26",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "importe_facturado",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4782,
+   "despues": 4782,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-27",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "fecha_recepcion",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4709,
+   "despues": 4709,
+   "vacios_antes": 73,
+   "vacios_despues": 73,
+   "id": "K-28",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "fecha_factura",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 4612,
+   "despues": 4612,
+   "vacios_antes": 170,
+   "vacios_despues": 170,
+   "id": "K-29",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "pedidos",
+   "columna": "id_suceso",
+   "correccion": "el código 0 («no es un repuesto») pasa a vacío",
+   "criterio": "regla_documentada",
+   "ficha": "R-002",
+   "antes": 4242,
+   "despues": 0,
+   "vacios_antes": 0,
+   "vacios_despues": 4242,
+   "fuente": "data/raw/diccionario.md, tabla pedidos; corrección técnicamente inequívoca",
+   "id": "K-30",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "actividad",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-31",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "actividad",
+   "columna": "cantidad",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-32",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "consumos",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 92,
+   "despues": 92,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-33",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "consumos",
+   "columna": "cantidad",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 92,
+   "despues": 92,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-34",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "consumos",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 92,
+   "despues": 92,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-35",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "consumos",
+   "columna": "precio_estandar",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 92,
+   "despues": 92,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-36",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "energia",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-37",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "energia",
+   "columna": "kwh",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-38",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "energia",
+   "columna": "precio_kwh",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-39",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "energia",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 368,
+   "despues": 368,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-40",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "claves_reparto",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 736,
+   "despues": 736,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-41",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "claves_reparto",
+   "columna": "cantidad",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 736,
+   "despues": 736,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-42",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "claves_reparto",
+   "columna": "porcentaje",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 736,
+   "despues": 736,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-43",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "columna": "fecha_inicio",
+   "correccion": "texto → fecha_hora",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 860,
+   "despues": 860,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-44",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "columna": "horas_paradas",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 860,
+   "despues": 860,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-45",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "columna": "coste_repuesto",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 860,
+   "despues": 860,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-46",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "columna": "t_dia_equipo",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 860,
+   "despues": 860,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-47",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "columna": "perdida_produccion",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 860,
+   "despues": 860,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-48",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "fecha_venta",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-49",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "fecha_inicio",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-50",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "fecha_fin",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 558,
+   "despues": 558,
+   "vacios_antes": 13,
+   "vacios_despues": 13,
+   "id": "K-51",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "paneles",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-52",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "w_panel",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-53",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "kw",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-54",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "precio_kw",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-55",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "descuento",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-56",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-57",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "dias",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-58",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "operarios",
+   "correccion": "texto → entero",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-59",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "horas_presupuestadas",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-60",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "horas_reales",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 558,
+   "despues": 558,
+   "vacios_antes": 13,
+   "vacios_despues": 13,
+   "id": "K-61",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "coste_hora",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-62",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "coste_mano_obra",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 558,
+   "despues": 558,
+   "vacios_antes": 13,
+   "vacios_despues": 13,
+   "id": "K-63",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "coste_materiales",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 571,
+   "despues": 571,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-64",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "obras_solares",
+   "columna": "margen_directo",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 558,
+   "despues": 558,
+   "vacios_antes": 13,
+   "vacios_despues": 13,
+   "id": "K-65",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "amortizaciones",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 1978,
+   "despues": 1978,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-66",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "amortizaciones",
+   "columna": "dotacion",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 1978,
+   "despues": 1978,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-67",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "amortizaciones",
+   "columna": "acumulada",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 1978,
+   "despues": 1978,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-68",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "columna": "periodo",
+   "correccion": "texto → fecha",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 46,
+   "despues": 46,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-69",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "columna": "inmovilizado_bruto",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 46,
+   "despues": 46,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-70",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "columna": "amortizacion_acumulada",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 46,
+   "despues": 46,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-71",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "columna": "inmovilizado_en_curso",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 46,
+   "despues": 46,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-72",
+   "problema_calidad": null
+  },
+  {
+   "tabla": "mayor_contable",
+   "columna": "importe",
+   "correccion": "texto → decimal",
+   "criterio": "tecnicamente_inequivoca",
+   "ficha": "R-001",
+   "antes": 669,
+   "despues": 669,
+   "vacios_antes": 0,
+   "vacios_despues": 0,
+   "id": "K-73",
+   "problema_calidad": null
+  }
+ ],
+ "salidas": [
+  {
+   "tabla": "centros_coste",
+   "ruta": "data/processed/centros_coste_corregido.parquet",
+   "sha256": "a09509f02c7b0f776badc779a608c377028042c8a6a999cd61b4e162975ebb35",
+   "filas": 10,
+   "columnas": 12,
+   "campos_salida": [
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nombre",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "valido_desde",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "valido_hasta",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "responsable",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "area_funcional",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "categoria",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "tipo_funcion",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nodo_jerarquia",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_beneficio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "personas",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 8,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "metros_cuadrados",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 5,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "cuentas",
+   "ruta": "data/processed/cuentas_corregido.parquet",
+   "sha256": "f462db51ca58af54b90c9f0e699aedfcbfd369c0d4de07200cef6e8e4d17cba0",
+   "filas": 20,
+   "columnas": 5,
+   "campos_salida": [
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 20,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nombre",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 20,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "grupo_pgc",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "naturaleza",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "comportamiento",
+     "tipo": "large_string",
+     "nulos": 10,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    }
+   ]
+  },
+  {
+   "tabla": "clientes",
+   "ruta": "data/processed/clientes_corregido.parquet",
+   "sha256": "4444b7adcdb43b89f5119c007c639add82a243ecad96e52e203795e3ea325194",
+   "filas": 521,
+   "columnas": 3,
+   "campos_salida": [
+    {
+     "columna": "cliente",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 521,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "tipo_cliente",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_alta",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 440,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "proveedores",
+   "ruta": "data/processed/proveedores_corregido.parquet",
+   "sha256": "8c97a097ed6197e371bbb268596812811e6de9c97661b2119e0fd50d2f0f0a29",
+   "filas": 60,
+   "columnas": 3,
+   "campos_salida": [
+    {
+     "columna": "proveedor",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 60,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nombre",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 60,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "categoria",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 11,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    }
+   ]
+  },
+  {
+   "tabla": "comerciales",
+   "ruta": "data/processed/comerciales_corregido.parquet",
+   "sha256": "642afbe0e537125ac14d67015b9ad78a9cf0eb3237c39f774ce823ff188368fb",
+   "filas": 3,
+   "columnas": 3,
+   "campos_salida": [
+    {
+     "columna": "comercial",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_alta",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "proyectos",
+   "ruta": "data/processed/proyectos_corregido.parquet",
+   "sha256": "b6d73e982671e83d99dd22c594988a94d16b63f644669b684d1ca75600949559",
+   "filas": 7,
+   "columnas": 8,
+   "campos_salida": [
+    {
+     "columna": "proyecto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nombre",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "tipo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "estado",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe_aprobado",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_inicio",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_fin_prevista",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_fin_real",
+     "tipo": "date32[day]",
+     "nulos": 3,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "elementos_pep",
+   "ruta": "data/processed/elementos_pep_corregido.parquet",
+   "sha256": "4729c412353e327ee9e6a9d3c3927c1e25464a117726f50bc40d728b81a74852",
+   "filas": 583,
+   "columnas": 4,
+   "campos_salida": [
+    {
+     "columna": "elemento_pep",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 583,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "proyecto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "nombre",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 581,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "presupuesto",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 579,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "proyecto_flujos",
+   "ruta": "data/processed/proyecto_flujos_corregido.parquet",
+   "sha256": "cad5605cd12d8c901a7b51295f2af5e302a07e0cce030e3e5abe89b3fbea4ec5",
+   "filas": 11,
+   "columnas": 3,
+   "campos_salida": [
+    {
+     "columna": "proyecto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "anio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 11,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "flujo",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 11,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "activos_fijos",
+   "ruta": "data/processed/activos_fijos_corregido.parquet",
+   "sha256": "45c6d98f774b011e23b7539d780f78af21594add63f5a943c0aad004e9974ccc",
+   "filas": 66,
+   "columnas": 14,
+   "campos_salida": [
+    {
+     "columna": "activo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 66,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "sociedad",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "clase_activo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "descripcion",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 66,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "renglon_fiscal",
+     "tipo": "large_string",
+     "nulos": 2,
+     "distintos": 5,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_alta",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 58,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "coste",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 38,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "vida_util_anios",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 7,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "coef_fiscal_max",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "acumulada_inicial",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 45,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "acumulada_fiscal_inicial",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 45,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_baja",
+     "tipo": "date32[day]",
+     "nulos": 48,
+     "distintos": 14,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "extracto_sap",
+   "ruta": "data/processed/extracto_sap_corregido.parquet",
+   "sha256": "0a6498045236f2d91d8b04cab5e85b219feb09b3bb7c7f5fceb79d713f8a5ecd",
+   "filas": 11067,
+   "columnas": 21,
+   "campos_salida": [
+    {
+     "columna": "id_apunte",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 11067,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "sociedad",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "area_costes",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "ejercicio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 12,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "documento",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 5794,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "posicion",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 90,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_contabilizacion",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 1369,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 19,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 3641,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_beneficio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "elemento_pep",
+     "tipo": "large_string",
+     "nulos": 9328,
+     "distintos": 568,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "proyecto",
+     "tipo": "large_string",
+     "nulos": 9328,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "activo",
+     "tipo": "large_string",
+     "nulos": 9150,
+     "distintos": 66,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "pedido",
+     "tipo": "large_string",
+     "nulos": 6358,
+     "distintos": 4709,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "pedido_venta",
+     "tipo": "large_string",
+     "nulos": 10509,
+     "distintos": 558,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "texto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 5358,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 5948,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "moneda",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "origen",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 8,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "id_origen",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 6746,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    }
+   ]
+  },
+  {
+   "tabla": "presupuesto",
+   "ruta": "data/processed/presupuesto_corregido.parquet",
+   "sha256": "5cc750891e8806958f60d0fd3bfd1a95db8733923cf572eb63b2a1b7d0fef277",
+   "filas": 2292,
+   "columnas": 7,
+   "campos_salida": [
+    {
+     "columna": "id_presupuesto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2292,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "categoria_plan",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "ejercicio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 12,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 9,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 98,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "ruta": "data/processed/presupuesto_mantenimiento_corregido.parquet",
+   "sha256": "5f796e11ba0ca0183c40cfba57c06d8548a7973b6895857635db789eb0c000cc",
+   "filas": 144,
+   "columnas": 7,
+   "campos_salida": [
+    {
+     "columna": "id_presupuesto_mant",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 144,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "ejercicio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 12,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "clase",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "pedidos",
+   "ruta": "data/processed/pedidos_corregido.parquet",
+   "sha256": "ef00d25d3b22b22ae5936def185ddcbaa9f810c2a6ff27a5135b2429b3f26fe7",
+   "filas": 4782,
+   "columnas": 14,
+   "campos_salida": [
+    {
+     "columna": "pedido",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4782,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_pedido",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 1357,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "proveedor",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 56,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 610,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "elemento_pep",
+     "tipo": "large_string",
+     "nulos": 4190,
+     "distintos": 576,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "activo",
+     "tipo": "large_string",
+     "nulos": 4747,
+     "distintos": 19,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "id_suceso",
+     "tipo": "large_string",
+     "nulos": 4242,
+     "distintos": 540,
+     "regla_aplicada": "R-001, R-002",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 9,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe_pedido",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 3987,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "importe_recibido",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 3928,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "importe_facturado",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 3856,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_recepcion",
+     "tipo": "date32[day]",
+     "nulos": 73,
+     "distintos": 1357,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_factura",
+     "tipo": "date32[day]",
+     "nulos": 170,
+     "distintos": 1320,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "estado",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    }
+   ]
+  },
+  {
+   "tabla": "actividad",
+   "ruta": "data/processed/actividad_corregido.parquet",
+   "sha256": "4d7aee5f66eda63874bed0579ae44c92ab94ed91abd6e7d3460994ebdf090cf6",
+   "filas": 368,
+   "columnas": 5,
+   "campos_salida": [
+    {
+     "columna": "id_actividad",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 368,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 5,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "medida",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cantidad",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 296,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "consumos",
+   "ruta": "data/processed/consumos_corregido.parquet",
+   "sha256": "d93ee3184896e5d522af1c24cc947328e610ec65a3818025f2d9ffb778a6d35a",
+   "filas": 92,
+   "columnas": 8,
+   "campos_salida": [
+    {
+     "columna": "id_consumo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 92,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "material",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "unidad",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cantidad",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 92,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 92,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "precio_estandar",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "energia",
+   "ruta": "data/processed/energia_corregido.parquet",
+   "sha256": "5abd088f30c9f4ffc514cd8bf04a1293c08b8d116d72894108eef61b73150b9a",
+   "filas": 368,
+   "columnas": 6,
+   "campos_salida": [
+    {
+     "columna": "id_energia",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 368,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 8,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "kwh",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 368,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "precio_kwh",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 368,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "claves_reparto",
+   "ruta": "data/processed/claves_reparto_corregido.parquet",
+   "sha256": "982bd80b4cf7850dc07f4cbac04d0766996db8b1ed31321b155f13ca5997bdc6",
+   "filas": 736,
+   "columnas": 7,
+   "campos_salida": [
+    {
+     "columna": "id_clave",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 736,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "centro_emisor",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_receptor",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "base",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cantidad",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 359,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "porcentaje",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 318,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "ruta": "data/processed/sucesos_mantenimiento_corregido.parquet",
+   "sha256": "262949a03a17c15c1d5b9d6215b096cb3be79f537afbbe20f360150576dbf9a1",
+   "filas": 860,
+   "columnas": 10,
+   "campos_salida": [
+    {
+     "columna": "id_suceso",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 860,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_inicio",
+     "tipo": "timestamp[ms]",
+     "nulos": 0,
+     "distintos": 860,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "activo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 23,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "centro_coste",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "tipo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "horas_paradas",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 611,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "familia_pieza",
+     "tipo": "large_string",
+     "nulos": 320,
+     "distintos": 8,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "coste_repuesto",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 541,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "t_dia_equipo",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "perdida_produccion",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 784,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "obras_solares",
+   "ruta": "data/processed/obras_solares_corregido.parquet",
+   "sha256": "85f3804a51e282a9fcca391fc44ee66a7456379d4a7e1379bb4a8c77da9c611c",
+   "filas": 571,
+   "columnas": 22,
+   "campos_salida": [
+    {
+     "columna": "id_obra",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 571,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "elemento_pep",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 571,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "pedido_venta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 571,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cliente",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 521,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "comercial",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "fecha_venta",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 468,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_inicio",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 403,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "fecha_fin",
+     "tipo": "date32[day]",
+     "nulos": 13,
+     "distintos": 406,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "paneles",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 17,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "w_panel",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 6,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "kw",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 82,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "precio_kw",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 562,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "descuento",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 5,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 571,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "dias",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 3,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "operarios",
+     "tipo": "int64",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "horas_presupuestadas",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 528,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "horas_reales",
+     "tipo": "double",
+     "nulos": 13,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "coste_hora",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "coste_mano_obra",
+     "tipo": "double",
+     "nulos": 13,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "coste_materiales",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 82,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "margen_directo",
+     "tipo": "double",
+     "nulos": 13,
+     "distintos": 558,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "amortizaciones",
+   "ruta": "data/processed/amortizaciones_corregido.parquet",
+   "sha256": "46a19a3d3a403200d2ecc7c3c098150a392419e29fac7de099a318b4861e21d3",
+   "filas": 1978,
+   "columnas": 6,
+   "campos_salida": [
+    {
+     "columna": "id_amortizacion",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1978,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "activo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 57,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "area_amortizacion",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 2,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "dotacion",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 98,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "acumulada",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 1603,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "ruta": "data/processed/balance_inmovilizado_corregido.parquet",
+   "sha256": "5741045d4371e129ad25aea41316cff49849c63b93d34951362abe57008d25fa",
+   "filas": 46,
+   "columnas": 4,
+   "campos_salida": [
+    {
+     "columna": "periodo",
+     "tipo": "date32[day]",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "inmovilizado_bruto",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 16,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "amortizacion_acumulada",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 46,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    },
+    {
+     "columna": "inmovilizado_en_curso",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 12,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  },
+  {
+   "tabla": "mayor_contable",
+   "ruta": "data/processed/mayor_contable_corregido.parquet",
+   "sha256": "2ba7f6274b4e88db2246c23d1796409710e447c862b72185eac48555f69234ad",
+   "filas": 669,
+   "columnas": 8,
+   "campos_salida": [
+    {
+     "columna": "id_mayor",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 669,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "sociedad",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 1,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "ejercicio",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 4,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "periodo",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 12,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "cuenta",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 19,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "origen",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 9,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "texto",
+     "tipo": "large_string",
+     "nulos": 0,
+     "distintos": 10,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": false
+    },
+    {
+     "columna": "importe",
+     "tipo": "double",
+     "nulos": 0,
+     "distintos": 488,
+     "regla_aplicada": "R-001",
+     "cambia_tipo": true
+    }
+   ]
+  }
+ ],
+ "sumas_control": [
+  {
+   "columna": "centros_coste.personas",
+   "antes": 110.0,
+   "despues": 110.0,
+   "coincide": true
+  },
+  {
+   "columna": "centros_coste.metros_cuadrados",
+   "antes": 13000.0,
+   "despues": 13000.0,
+   "coincide": true
+  },
+  {
+   "columna": "proyectos.importe_aprobado",
+   "antes": 7748067.38,
+   "despues": 7748067.38,
+   "coincide": true
+  },
+  {
+   "columna": "elementos_pep.presupuesto",
+   "antes": 7748067.38,
+   "despues": 7748067.38,
+   "coincide": true
+  },
+  {
+   "columna": "proyecto_flujos.flujo",
+   "antes": 1420000.0,
+   "despues": 1420000.0,
+   "coincide": true
+  },
+  {
+   "columna": "activos_fijos.coste",
+   "antes": 50647869.4,
+   "despues": 50647869.4,
+   "coincide": true
+  },
+  {
+   "columna": "activos_fijos.vida_util_anios",
+   "antes": 848.0,
+   "despues": 848.0,
+   "coincide": true
+  },
+  {
+   "columna": "activos_fijos.coef_fiscal_max",
+   "antes": 8.66,
+   "despues": 8.66,
+   "coincide": true
+  },
+  {
+   "columna": "activos_fijos.acumulada_inicial",
+   "antes": 18661352.6,
+   "despues": 18661352.6,
+   "coincide": true
+  },
+  {
+   "columna": "activos_fijos.acumulada_fiscal_inicial",
+   "antes": 18387495.39,
+   "despues": 18387495.39,
+   "coincide": true
+  },
+  {
+   "columna": "extracto_sap.importe",
+   "antes": 66245899.53,
+   "despues": 66245899.53,
+   "coincide": true
+  },
+  {
+   "columna": "presupuesto.importe",
+   "antes": 71965509.65,
+   "despues": 71965509.65,
+   "coincide": true
+  },
+  {
+   "columna": "presupuesto_mantenimiento.importe",
+   "antes": 5172000.08,
+   "despues": 5172000.08,
+   "coincide": true
+  },
+  {
+   "columna": "pedidos.importe_pedido",
+   "antes": 38002855.83,
+   "despues": 38002855.83,
+   "coincide": true
+  },
+  {
+   "columna": "pedidos.importe_recibido",
+   "antes": 36837341.16,
+   "despues": 36837341.16,
+   "coincide": true
+  },
+  {
+   "columna": "pedidos.importe_facturado",
+   "antes": 35447153.07,
+   "despues": 35447153.07,
+   "coincide": true
+  },
+  {
+   "columna": "actividad.cantidad",
+   "antes": 12299465.3753,
+   "despues": 12299465.3753,
+   "coincide": true
+  },
+  {
+   "columna": "consumos.cantidad",
+   "antes": 6270924.922,
+   "despues": 6270924.922,
+   "coincide": true
+  },
+  {
+   "columna": "consumos.importe",
+   "antes": 10024990.21,
+   "despues": 10024990.21,
+   "coincide": true
+  },
+  {
+   "columna": "consumos.precio_estandar",
+   "antes": 142.6,
+   "despues": 142.6,
+   "coincide": true
+  },
+  {
+   "columna": "energia.kwh",
+   "antes": 107143545.75,
+   "despues": 107143545.75,
+   "coincide": true
+  },
+  {
+   "columna": "energia.precio_kwh",
+   "antes": 44.16,
+   "despues": 44.16,
+   "coincide": true
+  },
+  {
+   "columna": "energia.importe",
+   "antes": 12857225.47,
+   "despues": 12857225.47,
+   "coincide": true
+  },
+  {
+   "columna": "claves_reparto.cantidad",
+   "antes": 97051220.73,
+   "despues": 97051220.73,
+   "coincide": true
+  },
+  {
+   "columna": "claves_reparto.porcentaje",
+   "antes": 184.0,
+   "despues": 184.0,
+   "coincide": true
+  },
+  {
+   "columna": "sucesos_mantenimiento.horas_paradas",
+   "antes": 6648.32,
+   "despues": 6648.32,
+   "coincide": true
+  },
+  {
+   "columna": "sucesos_mantenimiento.coste_repuesto",
+   "antes": 4802554.97,
+   "despues": 4802554.97,
+   "coincide": true
+  },
+  {
+   "columna": "sucesos_mantenimiento.t_dia_equipo",
+   "antes": 2570969.5,
+   "despues": 2570969.5,
+   "coincide": true
+  },
+  {
+   "columna": "sucesos_mantenimiento.perdida_produccion",
+   "antes": 22795818.52,
+   "despues": 22795818.52,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.paneles",
+   "antes": 6867.0,
+   "despues": 6867.0,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.w_panel",
+   "antes": 271360.0,
+   "despues": 271360.0,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.kw",
+   "antes": 3259.42,
+   "despues": 3259.42,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.precio_kw",
+   "antes": 698303.46,
+   "despues": 698303.46,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.descuento",
+   "antes": 16.76,
+   "despues": 16.76,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.importe",
+   "antes": 3866482.88,
+   "despues": 3866482.88,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.dias",
+   "antes": 1211.0,
+   "despues": 1211.0,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.operarios",
+   "antes": 1346.0,
+   "despues": 1346.0,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.horas_presupuestadas",
+   "antes": 21439.62,
+   "despues": 21439.62,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.horas_reales",
+   "antes": 22920.0,
+   "despues": 22920.0,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.coste_hora",
+   "antes": 12893.18,
+   "despues": 12893.18,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.coste_mano_obra",
+   "antes": 517533.6,
+   "despues": 517533.6,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.coste_materiales",
+   "antes": 1463960.78,
+   "despues": 1463960.78,
+   "coincide": true
+  },
+  {
+   "columna": "obras_solares.margen_directo",
+   "antes": 1824293.3,
+   "despues": 1824293.3,
+   "coincide": true
+  },
+  {
+   "columna": "amortizaciones.dotacion",
+   "antes": 16837336.19,
+   "despues": 16837336.19,
+   "coincide": true
+  },
+  {
+   "columna": "amortizaciones.acumulada",
+   "antes": 854674894.84,
+   "despues": 854674894.84,
+   "coincide": true
+  },
+  {
+   "columna": "balance_inmovilizado.inmovilizado_bruto",
+   "antes": 1888762152.0,
+   "despues": 1888762152.0,
+   "coincide": true
+  },
+  {
+   "columna": "balance_inmovilizado.amortizacion_acumulada",
+   "antes": 940971701.65,
+   "despues": 940971701.65,
+   "coincide": true
+  },
+  {
+   "columna": "balance_inmovilizado.inmovilizado_en_curso",
+   "antes": 11329450.15,
+   "despues": 11329450.15,
+   "coincide": true
+  },
+  {
+   "columna": "mayor_contable.importe",
+   "antes": 66852332.87,
+   "despues": 66852332.87,
+   "coincide": true
+  }
+ ],
+ "sin_cambios": [
+  {
+   "problema_calidad": "C-01",
+   "motivo": "Describen la estructura; la transformación los tiene en cuenta."
+  },
+  {
+   "problema_calidad": "C-02",
+   "motivo": "Describen la estructura; la transformación los tiene en cuenta."
+  },
+  {
+   "problema_calidad": "C-03",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-04",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-05",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-06",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-07",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-08",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-09",
+   "motivo": "Vacíos normales (reglas de negocio §5); no se rellenan."
+  },
+  {
+   "problema_calidad": "C-10",
+   "motivo": "Los 50 años son la vida útil de los edificios industriales en las políticas, apartado 6."
+  },
+  {
+   "problema_calidad": "C-11",
+   "motivo": "Se parecen sin ser el mismo hecho."
+  },
+  {
+   "problema_calidad": "C-12",
+   "motivo": "Las dos partidas de −9.032 € son la liquidación de las horas de enero y de febrero de 2026 de P1.03, que costaron 9.032 € cada mes."
+  },
+  {
+   "problema_calidad": "C-13",
+   "motivo": "Son plazos de un mismo contrato, con meses de recepción distintos, o pedidos de obras distintas."
+  },
+  {
+   "problema_calidad": "C-14",
+   "motivo": "Se parecen sin ser el mismo hecho."
+  },
+  {
+   "problema_calidad": "C-15",
+   "motivo": "Se parecen sin ser el mismo hecho."
+  },
+  {
+   "problema_calidad": "C-16",
+   "motivo": "Describen la estructura; la transformación los tiene en cuenta."
+  },
+  {
+   "problema_calidad": "C-17",
+   "motivo": "La categoría del proveedor no la usa ninguna pregunta (P-01, cerrada el 27/11/2026)."
+  },
+  {
+   "problema_calidad": "C-18",
+   "motivo": "Se revisan con su responsable (D10 y D3); no se corrigen."
+  },
+  {
+   "problema_calidad": "C-19",
+   "motivo": "Se revisan con su responsable (D10 y D3); no se corrigen."
+  },
+  {
+   "problema_calidad": "C-20",
+   "motivo": "Es una imputación errónea de D14, una máquina nueva cargada a reparaciones; la corrige su responsable, no el análisis. La clasifica la conciliación."
+  },
+  {
+   "problema_calidad": "C-21",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-22",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-23",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-24",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-25",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-26",
+   "motivo": "El importe del fichero es el cobrado; 0,01 € no cambia ninguna respuesta."
+  },
+  {
+   "problema_calidad": "C-27",
+   "motivo": "Fuera de «Lo esperable»; se explican en el análisis con control de gestión (reglas de negocio §13). Un dato fuera de rango no es un error."
+  },
+  {
+   "problema_calidad": "C-28",
+   "motivo": "Fuera de «Lo esperable»; se explican en el análisis con control de gestión (reglas de negocio §13). Un dato fuera de rango no es un error."
+  },
+  {
+   "problema_calidad": "C-29",
+   "motivo": "Fuera de «Lo esperable»; se explican en el análisis con control de gestión (reglas de negocio §13). Un dato fuera de rango no es un error."
+  },
+  {
+   "problema_calidad": "C-30",
+   "motivo": "Fuera de «Lo esperable»; se explican en el análisis con control de gestión (reglas de negocio §13). Un dato fuera de rango no es un error."
+  },
+  {
+   "problema_calidad": "C-31",
+   "motivo": "Ponerlos a cero dejaría los 7 repartos sumando 0,9999 o 1,0001, en contra de D5; pesan como mucho 47,81 € en un mes. La decisión del 27/11/2026 (son el redondeo del reparto) sigue valiendo; la posible acción del diagnóstico, «ponerlos a cero», no se aplica."
+  },
+  {
+   "problema_calidad": "C-32",
+   "motivo": "Se revisan con su responsable (D10 y D3); no se corrigen."
+  },
+  {
+   "problema_calidad": "C-33",
+   "motivo": "Diferencias de la financiera con la analítica; las clasifica la conciliación (D14)."
+  },
+  {
+   "problema_calidad": "C-34",
+   "motivo": "Las obras sin terminar no entran en el margen ni en las horas (reglas de negocio §7)."
+  },
+  {
+   "problema_calidad": "C-35",
+   "motivo": "Fuera de «Lo esperable»; se explican en el análisis con control de gestión (reglas de negocio §13). Un dato fuera de rango no es un error."
+  }
+ ],
+ "decisiones_usuario": [
+  {
+   "pendiente": "RC-01",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-02",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-03",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-04",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-05",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-06",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-07",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-08",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-09",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-10",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-11",
+   "decision": "no aprobarla",
+   "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "RC-12",
+   "decision": "no aprobarla",
+   "motivo": "Chocaría con D5: los 7 restos de redondeo son los que hacen sumar 1 a su reparto.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "PQ-C-12",
+   "decision": "dos apuntes reales: se quedan los dos",
+   "motivo": "Las dos partidas de −9.032 € son la liquidación de las horas de enero y de febrero de 2026 de P1.03, que costaron 9.032 € cada mes.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "PQ-C-13",
+   "decision": "pedidos distintos: se quedan todos",
+   "motivo": "Son plazos de un mismo contrato, con meses de recepción distintos, o pedidos de obras distintas.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  },
+  {
+   "pendiente": "PQ-C-26",
+   "decision": "el del fichero, que es el que se cobró",
+   "motivo": "El importe del fichero es el cobrado; 0,01 € no cambia ninguna respuesta.",
+   "fecha": "2026-11-28",
+   "fuente": "la petición de la persona responsable"
+  }
+ ],
+ "nombres": [
+  {
+   "tabla": "centros_coste",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "nombre",
+   "despues": "nombre",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "valido_desde",
+   "despues": "valido_desde",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "valido_hasta",
+   "despues": "valido_hasta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "responsable",
+   "despues": "responsable",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "area_funcional",
+   "despues": "area_funcional",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "categoria",
+   "despues": "categoria",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "tipo_funcion",
+   "despues": "tipo_funcion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "nodo_jerarquia",
+   "despues": "nodo_jerarquia",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "centro_beneficio",
+   "despues": "centro_beneficio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "personas",
+   "despues": "personas",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "centros_coste",
+   "antes": "metros_cuadrados",
+   "despues": "metros_cuadrados",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "cuentas",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "cuentas",
+   "antes": "nombre",
+   "despues": "nombre",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "cuentas",
+   "antes": "grupo_pgc",
+   "despues": "grupo_pgc",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "cuentas",
+   "antes": "naturaleza",
+   "despues": "naturaleza",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "cuentas",
+   "antes": "comportamiento",
+   "despues": "comportamiento",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "clientes",
+   "antes": "cliente",
+   "despues": "cliente",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "clientes",
+   "antes": "tipo_cliente",
+   "despues": "tipo_cliente",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "clientes",
+   "antes": "fecha_alta",
+   "despues": "fecha_alta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proveedores",
+   "antes": "proveedor",
+   "despues": "proveedor",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proveedores",
+   "antes": "nombre",
+   "despues": "nombre",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proveedores",
+   "antes": "categoria",
+   "despues": "categoria",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "comerciales",
+   "antes": "comercial",
+   "despues": "comercial",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "comerciales",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "comerciales",
+   "antes": "fecha_alta",
+   "despues": "fecha_alta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "proyecto",
+   "despues": "proyecto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "nombre",
+   "despues": "nombre",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "tipo",
+   "despues": "tipo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "estado",
+   "despues": "estado",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "importe_aprobado",
+   "despues": "importe_aprobado",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "fecha_inicio",
+   "despues": "fecha_inicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "fecha_fin_prevista",
+   "despues": "fecha_fin_prevista",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyectos",
+   "antes": "fecha_fin_real",
+   "despues": "fecha_fin_real",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "elementos_pep",
+   "antes": "elemento_pep",
+   "despues": "elemento_pep",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "elementos_pep",
+   "antes": "proyecto",
+   "despues": "proyecto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "elementos_pep",
+   "antes": "nombre",
+   "despues": "nombre",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "elementos_pep",
+   "antes": "presupuesto",
+   "despues": "presupuesto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyecto_flujos",
+   "antes": "proyecto",
+   "despues": "proyecto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyecto_flujos",
+   "antes": "anio",
+   "despues": "anio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "proyecto_flujos",
+   "antes": "flujo",
+   "despues": "flujo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "activo",
+   "despues": "activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "sociedad",
+   "despues": "sociedad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "clase_activo",
+   "despues": "clase_activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "descripcion",
+   "despues": "descripcion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "renglon_fiscal",
+   "despues": "renglon_fiscal",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "fecha_alta",
+   "despues": "fecha_alta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "coste",
+   "despues": "coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "vida_util_anios",
+   "despues": "vida_util_anios",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "coef_fiscal_max",
+   "despues": "coef_fiscal_max",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "acumulada_inicial",
+   "despues": "acumulada_inicial",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "acumulada_fiscal_inicial",
+   "despues": "acumulada_fiscal_inicial",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "activos_fijos",
+   "antes": "fecha_baja",
+   "despues": "fecha_baja",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "id_apunte",
+   "despues": "id_apunte",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "sociedad",
+   "despues": "sociedad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "area_costes",
+   "despues": "area_costes",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "ejercicio",
+   "despues": "ejercicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "documento",
+   "despues": "documento",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "posicion",
+   "despues": "posicion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "fecha_contabilizacion",
+   "despues": "fecha_contabilizacion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "centro_beneficio",
+   "despues": "centro_beneficio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "elemento_pep",
+   "despues": "elemento_pep",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "proyecto",
+   "despues": "proyecto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "activo",
+   "despues": "activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "pedido",
+   "despues": "pedido",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "pedido_venta",
+   "despues": "pedido_venta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "texto",
+   "despues": "texto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "moneda",
+   "despues": "moneda",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "origen",
+   "despues": "origen",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "extracto_sap",
+   "antes": "id_origen",
+   "despues": "id_origen",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "id_presupuesto",
+   "despues": "id_presupuesto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "categoria_plan",
+   "despues": "categoria_plan",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "ejercicio",
+   "despues": "ejercicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "id_presupuesto_mant",
+   "despues": "id_presupuesto_mant",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "ejercicio",
+   "despues": "ejercicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "clase",
+   "despues": "clase",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "presupuesto_mantenimiento",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "pedido",
+   "despues": "pedido",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "fecha_pedido",
+   "despues": "fecha_pedido",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "proveedor",
+   "despues": "proveedor",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "elemento_pep",
+   "despues": "elemento_pep",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "activo",
+   "despues": "activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "id_suceso",
+   "despues": "id_suceso",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "importe_pedido",
+   "despues": "importe_pedido",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "importe_recibido",
+   "despues": "importe_recibido",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "importe_facturado",
+   "despues": "importe_facturado",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "fecha_recepcion",
+   "despues": "fecha_recepcion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "fecha_factura",
+   "despues": "fecha_factura",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "pedidos",
+   "antes": "estado",
+   "despues": "estado",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "actividad",
+   "antes": "id_actividad",
+   "despues": "id_actividad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "actividad",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "actividad",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "actividad",
+   "antes": "medida",
+   "despues": "medida",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "actividad",
+   "antes": "cantidad",
+   "despues": "cantidad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "id_consumo",
+   "despues": "id_consumo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "material",
+   "despues": "material",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "unidad",
+   "despues": "unidad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "cantidad",
+   "despues": "cantidad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "consumos",
+   "antes": "precio_estandar",
+   "despues": "precio_estandar",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "id_energia",
+   "despues": "id_energia",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "kwh",
+   "despues": "kwh",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "precio_kwh",
+   "despues": "precio_kwh",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "energia",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "id_clave",
+   "despues": "id_clave",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "centro_emisor",
+   "despues": "centro_emisor",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "centro_receptor",
+   "despues": "centro_receptor",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "base",
+   "despues": "base",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "cantidad",
+   "despues": "cantidad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "claves_reparto",
+   "antes": "porcentaje",
+   "despues": "porcentaje",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "id_suceso",
+   "despues": "id_suceso",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "fecha_inicio",
+   "despues": "fecha_inicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "activo",
+   "despues": "activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "centro_coste",
+   "despues": "centro_coste",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "tipo",
+   "despues": "tipo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "horas_paradas",
+   "despues": "horas_paradas",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "familia_pieza",
+   "despues": "familia_pieza",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "coste_repuesto",
+   "despues": "coste_repuesto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "t_dia_equipo",
+   "despues": "t_dia_equipo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "sucesos_mantenimiento",
+   "antes": "perdida_produccion",
+   "despues": "perdida_produccion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "id_obra",
+   "despues": "id_obra",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "elemento_pep",
+   "despues": "elemento_pep",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "pedido_venta",
+   "despues": "pedido_venta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "cliente",
+   "despues": "cliente",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "comercial",
+   "despues": "comercial",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "fecha_venta",
+   "despues": "fecha_venta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "fecha_inicio",
+   "despues": "fecha_inicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "fecha_fin",
+   "despues": "fecha_fin",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "paneles",
+   "despues": "paneles",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "w_panel",
+   "despues": "w_panel",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "kw",
+   "despues": "kw",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "precio_kw",
+   "despues": "precio_kw",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "descuento",
+   "despues": "descuento",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "dias",
+   "despues": "dias",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "operarios",
+   "despues": "operarios",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "horas_presupuestadas",
+   "despues": "horas_presupuestadas",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "horas_reales",
+   "despues": "horas_reales",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "coste_hora",
+   "despues": "coste_hora",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "coste_mano_obra",
+   "despues": "coste_mano_obra",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "coste_materiales",
+   "despues": "coste_materiales",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "obras_solares",
+   "antes": "margen_directo",
+   "despues": "margen_directo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "id_amortizacion",
+   "despues": "id_amortizacion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "activo",
+   "despues": "activo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "area_amortizacion",
+   "despues": "area_amortizacion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "dotacion",
+   "despues": "dotacion",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "amortizaciones",
+   "antes": "acumulada",
+   "despues": "acumulada",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "antes": "inmovilizado_bruto",
+   "despues": "inmovilizado_bruto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "antes": "amortizacion_acumulada",
+   "despues": "amortizacion_acumulada",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "balance_inmovilizado",
+   "antes": "inmovilizado_en_curso",
+   "despues": "inmovilizado_en_curso",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "id_mayor",
+   "despues": "id_mayor",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "sociedad",
+   "despues": "sociedad",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "ejercicio",
+   "despues": "ejercicio",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "periodo",
+   "despues": "periodo",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "cuenta",
+   "despues": "cuenta",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "origen",
+   "despues": "origen",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "texto",
+   "despues": "texto",
+   "ficha": "R-003"
+  },
+  {
+   "tabla": "mayor_contable",
+   "antes": "importe",
+   "despues": "importe",
+   "ficha": "R-003"
+  }
+ ],
+ "va_a_modelo": false,
+ "parametros": [
+  {
+   "nombre": "forma de los nombres de columna",
+   "valor": "los del origen, sin cambios",
+   "origen": "petición 07: mismos nombres; calidad-datos.json, nombres: ninguno cambia al normalizar"
+  },
+  {
+   "nombre": "etiqueta del vacío en una categórica",
+   "valor": "sin dato (no se usa: no se rellena ningún vacío)",
+   "origen": "por defecto"
+  },
+  {
+   "nombre": "marca de lo imputado",
+   "valor": "<campo>_faltante (no se usa: no se imputa nada)",
+   "origen": "por defecto"
+  },
+  {
+   "nombre": "si los datos van a un modelo",
+   "valor": "no van a un modelo; no se imputa aquí",
+   "origen": "calidad-datos.json, no_aplicado: el caso no entrena ningún modelo"
+  },
+  {
+   "nombre": "formato de la tabla corregida",
+   "valor": "Parquet",
+   "origen": "por defecto"
+  }
+ ],
+ "teoria_aplicada": [
+  "criterio antes de corregir: cada corrección responde a una regla escrita y se cuenta antes y después.",
+  "convertir tipos: cada conversión con su formato explícito y sin errors=\"coerce\"; antes se censan los formatos y se cuentan los valores que no lo cumplen.",
+  "reemplazar y recodificar: el código 0 pasa a vacío con un reemplazo cerrado de un solo valor.",
+  "el cierre de la corrección: filas, vacíos por columna y sumas de las magnitudes, antes y después."
+ ],
+ "comprobaciones": {
+  "completitud": "pasa",
+  "consistencia": "pasa",
+  "utilidad": "pasa",
+  "datos_personales": "pasa"
+ },
+ "validacion": {
+  "filas_antes": 25254,
+  "filas_despues": 25254,
+  "columnas_antes": 180,
+  "columnas_despues": 180,
+  "celdas_distintas": 4242,
+  "columnas_con_celdas_distintas": [
+   "pedidos.id_suceso"
+  ],
+  "sumas_que_coinciden": 49,
+  "sumas_destacadas": [
+   "activos_fijos.coste",
+   "extracto_sap.importe",
+   "presupuesto.importe",
+   "presupuesto_mantenimiento.importe",
+   "pedidos.importe_pedido",
+   "pedidos.importe_recibido",
+   "consumos.importe",
+   "energia.importe",
+   "obras_solares.importe",
+   "amortizaciones.dotacion",
+   "mayor_contable.importe"
+  ]
+ },
+ "huellas_iguales_al_final": true,
+ "duracion_segundos": {
+  "lectura": 0.11,
+  "correccion_y_validacion": 3.34,
+  "escritura_y_relectura": 1.79,
+  "total": 5.88
+ }
+}

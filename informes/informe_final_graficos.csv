@@ -1,0 +1,84 @@
+﻿pagina;grafico;grupo;medida;cifra;unidad
+2;previsión menos lo aprobado;Instalación fotovoltaica;previsión a terminación − aprobado;-79356;€
+2;previsión menos lo aprobado;Ampliación del área de flotación;previsión a terminación − aprobado;350000;€
+2;previsión menos lo aprobado;Inversión propuesta;previsión a terminación − aprobado;0;€
+3;correctivo frente a su presupuesto;2023;desviación (D);461681,86;€
+3;correctivo frente a su presupuesto;2024;desviación (D);275789,05;€
+3;correctivo frente a su presupuesto;2025;desviación (D);149107,5;€
+3;correctivo frente a su presupuesto;2026, enero a octubre;desviación (D);115307,1;€
+4;parte avisada en cada cierre;feb 26;parte avisada del sobrecoste;35,3371;%
+4;parte avisada en cada cierre;mar 26;parte avisada del sobrecoste;36,8062;%
+4;parte avisada en cada cierre;abr 26;parte avisada del sobrecoste;38,6165;%
+4;parte avisada en cada cierre;may 26;parte avisada del sobrecoste;41,9118;%
+4;parte avisada en cada cierre;jun 26;parte avisada del sobrecoste;42,6553;%
+4;parte avisada en cada cierre;jul 26;parte avisada del sobrecoste;43,8019;%
+4;parte avisada en cada cierre;ago 26;parte avisada del sobrecoste;40,4071;%
+4;parte avisada en cada cierre;sep 26;parte avisada del sobrecoste;39,8248;%
+4;parte avisada en cada cierre;oct 26;parte avisada del sobrecoste;38,9385;%
+5;comprometido de los pedidos abiertos;Proyectos, antiguos;comprometido;700000;€
+5;comprometido de los pedidos abiertos;Proyectos, recientes;comprometido;134420,57;€
+5;comprometido de los pedidos abiertos;Centros, antiguos;comprometido;262470,92;€
+5;comprometido de los pedidos abiertos;Centros, recientes;comprometido;68623,18;€
+6;cierre previsto menos presupuesto;Mantenimiento;cierre − presupuesto;394487,19;€
+6;cierre previsto menos presupuesto;Molienda;cierre − presupuesto;-296889,97;€
+6;cierre previsto menos presupuesto;Flotación;cierre − presupuesto;-198011,98;€
+6;cierre previsto menos presupuesto;Expedición;cierre − presupuesto;-132204,72;€
+7;kilos por tonelada;Flotación, real, 2023;kilos por tonelada;0,8384;kg/t
+7;kilos por tonelada;Flotación, real, 2024;kilos por tonelada;0,8356;kg/t
+7;kilos por tonelada;Flotación, real, 2025;kilos por tonelada;0,8299;kg/t
+7;kilos por tonelada;Flotación, real, 2026;kilos por tonelada;0,8414;kg/t
+7;kilos por tonelada;Flotación, estándar, 2023;kilos por tonelada;0,9579;kg/t
+7;kilos por tonelada;Flotación, estándar, 2024;kilos por tonelada;0,9579;kg/t
+7;kilos por tonelada;Flotación, estándar, 2025;kilos por tonelada;0,9579;kg/t
+7;kilos por tonelada;Flotación, estándar, 2026;kilos por tonelada;0,9579;kg/t
+7;kilos por tonelada;Molienda, real, 2023;kilos por tonelada;0,7517;kg/t
+7;kilos por tonelada;Molienda, real, 2024;kilos por tonelada;0,7664;kg/t
+7;kilos por tonelada;Molienda, real, 2025;kilos por tonelada;0,7602;kg/t
+7;kilos por tonelada;Molienda, real, 2026;kilos por tonelada;0,761;kg/t
+7;kilos por tonelada;Molienda, estándar, 2023;kilos por tonelada;0,8133;kg/t
+7;kilos por tonelada;Molienda, estándar, 2024;kilos por tonelada;0,8133;kg/t
+7;kilos por tonelada;Molienda, estándar, 2025;kilos por tonelada;0,8133;kg/t
+7;kilos por tonelada;Molienda, estándar, 2026;kilos por tonelada;0,8133;kg/t
+9;presupuesto de 2027 menos cierre previsto;Molienda;2027 − cierre 2026;-206752,9496;€
+9;presupuesto de 2027 menos cierre previsto;Flotación;2027 − cierre 2026;-139754,4808;€
+9;presupuesto de 2027 menos cierre previsto;Mantenimiento;2027 − cierre 2026;73679,4738;€
+9;presupuesto de 2027 menos cierre previsto;Energía y servicios;2027 − cierre 2026;33393,9766;€
+10;coste por tonelada;Trituración, 2023;coste por tonelada;2,6082;€/t
+10;coste por tonelada;Trituración, 2024;coste por tonelada;2,7526;€/t
+10;coste por tonelada;Trituración, 2025;coste por tonelada;2,5042;€/t
+10;coste por tonelada;Trituración, 2026;coste por tonelada;2,6182;€/t
+10;coste por tonelada;Molienda, 2023;coste por tonelada;5,9481;€/t
+10;coste por tonelada;Molienda, 2024;coste por tonelada;6,1866;€/t
+10;coste por tonelada;Molienda, 2025;coste por tonelada;6,627;€/t
+10;coste por tonelada;Molienda, 2026;coste por tonelada;6,3401;€/t
+10;coste por tonelada;Flotación, 2023;coste por tonelada;5,6922;€/t
+10;coste por tonelada;Flotación, 2024;coste por tonelada;5,598;€/t
+10;coste por tonelada;Flotación, 2025;coste por tonelada;5,3273;€/t
+10;coste por tonelada;Flotación, 2026;coste por tonelada;5,485;€/t
+11;valor actual neto según la tasa;6 %;valor actual neto;555875,7491;€
+11;valor actual neto según la tasa;7 %;valor actual neto;446030,9953;€
+11;valor actual neto según la tasa;8 %;valor actual neto;343772,0712;€
+11;valor actual neto según la tasa;9 %;valor actual neto;248459,0359;€
+11;valor actual neto según la tasa;10 %;valor actual neto;159513,7686;€
+11;valor actual neto según la tasa;11 %;valor actual neto;76413,3395;€
+11;valor actual neto según la tasa;12 %;valor actual neto;-1315,8439;€
+11;valor actual neto según la tasa;13 %;valor actual neto;-74103,2142;€
+11;valor actual neto según la tasa;14 %;valor actual neto;-142338,6278;€
+12;contable menos fiscal por clase;Edificios industriales;contable − fiscal, 2023 a 2025;0;€
+12;contable menos fiscal por clase;Equipos informáticos;contable − fiscal, 2023 a 2025;24062,33;€
+12;contable menos fiscal por clase;Maquinaria general;contable − fiscal, 2023 a 2025;0;€
+12;contable menos fiscal por clase;Molinos;contable − fiscal, 2023 a 2025;353143,08;€
+12;contable menos fiscal por clase;Resto de instalaciones;contable − fiscal, 2023 a 2025;0;€
+12;contable menos fiscal por clase;Transporte externo;contable − fiscal, 2023 a 2025;3066,34;€
+13;obras según sus horas de más;de -40 a -30 %;obras;2;obras
+13;obras según sus horas de más;de -30 a -20 %;obras;34;obras
+13;obras según sus horas de más;de -20 a -10 %;obras;46;obras
+13;obras según sus horas de más;de -10 a 0 %;obras;64;obras
+13;obras según sus horas de más;de 0 a 10 %;obras;92;obras
+13;obras según sus horas de más;de 10 a 20 %;obras;109;obras
+13;obras según sus horas de más;de 20 a 30 %;obras;76;obras
+13;obras según sus horas de más;de 30 a 40 %;obras;63;obras
+13;obras según sus horas de más;de 40 a 50 %;obras;44;obras
+13;obras según sus horas de más;de 50 a 60 %;obras;15;obras
+13;obras según sus horas de más;de 60 a 70 %;obras;9;obras
+13;obras según sus horas de más;de 70 a 80 %;obras;4;obras
