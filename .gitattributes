@@ -1,0 +1,13 @@
+# Finales de línea LF en todos los sistemas
+* text=auto eol=lf
+
+# Los datos de entrada se guardan byte a byte: data/raw/manifest.json lleva la huella SHA-256 de cada fichero
+data/raw/** -text
+# Las salidas en CSV se guardan como las escriben los scripts
+informes/*.csv -text
+access/salidas/*.csv -text
+
+*.parquet binary
+*.xlsx binary
+*.pdf binary
+*.png binary

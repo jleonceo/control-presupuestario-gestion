@@ -1,0 +1,21 @@
+cuenta,nombre,grupo_pgc,naturaleza,comportamiento
+211,Construcciones,2,balance,
+213,Maquinaria,2,balance,
+215,Otras instalaciones,2,balance,
+217,Equipos para procesos de información,2,balance,
+218,Elementos de transporte,2,balance,
+232,Instalaciones técnicas en montaje,2,balance,
+281,Amortización acumulada del inmovilizado material,2,balance,
+602,Compras de otros aprovisionamientos,6,gasto,variable
+607,Trabajos realizados por otras empresas,6,gasto,variable
+622,Reparaciones y conservación,6,gasto,mixto
+624,Transportes,6,gasto,variable
+625,Primas de seguros,6,gasto,fijo
+628,Suministros,6,gasto,semivariable
+640,Sueldos y salarios,6,gasto,fijo
+642,Seguridad Social a cargo de la empresa,6,gasto,fijo
+681,Amortización del inmovilizado material,6,gasto,fijo
+705,Prestaciones de servicios,7,ingreso,variable
+731,Trabajos realizados para el inmovilizado material,7,ingreso,
+733,Trabajos realizados para el inmovilizado material en curso,7,ingreso,
+sec_horas_montaje,Horas de montaje (coste secundario),9,coste secundario,

@@ -1,0 +1,67 @@
+activo,sociedad,clase_activo,centro_coste,descripcion,renglon_fiscal,cuenta,fecha_alta,coste,vida_util_anios,coef_fiscal_max,acumulada_inicial,acumulada_fiscal_inicial,fecha_baja
+AEC-P1,CV01,inmovilizado en curso,ENER,fotovoltaica en construcción (P1),,232,2025-10-31,1089225.40,0,0.0000,0.00,0.00,2026-03-31
+AEC-P2,CV01,inmovilizado en curso,FLOT,ampliación de la flotación en curso (P2),,232,2026-03-27,1930000.00,0,0.0000,0.00,0.00,
+AF0001,CV01,edificios industriales,MOLI,nave de trituración y molienda,edificios industriales,211,2008-01-31,7000000.00,50,0.0300,2088333.93,2088333.93,
+AF0002,CV01,edificios industriales,FLOT,nave de flotación,edificios industriales,211,2008-01-31,4000000.00,50,0.0300,1193333.93,1193333.93,
+AF0003,CV01,edificios industriales,EXPE,almacén de concentrado,edificios industriales,211,2009-06-30,1500000.00,50,0.0300,405000.00,405000.00,
+AF0004,CV01,edificios industriales,ADMI,edificio de oficinas,edificios industriales,211,2008-01-31,1200000.00,50,0.0300,358000.00,358000.00,
+AF0005,CV01,edificios industriales,LABO,edificio del laboratorio,edificios industriales,211,2010-03-31,600000.00,50,0.0300,153000.00,153000.00,
+AF0006,CV01,edificios industriales,MANT,nave del taller,edificios industriales,211,2012-05-31,800000.00,50,0.0300,169332.91,169332.91,
+AF0007,CV01,maquinaria general,TRIT,trituradora primaria,maquinaria,213,2016-04-30,1800000.00,12,0.1200,1000000.00,1000000.00,
+AF0008,CV01,maquinaria general,TRIT,trituradora secundaria,maquinaria,213,2017-09-30,1200000.00,12,0.1200,524999.79,524999.79,
+AF0009,CV01,maquinaria general,TRIT,cintas transportadoras,maquinaria,213,2011-07-31,600000.00,12,0.1200,570833.79,570833.79,2025-05-30
+AF0010,CV01,maquinaria general,TRIT,trituradora de cono,maquinaria,213,2010-02-28,700000.00,12,0.1200,700000.00,700000.00,2023-05-31
+AF0011,CV01,maquinaria general,FLOT,banco de celdas de flotación 1,maquinaria,213,2015-05-31,1000000.00,12,0.1200,631944.04,631944.04,
+AF0012,CV01,maquinaria general,FLOT,banco de celdas de flotación 2,maquinaria,213,2018-03-31,1000000.00,12,0.1200,395833.08,395833.08,
+AF0013,CV01,maquinaria general,FLOT,banco de celdas de flotación 3,maquinaria,213,2021-10-31,1000000.00,12,0.1200,97222.16,97222.16,
+AF0014,CV01,maquinaria general,FLOT,bombas de pulpa,maquinaria,213,2010-06-30,500000.00,12,0.1200,500000.00,500000.00,2023-06-30
+AF0015,CV01,maquinaria general,EXPE,espesador de concentrado,maquinaria,213,2014-08-31,900000.00,12,0.1200,625000.00,625000.00,
+AF0016,CV01,maquinaria general,EXPE,filtro prensa,maquinaria,213,2019-02-28,800000.00,12,0.1200,255555.76,255555.76,
+AF0017,CV01,maquinaria general,EXPE,pala cargadora,maquinaria,213,2010-09-30,400000.00,12,0.1200,400000.00,400000.00,2024-05-31
+AF0018,CV01,maquinaria general,MOLI,batería de hidrociclones,maquinaria,213,2013-11-30,500000.00,12,0.1200,378471.98,378471.98,
+AF0019,CV01,maquinaria general,ENER,compresores,maquinaria,213,2009-04-30,400000.00,12,0.1200,400000.00,400000.00,2025-06-30
+AF0020,CV01,maquinaria general,MANT,equipos del taller,maquinaria,213,2008-03-31,300000.00,12,0.1200,300000.00,300000.00,2024-04-30
+AF0021,CV01,maquinaria general,LABO,equipos de laboratorio,maquinaria,213,2018-06-30,500000.00,12,0.1200,187499.88,187499.88,
+AF0022,CV01,molinos,MOLI,molino SAG,maquinaria,213,2020-05-31,2200000.00,7,0.1200,811904.88,682000.00,
+AF0023,CV01,molinos,MOLI,molino de bolas 1,maquinaria,213,2019-10-31,1100000.00,7,0.1200,497619.12,418000.00,
+AF0024,CV01,molinos,MOLI,molino de bolas 2,maquinaria,213,2022-03-31,1100000.00,7,0.1200,117857.16,99000.00,
+AF0025,CV01,molinos,MOLI,molino de bolas antiguo,maquinaria,213,2014-01-31,900000.00,7,0.1200,900000.00,900000.00,2024-06-28
+AF0026,CV01,resto de instalaciones,ENER,subestación eléctrica,resto de instalaciones,215,2008-01-31,1600000.00,15,0.1000,1591111.31,1591111.31,
+AF0027,CV01,resto de instalaciones,ENER,red eléctrica interior,resto de instalaciones,215,2012-09-30,800000.00,15,0.1000,546666.12,546666.12,
+AF0028,CV01,resto de instalaciones,ENER,red de agua de proceso,resto de instalaciones,215,2015-03-31,900000.00,15,0.1000,465000.00,465000.00,
+AF0029,CV01,resto de instalaciones,FLOT,balsa de relaves,resto de instalaciones,215,2011-11-30,1500000.00,15,0.1000,1108332.89,1108332.89,
+AF0030,CV01,resto de instalaciones,LABO,instalaciones del laboratorio,resto de instalaciones,215,2016-07-31,300000.00,15,0.1000,128333.59,128333.59,
+AF0031,CV01,resto de instalaciones,ADMI,climatización de oficinas,resto de instalaciones,215,2009-01-31,200000.00,15,0.1000,185555.37,185555.37,2024-05-31
+AF0032,CV01,transporte externo,MANT,furgoneta de mantenimiento,elementos de transporte externo,218,2019-12-31,45000.00,6,0.1600,22500.00,21600.00,2026-03-31
+AF0033,CV01,transporte externo,MANT,camión taller,elementos de transporte externo,218,2016-05-31,120000.00,6,0.1600,120000.00,120000.00,2023-07-31
+AF0034,CV01,transporte externo,GGSO,furgoneta comercial 1,elementos de transporte externo,218,2021-04-30,38000.00,6,0.1600,10555.60,10133.33,
+AF0035,CV01,transporte externo,GGSO,furgoneta comercial 2,elementos de transporte externo,218,2022-02-28,38000.00,6,0.1600,5277.80,5066.67,
+AF0036,CV01,transporte externo,GGSO,vehículo de dirección,elementos de transporte externo,218,2017-01-31,32000.00,6,0.1600,31555.24,30293.33,2024-02-29
+AF0037,CV01,transporte externo,MONT,furgoneta de montaje,elementos de transporte externo,218,2018-05-31,40000.00,6,0.1600,30555.80,29333.33,2025-03-31
+AF0038,CV01,equipos informáticos,ADMI,servidores,equipos para procesos de información,217,2021-06-30,90000.00,3,0.2500,45000.00,33750.00,2026-03-31
+AF0039,CV01,equipos informáticos,ADMI,ordenadores de oficina,equipos para procesos de información,217,2022-02-28,60000.00,3,0.2500,16666.70,12500.00,2025-09-30
+AF0040,CV01,equipos informáticos,LABO,ordenadores del laboratorio,equipos para procesos de información,217,2020-03-31,25000.00,3,0.2500,22916.52,17187.50,2023-06-30
+AF0041,CV01,equipos informáticos,FLOT,sistema de control de planta,equipos para procesos de información,217,2019-06-30,150000.00,3,0.2500,150000.00,131250.00,2023-09-29
+AF0042,CV01,equipos informáticos,GGSO,ordenadores de la división,equipos para procesos de información,217,2021-09-30,15000.00,3,0.2500,6250.05,4687.50,2026-05-29
+AF0043,CV01,maquinaria general,FLOT,bomba de reactivos,maquinaria,213,2020-08-31,350000.00,12,0.1200,68055.68,68055.68,
+AF0044,CV01,maquinaria general,MOLI,alimentador de molienda,maquinaria,213,2017-12-31,450000.00,12,0.1200,187500.00,187500.00,
+AF0045,CV01,resto de instalaciones,EXPE,báscula y silo de expedición,resto de instalaciones,215,2013-04-30,400000.00,15,0.1000,257777.52,257777.52,
+AF0101,CV01,maquinaria general,TRIT,trituradora de cono nueva,maquinaria,213,2023-05-31,1400000.00,12,0.1200,0.00,0.00,
+AF0102,CV01,maquinaria general,FLOT,bombas de pulpa nuevas,maquinaria,213,2023-06-30,600000.00,12,0.1200,0.00,0.00,
+AF0103,CV01,transporte externo,MANT,camión taller nuevo,elementos de transporte externo,218,2023-07-31,150000.00,6,0.1600,0.00,0.00,
+AF0104,CV01,equipos informáticos,FLOT,sistema de control de planta nuevo,equipos para procesos de información,217,2023-09-29,250000.00,3,0.2500,0.00,0.00,
+AF0105,CV01,equipos informáticos,LABO,ordenadores del laboratorio nuevos,equipos para procesos de información,217,2023-06-30,30000.00,3,0.2500,0.00,0.00,
+AF0106,CV01,maquinaria general,ENER,grupo electrógeno,maquinaria,213,2023-11-30,200000.00,12,0.1200,0.00,0.00,
+AF0107,CV01,molinos,MOLI,molino de bolas 3,maquinaria,213,2024-06-28,1500000.00,7,0.1200,0.00,0.00,
+AF0108,CV01,maquinaria general,MANT,equipos del taller nuevos,maquinaria,213,2024-04-30,350000.00,12,0.1200,0.00,0.00,
+AF0109,CV01,maquinaria general,EXPE,pala cargadora nueva,maquinaria,213,2024-05-31,450000.00,12,0.1200,0.00,0.00,
+AF0110,CV01,resto de instalaciones,ADMI,climatización de oficinas nueva,resto de instalaciones,215,2024-05-31,250000.00,15,0.1000,0.00,0.00,
+AF0111,CV01,transporte externo,GGSO,vehículo de dirección nuevo,elementos de transporte externo,218,2024-02-29,40000.00,6,0.1600,0.00,0.00,
+AF0112,CV01,maquinaria general,TRIT,cintas transportadoras nuevas,maquinaria,213,2025-05-30,900000.00,12,0.1200,0.00,0.00,
+AF0113,CV01,maquinaria general,ENER,compresores nuevos,maquinaria,213,2025-06-30,450000.00,12,0.1200,0.00,0.00,
+AF0114,CV01,equipos informáticos,ADMI,ordenadores de oficina nuevos,equipos para procesos de información,217,2025-09-30,70000.00,3,0.2500,0.00,0.00,
+AF0115,CV01,transporte externo,MONT,furgoneta de montaje nueva,elementos de transporte externo,218,2025-03-31,45000.00,6,0.1600,0.00,0.00,
+AF0116,CV01,equipos informáticos,ADMI,servidores nuevos,equipos para procesos de información,217,2026-03-31,200000.00,3,0.2500,0.00,0.00,
+AF0117,CV01,transporte externo,MANT,furgoneta de mantenimiento nueva,elementos de transporte externo,218,2026-03-31,50000.00,6,0.1600,0.00,0.00,
+AF0118,CV01,equipos informáticos,GGSO,ordenadores de la división nuevos,equipos para procesos de información,217,2026-05-29,20000.00,3,0.2500,0.00,0.00,
+AF0200,CV01,resto de instalaciones,ENER,instalación fotovoltaica de autoconsumo (P1),resto de instalaciones,215,2026-03-31,1520644.00,15,0.1000,0.00,0.00,

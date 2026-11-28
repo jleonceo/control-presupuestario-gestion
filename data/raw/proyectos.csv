@@ -1,0 +1,8 @@
+proyecto,nombre,tipo,estado,importe_aprobado,fecha_inicio,fecha_fin_prevista,fecha_fin_real
+P1,instalación fotovoltaica de autoconsumo en la planta,inversión,completo,1600000.00,2025-09-15,2026-03-31,2026-03-31
+P2,ampliación de la flotación,inversión,liberado,2400000.00,2026-02-02,2027-03-31,
+P3,planta de recuperación de agua (propuesto),inversión,creado,1800000.00,2027-01-04,2027-12-31,
+C23,obras solares de 2023,clientes,completo,430894.85,2023-01-01,2023-12-31,2024-02-29
+C24,obras solares de 2024,clientes,completo,489081.57,2024-01-01,2024-12-31,2025-02-28
+C25,obras solares de 2025,clientes,completo,500077.46,2025-01-01,2025-12-31,2026-01-31
+C26,obras solares de 2026,clientes,liberado,528013.50,2026-01-01,2026-12-31,

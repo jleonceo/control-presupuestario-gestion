@@ -1,0 +1,11 @@
+centro_coste,nombre,valido_desde,valido_hasta,responsable,area_funcional,categoria,tipo_funcion,nodo_jerarquia,centro_beneficio,personas,metros_cuadrados
+TRIT,Trituración,2008-01-01,9999-12-31,jefe de trituración,producción,producción,operativo,Coureval/planta/produccion,PLANTA,10,2500
+MOLI,Molienda,2008-01-01,9999-12-31,jefe de molienda,producción,producción,operativo,Coureval/planta/produccion,PLANTA,14,4000
+FLOT,Flotación,2008-01-01,9999-12-31,jefe de flotación,producción,producción,operativo,Coureval/planta/produccion,PLANTA,16,3500
+EXPE,Expedición,2008-01-01,9999-12-31,jefe de expedición,producción,producción,operativo,Coureval/planta/produccion,PLANTA,8,3000
+MANT,Mantenimiento,2008-01-01,9999-12-31,jefe de mantenimiento,producción,producción,de apoyo,Coureval/planta/servicios,PLANTA,20,0
+ENER,Energía y servicios,2008-01-01,9999-12-31,jefe de servicios,producción,producción,de apoyo,Coureval/planta/servicios,PLANTA,6,0
+LABO,Laboratorio,2008-01-01,9999-12-31,jefe de laboratorio,producción,producción,de apoyo,Coureval/planta/servicios,PLANTA,8,0
+ADMI,Administración,2008-01-01,9999-12-31,director de administración,administración,administración,auxiliar,Coureval/planta/servicios,PLANTA,18,0
+MONT,Montaje,2008-01-01,9999-12-31,jefe de montaje,producción,producción,operativo,Coureval/solar/obras,SOLAR,5,0
+GGSO,Gastos generales de la división solar,2008-01-01,9999-12-31,director de la división solar,ventas y distribución,ventas,auxiliar,Coureval/solar/estructura,SOLAR,5,0

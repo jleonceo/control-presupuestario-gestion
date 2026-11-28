@@ -1,0 +1,1195 @@
+{
+ "nombre": "extracto_sap",
+ "corte": "2026-10-31",
+ "esquema": [
+  {
+   "campo": "id_apunte",
+   "tipo": "entero"
+  },
+  {
+   "campo": "sociedad",
+   "tipo": "texto"
+  },
+  {
+   "campo": "area_costes",
+   "tipo": "texto"
+  },
+  {
+   "campo": "ejercicio",
+   "tipo": "entero"
+  },
+  {
+   "campo": "periodo",
+   "tipo": "entero"
+  },
+  {
+   "campo": "documento",
+   "tipo": "texto"
+  },
+  {
+   "campo": "posicion",
+   "tipo": "entero"
+  },
+  {
+   "campo": "fecha_contabilizacion",
+   "tipo": "fecha"
+  },
+  {
+   "campo": "cuenta",
+   "tipo": "texto"
+  },
+  {
+   "campo": "centro_coste",
+   "tipo": "texto"
+  },
+  {
+   "campo": "centro_beneficio",
+   "tipo": "texto"
+  },
+  {
+   "campo": "elemento_pep",
+   "tipo": "texto"
+  },
+  {
+   "campo": "proyecto",
+   "tipo": "texto"
+  },
+  {
+   "campo": "activo",
+   "tipo": "texto"
+  },
+  {
+   "campo": "pedido",
+   "tipo": "texto"
+  },
+  {
+   "campo": "pedido_venta",
+   "tipo": "texto"
+  },
+  {
+   "campo": "texto",
+   "tipo": "texto"
+  },
+  {
+   "campo": "importe",
+   "tipo": "decimal2"
+  },
+  {
+   "campo": "moneda",
+   "tipo": "texto"
+  },
+  {
+   "campo": "origen",
+   "tipo": "texto"
+  },
+  {
+   "campo": "id_origen",
+   "tipo": "texto"
+  }
+ ],
+ "tablas": {
+  "centros_coste": {
+   "pk": [
+    "centro_coste"
+   ],
+   "columnas": [
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "nombre",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "valido_desde",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "valido_hasta",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "responsable",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "area_funcional",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "categoria",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "tipo_funcion",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "nodo_jerarquia",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_beneficio",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "personas",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "metros_cuadrados",
+     "tipo": "entero",
+     "relacion": ""
+    }
+   ]
+  },
+  "cuentas": {
+   "pk": [
+    "cuenta"
+   ],
+   "columnas": [
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "nombre",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "grupo_pgc",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "naturaleza",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "comportamiento",
+     "tipo": "texto",
+     "relacion": ""
+    }
+   ]
+  },
+  "clientes": {
+   "pk": [
+    "cliente"
+   ],
+   "columnas": [
+    {
+     "campo": "cliente",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "tipo_cliente",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_alta",
+     "tipo": "fecha",
+     "relacion": ""
+    }
+   ]
+  },
+  "proveedores": {
+   "pk": [
+    "proveedor"
+   ],
+   "columnas": [
+    {
+     "campo": "proveedor",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "nombre",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "categoria",
+     "tipo": "texto",
+     "relacion": ""
+    }
+   ]
+  },
+  "comerciales": {
+   "pk": [
+    "comercial"
+   ],
+   "columnas": [
+    {
+     "campo": "comercial",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "fecha_alta",
+     "tipo": "fecha",
+     "relacion": ""
+    }
+   ]
+  },
+  "proyectos": {
+   "pk": [
+    "proyecto"
+   ],
+   "columnas": [
+    {
+     "campo": "proyecto",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "nombre",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "tipo",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "estado",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "importe_aprobado",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_inicio",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_fin_prevista",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_fin_real",
+     "tipo": "fecha",
+     "relacion": ""
+    }
+   ]
+  },
+  "elementos_pep": {
+   "pk": [
+    "elemento_pep"
+   ],
+   "columnas": [
+    {
+     "campo": "elemento_pep",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "proyecto",
+     "tipo": "texto",
+     "relacion": "proyectos.proyecto"
+    },
+    {
+     "campo": "nombre",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "presupuesto",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "proyecto_flujos": {
+   "pk": [
+    "proyecto",
+    "anio"
+   ],
+   "columnas": [
+    {
+     "campo": "proyecto",
+     "tipo": "texto",
+     "relacion": "proyectos.proyecto"
+    },
+    {
+     "campo": "anio",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "flujo",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "activos_fijos": {
+   "pk": [
+    "activo"
+   ],
+   "columnas": [
+    {
+     "campo": "activo",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "sociedad",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "clase_activo",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "descripcion",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "renglon_fiscal",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": "cuentas.cuenta"
+    },
+    {
+     "campo": "fecha_alta",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "coste",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "vida_util_anios",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "coef_fiscal_max",
+     "tipo": "decimal4",
+     "relacion": ""
+    },
+    {
+     "campo": "acumulada_inicial",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "acumulada_fiscal_inicial",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_baja",
+     "tipo": "fecha",
+     "relacion": ""
+    }
+   ]
+  },
+  "actividad": {
+   "pk": [
+    "id_actividad"
+   ],
+   "columnas": [
+    {
+     "campo": "id_actividad",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "medida",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "cantidad",
+     "tipo": "decimal4",
+     "relacion": ""
+    }
+   ]
+  },
+  "energia": {
+   "pk": [
+    "id_energia"
+   ],
+   "columnas": [
+    {
+     "campo": "id_energia",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "kwh",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "precio_kwh",
+     "tipo": "decimal4",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "sucesos_mantenimiento": {
+   "pk": [
+    "id_suceso"
+   ],
+   "columnas": [
+    {
+     "campo": "id_suceso",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_inicio",
+     "tipo": "fecha_hora",
+     "relacion": ""
+    },
+    {
+     "campo": "activo",
+     "tipo": "texto",
+     "relacion": "activos_fijos.activo"
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "tipo",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "horas_paradas",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "familia_pieza",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "coste_repuesto",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "t_dia_equipo",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "perdida_produccion",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "obras_solares": {
+   "pk": [
+    "id_obra"
+   ],
+   "columnas": [
+    {
+     "campo": "id_obra",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "elemento_pep",
+     "tipo": "texto",
+     "relacion": "elementos_pep.elemento_pep"
+    },
+    {
+     "campo": "pedido_venta",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "cliente",
+     "tipo": "texto",
+     "relacion": "clientes.cliente"
+    },
+    {
+     "campo": "comercial",
+     "tipo": "texto",
+     "relacion": "comerciales.comercial"
+    },
+    {
+     "campo": "fecha_venta",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_inicio",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_fin",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "paneles",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "w_panel",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "kw",
+     "tipo": "decimal4",
+     "relacion": ""
+    },
+    {
+     "campo": "precio_kw",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "descuento",
+     "tipo": "decimal4",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "dias",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "operarios",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "horas_presupuestadas",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "horas_reales",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "coste_hora",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "coste_mano_obra",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "coste_materiales",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "margen_directo",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "pedidos": {
+   "pk": [
+    "pedido"
+   ],
+   "columnas": [
+    {
+     "campo": "pedido",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_pedido",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "proveedor",
+     "tipo": "texto",
+     "relacion": "proveedores.proveedor"
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "elemento_pep",
+     "tipo": "texto",
+     "relacion": "elementos_pep.elemento_pep"
+    },
+    {
+     "campo": "activo",
+     "tipo": "texto",
+     "relacion": "activos_fijos.activo"
+    },
+    {
+     "campo": "id_suceso",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": "cuentas.cuenta"
+    },
+    {
+     "campo": "importe_pedido",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "importe_recibido",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "importe_facturado",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_recepcion",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_factura",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "estado",
+     "tipo": "texto",
+     "relacion": ""
+    }
+   ]
+  },
+  "extracto_sap": {
+   "pk": [
+    "id_apunte"
+   ],
+   "columnas": [
+    {
+     "campo": "id_apunte",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "sociedad",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "area_costes",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "ejercicio",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "documento",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "posicion",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "fecha_contabilizacion",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": "cuentas.cuenta"
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "centro_beneficio",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "elemento_pep",
+     "tipo": "texto",
+     "relacion": "elementos_pep.elemento_pep"
+    },
+    {
+     "campo": "proyecto",
+     "tipo": "texto",
+     "relacion": "proyectos.proyecto"
+    },
+    {
+     "campo": "activo",
+     "tipo": "texto",
+     "relacion": "activos_fijos.activo"
+    },
+    {
+     "campo": "pedido",
+     "tipo": "texto",
+     "relacion": "pedidos.pedido"
+    },
+    {
+     "campo": "pedido_venta",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "texto",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "moneda",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "origen",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "id_origen",
+     "tipo": "texto",
+     "relacion": ""
+    }
+   ]
+  },
+  "amortizaciones": {
+   "pk": [
+    "id_amortizacion"
+   ],
+   "columnas": [
+    {
+     "campo": "id_amortizacion",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "activo",
+     "tipo": "texto",
+     "relacion": "activos_fijos.activo"
+    },
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "area_amortizacion",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "dotacion",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "acumulada",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "claves_reparto": {
+   "pk": [
+    "id_clave"
+   ],
+   "columnas": [
+    {
+     "campo": "id_clave",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_emisor",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "centro_receptor",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "base",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "cantidad",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "porcentaje",
+     "tipo": "decimal4",
+     "relacion": ""
+    }
+   ]
+  },
+  "presupuesto": {
+   "pk": [
+    "id_presupuesto"
+   ],
+   "columnas": [
+    {
+     "campo": "id_presupuesto",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "categoria_plan",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "ejercicio",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": "cuentas.cuenta"
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "balance_inmovilizado": {
+   "pk": [
+    "periodo"
+   ],
+   "columnas": [
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "inmovilizado_bruto",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "amortizacion_acumulada",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "inmovilizado_en_curso",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "consumos": {
+   "pk": [
+    "id_consumo"
+   ],
+   "columnas": [
+    {
+     "campo": "id_consumo",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "fecha",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "material",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "unidad",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "cantidad",
+     "tipo": "decimal4",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    },
+    {
+     "campo": "precio_estandar",
+     "tipo": "decimal4",
+     "relacion": ""
+    }
+   ]
+  },
+  "mayor_contable": {
+   "pk": [
+    "id_mayor"
+   ],
+   "columnas": [
+    {
+     "campo": "id_mayor",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "sociedad",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "ejercicio",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "origen",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "texto",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  },
+  "presupuesto_mantenimiento": {
+   "pk": [
+    "id_presupuesto_mant"
+   ],
+   "columnas": [
+    {
+     "campo": "id_presupuesto_mant",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "ejercicio",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "periodo",
+     "tipo": "entero",
+     "relacion": ""
+    },
+    {
+     "campo": "centro_coste",
+     "tipo": "texto",
+     "relacion": "centros_coste.centro_coste"
+    },
+    {
+     "campo": "cuenta",
+     "tipo": "texto",
+     "relacion": "cuentas.cuenta"
+    },
+    {
+     "campo": "clase",
+     "tipo": "texto",
+     "relacion": ""
+    },
+    {
+     "campo": "importe",
+     "tipo": "decimal2",
+     "relacion": ""
+    }
+   ]
+  }
+ },
+ "filas": {
+  "centros_coste": 10,
+  "cuentas": 20,
+  "clientes": 521,
+  "proveedores": 60,
+  "comerciales": 3,
+  "proyectos": 7,
+  "elementos_pep": 583,
+  "proyecto_flujos": 11,
+  "activos_fijos": 66,
+  "actividad": 368,
+  "energia": 368,
+  "sucesos_mantenimiento": 860,
+  "obras_solares": 571,
+  "pedidos": 4782,
+  "extracto_sap": 11067,
+  "amortizaciones": 1978,
+  "claves_reparto": 736,
+  "presupuesto": 2292,
+  "balance_inmovilizado": 46,
+  "consumos": 92,
+  "mayor_contable": 669,
+  "presupuesto_mantenimiento": 144
+ },
+ "huellas_sha256": {
+  "centros_coste": "f627833e41dc82e10b685a9fec5ef5e2140c93f864b5a5950719b62804342c5e",
+  "cuentas": "598e275320bac808587275e63ef4a85f0081d3a856eecd383dea2b7e95cf5517",
+  "clientes": "9cf76b65afd077a14e6b7fee90e4114982ef7e886edc9adf877d4aeff4d5ae01",
+  "proveedores": "d8205b98def96512e58beb514d5f4c451ae30d8cd0fb81a1f0be1f4cc65bb1ac",
+  "comerciales": "315bb764132a1d5e7901752814759d107220155143d1d16c00f58c64ce2801be",
+  "proyectos": "93d357c2ca03ad167bca4196069bea8e0d9cda636d044dfb30f4d346b47ea183",
+  "elementos_pep": "c5f4d8f9ec7a3e53cb00aed66bc44da2ecc2b571b096f602a4dd4e92afb2ee31",
+  "proyecto_flujos": "e26a0ecda50b124326e3a6fac1f0cf45682ce7adbe29e6d17c28e736e7558822",
+  "activos_fijos": "095308611da76334beeb265957517b0ad6dc8337bbad3dce766ea0448ddeb88c",
+  "actividad": "97dc81f181a05ce75908f839e45a585b5246535cf9b16373bd0c44fc2b17c84a",
+  "energia": "7d5a2bd535d9bfdcbf47c584df47b8d0a404829fd0bf5c641abd7134b5c30733",
+  "sucesos_mantenimiento": "37f7551b67b658ecca68c20b6fe22728f1a36457c35fb79a02c2e6f7e4ca1e38",
+  "obras_solares": "eb477446997a1bd64bbaf6f5af47c030fd802d9d0d475718ad292fff27e484e9",
+  "pedidos": "b9768d371b3dacd1396c46f6a7f3986e918c7eb28e6ff64909199be5b21fbd45",
+  "extracto_sap": "489dfb36fa5f33731956ed19d05c39636080ad39401ec7b1351f5ee23b1b06e4",
+  "amortizaciones": "632fd17890ba9bbd23fdf26cafda25551246fec9217f627eaca6dc919345acf6",
+  "claves_reparto": "9fe117fd772945179f22c6bc4355cb66eebbd77a10a18a1db5dcbe8c5250e787",
+  "presupuesto": "c495ca2919fc4fcb0d6e31a7a4927ebce31b44b41ea649a888ad04edc3c8e391",
+  "balance_inmovilizado": "4a53912f44720c9f6b9fdf7bcf93a39b13c5bce8567ee3772a375c25bc23b6ce",
+  "consumos": "add9594b01b23373dd9615e283f105d25641fa9512f28aa90dcec5907e95c061",
+  "mayor_contable": "f32c144cfa6da58d163868c884d33d68113d890e3be2b5c31c2d50219c6eb3bd",
+  "presupuesto_mantenimiento": "013e6570a4e530470982367a96dbb18d5e368510c574e1967fb6aedf6d88769b"
+ }
+}
