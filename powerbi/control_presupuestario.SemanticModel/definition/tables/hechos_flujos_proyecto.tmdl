@@ -1,0 +1,29 @@
+table hechos_flujos_proyecto
+	lineageTag: cbf73091-976d-4fcd-a8d1-6b67ed3a3ca2
+
+	column proyecto
+		dataType: string
+		lineageTag: edd7f0c2-2b02-4378-950b-713991a2d6f7
+		summarizeBy: none
+		sourceColumn: proyecto
+
+	column anio
+		dataType: string
+		lineageTag: 8472b2db-344e-4f76-aeb0-c5793edd2066
+		summarizeBy: none
+		sourceColumn: anio
+
+	column flujo
+		dataType: decimal
+		lineageTag: 3a3276ec-a446-415c-afa7-3e01976f1b23
+		sourceColumn: flujo
+
+	partition hechos_flujos_proyecto = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_flujos_proyecto.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"proyecto", type text}, {"anio", type text}, {"flujo", Currency.Type}})
+				in
+				    Tipos
+

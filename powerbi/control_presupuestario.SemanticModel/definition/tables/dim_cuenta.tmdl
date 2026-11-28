@@ -1,0 +1,48 @@
+table dim_cuenta
+	lineageTag: 141bdb31-4604-4875-a731-2c856b72d8ac
+
+	column cuenta
+		dataType: string
+		lineageTag: a03817a0-f101-479a-a6b3-daa6b7484bde
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column nombre
+		dataType: string
+		lineageTag: 7576c8d1-f1d2-4903-a5e5-ad11ff8256f0
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column grupo_pgc
+		dataType: string
+		lineageTag: 334013e8-1117-49b9-bfce-91465105696d
+		summarizeBy: none
+		sourceColumn: grupo_pgc
+
+	column naturaleza
+		dataType: string
+		lineageTag: 3bc7ac02-b427-4854-b3c4-dc2fe3832abf
+		summarizeBy: none
+		sourceColumn: naturaleza
+
+	column comportamiento
+		dataType: string
+		lineageTag: a1b9cf45-6385-4508-afb5-e4c6c7bf5f47
+		summarizeBy: none
+		sourceColumn: comportamiento
+
+	column flexibiliza
+		dataType: boolean
+		lineageTag: ed6c6b1d-20e8-468f-943e-3ce4511e37fc
+		summarizeBy: none
+		sourceColumn: flexibiliza
+
+	partition dim_cuenta = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_cuenta.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"cuenta", type text}, {"nombre", type text}, {"grupo_pgc", type text}, {"naturaleza", type text}, {"comportamiento", type text}, {"flexibiliza", type logical}})
+				in
+				    Tipos
+

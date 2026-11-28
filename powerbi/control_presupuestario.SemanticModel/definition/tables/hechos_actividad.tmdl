@@ -1,0 +1,49 @@
+table hechos_actividad
+	lineageTag: 21789365-537d-4d1b-bccf-c4bb96486093
+
+	column id_actividad
+		dataType: string
+		lineageTag: f0303367-fc35-4a44-a3dd-173a2982668b
+		summarizeBy: none
+		sourceColumn: id_actividad
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 654f77ac-ede4-4219-b7ae-9ae73da5a365
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column centro_coste
+		dataType: string
+		lineageTag: 019da3ad-1e37-4344-85f3-b0a1fce4f2c0
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column medida
+		dataType: string
+		lineageTag: b6c39cb0-2468-4bc9-8982-3d5c05e75251
+		summarizeBy: none
+		sourceColumn: medida
+
+	column cantidad
+		dataType: double
+		lineageTag: fef5b454-5f8a-4639-b8fe-676b44e9b5fb
+		sourceColumn: cantidad
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: db5d6587-fd8a-4dae-be14-77fc94cc1790
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_actividad = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_actividad.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_actividad", type text}, {"periodo", type date}, {"centro_coste", type text}, {"medida", type text}, {"cantidad", type number}, {"mes", type date}})
+				in
+				    Tipos
+

@@ -1,0 +1,140 @@
+table hechos_obras
+	lineageTag: 5f0f845f-35d1-45f2-9536-17cc964f692b
+
+	column id_obra
+		dataType: string
+		lineageTag: 3703a706-803b-4580-8c9e-24ef2596c4c8
+		summarizeBy: none
+		sourceColumn: id_obra
+
+	column elemento_pep
+		dataType: string
+		lineageTag: b65d4f98-0a9b-49ae-93bd-09e1c2af4bb4
+		summarizeBy: none
+		sourceColumn: elemento_pep
+
+	column pedido_venta
+		dataType: string
+		lineageTag: 394f083e-fe18-4e63-97ec-0b93fd8ed45b
+		summarizeBy: none
+		sourceColumn: pedido_venta
+
+	column cliente
+		dataType: string
+		lineageTag: 59e7a3b9-f1d1-4a88-8b6c-249ad567ac63
+		summarizeBy: none
+		sourceColumn: cliente
+
+	column comercial
+		dataType: string
+		lineageTag: 83da6d50-05e2-4e40-8dbb-e74ffbc346da
+		summarizeBy: none
+		sourceColumn: comercial
+
+	column fecha_venta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 54d7123a-c491-48fb-a7c2-342e19c0b103
+		summarizeBy: none
+		sourceColumn: fecha_venta
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1f4b3d65-9667-40bf-ad12-1b110786ca13
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 92ddb4d5-1628-49f9-a661-0926a4a8cb4b
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+	column paneles
+		dataType: int64
+		lineageTag: 21b8d8d7-3db8-4ae8-be22-1f6d222e40e8
+		sourceColumn: paneles
+
+	column w_panel
+		dataType: int64
+		lineageTag: cda0908b-d658-4132-b078-fcaed02fe443
+		sourceColumn: w_panel
+
+	column kw
+		dataType: double
+		lineageTag: 7225b453-89ba-4568-b4d6-629009f5c821
+		sourceColumn: kw
+
+	column precio_kw
+		dataType: double
+		lineageTag: c991805c-d6b5-4f84-93c1-4a3d48d85c75
+		sourceColumn: precio_kw
+
+	column descuento
+		dataType: double
+		lineageTag: ba090f9e-52d5-43e5-a947-e6140e8312ad
+		sourceColumn: descuento
+
+	column importe
+		dataType: decimal
+		lineageTag: bb9c3a15-55e5-47e5-a61a-141afcfad4e2
+		sourceColumn: importe
+
+	column dias
+		dataType: int64
+		lineageTag: 23a4523e-7152-4731-92d3-3e9703449005
+		sourceColumn: dias
+
+	column operarios
+		dataType: int64
+		lineageTag: f7df72ff-f7ad-4f30-aa07-aa96cc53a8e1
+		sourceColumn: operarios
+
+	column horas_presupuestadas
+		dataType: double
+		lineageTag: 49b93b30-7f8c-4038-98a9-a3fedcf571e0
+		sourceColumn: horas_presupuestadas
+
+	column horas_reales
+		dataType: double
+		lineageTag: d1518bc4-33a1-4f73-80ee-af2325ecd87e
+		sourceColumn: horas_reales
+
+	column coste_hora
+		dataType: double
+		lineageTag: 41c5d407-bfa2-415f-bbca-44bd1f6d3e26
+		sourceColumn: coste_hora
+
+	column coste_mano_obra
+		dataType: decimal
+		lineageTag: a3389934-ac87-4f92-b7ba-b52d8f7bb85f
+		sourceColumn: coste_mano_obra
+
+	column coste_materiales
+		dataType: decimal
+		lineageTag: e6fea277-0f69-4341-aa1a-1a071f3709bf
+		sourceColumn: coste_materiales
+
+	column margen_directo
+		dataType: decimal
+		lineageTag: bfb0ef1a-fc72-4c30-a5bb-9842a81e62f9
+		sourceColumn: margen_directo
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ab5fc6a6-8407-41da-b520-5d7b62f302a8
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_obras = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_obras.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_obra", type text}, {"elemento_pep", type text}, {"pedido_venta", type text}, {"cliente", type text}, {"comercial", type text}, {"fecha_venta", type date}, {"fecha_inicio", type date}, {"fecha_fin", type date}, {"paneles", Int64.Type}, {"w_panel", Int64.Type}, {"kw", type number}, {"precio_kw", type number}, {"descuento", type number}, {"importe", Currency.Type}, {"dias", Int64.Type}, {"operarios", Int64.Type}, {"horas_presupuestadas", type number}, {"horas_reales", type number}, {"coste_hora", type number}, {"coste_mano_obra", Currency.Type}, {"coste_materiales", Currency.Type}, {"margen_directo", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

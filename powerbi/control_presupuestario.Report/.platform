@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "control_presupuestario"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f3ede55-fdd0-4200-a0df-13d5e91ea160"
+  }
+}

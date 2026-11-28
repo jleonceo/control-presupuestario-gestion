@@ -1,0 +1,80 @@
+table dim_proyecto
+	lineageTag: 329e2420-0efc-4748-a2f4-48e34d40688c
+
+	column elemento_pep
+		dataType: string
+		lineageTag: a63101cc-4f5b-47d3-a396-7f81b6603ecb
+		summarizeBy: none
+		sourceColumn: elemento_pep
+
+	column proyecto
+		dataType: string
+		lineageTag: 4891fb2e-88ca-4417-9f7f-0a284b6409c2
+		summarizeBy: none
+		sourceColumn: proyecto
+
+	column nombre
+		dataType: string
+		lineageTag: 4d3d4a0c-e6e8-4c3e-871b-7f024ea83fa1
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column presupuesto
+		dataType: decimal
+		lineageTag: 19800efb-7326-44ff-9ba4-02c85cdacff8
+		sourceColumn: presupuesto
+
+	column nombre_proyecto
+		dataType: string
+		lineageTag: fcdc6ce0-97a6-43b1-94ed-38cabe6233c8
+		summarizeBy: none
+		sourceColumn: nombre_proyecto
+
+	column tipo
+		dataType: string
+		lineageTag: 2d7b3ae9-16e9-4fab-9144-00f33bbe75ad
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column estado
+		dataType: string
+		lineageTag: b19f840f-66b7-4267-be77-694e0f312d71
+		summarizeBy: none
+		sourceColumn: estado
+
+	column importe_aprobado
+		dataType: decimal
+		lineageTag: 5dd25872-7f87-4d06-a6d3-c58423d51307
+		sourceColumn: importe_aprobado
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6264f7c6-5dd9-4f5e-81cb-f5ceb290a945
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+	column fecha_fin_prevista
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a26e784d-24e9-4df3-a6de-7eebb1065c2a
+		summarizeBy: none
+		sourceColumn: fecha_fin_prevista
+
+	column fecha_fin_real
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d1ac450c-ec61-4374-9bea-f6bcf9c74939
+		summarizeBy: none
+		sourceColumn: fecha_fin_real
+
+	partition dim_proyecto = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_proyecto.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"elemento_pep", type text}, {"proyecto", type text}, {"nombre", type text}, {"presupuesto", Currency.Type}, {"nombre_proyecto", type text}, {"tipo", type text}, {"estado", type text}, {"importe_aprobado", Currency.Type}, {"fecha_inicio", type date}, {"fecha_fin_prevista", type date}, {"fecha_fin_real", type date}}),
+				    Mayuscula = Table.TransformColumns(Tipos, {{"nombre_proyecto", each if _ = null then null else Text.Upper(Text.Start(_, 1)) & Text.Middle(_, 1), type text}})
+				in
+				    Mayuscula
+

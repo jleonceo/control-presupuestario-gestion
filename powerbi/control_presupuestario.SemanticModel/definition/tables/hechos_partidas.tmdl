@@ -1,0 +1,164 @@
+table hechos_partidas
+	lineageTag: 8e7f1c37-9c0f-48c1-b24e-5da9dc09f92f
+
+	column id_apunte
+		dataType: string
+		lineageTag: d4300c1d-1668-48ec-9d1b-b06e06eda761
+		summarizeBy: none
+		sourceColumn: id_apunte
+
+	column sociedad
+		dataType: string
+		lineageTag: d0dd8b20-dcc7-4e82-9698-6bd74f603f7e
+		summarizeBy: none
+		sourceColumn: sociedad
+
+	column area_costes
+		dataType: string
+		lineageTag: 682e71a0-ddb6-42dd-a371-1b9487373f2a
+		summarizeBy: none
+		sourceColumn: area_costes
+
+	column ejercicio
+		dataType: string
+		lineageTag: aee1009d-1f0b-430f-a9a0-d1b4c20edd7e
+		summarizeBy: none
+		sourceColumn: ejercicio
+
+	column periodo
+		dataType: string
+		lineageTag: ccce49c0-3a13-4487-8435-0fcbedff8d26
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column documento
+		dataType: string
+		lineageTag: 4482f7cc-f795-4482-bbde-398a0784ba6f
+		summarizeBy: none
+		sourceColumn: documento
+
+	column posicion
+		dataType: string
+		lineageTag: a5428d00-7c16-460c-be43-96bd9eafb8cd
+		summarizeBy: none
+		sourceColumn: posicion
+
+	column fecha_contabilizacion
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ae0166d9-ecef-4b44-bf28-933db81e9eb4
+		summarizeBy: none
+		sourceColumn: fecha_contabilizacion
+
+	column cuenta
+		dataType: string
+		lineageTag: 1d9daf21-7f19-4224-ae96-dede29e56454
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column centro_coste
+		dataType: string
+		lineageTag: 4b571c29-c778-43f0-8732-23ff819b77b8
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column centro_beneficio
+		dataType: string
+		lineageTag: 567edc9e-672c-421c-9c0e-4614076036a9
+		summarizeBy: none
+		sourceColumn: centro_beneficio
+
+	column elemento_pep
+		dataType: string
+		lineageTag: dd574b7d-3b51-40a6-988d-a0f3159f0bec
+		summarizeBy: none
+		sourceColumn: elemento_pep
+
+	column proyecto
+		dataType: string
+		lineageTag: c3f0cfc9-8722-4a87-b8cc-b0e0c24ba698
+		summarizeBy: none
+		sourceColumn: proyecto
+
+	column activo
+		dataType: string
+		lineageTag: 6265c6b8-5745-418e-94d1-27bfa5875c84
+		summarizeBy: none
+		sourceColumn: activo
+
+	column pedido
+		dataType: string
+		lineageTag: 4f6961c7-b61e-4432-9a63-1a4658658dfb
+		summarizeBy: none
+		sourceColumn: pedido
+
+	column pedido_venta
+		dataType: string
+		lineageTag: 857883c6-de4c-4bdc-bd0f-9bb6fb53bda6
+		summarizeBy: none
+		sourceColumn: pedido_venta
+
+	column texto
+		dataType: string
+		lineageTag: cce15e79-4f5e-4f93-83d7-1d3366ae5dd6
+		summarizeBy: none
+		sourceColumn: texto
+
+	column importe
+		dataType: decimal
+		lineageTag: 3bc6991d-ca48-428d-8838-6278176f7bab
+		sourceColumn: importe
+
+	column moneda
+		dataType: string
+		lineageTag: fc48432f-5439-4325-b5ee-5898fa33adc8
+		summarizeBy: none
+		sourceColumn: moneda
+
+	column origen
+		dataType: string
+		lineageTag: a92182e5-5abb-4dbc-b19d-73276ff8841a
+		summarizeBy: none
+		sourceColumn: origen
+
+	column id_origen
+		dataType: string
+		lineageTag: 5b464859-7a65-445f-9076-b5e5be7fb685
+		summarizeBy: none
+		sourceColumn: id_origen
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a66c778d-79e0-45b1-828a-37b5df097503
+		summarizeBy: none
+		sourceColumn: mes
+
+	column fecha_pedido
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a2050cb2-d1dc-40b1-bf1e-54590664b1d1
+		summarizeBy: none
+		sourceColumn: fecha_pedido
+
+	column clase_d16
+		dataType: string
+		lineageTag: 1d076fe9-97cb-4f1e-b915-d6d4747efd38
+		summarizeBy: none
+		sourceColumn: clase_d16
+
+	column avisado
+		dataType: boolean
+		lineageTag: 322d17c0-3836-4081-ac18-d829c1143612
+		summarizeBy: none
+		sourceColumn: avisado
+
+	partition hechos_partidas = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_partidas.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_apunte", type text}, {"sociedad", type text}, {"area_costes", type text}, {"ejercicio", type text}, {"periodo", type text}, {"documento", type text}, {"posicion", type text}, {"fecha_contabilizacion", type date}, {"cuenta", type text}, {"centro_coste", type text}, {"centro_beneficio", type text}, {"elemento_pep", type text}, {"proyecto", type text}, {"activo", type text}, {"pedido", type text}, {"pedido_venta", type text}, {"texto", type text}, {"importe", Currency.Type}, {"moneda", type text}, {"origen", type text}, {"id_origen", type text}, {"mes", type date}, {"fecha_pedido", type date}, {"clase_d16", type text}, {"avisado", type logical}})
+				in
+				    Tipos
+

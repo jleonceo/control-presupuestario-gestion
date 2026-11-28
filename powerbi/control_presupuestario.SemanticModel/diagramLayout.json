@@ -1,0 +1,399 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1255.1530114345039,
+            "y": 967.29319432906118
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "bc934429-3368-4468-95e3-8da60fcce7cf",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1837.19415953067,
+            "y": 1737.2414065336093
+          },
+          "nodeIndex": "claves_reparto",
+          "nodeLineageTag": "29d83d98-785d-4691-83ef-8a23c9b7dcfe",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2248.7435063146136,
+            "y": 1044.1858478012919
+          },
+          "nodeIndex": "comprobaciones",
+          "nodeLineageTag": "d4e618a7-179f-4e82-b626-e43b6385957e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2532.7435063146136,
+            "y": 1104.1858478012919
+          },
+          "nodeIndex": "control_python",
+          "nodeLineageTag": "7734eece-fd75-49de-a009-b5210acca771",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 891.129793671219,
+            "y": -50
+          },
+          "nodeIndex": "dim_activo",
+          "nodeLineageTag": "72fb4e84-0297-4b76-81eb-44debd118b49",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1578.0194967899922,
+            "y": 1383.9200855078593
+          },
+          "nodeIndex": "dim_centro_coste",
+          "nodeLineageTag": "c07dcba8-8510-48d7-8b00-36ce99d94ac4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 96.607595716864807,
+            "y": 1260.6027735018863
+          },
+          "nodeIndex": "dim_cliente",
+          "nodeLineageTag": "c0bde436-3942-4397-9a2a-4a4d787470c4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 853.08247290439635
+          },
+          "nodeIndex": "dim_comercial",
+          "nodeLineageTag": "ac83811d-58e6-418f-a46f-86a866c29873",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 957.24015906427894,
+            "y": 1083.1517953023756
+          },
+          "nodeIndex": "dim_cuenta",
+          "nodeLineageTag": "141bdb31-4604-4875-a731-2c856b72d8ac",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 464.42691907249059,
+            "y": 399.67310332412808
+          },
+          "nodeIndex": "dim_proveedor",
+          "nodeLineageTag": "fb8eaa07-a163-4948-9882-eb9b5034554b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.1898978187985,
+            "y": 604.7978039068189
+          },
+          "nodeIndex": "dim_proyecto",
+          "nodeLineageTag": "329e2420-0efc-4748-a2f4-48e34d40688c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1657.5711388586478,
+            "y": 2062.3716956025837
+          },
+          "nodeIndex": "hechos_actividad",
+          "nodeLineageTag": "21789365-537d-4d1b-bccf-c4bb96486093",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 865.01634464142364,
+            "y": 303.3484754282897
+          },
+          "nodeIndex": "hechos_amortizacion_contable",
+          "nodeLineageTag": "40ad34d0-1e81-4663-b8bf-acb8f9b2c13f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1332.8273739873848,
+            "y": 314.61664879031014
+          },
+          "nodeIndex": "hechos_amortizacion_fiscal",
+          "nodeLineageTag": "5091584e-067a-463b-8bfc-5eaa49612fe4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1209.0605857340843,
+            "y": 2062.1732257128833
+          },
+          "nodeIndex": "hechos_balance_inmovilizado",
+          "nodeLineageTag": "f1d1af43-ab2f-4f99-bd95-442ff8291998",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1552.088594976346,
+            "y": 616.12748322265838
+          },
+          "nodeIndex": "hechos_consumos",
+          "nodeLineageTag": "62bae5ec-e5c4-48ba-84d6-71c9d9796fa0",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2014.7435063146136,
+            "y": 1436.0173556165212
+          },
+          "nodeIndex": "hechos_energia",
+          "nodeLineageTag": "58b4d87d-96fd-41ef-b15b-e635c97f56d3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2816.7435063146136,
+            "y": 1092.1858478012919
+          },
+          "nodeIndex": "hechos_flujos_proyecto",
+          "nodeLineageTag": "cbf73091-976d-4fcd-a8d1-6b67ed3a3ca2",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 502.2069972568803,
+            "y": 1479.8346069200027
+          },
+          "nodeIndex": "hechos_mayor",
+          "nodeLineageTag": "1909bc02-0747-475e-bb3e-200ea3724ea6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 383.75403172582651,
+            "y": 958.5043593447208
+          },
+          "nodeIndex": "hechos_obras",
+          "nodeLineageTag": "5f0f845f-35d1-45f2-9536-17cc964f692b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 964.14214247559642,
+            "y": 730.25411456928782
+          },
+          "nodeIndex": "hechos_partidas",
+          "nodeLineageTag": "8e7f1c37-9c0f-48c1-b24e-5da9dc09f92f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 667.7483331035362,
+            "y": 604.75941829804924
+          },
+          "nodeIndex": "hechos_pedidos",
+          "nodeLineageTag": "dac3f67f-9687-487c-b590-bbf8fc88d609",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1462.0694158946976,
+            "y": 1737.4314210378202
+          },
+          "nodeIndex": "hechos_presupuesto",
+          "nodeLineageTag": "260bab73-4fdf-4ef8-b71a-cb249091f175",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 787.96116893367048,
+            "y": 1359.0783986837453
+          },
+          "nodeIndex": "hechos_presupuesto_mantenimiento",
+          "nodeLineageTag": "6e213931-0593-4c67-a225-9559f95c738a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1250.6136878476066,
+            "y": 616.03061765300163
+          },
+          "nodeIndex": "hechos_sucesos_mantenimiento",
+          "nodeLineageTag": "db201be6-68b0-4720-a575-3c41a7de76bf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1293.950630177198,
+            "y": 1219.4932466637852
+          },
+          "nodeIndex": "real_presupuesto_mes",
+          "nodeLineageTag": "2e87670c-1f61-470e-96ab-9b7d9fd019ce",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3284.7435063146136,
+            "y": 1068.1858478012919
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "ea842766-71d7-43a5-83fc-cfa1a0ac393a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3518.7435063146136,
+            "y": 1068.1858478012919
+          },
+          "nodeIndex": "sensibilidad_tasas",
+          "nodeLineageTag": "67c2360e-6ccf-4272-b8b1-5cc3cdc5e253",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3752.7435063146136,
+            "y": 1044.1858478012919
+          },
+          "nodeIndex": "comprobaciones_amortizacion",
+          "nodeLineageTag": "ded8dbd8-e21c-4520-83cd-d0d303f3664c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

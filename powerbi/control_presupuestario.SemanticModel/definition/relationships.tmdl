@@ -1,0 +1,193 @@
+relationship hechos_partidas_cuenta_dim_cuenta_cuenta
+	fromColumn: hechos_partidas.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_partidas_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_partidas.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_partidas_elemento_pep_dim_proyecto_elemento_pep
+	fromColumn: hechos_partidas.elemento_pep
+	toColumn: dim_proyecto.elemento_pep
+
+relationship hechos_partidas_activo_dim_activo_activo
+	fromColumn: hechos_partidas.activo
+	toColumn: dim_activo.activo
+
+relationship hechos_presupuesto_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_presupuesto.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_presupuesto_cuenta_dim_cuenta_cuenta
+	fromColumn: hechos_presupuesto.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_presupuesto_mantenimiento_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_presupuesto_mantenimiento.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_presupuesto_mantenimiento_cuenta_dim_cuenta_cuenta
+	fromColumn: hechos_presupuesto_mantenimiento.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_mayor_cuenta_dim_cuenta_cuenta
+	fromColumn: hechos_mayor.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_pedidos_proveedor_dim_proveedor_proveedor
+	fromColumn: hechos_pedidos.proveedor
+	toColumn: dim_proveedor.proveedor
+
+relationship hechos_pedidos_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_pedidos.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_pedidos_elemento_pep_dim_proyecto_elemento_pep
+	fromColumn: hechos_pedidos.elemento_pep
+	toColumn: dim_proyecto.elemento_pep
+
+relationship hechos_pedidos_activo_dim_activo_activo
+	fromColumn: hechos_pedidos.activo
+	toColumn: dim_activo.activo
+
+relationship hechos_pedidos_cuenta_dim_cuenta_cuenta
+	fromColumn: hechos_pedidos.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_actividad_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_actividad.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_consumos_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_consumos.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_energia_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_energia.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship claves_reparto_centro_receptor_dim_centro_coste_centro_coste
+	fromColumn: claves_reparto.centro_receptor
+	toColumn: dim_centro_coste.centro_coste
+
+relationship claves_reparto_centro_emisor_dim_centro_coste_centro_coste
+	isActive: false
+	fromColumn: claves_reparto.centro_emisor
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_sucesos_mantenimiento_activo_dim_activo_activo
+	fromColumn: hechos_sucesos_mantenimiento.activo
+	toColumn: dim_activo.activo
+
+relationship hechos_sucesos_mantenimiento_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: hechos_sucesos_mantenimiento.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship hechos_obras_elemento_pep_dim_proyecto_elemento_pep
+	fromColumn: hechos_obras.elemento_pep
+	toColumn: dim_proyecto.elemento_pep
+
+relationship hechos_obras_cliente_dim_cliente_cliente
+	fromColumn: hechos_obras.cliente
+	toColumn: dim_cliente.cliente
+
+relationship hechos_obras_comercial_dim_comercial_comercial
+	fromColumn: hechos_obras.comercial
+	toColumn: dim_comercial.comercial
+
+relationship hechos_amortizacion_contable_activo_dim_activo_activo
+	fromColumn: hechos_amortizacion_contable.activo
+	toColumn: dim_activo.activo
+
+relationship hechos_amortizacion_fiscal_activo_dim_activo_activo
+	fromColumn: hechos_amortizacion_fiscal.activo
+	toColumn: dim_activo.activo
+
+relationship real_presupuesto_mes_centro_coste_dim_centro_coste_centro_coste
+	fromColumn: real_presupuesto_mes.centro_coste
+	toColumn: dim_centro_coste.centro_coste
+
+relationship real_presupuesto_mes_cuenta_dim_cuenta_cuenta
+	fromColumn: real_presupuesto_mes.cuenta
+	toColumn: dim_cuenta.cuenta
+
+relationship hechos_partidas_fecha_contabilizacion_Calendario_fecha
+	fromColumn: hechos_partidas.fecha_contabilizacion
+	toColumn: Calendario.fecha
+
+relationship hechos_presupuesto_mes_Calendario_fecha
+	fromColumn: hechos_presupuesto.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_presupuesto_mantenimiento_mes_Calendario_fecha
+	fromColumn: hechos_presupuesto_mantenimiento.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_mayor_mes_Calendario_fecha
+	fromColumn: hechos_mayor.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_pedidos_fecha_recepcion_Calendario_fecha
+	fromColumn: hechos_pedidos.fecha_recepcion
+	toColumn: Calendario.fecha
+
+relationship hechos_pedidos_fecha_pedido_Calendario_fecha
+	isActive: false
+	fromColumn: hechos_pedidos.fecha_pedido
+	toColumn: Calendario.fecha
+
+relationship hechos_pedidos_fecha_factura_Calendario_fecha
+	isActive: false
+	fromColumn: hechos_pedidos.fecha_factura
+	toColumn: Calendario.fecha
+
+relationship hechos_actividad_mes_Calendario_fecha
+	fromColumn: hechos_actividad.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_consumos_mes_Calendario_fecha
+	fromColumn: hechos_consumos.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_energia_mes_Calendario_fecha
+	fromColumn: hechos_energia.mes
+	toColumn: Calendario.fecha
+
+relationship claves_reparto_mes_Calendario_fecha
+	fromColumn: claves_reparto.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_balance_inmovilizado_mes_Calendario_fecha
+	fromColumn: hechos_balance_inmovilizado.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_sucesos_mantenimiento_fecha_inicio_Calendario_fecha
+	fromColumn: hechos_sucesos_mantenimiento.fecha_inicio
+	toColumn: Calendario.fecha
+
+relationship hechos_obras_fecha_fin_Calendario_fecha
+	fromColumn: hechos_obras.fecha_fin
+	toColumn: Calendario.fecha
+
+relationship hechos_obras_fecha_venta_Calendario_fecha
+	isActive: false
+	fromColumn: hechos_obras.fecha_venta
+	toColumn: Calendario.fecha
+
+relationship hechos_obras_fecha_inicio_Calendario_fecha
+	isActive: false
+	fromColumn: hechos_obras.fecha_inicio
+	toColumn: Calendario.fecha
+
+relationship hechos_amortizacion_contable_mes_Calendario_fecha
+	fromColumn: hechos_amortizacion_contable.mes
+	toColumn: Calendario.fecha
+
+relationship hechos_amortizacion_fiscal_periodo_Calendario_fecha
+	fromColumn: hechos_amortizacion_fiscal.periodo
+	toColumn: Calendario.fecha
+
+relationship real_presupuesto_mes_mes_Calendario_fecha
+	fromColumn: real_presupuesto_mes.mes
+	toColumn: Calendario.fecha
+

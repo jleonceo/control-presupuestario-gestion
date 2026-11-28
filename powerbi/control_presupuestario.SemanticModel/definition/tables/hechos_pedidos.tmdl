@@ -1,0 +1,115 @@
+table hechos_pedidos
+	lineageTag: dac3f67f-9687-487c-b590-bbf8fc88d609
+
+	column pedido
+		dataType: string
+		lineageTag: a43fd41b-b00a-4fc8-8b6f-05f449dd7a7e
+		summarizeBy: none
+		sourceColumn: pedido
+
+	column fecha_pedido
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 42af2138-4e13-4787-9c9f-9c5c22b25e18
+		summarizeBy: none
+		sourceColumn: fecha_pedido
+
+	column proveedor
+		dataType: string
+		lineageTag: b02d5751-8f76-48e2-9f5c-994e2afd4aa3
+		summarizeBy: none
+		sourceColumn: proveedor
+
+	column centro_coste
+		dataType: string
+		lineageTag: 7815e9d5-5253-445f-a84c-cf42d0016d93
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column elemento_pep
+		dataType: string
+		lineageTag: e6cd6217-5289-498f-8ce1-1d6af2277d62
+		summarizeBy: none
+		sourceColumn: elemento_pep
+
+	column activo
+		dataType: string
+		lineageTag: 7370ece2-15db-4bbf-b253-c38909d87476
+		summarizeBy: none
+		sourceColumn: activo
+
+	column id_suceso
+		dataType: string
+		lineageTag: d4ba9e3e-b4d4-4cb3-b840-1d6c2f5c89b2
+		summarizeBy: none
+		sourceColumn: id_suceso
+
+	column cuenta
+		dataType: string
+		lineageTag: 4c32c40c-f396-4531-9d7b-ef821ca1f105
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column importe_pedido
+		dataType: decimal
+		lineageTag: 5b5dc894-b1e4-431f-bfd2-c564653dc860
+		sourceColumn: importe_pedido
+
+	column importe_recibido
+		dataType: decimal
+		lineageTag: b0d58b00-dcd7-4d05-9cda-0002447dccb6
+		sourceColumn: importe_recibido
+
+	column importe_facturado
+		dataType: decimal
+		lineageTag: 545aab57-e978-4387-93cf-bccf03e19755
+		sourceColumn: importe_facturado
+
+	column fecha_recepcion
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b611df2c-be4e-4d85-9229-1203e32708c4
+		summarizeBy: none
+		sourceColumn: fecha_recepcion
+
+	column fecha_factura
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ffda2ebf-9fe6-4955-8ec3-b07400109ea7
+		summarizeBy: none
+		sourceColumn: fecha_factura
+
+	column estado
+		dataType: string
+		lineageTag: 31eae834-2398-4872-a2b0-2f38f4773a28
+		summarizeBy: none
+		sourceColumn: estado
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5f24834c-9b53-47d8-827b-582ad70626b1
+		summarizeBy: none
+		sourceColumn: mes
+
+	column clase_d16
+		dataType: string
+		lineageTag: aae38f0d-c5ce-496a-b52d-c0e643332f4f
+		summarizeBy: none
+		sourceColumn: clase_d16
+
+	column avisado
+		dataType: boolean
+		lineageTag: e965ab7e-c24a-43bb-927b-4c21dcbe27f5
+		summarizeBy: none
+		sourceColumn: avisado
+
+	partition hechos_pedidos = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_pedidos.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"pedido", type text}, {"fecha_pedido", type date}, {"proveedor", type text}, {"centro_coste", type text}, {"elemento_pep", type text}, {"activo", type text}, {"id_suceso", type text}, {"cuenta", type text}, {"importe_pedido", Currency.Type}, {"importe_recibido", Currency.Type}, {"importe_facturado", Currency.Type}, {"fecha_recepcion", type date}, {"fecha_factura", type date}, {"estado", type text}, {"mes", type date}, {"clase_d16", type text}, {"avisado", type logical}})
+				in
+				    Tipos
+

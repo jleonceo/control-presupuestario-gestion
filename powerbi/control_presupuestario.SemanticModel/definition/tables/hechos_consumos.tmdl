@@ -1,0 +1,65 @@
+table hechos_consumos
+	lineageTag: 62bae5ec-e5c4-48ba-84d6-71c9d9796fa0
+
+	column id_consumo
+		dataType: string
+		lineageTag: 254500ea-ade5-4245-9d0a-b517328ffa37
+		summarizeBy: none
+		sourceColumn: id_consumo
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1a752afa-5970-4170-81fa-22499d933f84
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column centro_coste
+		dataType: string
+		lineageTag: ab276dc7-9313-4b3d-9483-cf328d694e06
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column material
+		dataType: string
+		lineageTag: a079d859-e56d-4ce7-aa40-0a4eb7bef976
+		summarizeBy: none
+		sourceColumn: material
+
+	column unidad
+		dataType: string
+		lineageTag: bdb21c45-6073-4a49-92ea-ea4dafc95009
+		summarizeBy: none
+		sourceColumn: unidad
+
+	column cantidad
+		dataType: double
+		lineageTag: e04359b2-05d2-4cb1-9a14-8b100e94bc6b
+		sourceColumn: cantidad
+
+	column importe
+		dataType: decimal
+		lineageTag: 48a6ce89-9cf9-4935-af1d-99f5ec543418
+		sourceColumn: importe
+
+	column precio_estandar
+		dataType: double
+		lineageTag: d2734929-5a23-457b-b75a-969ab0a27be5
+		sourceColumn: precio_estandar
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7fa873f2-c231-428f-8303-53f501b1bc92
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_consumos = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_consumos.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_consumo", type text}, {"periodo", type date}, {"centro_coste", type text}, {"material", type text}, {"unidad", type text}, {"cantidad", type number}, {"importe", Currency.Type}, {"precio_estandar", type number}, {"mes", type date}})
+				in
+				    Tipos
+

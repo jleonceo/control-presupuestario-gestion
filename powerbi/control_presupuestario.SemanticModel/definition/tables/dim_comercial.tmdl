@@ -1,0 +1,31 @@
+table dim_comercial
+	lineageTag: ac83811d-58e6-418f-a46f-86a866c29873
+
+	column comercial
+		dataType: string
+		lineageTag: 09adae8a-aae0-475b-a198-764ddffcd883
+		summarizeBy: none
+		sourceColumn: comercial
+
+	column centro_coste
+		dataType: string
+		lineageTag: 377845bf-4a3f-44a9-986e-f8f4c370ba21
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column fecha_alta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3de103da-6c4e-478c-b84c-771b81ff90e4
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+	partition dim_comercial = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_comercial.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"comercial", type text}, {"centro_coste", type text}, {"fecha_alta", type date}})
+				in
+				    Tipos
+

@@ -1,0 +1,41 @@
+table hechos_balance_inmovilizado
+	lineageTag: f1d1af43-ab2f-4f99-bd95-442ff8291998
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 27706c64-b356-4dcf-822d-6648a867a32c
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column inmovilizado_bruto
+		dataType: decimal
+		lineageTag: 0d879714-6671-41e2-8f43-6d9b2a773b02
+		sourceColumn: inmovilizado_bruto
+
+	column amortizacion_acumulada
+		dataType: decimal
+		lineageTag: e2b29832-d015-41b5-be30-701d0d57fbd6
+		sourceColumn: amortizacion_acumulada
+
+	column inmovilizado_en_curso
+		dataType: decimal
+		lineageTag: 8fc648a2-6387-4589-bac2-755ed7a4ad13
+		sourceColumn: inmovilizado_en_curso
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fb21f91f-f7c8-44ae-b63e-96a7091611b7
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_balance_inmovilizado = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_balance_inmovilizado.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"periodo", type date}, {"inmovilizado_bruto", Currency.Type}, {"amortizacion_acumulada", Currency.Type}, {"inmovilizado_en_curso", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

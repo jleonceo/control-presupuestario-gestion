@@ -1,0 +1,54 @@
+table hechos_amortizacion_contable
+	lineageTag: 40ad34d0-1e81-4663-b8bf-acb8f9b2c13f
+
+	column id_amortizacion
+		dataType: string
+		lineageTag: 28ade7b8-386d-4c75-9add-ffe9da82e317
+		summarizeBy: none
+		sourceColumn: id_amortizacion
+
+	column activo
+		dataType: string
+		lineageTag: 24d34d8c-90f5-49ec-90c0-c063a5a5e7b9
+		summarizeBy: none
+		sourceColumn: activo
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 72d2c520-185c-4b1f-b666-aae408452a44
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column area_amortizacion
+		dataType: string
+		lineageTag: 24e6fc5a-abee-496b-b88f-1899398b4cc4
+		summarizeBy: none
+		sourceColumn: area_amortizacion
+
+	column dotacion
+		dataType: decimal
+		lineageTag: dee43da6-0a63-4cee-8a54-118b9269414a
+		sourceColumn: dotacion
+
+	column acumulada
+		dataType: decimal
+		lineageTag: a3a6b13c-947a-4da6-ad00-61854fa43aa4
+		sourceColumn: acumulada
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6208fc69-30ba-4a25-83d7-70658263dea2
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_amortizacion_contable = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_amortizacion_contable.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_amortizacion", type text}, {"activo", type text}, {"periodo", type date}, {"area_amortizacion", type text}, {"dotacion", Currency.Type}, {"acumulada", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

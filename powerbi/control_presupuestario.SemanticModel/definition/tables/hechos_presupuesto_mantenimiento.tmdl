@@ -1,0 +1,60 @@
+table hechos_presupuesto_mantenimiento
+	lineageTag: 6e213931-0593-4c67-a225-9559f95c738a
+
+	column id_presupuesto_mant
+		dataType: string
+		lineageTag: 5aeefb63-6b40-4ad6-8125-0b6be1b2c14d
+		summarizeBy: none
+		sourceColumn: id_presupuesto_mant
+
+	column ejercicio
+		dataType: string
+		lineageTag: 74a2ab1a-d5ed-41d2-964f-bc63de02487d
+		summarizeBy: none
+		sourceColumn: ejercicio
+
+	column periodo
+		dataType: string
+		lineageTag: 9dbfcaea-5c7e-4601-accf-4d31e439c083
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column centro_coste
+		dataType: string
+		lineageTag: 6c9c78b7-3230-480c-ae40-b3b1f45bc522
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column cuenta
+		dataType: string
+		lineageTag: 0c6cf367-2ec5-4b02-ae29-cbdf3d1b39cb
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column clase
+		dataType: string
+		lineageTag: 360672d7-bcbc-4f23-845b-49214e8a8746
+		summarizeBy: none
+		sourceColumn: clase
+
+	column importe
+		dataType: decimal
+		lineageTag: e9f89d83-f9c4-410d-bfa3-4114a9a8904f
+		sourceColumn: importe
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7784dc18-9374-4901-8cdd-859fe6b6aeab
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_presupuesto_mantenimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_presupuesto_mantenimiento.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_presupuesto_mant", type text}, {"ejercicio", type text}, {"periodo", type text}, {"centro_coste", type text}, {"cuenta", type text}, {"clase", type text}, {"importe", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

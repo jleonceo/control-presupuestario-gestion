@@ -1,0 +1,45 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Calendario
+ref table claves_reparto
+ref table dim_activo
+ref table dim_centro_coste
+ref table dim_cliente
+ref table dim_comercial
+ref table dim_cuenta
+ref table dim_proveedor
+ref table dim_proyecto
+ref table hechos_actividad
+ref table hechos_amortizacion_contable
+ref table hechos_amortizacion_fiscal
+ref table hechos_balance_inmovilizado
+ref table hechos_consumos
+ref table hechos_energia
+ref table hechos_flujos_proyecto
+ref table hechos_mayor
+ref table hechos_obras
+ref table hechos_partidas
+ref table hechos_pedidos
+ref table hechos_presupuesto
+ref table hechos_presupuesto_mantenimiento
+ref table hechos_sucesos_mantenimiento
+ref table real_presupuesto_mes
+ref table control_python
+ref table comprobaciones
+ref table _Medidas
+ref table sensibilidad_tasas
+ref table comprobaciones_amortizacion
+
+ref cultureInfo es-ES
+

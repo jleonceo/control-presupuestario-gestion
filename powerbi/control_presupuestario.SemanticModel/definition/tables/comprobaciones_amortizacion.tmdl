@@ -1,0 +1,57 @@
+/// Filas del grupo indicadores para la amortización de 2027 con el registro de activos (reglas 1.20, CP-012). Mismas columnas y misma regla de diferencia que comprobaciones: diferencia tiene que dar cero.
+table comprobaciones_amortizacion
+	lineageTag: ded8dbd8-e21c-4520-83cd-d0d303f3664c
+
+	column grupo
+		lineageTag: 88e3317e-bf9e-41b7-a94e-05e0d74046cf
+		isNameInferred
+		sourceColumn: [grupo]
+
+	column control
+		lineageTag: e10b9abf-9b73-462c-9e7c-286c65adc363
+		isNameInferred
+		sourceColumn: [control]
+
+	column valor_power_bi
+		lineageTag: 55466bff-6835-49a2-ba67-0115a05f0b34
+		isNameInferred
+		sourceColumn: [valor_power_bi]
+
+	column esperado
+		lineageTag: 4763e7d0-ae38-45da-9d61-ea9927396e00
+		isNameInferred
+		sourceColumn: [esperado]
+
+	column fuente
+		lineageTag: bd631c8b-01c5-42c3-94bd-2264ed0b8896
+		isNameInferred
+		sourceColumn: [fuente]
+
+	column diferencia
+		lineageTag: 5e9f4a01-0d94-4312-9797-7d2b91722b84
+		isNameInferred
+		sourceColumn: [diferencia]
+
+	column actualizado
+		lineageTag: 0bfc0749-7216-41f5-8b9e-f9d6afac17fe
+		isNameInferred
+		sourceColumn: [actualizado]
+
+	partition comprobaciones_amortizacion = calculated
+		mode: import
+		source =
+				VAR Indicadores = UNION(
+				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de los diez centros, con el registro de activos","valor_power_bi",[Amortización 2027 diez centros €]*1.0),
+				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de la planta, con el registro de activos","valor_power_bi",[Amortización 2027 planta €]*1.0),
+				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de la planta menos el cierre previsto de 2026","valor_power_bi",([Amortización 2027 planta €] - SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])))*1.0),
+				  ROW("grupo","indicadores","control","P1 · coste del inmovilizado en curso sin fecha de entrada en servicio (ampliación de la flotación en curso (P2)), que no se presupuesta en 2027","valor_power_bi",[Ampliación en curso sin fecha €]*1.0)
+				)
+				VAR Con = ADDCOLUMNS(Indicadores, "esperado", LOOKUPVALUE(control_python[valor_python], control_python[control], [control]), "fuente", "Python: informes/indicadores.json")
+				RETURN ADDCOLUMNS(Con, "diferencia",
+				    IF(ISBLANK([valor_power_bi]) || ISBLANK([esperado]), 999999999.0,
+				        VAR d = [valor_power_bi] - [esperado]
+				        VAR u = LOOKUPVALUE(control_python[unidad], control_python[control], [control])
+				        VAR tol = IF(u = "€", 0.005, 0.000000001)
+				        RETURN IF(ABS(d) < tol, 0.0, d)),
+				    "actualizado", NOW())
+

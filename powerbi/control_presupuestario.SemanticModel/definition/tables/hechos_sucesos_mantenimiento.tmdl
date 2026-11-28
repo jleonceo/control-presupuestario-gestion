@@ -1,0 +1,76 @@
+table hechos_sucesos_mantenimiento
+	lineageTag: db201be6-68b0-4720-a575-3c41a7de76bf
+
+	column id_suceso
+		dataType: string
+		lineageTag: ed24d0c0-2807-40d1-a76c-f963da897f03
+		summarizeBy: none
+		sourceColumn: id_suceso
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0b3d6dc6-783f-4c60-b9c8-b78fd83f6723
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+	column activo
+		dataType: string
+		lineageTag: 91e359f4-70e6-4167-b157-bd501881957c
+		summarizeBy: none
+		sourceColumn: activo
+
+	column centro_coste
+		dataType: string
+		lineageTag: 703490e3-b7e5-4b08-a943-f1e8b9717d39
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column tipo
+		dataType: string
+		lineageTag: 33060433-0152-4aaa-9394-64f1222270cc
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column horas_paradas
+		dataType: double
+		lineageTag: 071c3231-1fef-4794-853e-2b70216b5d58
+		sourceColumn: horas_paradas
+
+	column familia_pieza
+		dataType: string
+		lineageTag: 6afe4c0b-8456-4558-8c79-c725ff70d448
+		summarizeBy: none
+		sourceColumn: familia_pieza
+
+	column coste_repuesto
+		dataType: decimal
+		lineageTag: 9d2c1e17-4531-4253-af0c-bfffe1c6a62f
+		sourceColumn: coste_repuesto
+
+	column t_dia_equipo
+		dataType: double
+		lineageTag: 7cbe9131-222a-4d20-b5f8-6037699efe43
+		sourceColumn: t_dia_equipo
+
+	column perdida_produccion
+		dataType: double
+		lineageTag: 5dd498ce-39da-4354-977a-26abc3568d1e
+		sourceColumn: perdida_produccion
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2f9a2dd9-c5f7-45e3-81b2-7e151c760eb8
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_sucesos_mantenimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_sucesos_mantenimiento.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_suceso", type text}, {"fecha_inicio", type date}, {"activo", type text}, {"centro_coste", type text}, {"tipo", type text}, {"horas_paradas", type number}, {"familia_pieza", type text}, {"coste_repuesto", Currency.Type}, {"t_dia_equipo", type number}, {"perdida_produccion", type number}, {"mes", type date}})
+				in
+				    Tipos
+

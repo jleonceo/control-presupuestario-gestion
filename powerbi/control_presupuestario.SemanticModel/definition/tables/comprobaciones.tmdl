@@ -1,0 +1,241 @@
+/// Una fila por control de la carga (CU12). diferencia tiene que dar cero; esperado sale de control_python o del diseño del modelo §4 y §6.
+table comprobaciones
+	lineageTag: d4e618a7-179f-4e82-b626-e43b6385957e
+
+	column grupo
+		lineageTag: c5a193d1-682e-42d7-9327-90e286cf0f99
+		isNameInferred
+		sourceColumn: [grupo]
+
+	column control
+		lineageTag: 708a8238-e8fb-4946-9bc4-acc8406f1a92
+		isNameInferred
+		sourceColumn: [control]
+
+	column valor_power_bi
+		lineageTag: c3d87576-3be5-4add-975e-d1eab1cd8fb0
+		isNameInferred
+		sourceColumn: [valor_power_bi]
+
+	column esperado
+		lineageTag: 5f0b3522-b800-4528-acf9-75e6fb7db193
+		isNameInferred
+		sourceColumn: [esperado]
+
+	column fuente
+		lineageTag: 6f7e2550-ff2b-4351-b956-3ffe62ace88e
+		isNameInferred
+		sourceColumn: [fuente]
+
+	column diferencia
+		lineageTag: 75b068f6-c76c-40e0-a62d-376ae4e60816
+		isNameInferred
+		sourceColumn: [diferencia]
+
+	column actualizado
+		lineageTag: 7847747b-7ddb-48c6-8da9-2984ee64cc0f
+		isNameInferred
+		sourceColumn: [actualizado]
+
+	partition comprobaciones = calculated
+		mode: import
+		source =
+				VAR Filas = UNION(
+				  ROW("grupo","filas","control","filas Calendario","valor_power_bi",COUNTROWS(Calendario)*1.0),
+				  ROW("grupo","filas","control","filas claves_reparto","valor_power_bi",COUNTROWS(claves_reparto)*1.0),
+				  ROW("grupo","filas","control","filas dim_activo","valor_power_bi",COUNTROWS(dim_activo)*1.0),
+				  ROW("grupo","filas","control","filas dim_centro_coste","valor_power_bi",COUNTROWS(dim_centro_coste)*1.0),
+				  ROW("grupo","filas","control","filas dim_cliente","valor_power_bi",COUNTROWS(dim_cliente)*1.0),
+				  ROW("grupo","filas","control","filas dim_comercial","valor_power_bi",COUNTROWS(dim_comercial)*1.0),
+				  ROW("grupo","filas","control","filas dim_cuenta","valor_power_bi",COUNTROWS(dim_cuenta)*1.0),
+				  ROW("grupo","filas","control","filas dim_proveedor","valor_power_bi",COUNTROWS(dim_proveedor)*1.0),
+				  ROW("grupo","filas","control","filas dim_proyecto","valor_power_bi",COUNTROWS(dim_proyecto)*1.0),
+				  ROW("grupo","filas","control","filas hechos_actividad","valor_power_bi",COUNTROWS(hechos_actividad)*1.0),
+				  ROW("grupo","filas","control","filas hechos_amortizacion_contable","valor_power_bi",COUNTROWS(hechos_amortizacion_contable)*1.0),
+				  ROW("grupo","filas","control","filas hechos_amortizacion_fiscal","valor_power_bi",COUNTROWS(hechos_amortizacion_fiscal)*1.0),
+				  ROW("grupo","filas","control","filas hechos_balance_inmovilizado","valor_power_bi",COUNTROWS(hechos_balance_inmovilizado)*1.0),
+				  ROW("grupo","filas","control","filas hechos_consumos","valor_power_bi",COUNTROWS(hechos_consumos)*1.0),
+				  ROW("grupo","filas","control","filas hechos_energia","valor_power_bi",COUNTROWS(hechos_energia)*1.0),
+				  ROW("grupo","filas","control","filas hechos_flujos_proyecto","valor_power_bi",COUNTROWS(hechos_flujos_proyecto)*1.0),
+				  ROW("grupo","filas","control","filas hechos_mayor","valor_power_bi",COUNTROWS(hechos_mayor)*1.0),
+				  ROW("grupo","filas","control","filas hechos_obras","valor_power_bi",COUNTROWS(hechos_obras)*1.0),
+				  ROW("grupo","filas","control","filas hechos_partidas","valor_power_bi",COUNTROWS(hechos_partidas)*1.0),
+				  ROW("grupo","filas","control","filas hechos_pedidos","valor_power_bi",COUNTROWS(hechos_pedidos)*1.0),
+				  ROW("grupo","filas","control","filas hechos_presupuesto","valor_power_bi",COUNTROWS(hechos_presupuesto)*1.0),
+				  ROW("grupo","filas","control","filas hechos_presupuesto_mantenimiento","valor_power_bi",COUNTROWS(hechos_presupuesto_mantenimiento)*1.0),
+				  ROW("grupo","filas","control","filas hechos_sucesos_mantenimiento","valor_power_bi",COUNTROWS(hechos_sucesos_mantenimiento)*1.0),
+				  ROW("grupo","filas","control","filas real_presupuesto_mes","valor_power_bi",COUNTROWS(real_presupuesto_mes)*1.0),
+				  ROW("grupo","importes","control","importe hechos_partidas","valor_power_bi",SUM(hechos_partidas[importe])*1.0),
+				  ROW("grupo","importes","control","importe hechos_presupuesto","valor_power_bi",SUM(hechos_presupuesto[importe])*1.0),
+				  ROW("grupo","importes","control","presupuesto real_presupuesto_mes","valor_power_bi",SUM(real_presupuesto_mes[presupuesto])*1.0),
+				  ROW("grupo","importes","control","real real_presupuesto_mes","valor_power_bi",SUM(real_presupuesto_mes[real])*1.0),
+				  ROW("grupo","importes","control","dotación amortización contable","valor_power_bi",SUM(hechos_amortizacion_contable[dotacion])*1.0),
+				  ROW("grupo","importes","control","dotación amortización fiscal","valor_power_bi",SUM(hechos_amortizacion_fiscal[dotacion])*1.0),
+				  ROW("grupo","importes","control","dotación amortización contable y fiscal","valor_power_bi",(SUM(hechos_amortizacion_contable[dotacion])+SUM(hechos_amortizacion_fiscal[dotacion]))*1.0),
+				  ROW("grupo","pedidos","control","pedidos correctivo","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,hechos_pedidos[clase_d16]="correctivo"))+0.0),
+				  ROW("grupo","pedidos","control","pedidos preventivo","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,hechos_pedidos[clase_d16]="preventivo"))+0.0),
+				  ROW("grupo","pedidos","control","pedidos resto","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,hechos_pedidos[clase_d16]="resto"))+0.0),
+				  ROW("grupo","pedidos","control","pedidos avisados","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[avisado]) && hechos_pedidos[avisado]=TRUE()))+0.0),
+				  ROW("grupo","pedidos","control","pedidos sin avisar","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[avisado]) && hechos_pedidos[avisado]=FALSE()))+0.0),
+				  ROW("grupo","pedidos","control","pedidos sin recibir","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,ISBLANK(hechos_pedidos[fecha_recepcion])))+0.0)
+				)
+				VAR ConPython = ADDCOLUMNS(Filas, "esperado", LOOKUPVALUE(control_python[valor_python], control_python[control], [control]), "fuente", "Python: informes/transformacion-datos.json")
+				VAR RealPartidas = SUMX(FILTER(hechos_partidas, RELATED(dim_cuenta[naturaleza])="gasto" && NOT ISBLANK(hechos_partidas[centro_coste])), hechos_partidas[importe])
+				VAR Cuadres = UNION(
+				  ROW("grupo","cuadre","control","real de real_presupuesto_mes frente a las partidas de gasto con centro","valor_power_bi",SUM(real_presupuesto_mes[real])*1.0,"esperado",RealPartidas*1.0,"fuente","dentro del modelo"),
+				  ROW("grupo","cuadre","control","presupuesto de real_presupuesto_mes frente a hechos_presupuesto","valor_power_bi",SUM(real_presupuesto_mes[presupuesto])*1.0,"esperado",SUM(hechos_presupuesto[importe])*1.0,"fuente","dentro del modelo")
+				)
+				VAR Claves = UNION(
+				  ROW("grupo","claves repetidas","control","Calendario[fecha]","valor_power_bi",(COUNTROWS(Calendario)-DISTINCTCOUNT(Calendario[fecha]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_activo[activo]","valor_power_bi",(COUNTROWS(dim_activo)-DISTINCTCOUNT(dim_activo[activo]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_centro_coste[centro_coste]","valor_power_bi",(COUNTROWS(dim_centro_coste)-DISTINCTCOUNT(dim_centro_coste[centro_coste]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_cliente[cliente]","valor_power_bi",(COUNTROWS(dim_cliente)-DISTINCTCOUNT(dim_cliente[cliente]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_comercial[comercial]","valor_power_bi",(COUNTROWS(dim_comercial)-DISTINCTCOUNT(dim_comercial[comercial]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_cuenta[cuenta]","valor_power_bi",(COUNTROWS(dim_cuenta)-DISTINCTCOUNT(dim_cuenta[cuenta]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_proveedor[proveedor]","valor_power_bi",(COUNTROWS(dim_proveedor)-DISTINCTCOUNT(dim_proveedor[proveedor]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","dim_proyecto[elemento_pep]","valor_power_bi",(COUNTROWS(dim_proyecto)-DISTINCTCOUNT(dim_proyecto[elemento_pep]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","hechos_partidas[id_apunte]","valor_power_bi",(COUNTROWS(hechos_partidas)-DISTINCTCOUNT(hechos_partidas[id_apunte]))*1.0,"esperado",0.0,"fuente","diseño §3"),
+				  ROW("grupo","claves repetidas","control","hechos_pedidos[pedido]","valor_power_bi",(COUNTROWS(hechos_pedidos)-DISTINCTCOUNT(hechos_pedidos[pedido]))*1.0,"esperado",0.0,"fuente","diseño §3")
+				)
+				VAR SinPareja = UNION(
+				  ROW("grupo","sin pareja","control","hechos_partidas[cuenta] en dim_cuenta","valor_power_bi",COUNTROWS(FILTER(hechos_partidas,NOT ISBLANK(hechos_partidas[cuenta]) && NOT (hechos_partidas[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_partidas[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_partidas,NOT ISBLANK(hechos_partidas[centro_coste]) && NOT (hechos_partidas[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_partidas[elemento_pep] en dim_proyecto","valor_power_bi",COUNTROWS(FILTER(hechos_partidas,NOT ISBLANK(hechos_partidas[elemento_pep]) && NOT (hechos_partidas[elemento_pep] IN VALUES(dim_proyecto[elemento_pep]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_partidas[activo] en dim_activo","valor_power_bi",COUNTROWS(FILTER(hechos_partidas,NOT ISBLANK(hechos_partidas[activo]) && NOT (hechos_partidas[activo] IN VALUES(dim_activo[activo]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_presupuesto[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto,NOT ISBLANK(hechos_presupuesto[centro_coste]) && NOT (hechos_presupuesto[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_presupuesto[cuenta] en dim_cuenta","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto,NOT ISBLANK(hechos_presupuesto[cuenta]) && NOT (hechos_presupuesto[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_presupuesto_mantenimiento[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto_mantenimiento,NOT ISBLANK(hechos_presupuesto_mantenimiento[centro_coste]) && NOT (hechos_presupuesto_mantenimiento[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_presupuesto_mantenimiento[cuenta] en dim_cuenta","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto_mantenimiento,NOT ISBLANK(hechos_presupuesto_mantenimiento[cuenta]) && NOT (hechos_presupuesto_mantenimiento[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_mayor[cuenta] en dim_cuenta (la 662, intereses)","valor_power_bi",COUNTROWS(FILTER(hechos_mayor,NOT ISBLANK(hechos_mayor[cuenta]) && NOT (hechos_mayor[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",46.0,"fuente","diseño §4: 46 líneas de la 662"),
+				  ROW("grupo","sin pareja","control","hechos_pedidos[proveedor] en dim_proveedor","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[proveedor]) && NOT (hechos_pedidos[proveedor] IN VALUES(dim_proveedor[proveedor]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_pedidos[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[centro_coste]) && NOT (hechos_pedidos[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_pedidos[elemento_pep] en dim_proyecto","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[elemento_pep]) && NOT (hechos_pedidos[elemento_pep] IN VALUES(dim_proyecto[elemento_pep]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_pedidos[activo] en dim_activo","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[activo]) && NOT (hechos_pedidos[activo] IN VALUES(dim_activo[activo]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_pedidos[cuenta] en dim_cuenta","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[cuenta]) && NOT (hechos_pedidos[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_actividad[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_actividad,NOT (hechos_actividad[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_consumos[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_consumos,NOT (hechos_consumos[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_energia[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_energia,NOT (hechos_energia[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","claves_reparto[centro_receptor] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(claves_reparto,NOT (claves_reparto[centro_receptor] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","claves_reparto[centro_emisor] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(claves_reparto,NOT (claves_reparto[centro_emisor] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_sucesos_mantenimiento[activo] en dim_activo","valor_power_bi",COUNTROWS(FILTER(hechos_sucesos_mantenimiento,NOT ISBLANK(hechos_sucesos_mantenimiento[activo]) && NOT (hechos_sucesos_mantenimiento[activo] IN VALUES(dim_activo[activo]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_sucesos_mantenimiento[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(hechos_sucesos_mantenimiento,NOT ISBLANK(hechos_sucesos_mantenimiento[centro_coste]) && NOT (hechos_sucesos_mantenimiento[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_obras[elemento_pep] en dim_proyecto","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT (hechos_obras[elemento_pep] IN VALUES(dim_proyecto[elemento_pep]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_obras[cliente] en dim_cliente","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT ISBLANK(hechos_obras[cliente]) && NOT (hechos_obras[cliente] IN VALUES(dim_cliente[cliente]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_obras[comercial] en dim_comercial","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT ISBLANK(hechos_obras[comercial]) && NOT (hechos_obras[comercial] IN VALUES(dim_comercial[comercial]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_amortizacion_contable[activo] en dim_activo","valor_power_bi",COUNTROWS(FILTER(hechos_amortizacion_contable,NOT (hechos_amortizacion_contable[activo] IN VALUES(dim_activo[activo]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","hechos_amortizacion_fiscal[activo] en dim_activo","valor_power_bi",COUNTROWS(FILTER(hechos_amortizacion_fiscal,NOT (hechos_amortizacion_fiscal[activo] IN VALUES(dim_activo[activo]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","real_presupuesto_mes[centro_coste] en dim_centro_coste","valor_power_bi",COUNTROWS(FILTER(real_presupuesto_mes,NOT (real_presupuesto_mes[centro_coste] IN VALUES(dim_centro_coste[centro_coste]))))+0.0,"esperado",0.0,"fuente","diseño §4"),
+				  ROW("grupo","sin pareja","control","real_presupuesto_mes[cuenta] en dim_cuenta","valor_power_bi",COUNTROWS(FILTER(real_presupuesto_mes,NOT (real_presupuesto_mes[cuenta] IN VALUES(dim_cuenta[cuenta]))))+0.0,"esperado",0.0,"fuente","diseño §4")
+				)
+				VAR Fechas = UNION(
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_partidas[fecha_contabilizacion]","valor_power_bi",COUNTROWS(FILTER(hechos_partidas,NOT ISBLANK(hechos_partidas[fecha_contabilizacion]) && NOT (hechos_partidas[fecha_contabilizacion] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_presupuesto[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto,NOT (hechos_presupuesto[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_presupuesto_mantenimiento[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_presupuesto_mantenimiento,NOT (hechos_presupuesto_mantenimiento[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_mayor[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_mayor,NOT (hechos_mayor[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_pedidos[fecha_recepcion]","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[fecha_recepcion]) && NOT (hechos_pedidos[fecha_recepcion] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_pedidos[fecha_pedido]","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[fecha_pedido]) && NOT (hechos_pedidos[fecha_pedido] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_pedidos[fecha_factura]","valor_power_bi",COUNTROWS(FILTER(hechos_pedidos,NOT ISBLANK(hechos_pedidos[fecha_factura]) && NOT (hechos_pedidos[fecha_factura] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_actividad[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_actividad,NOT (hechos_actividad[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_consumos[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_consumos,NOT (hechos_consumos[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_energia[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_energia,NOT (hechos_energia[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","claves_reparto[mes]","valor_power_bi",COUNTROWS(FILTER(claves_reparto,NOT (claves_reparto[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_balance_inmovilizado[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_balance_inmovilizado,NOT (hechos_balance_inmovilizado[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_sucesos_mantenimiento[fecha_inicio]","valor_power_bi",COUNTROWS(FILTER(hechos_sucesos_mantenimiento,NOT (hechos_sucesos_mantenimiento[fecha_inicio] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_obras[fecha_fin]","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT ISBLANK(hechos_obras[fecha_fin]) && NOT (hechos_obras[fecha_fin] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_obras[fecha_venta]","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT ISBLANK(hechos_obras[fecha_venta]) && NOT (hechos_obras[fecha_venta] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_obras[fecha_inicio]","valor_power_bi",COUNTROWS(FILTER(hechos_obras,NOT ISBLANK(hechos_obras[fecha_inicio]) && NOT (hechos_obras[fecha_inicio] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_amortizacion_contable[mes]","valor_power_bi",COUNTROWS(FILTER(hechos_amortizacion_contable,NOT (hechos_amortizacion_contable[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","hechos_amortizacion_fiscal[periodo]","valor_power_bi",COUNTROWS(FILTER(hechos_amortizacion_fiscal,NOT (hechos_amortizacion_fiscal[periodo] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6"),
+				  ROW("grupo","fecha fuera del Calendario","control","real_presupuesto_mes[mes]","valor_power_bi",COUNTROWS(FILTER(real_presupuesto_mes,NOT (real_presupuesto_mes[mes] IN VALUES(Calendario[fecha]))))+0.0,"esperado",0.0,"fuente","diseño §6")
+				)
+				VAR Indicadores = UNION(
+				  ROW("grupo","indicadores","control","P1 · presupuesto de 2027 de los diez centros","valor_power_bi",[Presupuesto 2027 diez centros €]*1.0),
+				  ROW("grupo","indicadores","control","P1 · presupuesto de 2027 de la planta","valor_power_bi",[Presupuesto 2027 planta €]*1.0),
+				  ROW("grupo","indicadores","control","P1 · gasto de 2026 pendiente de revisar, fuera del presupuesto de 2027 (D10)","valor_power_bi",[Gasto 2026 pendiente de revisar €]*1.0),
+				  ROW("grupo","indicadores","control","P2 · presupuesto de noviembre y diciembre de 2026","valor_power_bi",[Presupuesto nov y dic 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P2 · cierre previsto de 2026 de la planta","valor_power_bi",[Cierre previsto 2026 planta €]*1.0),
+				  ROW("grupo","indicadores","control","P2 · cierre previsto de 2026 de los diez centros","valor_power_bi",[Cierre previsto 2026 diez centros €]*1.0),
+				  ROW("grupo","indicadores","control","P2 · error máximo de la reprevisión de la planta, sin signo","valor_power_bi",[% Error máximo reprevisión planta]*1.0),
+				  ROW("grupo","indicadores","control","P2 · error máximo de la reprevisión de un centro, sin signo","valor_power_bi",[% Error máximo reprevisión centro]*1.0),
+				  ROW("grupo","indicadores","control","P3 · pedidos abiertos","valor_power_bi",[Pedidos abiertos]*1.0),
+				  ROW("grupo","indicadores","control","P3 · pedidos antiguos (más de seis meses)","valor_power_bi",[Pedidos antiguos]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido de los pedidos antiguos","valor_power_bi",[Comprometido antiguos €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido total","valor_power_bi",[Comprometido total €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · parte del comprometido en pedidos antiguos","valor_power_bi",[% Comprometido en pedidos antiguos]*1.0),
+				  ROW("grupo","indicadores","control","P3 · partidas sin presupuesto en su centro y cuenta (D10)","valor_power_bi",[Partidas sin presupuesto]*1.0),
+				  ROW("grupo","indicadores","control","P3 · gasto sin presupuesto en su centro y cuenta (D10)","valor_power_bi",[Gasto sin presupuesto €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · combinaciones de año, centro y cuenta sin presupuesto (D10)","valor_power_bi",[Combinaciones sin presupuesto]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido de los pedidos de centros de coste","valor_power_bi",[Comprometido centros €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido de los pedidos de proyectos","valor_power_bi",[Comprometido proyectos €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido antiguo de los pedidos de centros de coste","valor_power_bi",[Comprometido antiguos centros €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · comprometido antiguo de los pedidos de proyectos","valor_power_bi",[Comprometido antiguos proyectos €]*1.0),
+				  ROW("grupo","indicadores","control","P3 · parte del comprometido de los centros de coste en pedidos antiguos","valor_power_bi",[% Comprometido en pedidos antiguos de centros]*1.0),
+				  ROW("grupo","indicadores","control","P4 · disponible de los diez centros","valor_power_bi",[Disponible diez centros €]*1.0),
+				  ROW("grupo","indicadores","control","P4 · centros con disponible negativo (D)","valor_power_bi",[Centros con disponible negativo]*1.0),
+				  ROW("grupo","indicadores","control","P4 · centros con aviso","valor_power_bi",[Centros con aviso]*1.0),
+				  ROW("grupo","indicadores","control","P5 · filas con presupuesto","valor_power_bi",[Filas con presupuesto]*1.0),
+				  ROW("grupo","indicadores","control","P5 · filas que pasan el umbral de D1","valor_power_bi",[Filas sobre el umbral]*1.0),
+				  ROW("grupo","indicadores","control","P5 · de ellas, desfavorables (D)","valor_power_bi",[Filas sobre el umbral D]*1.0),
+				  ROW("grupo","indicadores","control","P5 · de ellas, favorables (F)","valor_power_bi",[Filas sobre el umbral F]*1.0),
+				  ROW("grupo","indicadores","control","P5 · reactivos y bolas: actividad + precio + cantidad","valor_power_bi",[Reactivos y bolas, suma de las tres partes €]*1.0),
+				  ROW("grupo","indicadores","control","P5 · correctivo de mantenimiento en 2026 (D16)","valor_power_bi",[Correctivo de mantenimiento 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P5 · horas de más de las obras terminadas, en euros","valor_power_bi",[Horas de más de las obras €]*1.0),
+				  ROW("grupo","indicadores","control","P6 · coste de los principales tras el reparto, 46 meses","valor_power_bi",[Coste de los principales tras el reparto €]*1.0),
+				  ROW("grupo","indicadores","control","P6 · coste por tonelada de TRIT en 2026-10","valor_power_bi",[Coste por tonelada TRIT oct 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P6 · coste por tonelada de MOLI en 2026-10","valor_power_bi",[Coste por tonelada MOLI oct 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P6 · coste por tonelada de FLOT en 2026-10","valor_power_bi",[Coste por tonelada FLOT oct 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P6 · coste por tonelada de EXPE en 2026-10","valor_power_bi",[Coste por tonelada EXPE oct 2026 €]*1.0),
+				  ROW("grupo","indicadores","control","P7 · previsión a terminación de P1","valor_power_bi",[Previsión a terminación P1 €]*1.0),
+				  ROW("grupo","indicadores","control","P7 · previsión a terminación de P2","valor_power_bi",[Previsión a terminación P2 €]*1.0),
+				  ROW("grupo","indicadores","control","P7 · previsión a terminación de P3","valor_power_bi",[Previsión a terminación P3 €]*1.0),
+				  ROW("grupo","indicadores","control","P7 · proyectos que acaban por encima de lo aprobado (D)","valor_power_bi",[Proyectos por encima de lo aprobado]*1.0),
+				  ROW("grupo","indicadores","control","P8 · valor actual neto al 8,20 %","valor_power_bi",[VAN al 8,20 % €]*1.0),
+				  ROW("grupo","indicadores","control","P8 · tasa interna de rentabilidad","valor_power_bi",[% TIR]*1.0),
+				  ROW("grupo","indicadores","control","P8 · plazo de recuperación sin descontar","valor_power_bi",[Plazo sin descontar años]*1.0),
+				  ROW("grupo","indicadores","control","P8 · plazo de recuperación descontado","valor_power_bi",[Plazo descontado años]*1.0),
+				  ROW("grupo","indicadores","control","P8 · suma de los flujos sin descontar (no es el VAN)","valor_power_bi",[Suma de flujos sin descontar €]*1.0),
+				  ROW("grupo","indicadores","control","P8 · kWh comprados por tonelada, abril a octubre de 2025","valor_power_bi",[kWh por tonelada abr a oct 2025]*1.0),
+				  ROW("grupo","indicadores","control","P8 · kWh comprados por tonelada, abril a octubre de 2026","valor_power_bi",[kWh por tonelada abr a oct 2026]*1.0),
+				  ROW("grupo","indicadores","control","P8 · variación de los kWh por tonelada","valor_power_bi",[% Variación kWh por tonelada]*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 6 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.06)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 7 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.07)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 8 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.08)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 8,20 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.082)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 9 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.09)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 10 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.10)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 11 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.11)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 12 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.12)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 13 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.13)*1.0),
+				  ROW("grupo","indicadores","control","P8 · sensibilidad del valor actual neto al 14 %","valor_power_bi",CALCULATE([VAN a la tasa seleccionada €], sensibilidad_tasas[tasa] = 0.14)*1.0),
+				  ROW("grupo","indicadores","control","P9 · meses que cuadran al céntimo","valor_power_bi",[Meses que cuadran]*1.0),
+				  ROW("grupo","indicadores","control","P9 · altas de 2026","valor_power_bi",[Altas 2026]*1.0),
+				  ROW("grupo","indicadores","control","P9 · bajas de 2026","valor_power_bi",[Bajas 2026]*1.0),
+				  ROW("grupo","indicadores","control","P10 · parejas de activo y mes en que registro y extracto no coinciden","valor_power_bi",[Parejas activo y mes sin cuadrar]*1.0),
+				  ROW("grupo","indicadores","control","P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable)","valor_power_bi",[Ajuste del impuesto 2023 a 2025 €]*1.0),
+				  ROW("grupo","indicadores","control","P10 · activo-años de la fiscal que no siguen la tabla (D11)","valor_power_bi",[Activo-años fiscal sin tabla]*1.0),
+				  ROW("grupo","indicadores","control","P11 · obras terminadas","valor_power_bi",[Obras terminadas]*1.0),
+				  ROW("grupo","indicadores","control","P11 · margen directo de la división","valor_power_bi",[Margen directo €]*1.0),
+				  ROW("grupo","indicadores","control","P11 · margen directo sobre el importe","valor_power_bi",[% Margen directo]*1.0),
+				  ROW("grupo","indicadores","control","P11 · horas de más con los totales","valor_power_bi",[% Horas de más]*1.0),
+				  ROW("grupo","indicadores","control","P11 · obras en revisión (más del 10 % de horas de más)","valor_power_bi",[Obras en revisión]*1.0),
+				  ROW("grupo","indicadores","control","P11 · margen que se va en el descuento","valor_power_bi",[Descuento €]*1.0),
+				  ROW("grupo","indicadores","control","P11 · mano de obra","valor_power_bi",[Mano de obra €]*1.0),
+				  ROW("grupo","indicadores","control","valor · cifra que mide valor de 2026","valor_power_bi",[% Sobrecoste avisado]*1.0),
+				  ROW("grupo","indicadores","control","valor · sobrecoste de los centros con pedidos de 2026","valor_power_bi",[Sobrecoste con pedidos €]*1.0),
+				  ROW("grupo","indicadores","control","valor · sobrecoste avisado de 2026","valor_power_bi",[Sobrecoste avisado €]*1.0),
+				  ROW("grupo","indicadores","control","valor · sobrecoste sin pedidos de 2026","valor_power_bi",[Sobrecoste sin pedidos €]*1.0),
+				  ROW("grupo","indicadores","control","valor · desviación neta de la planta de 2026","valor_power_bi",[Desviación neta planta €]*1.0),
+				  ROW("grupo","indicadores","control","valor · falsas alarmas de 2026","valor_power_bi",[% Falsas alarmas]*1.0)
+				)
+				VAR ConIndicadores = ADDCOLUMNS(Indicadores, "esperado", LOOKUPVALUE(control_python[valor_python], control_python[control], [control]), "fuente", "Python: informes/indicadores.json")
+				VAR Todo = UNION(ConPython, Cuadres, Claves, SinPareja, Fechas, ConIndicadores)
+				RETURN ADDCOLUMNS(Todo, "diferencia",
+				    IF([grupo] = "indicadores",
+				        IF(ISBLANK([valor_power_bi]) || ISBLANK([esperado]), 999999999.0,
+				            VAR d = [valor_power_bi] - [esperado]
+				            VAR u = LOOKUPVALUE(control_python[unidad], control_python[control], [control])
+				            VAR tol = IF(u = "€", 0.005, 0.000000001)
+				            RETURN IF(ABS(d) < tol, 0.0, d)),
+				        ROUND([valor_power_bi] - [esperado], 2)),
+				    "actualizado", NOW())
+

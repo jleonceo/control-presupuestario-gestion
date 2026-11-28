@@ -1,0 +1,93 @@
+table dim_activo
+	lineageTag: 72fb4e84-0297-4b76-81eb-44debd118b49
+
+	column activo
+		dataType: string
+		lineageTag: 57a0264e-a100-43ff-b6b4-923e4f985ea8
+		summarizeBy: none
+		sourceColumn: activo
+
+	column sociedad
+		dataType: string
+		lineageTag: 556175d5-0783-43a3-a641-3f5b5f0f9b2a
+		summarizeBy: none
+		sourceColumn: sociedad
+
+	column clase_activo
+		dataType: string
+		lineageTag: 84b829dd-9628-4f85-9073-2b66a73a75f8
+		summarizeBy: none
+		sourceColumn: clase_activo
+
+	column centro_coste
+		dataType: string
+		lineageTag: 173bcfdf-3ef6-49a9-a79d-da2b0ccbd30f
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column descripcion
+		dataType: string
+		lineageTag: e383d678-896c-42b3-b600-98e587a54b5b
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column renglon_fiscal
+		dataType: string
+		lineageTag: 726226c2-3894-44a1-b93d-1b7888dbf936
+		summarizeBy: none
+		sourceColumn: renglon_fiscal
+
+	column cuenta
+		dataType: string
+		lineageTag: 62b9967e-aa83-4685-8616-4587072c9af1
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column fecha_alta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d3fb5e9a-33ec-4aa9-80bf-b18b98927bab
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+	column coste
+		dataType: decimal
+		lineageTag: f73d629d-63fc-4d78-9885-7c3e591a43c5
+		sourceColumn: coste
+
+	column vida_util_anios
+		dataType: int64
+		lineageTag: d83f769e-3784-4de5-ab7b-76d67195b290
+		sourceColumn: vida_util_anios
+
+	column coef_fiscal_max
+		dataType: double
+		lineageTag: b8e04cff-cacc-4bfd-8a74-9a0d6aa5e283
+		sourceColumn: coef_fiscal_max
+
+	column acumulada_inicial
+		dataType: decimal
+		lineageTag: 03165b51-6e6f-45bf-a504-76bd667b740c
+		sourceColumn: acumulada_inicial
+
+	column acumulada_fiscal_inicial
+		dataType: decimal
+		lineageTag: 52161e78-54c1-4400-8582-c0586c77cfbd
+		sourceColumn: acumulada_fiscal_inicial
+
+	column fecha_baja
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8f5b6b01-ebf0-412f-85ab-1a6c49f14457
+		summarizeBy: none
+		sourceColumn: fecha_baja
+
+	partition dim_activo = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_activo.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"activo", type text}, {"sociedad", type text}, {"clase_activo", type text}, {"centro_coste", type text}, {"descripcion", type text}, {"renglon_fiscal", type text}, {"cuenta", type text}, {"fecha_alta", type date}, {"coste", Currency.Type}, {"vida_util_anios", Int64.Type}, {"coef_fiscal_max", type number}, {"acumulada_inicial", Currency.Type}, {"acumulada_fiscal_inicial", Currency.Type}, {"fecha_baja", type date}})
+				in
+				    Tipos
+

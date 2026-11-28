@@ -1,0 +1,12 @@
+/// Carpeta raíz del repositorio en el equipo de quien abre el modelo, terminada en barra invertida. Es el único valor que hay que cambiar (Transformar datos, Parámetros).
+expression CarpetaDatos = "<carpeta del repositorio>\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a5d0275e-3e7c-43ef-8a50-f989e10c8a17
+
+/// Carpeta de las tablas del modelo (data/processed), dentro de CarpetaDatos.
+expression RutaDatos = CarpetaDatos & "data\processed\"
+	lineageTag: d7893dba-dfa9-482b-a8c8-a365164ae457
+
+/// Carpeta del repositorio; de aquí se leen los JSON de control de informes/.
+expression RutaCaso = CarpetaDatos
+	lineageTag: 10958b77-f5b7-4efd-aee6-bc740f8b79a9
+

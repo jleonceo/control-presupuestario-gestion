@@ -1,0 +1,66 @@
+table hechos_mayor
+	lineageTag: 1909bc02-0747-475e-bb3e-200ea3724ea6
+
+	column id_mayor
+		dataType: string
+		lineageTag: 2be2820c-6c33-4ad5-bd48-676e6f140269
+		summarizeBy: none
+		sourceColumn: id_mayor
+
+	column sociedad
+		dataType: string
+		lineageTag: 2607ba54-0c94-4ac7-a44d-5f2d6cc4ebb9
+		summarizeBy: none
+		sourceColumn: sociedad
+
+	column ejercicio
+		dataType: string
+		lineageTag: 94038173-0714-4d14-90cf-0560384ec2e1
+		summarizeBy: none
+		sourceColumn: ejercicio
+
+	column periodo
+		dataType: string
+		lineageTag: cea85430-987f-4d31-845d-0d9fad64add6
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column cuenta
+		dataType: string
+		lineageTag: 84d7cee1-a226-451c-bf5c-838b89c0c63c
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column origen
+		dataType: string
+		lineageTag: 8adc7e75-0e7d-40fb-8344-c52a75daab91
+		summarizeBy: none
+		sourceColumn: origen
+
+	column texto
+		dataType: string
+		lineageTag: 08348395-5c85-46ac-9a1e-b0a7bb04b2a0
+		summarizeBy: none
+		sourceColumn: texto
+
+	column importe
+		dataType: decimal
+		lineageTag: 76dba120-6b9e-48f4-966b-002f6125b6e8
+		sourceColumn: importe
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a59023da-ff0b-4db4-8261-c8b0d52e5da8
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_mayor = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_mayor.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_mayor", type text}, {"sociedad", type text}, {"ejercicio", type text}, {"periodo", type text}, {"cuenta", type text}, {"origen", type text}, {"texto", type text}, {"importe", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

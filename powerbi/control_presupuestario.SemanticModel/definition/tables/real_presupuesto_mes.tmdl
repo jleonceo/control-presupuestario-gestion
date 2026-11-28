@@ -1,0 +1,91 @@
+table real_presupuesto_mes
+	lineageTag: 2e87670c-1f61-470e-96ab-9b7d9fd019ce
+
+	column centro_coste
+		dataType: string
+		lineageTag: f7132f8d-e4df-44af-b7a5-fd91bebfa6cd
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column cuenta
+		dataType: string
+		lineageTag: 6ce222f9-500d-4043-b188-8c8ac87eddc5
+		summarizeBy: none
+		sourceColumn: cuenta
+
+	column mes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4d937b9c-d9e8-4538-b891-65f49b23d825
+		summarizeBy: none
+		sourceColumn: mes
+
+	column presupuesto
+		dataType: decimal
+		lineageTag: 9f276149-34a0-43d9-9dae-6fe060d9c8ff
+		sourceColumn: presupuesto
+
+	column real
+		dataType: decimal
+		lineageTag: a909deb0-78d2-4a47-80b7-d9a07afda554
+		sourceColumn: real
+
+	column mes_cerrado
+		dataType: boolean
+		lineageTag: 25081a3e-124b-4f84-b59a-55f867b0fea6
+		summarizeBy: none
+		sourceColumn: mes_cerrado
+
+	column clase_centro
+		dataType: string
+		lineageTag: 8f9cb7bd-a909-4237-95d4-4dc44dbbe312
+		summarizeBy: none
+		sourceColumn: clase_centro
+
+	column medida_actividad
+		dataType: string
+		lineageTag: 18e81c8e-6c11-46b5-9703-aa4b994a41c0
+		summarizeBy: none
+		sourceColumn: medida_actividad
+
+	column naturaleza
+		dataType: string
+		lineageTag: 7009caf5-1a72-4647-a0f9-865bcaf11880
+		summarizeBy: none
+		sourceColumn: naturaleza
+
+	column comportamiento
+		dataType: string
+		lineageTag: c30402f2-b80e-466d-96f0-4766a9403a9e
+		summarizeBy: none
+		sourceColumn: comportamiento
+
+	column flexibiliza
+		dataType: boolean
+		lineageTag: eb43177f-ff69-470c-8eac-408eeb5461a4
+		summarizeBy: none
+		sourceColumn: flexibiliza
+
+	/// Nivel del centro y mes, repetido en cada cuenta: no se suma entre filas (reglas de transformación, apartado 4).
+	column toneladas_reales
+		dataType: double
+		lineageTag: ebb8af1f-661c-4918-ae95-f850c158ea16
+		summarizeBy: none
+		sourceColumn: toneladas_reales
+
+	/// Nivel del centro y mes, repetido en cada cuenta: no se suma entre filas (reglas de transformación, apartado 4).
+	column toneladas_presupuestadas
+		dataType: double
+		lineageTag: a5b8b13c-090d-4bd2-b53e-26e267d9c6d9
+		summarizeBy: none
+		sourceColumn: toneladas_presupuestadas
+
+	partition real_presupuesto_mes = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "real_presupuesto_mes.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"centro_coste", type text}, {"cuenta", type text}, {"mes", type date}, {"presupuesto", Currency.Type}, {"real", Currency.Type}, {"mes_cerrado", type logical}, {"clase_centro", type text}, {"medida_actividad", type text}, {"naturaleza", type text}, {"comportamiento", type text}, {"flexibiliza", type logical}, {"toneladas_reales", type number}, {"toneladas_presupuestadas", type number}})
+				in
+				    Tipos
+

@@ -1,0 +1,53 @@
+table hechos_amortizacion_fiscal
+	lineageTag: 5091584e-067a-463b-8bfc-5eaa49612fe4
+
+	column id_amortizacion
+		dataType: string
+		lineageTag: 1eb2a315-ee8a-4732-b1fa-db8fede5182c
+		summarizeBy: none
+		sourceColumn: id_amortizacion
+
+	column activo
+		dataType: string
+		lineageTag: 604b6b53-190e-496b-8fae-11c034632fa9
+		summarizeBy: none
+		sourceColumn: activo
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7f382002-29c6-4d84-b4c6-7f16ea615cd0
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column area_amortizacion
+		dataType: string
+		lineageTag: 299a7902-c30d-4f42-81e2-94d078ac4b13
+		summarizeBy: none
+		sourceColumn: area_amortizacion
+
+	column dotacion
+		dataType: decimal
+		lineageTag: c16e15da-2ddf-4599-bc16-2af69e657aeb
+		sourceColumn: dotacion
+
+	column acumulada
+		dataType: decimal
+		lineageTag: 306062af-49b5-4301-965c-bc47d4af5f52
+		sourceColumn: acumulada
+
+	column anio
+		dataType: int64
+		lineageTag: 8b38f3c3-5559-414f-a51a-3045f445ea11
+		summarizeBy: none
+		sourceColumn: anio
+
+	partition hechos_amortizacion_fiscal = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_amortizacion_fiscal.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_amortizacion", type text}, {"activo", type text}, {"periodo", type date}, {"area_amortizacion", type text}, {"dotacion", Currency.Type}, {"acumulada", Currency.Type}, {"anio", Int64.Type}})
+				in
+				    Tipos
+

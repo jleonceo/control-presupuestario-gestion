@@ -1,0 +1,30 @@
+table dim_proveedor
+	lineageTag: fb8eaa07-a163-4948-9882-eb9b5034554b
+
+	column proveedor
+		dataType: string
+		lineageTag: 4708b62d-d8d0-403e-8353-b64b1698bbe1
+		summarizeBy: none
+		sourceColumn: proveedor
+
+	column nombre
+		dataType: string
+		lineageTag: 828e366f-0369-458d-86e6-2dc2089008a2
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column categoria
+		dataType: string
+		lineageTag: 959fc3c7-5c8e-4fbd-a134-bbaed39b3357
+		summarizeBy: none
+		sourceColumn: categoria
+
+	partition dim_proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_proveedor.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"proveedor", type text}, {"nombre", type text}, {"categoria", type text}})
+				in
+				    Tipos
+

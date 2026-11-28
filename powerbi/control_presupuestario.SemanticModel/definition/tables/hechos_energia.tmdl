@@ -1,0 +1,53 @@
+table hechos_energia
+	lineageTag: 58b4d87d-96fd-41ef-b15b-e635c97f56d3
+
+	column id_energia
+		dataType: string
+		lineageTag: d147f09b-5d06-49cd-b616-f09491444ee7
+		summarizeBy: none
+		sourceColumn: id_energia
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9648fc5a-408b-44a4-952e-ed3f555464fb
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column centro_coste
+		dataType: string
+		lineageTag: 5501f95f-1df7-46d1-8634-e9a2bf860c06
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column kwh
+		dataType: double
+		lineageTag: a0baed22-3eab-45ad-94bd-1e6def6ff1c1
+		sourceColumn: kwh
+
+	column precio_kwh
+		dataType: double
+		lineageTag: 8b2d1f7a-4cc5-4900-b7e5-8d4b5716fec1
+		sourceColumn: precio_kwh
+
+	column importe
+		dataType: decimal
+		lineageTag: 3d5c662e-3a29-445b-bcf4-1992937213b0
+		sourceColumn: importe
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 68d94c75-240c-4576-9bee-76887f9c17a7
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition hechos_energia = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "hechos_energia.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_energia", type text}, {"periodo", type date}, {"centro_coste", type text}, {"kwh", type number}, {"precio_kwh", type number}, {"importe", Currency.Type}, {"mes", type date}})
+				in
+				    Tipos
+

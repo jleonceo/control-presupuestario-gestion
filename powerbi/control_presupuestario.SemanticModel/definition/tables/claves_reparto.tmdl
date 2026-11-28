@@ -1,0 +1,60 @@
+table claves_reparto
+	lineageTag: 29d83d98-785d-4691-83ef-8a23c9b7dcfe
+
+	column id_clave
+		dataType: string
+		lineageTag: b82bbd55-b738-4ba0-91ea-7ffe19c7c7af
+		summarizeBy: none
+		sourceColumn: id_clave
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ee33cda5-3205-4c6b-b0f4-01e67f172635
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column centro_emisor
+		dataType: string
+		lineageTag: 8156f4ce-0057-4a77-9061-26b453c4f56a
+		summarizeBy: none
+		sourceColumn: centro_emisor
+
+	column centro_receptor
+		dataType: string
+		lineageTag: d20200aa-5710-4166-a40a-65fd1d790616
+		summarizeBy: none
+		sourceColumn: centro_receptor
+
+	column base
+		dataType: string
+		lineageTag: d5d39e46-efa3-4ad3-8262-28a405938da4
+		summarizeBy: none
+		sourceColumn: base
+
+	column cantidad
+		dataType: double
+		lineageTag: f9a00fad-0b36-4f9d-b2f5-973b2b30df99
+		sourceColumn: cantidad
+
+	column porcentaje
+		dataType: double
+		lineageTag: d78ed464-7a08-433d-ab4f-d6913dbba8f7
+		sourceColumn: porcentaje
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 45e22455-81e8-4635-b622-2e5771d88890
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition claves_reparto = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "claves_reparto.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"id_clave", type text}, {"periodo", type date}, {"centro_emisor", type text}, {"centro_receptor", type text}, {"base", type text}, {"cantidad", type number}, {"porcentaje", type number}, {"mes", type date}})
+				in
+				    Tipos
+

@@ -1,0 +1,51 @@
+/// Cifras de control que dejó Python (informes/transformacion-datos.json y modelado-datos.json), leídas tal cual para compararlas con el modelo.
+table control_python
+	lineageTag: 7734eece-fd75-49de-a009-b5210acca771
+
+	column control
+		dataType: string
+		lineageTag: 290b9a82-e41e-4f97-8596-54bfdd12c320
+		summarizeBy: none
+		sourceColumn: control
+
+	column valor_python
+		dataType: double
+		lineageTag: 38350abd-161c-4f23-83db-9396ea33f26c
+		sourceColumn: valor_python
+
+	column unidad
+		dataType: string
+		lineageTag: 7a49ada2-8ad9-4434-9048-2a1fbec08a9c
+		summarizeBy: none
+		sourceColumn: unidad
+
+	partition control_python = m
+		mode: import
+		source =
+				let
+				    Transformacion = Json.Document(File.Contents(RutaCaso & "informes\transformacion-datos.json")),
+				    Modelado = Json.Document(File.Contents(RutaCaso & "informes\modelado-datos.json")),
+				    Indicadores = Json.Document(File.Contents(RutaCaso & "informes\indicadores.json")),
+				    C = Transformacion[controles],
+				    Filas = Table.FromRecords(List.Transform(Transformacion[salidas], each [control = "filas " & [tabla], valor_python = [filas]])),
+				    Importes = #table({"control", "valor_python"}, {
+				        {"filas Calendario", Modelado[calendario][dias]},
+				        {"importe hechos_partidas", C[hechos_partidas_importe]},
+				        {"importe hechos_presupuesto", C[hechos_presupuesto_importe]},
+				        {"presupuesto real_presupuesto_mes", C[rpm_presupuesto]},
+				        {"real real_presupuesto_mes", C[rpm_real]},
+				        {"dotación amortización contable", C[amortizacion_contable_dotacion]},
+				        {"dotación amortización fiscal", C[amortizacion_fiscal_dotacion]},
+				        {"dotación amortización contable y fiscal", C[amortizacion_juntas_dotacion]},
+				        {"pedidos correctivo", C[pedidos_por_clase][correctivo]},
+				        {"pedidos preventivo", C[pedidos_por_clase][preventivo]},
+				        {"pedidos resto", C[pedidos_por_clase][resto]},
+				        {"pedidos avisados", C[pedidos_avisados]},
+				        {"pedidos sin avisar", C[pedidos_sin_avisar]},
+				        {"pedidos sin recibir", C[pedidos_sin_recibir]}}),
+				    Indic = Table.FromRecords(List.Combine(List.Transform(Indicadores[preguntas], (p) => List.Transform(p[cifras], (c) => [control = p[id] & " · " & c[nombre], valor_python = c[valor], unidad = c[unidad]])))),
+				    Todo = Table.Combine({Filas, Importes, Indic}),
+				    Tipos = Table.TransformColumnTypes(Todo, {{"control", type text}, {"valor_python", type number}, {"unidad", type text}})
+				in
+				    Tipos
+

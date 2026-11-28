@@ -1,0 +1,96 @@
+table dim_centro_coste
+	lineageTag: c07dcba8-8510-48d7-8b00-36ce99d94ac4
+
+	column centro_coste
+		dataType: string
+		lineageTag: 2d111620-648b-415a-b6f1-9c552f15b3ed
+		summarizeBy: none
+		sourceColumn: centro_coste
+
+	column nombre
+		dataType: string
+		lineageTag: 604dd7b8-a187-44aa-b49a-5d3a6fe4e606
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column valido_desde
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 98f77cae-4a99-41f7-8d85-503589949078
+		summarizeBy: none
+		sourceColumn: valido_desde
+
+	column valido_hasta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1229f4e8-d45b-4ba5-a6b3-317493d60dc6
+		summarizeBy: none
+		sourceColumn: valido_hasta
+
+	column responsable
+		dataType: string
+		lineageTag: 6abf4e93-c67b-4987-8870-0e3a7ce8a3e7
+		summarizeBy: none
+		sourceColumn: responsable
+
+	column area_funcional
+		dataType: string
+		lineageTag: 27871a10-3f18-4a9f-9841-975c7bba0d40
+		summarizeBy: none
+		sourceColumn: area_funcional
+
+	column categoria
+		dataType: string
+		lineageTag: a74d8b47-e6c8-4441-894e-963322e8aa6a
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column tipo_funcion
+		dataType: string
+		lineageTag: 91f95122-7c5b-4ed2-bb76-e12733edbb60
+		summarizeBy: none
+		sourceColumn: tipo_funcion
+
+	column nodo_jerarquia
+		dataType: string
+		lineageTag: bfc75825-6c2e-4366-b652-046a4c9632e8
+		summarizeBy: none
+		sourceColumn: nodo_jerarquia
+
+	column centro_beneficio
+		dataType: string
+		lineageTag: abedbadf-d635-4e96-bd02-7b208e456b0d
+		summarizeBy: none
+		sourceColumn: centro_beneficio
+
+	column personas
+		dataType: int64
+		lineageTag: 05e6f84b-93b7-46dc-90fc-446b31afd638
+		sourceColumn: personas
+
+	column metros_cuadrados
+		dataType: int64
+		lineageTag: 201acb7e-9898-4e0d-8bbc-08b52f70cb09
+		sourceColumn: metros_cuadrados
+
+	column clase_centro
+		dataType: string
+		lineageTag: fce5e1e3-f9fb-40cf-86ec-42bc7b1442df
+		summarizeBy: none
+		sourceColumn: clase_centro
+
+	column medida_actividad
+		dataType: string
+		lineageTag: 27239eaa-6ff7-4fbe-9527-0b57768d7f15
+		summarizeBy: none
+		sourceColumn: medida_actividad
+
+	partition dim_centro_coste = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_centro_coste.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"centro_coste", type text}, {"nombre", type text}, {"valido_desde", type date}, {"valido_hasta", type date}, {"responsable", type text}, {"area_funcional", type text}, {"categoria", type text}, {"tipo_funcion", type text}, {"nodo_jerarquia", type text}, {"centro_beneficio", type text}, {"personas", Int64.Type}, {"metros_cuadrados", Int64.Type}, {"clase_centro", type text}, {"medida_actividad", type text}})
+				in
+				    Tipos
+

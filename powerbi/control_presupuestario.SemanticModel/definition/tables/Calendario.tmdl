@@ -1,0 +1,46 @@
+table Calendario
+	lineageTag: bc934429-3368-4468-95e3-8da60fcce7cf
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isUnique
+		formatString: dd/mm/yyyy
+		lineageTag: 50b5340c-527d-4359-90d0-d7fa44ec7c63
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column anio
+		dataType: int64
+		lineageTag: 9c13b426-548b-476d-9a2c-e1ccc5e574d7
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: int64
+		lineageTag: 55a3a084-de1d-445c-95ba-c3636841a5b5
+		summarizeBy: none
+		sourceColumn: mes
+
+	column inicio_mes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: cf3899b9-c82c-4c76-9987-3e88bc74f080
+		summarizeBy: none
+		sourceColumn: inicio_mes
+
+	column mes_cerrado
+		dataType: boolean
+		lineageTag: fc739dd6-50e5-4540-93ee-e858bfec4ef2
+		summarizeBy: none
+		sourceColumn: mes_cerrado
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "calendario.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"inicio_mes", type date}, {"mes_cerrado", type logical}})
+				in
+				    Tipos
+

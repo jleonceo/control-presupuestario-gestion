@@ -1,0 +1,31 @@
+table dim_cliente
+	lineageTag: c0bde436-3942-4397-9a2a-4a4d787470c4
+
+	column cliente
+		dataType: string
+		lineageTag: 75b151d9-b239-4164-aac6-a73bd726d4f8
+		summarizeBy: none
+		sourceColumn: cliente
+
+	column tipo_cliente
+		dataType: string
+		lineageTag: 2d8273f9-c880-4516-89fe-9d7d337f2113
+		summarizeBy: none
+		sourceColumn: tipo_cliente
+
+	column fecha_alta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1887d2bd-064e-4e0f-a435-88143c3e14cd
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+	partition dim_cliente = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "dim_cliente.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"cliente", type text}, {"tipo_cliente", type text}, {"fecha_alta", type date}})
+				in
+				    Tipos
+
