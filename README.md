@@ -16,6 +16,8 @@ sigue sin decidir.
 
 [![CI](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml/badge.svg)](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml)
 
+![Página «Resumen del mes» del Power BI: cierre previsto de 2026, desviación acumulada, disponible de los diez centros y real menos presupuesto de cada mes de 2026](powerbi/capturas/01_resumen_del_mes.png)
+
 Informes: [informe final](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html) ·
 [informe ejecutivo](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.html)
 ([PDF](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.pdf))

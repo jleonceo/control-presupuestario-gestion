@@ -16,6 +16,8 @@ expansion is still undecided.
 
 [![CI](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml/badge.svg)](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml)
 
+![Power BI "Month summary" page: expected 2026 close, cumulative variance, available budget of the ten cost centres and actual minus budget for each month of 2026](powerbi/capturas/01_resumen_del_mes.png)
+
 Reports (in Spanish): [final report](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html) ·
 [executive report](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.html)
 ([PDF](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.pdf))
