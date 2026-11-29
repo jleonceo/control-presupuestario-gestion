@@ -1,5 +1,11 @@
 # Cambios
 
+## v1.1 · 29/11/2026
+
+- **La captura del Power BI, en la portada.** La primera pantalla de los dos README enseña la página «Resumen del
+  mes», debajo de la insignia de integración continua. Hasta ahora solo se llegaba a ella desde la tabla de páginas
+  (`c009d9b`).
+
 ## v1.0 · 29/11/2026
 
 Primera versión: el control presupuestario y de gestión de Coureval, un grupo industrial ficticio, de enero de 2023 a
