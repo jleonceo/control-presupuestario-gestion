@@ -3,7 +3,7 @@ codigo: CV-CG-10
 titulo: "Ficha del caso: qué pide la dirección financiera de Coureval, en qué punto está la empresa, por qué es buen momento y qué palancas e indicadores mueven su gasto"
 version: "1.14"
 fecha: 2026-11-30
-estado: aprobada entera por la dirección financiera el 27/11/2026; el problema, con los datos ya vistos; la situación, con la desviación neta y el sobrecoste separados el 28/11/2026; la cifra que mide valor, solo con el sobrecoste que pasa por pedidos, el mismo día; F o D en toda comparación con el presupuesto, el mismo día
+estado: vigente (v1.14); aprobada entera por la dirección financiera el 27/11/2026; cada versión, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión

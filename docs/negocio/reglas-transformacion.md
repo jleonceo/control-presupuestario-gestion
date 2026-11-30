@@ -3,7 +3,7 @@ codigo: CV-CG-14
 titulo: "Reglas de transformación de Coureval: las tablas del modelo con sus columnas nuevas y la tabla de real y presupuesto por centro, cuenta y mes"
 version: "1.3"
 fecha: 2026-11-30
-estado: aprobado por la dirección financiera el 27/11/2026; versión 1.1 el 28/11/2026, con las toneladas de molienda y flotación; versión 1.2 el mismo día, con las toneladas calculadas con todos sus decimales; versión 1.3 el 30/11/2026, con la amortización de noviembre y diciembre fuera del presupuesto que entra en el cierre previsto
+estado: vigente (v1.3); aprobado por la dirección financiera el 27/11/2026; cada versión, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión

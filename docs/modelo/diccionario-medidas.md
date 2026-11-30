@@ -1,6 +1,6 @@
 ---
 titulo: Diccionario de medidas · las 102 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: 28/11/2026, con las reglas 1.14 a 1.19; las 71 medidas de las once preguntas creadas, refrescadas y cuadradas con las cifras de informes/indicadores.json; el mismo día, 28 medidas para el paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila; el 30/11/2026, con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas
+estado: vigente a 30/11/2026, con las 102 medidas cuadradas; los cambios, en el historial de cambios
 fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
@@ -1070,3 +1070,11 @@ RETURN 100 * DIVIDE(num, den)
 ```
 «Sobrecoste con pedidos €» devuelve `den`; «Sobrecoste avisado €» devuelve `num`; «Sobrecoste sin pedidos €» sustituye `con` por
 `FILTER(t, NOT ([_n] > 0 && ABS([_rp]) >= 0.005))` y devuelve la suma de `MAX([_des], 0)`.
+
+## Historial de cambios
+
+| Fecha | Cambio |
+|---|---|
+| 28/11/2026 | las 71 medidas de las once preguntas, con las reglas 1.14 a 1.19: creadas, refrescadas y cuadradas con las cifras de `informes/indicadores.json` |
+| 28/11/2026 | las 28 medidas del paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila |
+| 30/11/2026 | con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas |

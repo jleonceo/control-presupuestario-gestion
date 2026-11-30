@@ -1,6 +1,6 @@
 ---
 titulo: Modelo de datos de Coureval: grano, hechos y dimensiones, relaciones, calendario y plan de cruces de las 22 tablas corregidas
-estado: aprobado por la dirección financiera el 27/11/2026; CP-001 y CP-002, resueltas el mismo día (reglas 1.7); el 28/11/2026, las toneladas presupuestadas de molienda y flotación al día con las reglas 1.8 en las preguntas 1 y 5; el perfil mensual de la pregunta 1, del real (reglas 1.9); «desviación global» en lugar de «eficiencia», el mismo día (reglas 1.11); las toneladas presupuestadas con todos sus decimales y agosto al 73,00 %, el mismo día (reglas 1.12); el 30/11/2026, la amortización de los meses que quedan en el cierre previsto, del registro de activos (reglas 1.22)
+estado: vigente; aprobado por la dirección financiera el 27/11/2026; los cambios posteriores, en el historial de cambios
 fecha_documento: 2026-11-30
 dueno: persona responsable del proyecto (aprueba) · equipo de análisis (mantiene)
 ---
@@ -345,3 +345,14 @@ Aprobado: sí · dirección financiera · 2026-11-27
   los materiales no dependen del descuento.
 - La clase de cada centro sale de `nodo_jerarquia`, cuyos nombres son supuestos del diccionario de la organización.
   Los cuatro nodos coinciden uno a uno con las tres clases de las reglas de negocio §3.
+
+### Historial de cambios
+
+| Fecha | Cambio |
+|---|---|
+| 27/11/2026 | aprobado por la dirección financiera; CP-001 y CP-002, resueltas el mismo día (reglas 1.7) |
+| 28/11/2026 | las toneladas presupuestadas de molienda y flotación, al día con las reglas 1.8 en las preguntas 1 y 5 |
+| 28/11/2026 | el perfil mensual de la pregunta 1 sale del real (reglas 1.9) |
+| 28/11/2026 | «desviación global» en lugar de «eficiencia» (reglas 1.11) |
+| 28/11/2026 | las toneladas presupuestadas con todos sus decimales y agosto al 73,00 % (reglas 1.12) |
+| 30/11/2026 | la amortización de los meses que quedan en el cierre previsto sale del registro de activos (reglas 1.22) |
