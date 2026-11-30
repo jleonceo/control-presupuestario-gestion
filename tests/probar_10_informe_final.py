@@ -150,9 +150,16 @@ def parte_b():
     comprobar("y el presupuesto de noviembre y diciembre. " not in html and "noviembre y diciembre presupuestados;" not in html
               and html.count("la amortización que queda, del registro de activos") == 2,
               "B11 el cierre previsto se explica con la amortización de noviembre y diciembre del registro de activos")
-    # B12 · La página 6 dice por qué el error de la reprevisión crece con la amortización del registro
-    comprobar("corto y compensaba el menor gasto del resto." in html,
-              "B12 la página 6 explica que el presupuesto de la amortización se quedaba corto y compensaba el resto")
+    # B12 · La página 6 dice por qué el error de la reprevisión crece con la amortización del registro (revisión del 30/11)
+    def pct1(nombre):
+        """Una cifra de la pregunta 2 del JSON, sin signo y con un decimal, como la escribe el informe."""
+        v = next(x["valor"] for x in P["P2"]["cifras"] if x["nombre"] == nombre)
+        return f"{abs(v):.1f}".replace(".", ",") + " %"
+    e681 = "error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el "
+    comprobar(f"fallaba un {pct1(e681 + 'presupuesto')} y tapaba el menor gasto del resto; con el registro falla un "
+              f"{pct1(e681 + 'registro de activos')}." in html
+              and f"en la planta y un {pct1('error máximo de la reprevisión de un centro, sin signo')} en un centro." in html,
+              "B12 la página 6 da el error por centro y el de la amortización con el presupuesto y con el registro")
 
 
 if __name__ == "__main__":

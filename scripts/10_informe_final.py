@@ -554,6 +554,10 @@ def pagina_cierre(inf, c, pos, filas):
     bajo = 100 * (c["pres26"] - c["cierre"]) / c["pres26"]
     p2 = [f for f in P["P2"]["tablas"]["por_centro"] if f["centro_coste"] in c["planta"]]
     err_planta = cifra(P, "P2", "error máximo de la reprevisión de la planta, sin signo")
+    err_centro = cifra(P, "P2", "error máximo de la reprevisión de un centro, sin signo")
+    # Por qué crece el error de la reprevisión: la amortización de julio a diciembre con el presupuesto y con el registro
+    e681 = "error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el "
+    e_pres, e_reg = (abs(cifra(P, "P2", e681 + via)) for via in ("presupuesto", "registro de activos"))
     p = inf.pagina(f"El cierre previsto de 2026 deja la planta un {pct(bajo)} por debajo del presupuesto", "resultado",
                    panel="El cierre de 2026")
     # El gráfico lleva los cuatro centros que más se separan: con los ocho no cabe en la página (S3)
@@ -573,10 +577,10 @@ def pagina_cierre(inf, c, pos, filas):
         f"Cierre previsto menos presupuesto de 2026 de los cuatro centros que más se separan, en euros. Fuente: {c['fuente']}",
         decimales=[0, 0])
     p.apartado("Análisis ejecutivo",
-               "El cierre previsto suma lo gastado hasta octubre y el presupuesto de noviembre y diciembre, salvo la "
-               "amortización, que sale del registro de activos. A junio de 2023 a 2025, se desvió como máximo un "
-               f"{pct(err_planta)} en la planta. Es más que con el presupuesto de la amortización, que se quedaba "
-               "corto y compensaba el menor gasto del resto.")
+               "El cierre previsto suma lo real hasta octubre y el presupuesto de noviembre y diciembre; la amortización, del "
+               "registro de activos. A junio de 2023 a 2025 erró como mucho un "
+               f"{pct(err_planta)} en la planta y un {pct(err_centro)} en un centro. Con el presupuesto, la amortización "
+               f"fallaba un {pct(e_pres)} y tapaba el menor gasto del resto; con el registro falla un {pct(e_reg)}.")
     p.apartado("Próximo paso", "Usa este cierre como base del presupuesto de 2027.")
 
 
