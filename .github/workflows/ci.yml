@@ -50,6 +50,6 @@ jobs:
                    tests/probar_03_correccion_datos.py tests/probar_04_modelado_datos.py \
                    "tests/probar_05_transformacion_datos.py --datos" "tests/probar_06_analisis_exploratorio.py --datos" \
                    "tests/probar_07_indicadores.py --datos" "tests/probar_09_informe_ejecutivo.py --datos" \
-                   "tests/probar_10_informe_final.py --datos"; do
+                   "tests/probar_10_informe_final.py --datos" tests/probar_powerbi_textos.py; do
             echo "== $t"; python -W error $t
           done
