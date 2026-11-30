@@ -1,16 +1,16 @@
 ---
 titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
-estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026
-fecha_documento: 2026-11-28
+estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22 desde el 30/11/2026
+fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
 ---
 
 # Las medidas de Power BI
 
-El modelo `powerbi/control_presupuestario.pbip` tiene 99 medidas. Las 28 del paquete mensual se explican en el apartado siguiente. Cada una de las otras 71 calcula en
+El modelo `powerbi/control_presupuestario.pbip` tiene 102 medidas. Las 28 del paquete mensual se explican en el apartado siguiente. Cada una de las otras 74 calcula en
 Power BI una cifra de
 `informes/indicadores.json`, desde las tablas del modelo y sin leer el JSON; la de la sensibilidad calcula diez cifras, una
-por tasa. Las 81 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
+por tasa. Las 83 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
 Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la cifra que mide valor.
 
 ## Qué cambió con el paquete mensual (28/11/2026)
@@ -32,6 +32,19 @@ Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la ci
   proyectos. No cambia ninguna cifra; está en el registro de transformaciones, ficha R-010.
 - **Las tarjetas fijas.** Las cifras del año de las tarjetas son medidas de las 71 y no cambian con los filtros; cada
   página lo dice debajo de las tarjetas.
+
+## Qué cambió con las reglas 1.22 (30/11/2026)
+
+- **Pregunta 2.** El cierre previsto ya no suma el presupuesto de la amortización (681) de noviembre y diciembre: suma la
+  del registro de activos, con los activos que había en octubre. Tres medidas nuevas en `02 Tácticas\Pregunta 2 · cierre
+  del año`: `Amortización nov y dic 2026 planta €` (412.765,67 €), la misma de los diez centros (418.349,03 €) y
+  `Presupuesto amortización nov y dic 2026 planta €` (383.369,63 €, la que deja de usarse). Cambian cuatro: los dos
+  cierres previstos, 17.428.786,53 € la planta y 17.960.059,10 € los diez centros, y los dos errores de la reprevisión,
+  rehecha a junio con la misma regla: 2,03 % la planta y 7,14 % un centro.
+- **Pregunta 1.** La fila de comprobación de la amortización de 2027 menos el cierre previsto pasa a −541.302,27 €. El
+  presupuesto de 2027 no cambia: ya sacaba la 681 del registro.
+- **Comprobación.** Dos filas nuevas en `comprobaciones_amortizacion`. Refrescado el 30/11/2026: las 179 filas de las dos
+  tablas de comprobación dan diferencia cero.
 
 ## Qué cambió con la regla 1.20 (28/11/2026)
 

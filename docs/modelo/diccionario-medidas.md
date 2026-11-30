@@ -1,14 +1,14 @@
 ---
-titulo: Diccionario de medidas · las 99 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: 28/11/2026, con las reglas 1.14 a 1.19; las 71 medidas de las once preguntas creadas, refrescadas y cuadradas con las cifras de informes/indicadores.json; el mismo día, 28 medidas para el paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila
-fecha_documento: 2026-11-28
+titulo: Diccionario de medidas · las 102 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
+estado: 28/11/2026, con las reglas 1.14 a 1.19; las 71 medidas de las once preguntas creadas, refrescadas y cuadradas con las cifras de informes/indicadores.json; el mismo día, 28 medidas para el paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila; el 30/11/2026, con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas
+fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
 
 # Diccionario de medidas de Power BI
 
 Las medidas viven en la tabla `_Medidas` del modelo de `powerbi/`, que no tiene datos.
-Son 99. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Para las otras 71, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
+Son 102. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Para las otras 74, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
 las cinco que son una diferencia entre vías. Las diez cifras de la sensibilidad del valor actual neto comparten una sola
 medida, que toma la tasa de la tabla `sensibilidad_tasas`. Cada una calcula su cifra desde las tablas del modelo. Ninguna lee el JSON ni
 redondea dentro de la fórmula.
@@ -55,10 +55,13 @@ cada proyecto.
 | Ampliación en curso sin fecha € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 1.930.000,00 | 0 |
 | Gasto 2026 pendiente de revisar € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 37.414,64 | 0 |
 | Presupuesto nov y dic 2026 € | 02 Tácticas\Pregunta 2 · cierre del año | 3.157.930,60 | 0 |
-| Cierre previsto 2026 planta € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.399.390,49 | −3,7e-09 |
-| Cierre previsto 2026 diez centros € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.929.551,94 | 0 |
-| % Error máximo reprevisión planta | 02 Tácticas\Pregunta 2 · cierre del año | 1,1597220907161825 | 9,5e-15 |
-| % Error máximo reprevisión centro | 02 Tácticas\Pregunta 2 · cierre del año | 7,13884326197235 | −1,8e-15 |
+| Amortización nov y dic 2026 planta € | 02 Tácticas\Pregunta 2 · cierre del año | 412.765,67 | 0 |
+| Amortización nov y dic 2026 diez centros € | 02 Tácticas\Pregunta 2 · cierre del año | 418.349,03 (sin cifra propia en el JSON: entra en el cierre de los diez centros) | — |
+| Presupuesto amortización nov y dic 2026 planta € | 02 Tácticas\Pregunta 2 · cierre del año | 383.369,63 | 0 |
+| Cierre previsto 2026 planta € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.428.786,53 | 0 |
+| Cierre previsto 2026 diez centros € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.960.059,10 | 0 |
+| % Error máximo reprevisión planta | 02 Tácticas\Pregunta 2 · cierre del año | 2,0271952841537284 | 1,5e-14 |
+| % Error máximo reprevisión centro | 02 Tácticas\Pregunta 2 · cierre del año | 7,138843261972368 | −2,0e-14 |
 | Pedidos abiertos | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 98 | 0 |
 | Pedidos antiguos | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 26 | 0 |
 | Comprometido antiguos € | 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto | 962.470,92 | 0 |
@@ -198,8 +201,8 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   división solar con `LOOKUPVALUE` a `dim_centro_coste[clase_centro]`.
 - Regla: D7 y D11, reglas 1.20. La 681 de 2027 no sale del cierre previsto de 2026. Las dos medidas de presupuesto 2027
   excluyen la 681 del cálculo incremental y suman esta.
-- Cuadre: Python 2.210.591,56 € los diez centros y 2.181.313,80 € la planta; diferencia 0. Frente a copiar el cierre previsto
-  de 2026, la planta baja 511.906,23 €.
+- Cuadre: Python 2.210.591,56 € los diez centros y 2.181.313,80 € la planta; diferencia 0. Frente al cierre previsto
+  de 2026 de la 681, la planta baja 541.302,27 € (511.906,23 € antes de las reglas 1.22).
 
 **Ampliación en curso sin fecha €**
 - Carpeta: 01 Estratégicas\Pregunta 1 · presupuesto 2027.
@@ -227,46 +230,71 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Regla: D8.
 - Cuadre: Python 3.157.930,60; diferencia 0.
 
+**Amortización nov y dic 2026 planta €** y **Amortización nov y dic 2026 diez centros €**
+- Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
+- Etiqueta: «Cifra «amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos». Para cada
+  activo de la planta que no es inmovilizado en curso, dado de alta hasta octubre de 2026 y sin baja hasta octubre (una baja
+  posterior no se sabía al corte): lo menor entre lo que queda por amortizar y dos cuotas». La de los diez centros, igual con
+  todos los centros.
+- Fórmula: SUMX sobre `dim_activo` sin la cuenta 232, dados de alta antes del corte y sin baja antes del corte, de `MAX(0, MIN(coste − acumulada_inicial − dotaciones del registro antes del corte, meses × cuota))`, con la cuota `ROUND(coste ÷ (vida × 12), 2)`; el corte es el 01/11/2026 y los meses, 2. La de la planta deja fuera la división solar con
+  `LOOKUPVALUE` a `dim_centro_coste[clase_centro]`.
+- Regla: reglas, apartado 7, «La reprevisión», versión 1.22; D11.
+- Cuadre: Python 412.765,67 la planta (la forma cerrada de Python, con las dotaciones de la 681 del extracto); diferencia 0.
+  La de los diez centros, 418.349,03, cuadra dentro del cierre de los diez centros.
+
+**Presupuesto amortización nov y dic 2026 planta €**
+- Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
+- Etiqueta: «Cifra «presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa».
+  Suma real_presupuesto_mes[presupuesto] de la cuenta 681 en los meses sin cerrar de 2026, sin la división solar».
+- Regla: reglas 1.22. El cierre previsto la cambia por la amortización del registro.
+- Cuadre: Python 383.369,63; diferencia 0.
+
 **Cierre previsto 2026 planta €**
 - Carpeta: 01 Estratégicas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y
-  [presupuesto] de los que quedan, sin los centros de clase_centro division_solar. Reglas 7, La reprevisión».
-- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))`
-- Regla: reglas, apartado 7, «La reprevisión».
-- Cuadre: Python 17.399.390,49; diferencia −3,7e-09.
+  [presupuesto] de los que quedan, salvo la cuenta 681, sin los centros de clase_centro division_solar; más la amortización
+  de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22».
+- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 planta €]`
+- Regla: reglas, apartado 7, «La reprevisión», versión 1.22.
+- Cuadre: Python 17.428.786,53; diferencia 0. Antes de las reglas 1.22, 17.399.390,49.
 
 **Cierre previsto 2026 diez centros €**
 - Carpeta: 01 Estratégicas\Pregunta 2 · cierre del año.
-- Etiqueta: «Cifra «cierre previsto de 2026 de los diez centros». Suma real_presupuesto_mes[real] de los meses cerrados de
-  2026 y [presupuesto] de los que quedan, en todos los centros. Reglas 7, La reprevisión».
-- Fórmula: la anterior sin la condición de `clase_centro`.
-- Regla: reglas, apartado 7, «La reprevisión».
-- Cuadre: Python 17.929.551,94; diferencia 0.
+- Etiqueta: «Cifra «cierre previsto de 2026 de los diez centros». Lo mismo en todos los centros, con la amortización de
+  noviembre y diciembre de los diez centros. Reglas 7, La reprevisión, versión 1.22».
+- Fórmula: la anterior sin la condición de `clase_centro` y con `[Amortización nov y dic 2026 diez centros €]`.
+- Regla: reglas, apartado 7, «La reprevisión», versión 1.22.
+- Cuadre: Python 17.960.059,10; diferencia 0. Antes de las reglas 1.22, 17.929.551,94.
 
 **% Error máximo reprevisión planta**
 - Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «error máximo de la reprevisión de la planta, sin signo». Mayor valor absoluto de (previsto − real) ÷
-  real de 2023, 2024 y 2025, con previsto = real hasta junio más presupuesto del resto, en la planta sin división solar.
-  Reglas 7, La reprevisión».
+  real de 2023, 2024 y 2025, con previsto = real hasta junio más presupuesto del resto, salvo la cuenta 681, cuyos seis
+  meses salen del registro de activos con los activos que había en junio, en la planta sin división solar. Reglas 7, La
+  reprevisión, versión 1.22».
 - Fórmula:
   ```
   VAR planta = FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] <> "division_solar")
   VAR t = ADDCOLUMNS(GENERATESERIES(2023, 2025, 1), "_e",
       VAR a = [Value]
       VAR f = FILTER(planta, YEAR(real_presupuesto_mes[mes]) = a)
-      VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))
+      VAR corte = DATE(a, 7, 1)
+      VAR amort = {la amortización que queda: SUMX sobre `dim_activo` sin la cuenta 232, dados de alta antes del corte y sin baja antes del corte, de `MAX(0, MIN(coste − acumulada_inicial − dotaciones del registro antes del corte, meses × cuota))`, con la cuota `ROUND(coste ÷ (vida × 12), 2)`, con este corte, 6 meses y sin la división solar}
+      VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + amort
       VAR realanio = SUMX(f, real_presupuesto_mes[real])
       RETURN ABS(100 * DIVIDE(previsto - realanio, realanio)))
   RETURN MAXX(t, [_e])
   ```
 - Regla: reglas, apartado 7, «La reprevisión».
-- Cuadre: Python 1,1597220907161825; diferencia 9,5e-15.
+- Cuadre: Python 2,0271952841537284; diferencia 1,5e-14, dentro de la tolerancia. Antes de las reglas 1.22, 1,16 %.
 
 **% Error máximo reprevisión centro**
 - Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «error máximo de la reprevisión de un centro, sin signo». Mayor valor absoluto de (previsto − real) ÷
-  real de cada uno de los ocho centros de la planta en 2023, 2024 y 2025, rehecha a junio. Reglas 7, La reprevisión».
-- Fórmula: la anterior, con un `CROSSJOIN` de los tres años y los ocho centros de la planta y el filtro por año y centro.
+  real de cada uno de los ocho centros de la planta en 2023, 2024 y 2025, rehecha a junio; la cuenta 681 de julio a
+  diciembre, del registro de activos con los activos que había en junio. Reglas 7, La reprevisión, versión 1.22».
+- Fórmula: la anterior, con un `CROSSJOIN` de los tres años y los ocho centros de la planta y el filtro por año y centro;
+  la amortización que queda, de los activos del centro.
 - Regla: reglas, apartado 7, «La reprevisión».
 - Cuadre: Python 7,13884326197235; diferencia −1,8e-15.
 

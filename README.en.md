@@ -6,7 +6,7 @@ Budget and management control for Coureval, a fictitious industrial group with a
 division. The data simulate what comes out of SAP: 22 tables from January 2023 to October 2026.
 
 Using the October 2026 close, the project answers the finance department's eleven questions. The plant will close 2026
-at €17,399,390 and needs a 2027 budget of €17,230,580. The flotation expansion will finish €350,000 above its approved
+at €17,428,787 and needs a 2027 budget of €17,230,580. The flotation expansion will finish €350,000 above its approved
 amount.
 
 Python calculates each figure in two ways. Power BI recomputes it with its own measures and Access repeats question 3.
@@ -50,7 +50,7 @@ recommendation, is in appendix A of the
 | Question | Figure in the final report | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|---|
 | 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L564) |
-| 2. What will each cost centre close 2026 at? | [€17,399,390 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L507) |
+| 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L507) |
 | 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L715), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L745) |
 | 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centres below zero | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L759) |
 | 5. Which variances exceed the threshold, and why? | [297 of 2,189 cost centre, account and month rows](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 of them adverse | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L781) |
@@ -133,7 +133,7 @@ centre slicers. The pages are in Spanish:
 
 | Page | What it answers | What it shows |
 |---|---|---|
-| [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (Q2) | The plant will close 2026 at €17,399,390. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
+| [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (Q2) | The plant will close 2026 at €17,428,787. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
 | [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (Q4) | −€74,622 across the ten centres. Five are below zero, with maintenance at −€698,454; three more are under 5% of their annual budget. |
 | [3. Variances](powerbi/capturas/03_desviaciones.png) | Those over the threshold by cost centre, account and month (Q5) | In 2026, 84 variances exceed both 5% and €5,000: 27 adverse and 57 favourable. |
 | [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (Q3) and investment projects (Q7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. |

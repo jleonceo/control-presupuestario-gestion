@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-10
 titulo: "Ficha del caso: qué pide la dirección financiera de Coureval, en qué punto está la empresa, por qué es buen momento y qué palancas e indicadores mueven su gasto"
-version: "1.13"
-fecha: 2026-11-28
+version: "1.14"
+fecha: 2026-11-30
 estado: aprobada entera por la dirección financiera el 27/11/2026; el problema, con los datos ya vistos; la situación, con la desviación neta y el sobrecoste separados el 28/11/2026; la cifra que mide valor, solo con el sobrecoste que pasa por pedidos, el mismo día; F o D en toda comparación con el presupuesto, el mismo día
 clasificacion: uso interno
 elabora: equipo de análisis de datos
@@ -58,8 +58,8 @@ que decidir: la cifra que mide valor es la del apartado 6.
 
 | # | Pregunta | Tarea | Una fila es | Método | Lo que exige, medido | Veredicto |
 |---:|---|---|---|---|---|---|
-| 1 | ¿Cuántos euros hay que presupuestar en 2027 para cada centro y cuenta, por mes? | CU01 | centro, cuenta y mes | D7, incremental desde el cierre previsto | la reprevisión rehecha a junio acertó la planta con un 1,2 % de error como mucho (2023 a 2025) | se contesta, sin subida de precios (D7) |
-| 2 | ¿En cuántos euros cerrará 2026 cada centro? | CU02 | centro, cuenta y mes | reprevisión: real a octubre + presupuesto de noviembre y diciembre | real y presupuesto sin vacíos; por centro, la reprevisión falló hasta un 7,1 % | se contesta |
+| 1 | ¿Cuántos euros hay que presupuestar en 2027 para cada centro y cuenta, por mes? | CU01 | centro, cuenta y mes | D7, incremental desde el cierre previsto | la reprevisión rehecha a junio acertó la planta con un 2,0 % de error como mucho (2023 a 2025) | se contesta, sin subida de precios (D7) |
+| 2 | ¿En cuántos euros cerrará 2026 cada centro? | CU02 | centro, cuenta y mes | reprevisión: real a octubre + presupuesto de noviembre y diciembre, salvo la amortización, que sale del registro de activos | real y presupuesto sin vacíos; por centro, la reprevisión falló hasta un 7,1 % | se contesta |
 | 3 | ¿Qué pedidos llevan más de seis meses abiertos y por cuántos euros? ¿Cuánto gasto hay en un centro y una cuenta sin presupuesto? | CU03 | pedido abierto; partida | D3 y D10 | 26 pedidos antiguos con 962.471 €; 49 partidas sin presupuesto | se contesta; ningún pedido trae estado de anulado |
 | 4 | ¿Cuántos euros le quedan disponibles a cada centro a 31/10/2026? | CU04 | centro | disponible (reglas, apartado 6) | presupuesto, comprometido y real sin vacíos | se contesta |
 | 5 | ¿Qué desviaciones pasan del umbral? ¿Cuántos euros de cada una se deben a la actividad, al precio y a la cantidad? | CU05 | centro, cuenta y mes; obra | D1, D4, D15 y D16 | 297 de 2.189 combinaciones pasan el umbral (13,6 %): 96 D y 201 F; kilos y precio de reactivos y bolas; horas de 558 obras | solo con un límite: los demás aprovisionamientos, los trabajos y los transportes se separan en actividad y desviación global |
@@ -237,3 +237,4 @@ Nada.
 | 1.11 | 28/11/2026 | cada comparación con el presupuesto lleva su F o su D (reglas 1.11): las seis combinaciones que se repiten, con su signo (cuatro son F); los 297 del umbral, 96 D y 201 F; columna de la D en los indicadores; «desviación global» en lugar de «eficiencia» |
 | 1.12 | 28/11/2026 | la situación separa del comprometido antiguo el pedido de inversión de 700.000 €: los centros, el 79,3 %. Lo encontró la auditoría sin memoria del análisis |
 | 1.13 | 28/11/2026 | la situación da la causa del sobrecoste de energía y administración: la amortización de las altas del 31/03/2026, sin presupuestar; el coste por tonelada no lleva F ni D porque no tiene presupuesto. Lo encontró la segunda auditoría sin memoria |
+| 1.14 | 30/11/2026 | preguntas 1 y 2: la amortización de los meses que quedan sale del registro de activos (reglas 1.22); el error de la reprevisión de la planta pasa del 1,2 % al 2,0 % como mucho. Lo encontró una auditoría técnica externa del repositorio |

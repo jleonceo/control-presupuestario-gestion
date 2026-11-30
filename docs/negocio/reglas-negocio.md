@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-11
 titulo: "Reglas de negocio de Coureval para el control presupuestario y de gestión: qué es cada objeto de coste, cada importe y cada fecha; las decisiones que se toman antes de mirar los datos"
-version: "1.21"
-fecha: 2026-11-28
-estado: aprobado por la dirección financiera apartado a apartado el 27/11/2026; versión 1.1 aprobada el mismo día con la llegada de los consumos y del mayor de la financiera; versión 1.2, con el presupuesto de mantenimiento en tres partes (D16), el mismo día; versión 1.3, con el pedido avisado (D17), el mismo día; versión 1.4, con D11 completa, el mismo día; versión 1.5, los supuestos confirmados al aprobar el problema, el mismo día; versión 1.6, la desviación con su palabra (favorable o desfavorable), el mismo día; versión 1.7, la actividad presupuestada de expedición y las toneladas de la fotovoltaica, el mismo día; versión 1.8, molienda y flotación con su propio rendimiento, el 28/11/2026; versión 1.9, el perfil mensual de D7 sale del real, el mismo día; versión 1.10, D17 sin los centros que no compran con pedidos, el mismo día; versión 1.11, F o D en toda comparación y la desviación global, el mismo día; versión 1.12, el redondeo y el perfil de agosto sin la división solar, el mismo día; versión 1.13, la previsión igual a lo aprobado es «sin desviación», el mismo día; versión 1.14, la previsión de un proyecto completo es su real, el mismo día; versión 1.15, D7 sin el gasto pendiente de revisar, el mismo día; versión 1.16, D17 con su cifra de falsas alarmas, el mismo día; versión 1.17, la 607 en aprovisionamientos, el mismo día; versión 1.18, las tasas de la sensibilidad de D6, el mismo día; versión 1.19, el mes de baja en D11, el mismo día; versión 1.20, la amortización de 2027 con el registro de activos, el mismo día; versión 1.21, cuándo una desviación es estructural, el mismo día
+version: "1.22"
+fecha: 2026-11-30
+estado: aprobado por la dirección financiera apartado a apartado el 27/11/2026; versión 1.1 aprobada el mismo día con la llegada de los consumos y del mayor de la financiera; versión 1.2, con el presupuesto de mantenimiento en tres partes (D16), el mismo día; versión 1.3, con el pedido avisado (D17), el mismo día; versión 1.4, con D11 completa, el mismo día; versión 1.5, los supuestos confirmados al aprobar el problema, el mismo día; versión 1.6, la desviación con su palabra (favorable o desfavorable), el mismo día; versión 1.7, la actividad presupuestada de expedición y las toneladas de la fotovoltaica, el mismo día; versión 1.8, molienda y flotación con su propio rendimiento, el 28/11/2026; versión 1.9, el perfil mensual de D7 sale del real, el mismo día; versión 1.10, D17 sin los centros que no compran con pedidos, el mismo día; versión 1.11, F o D en toda comparación y la desviación global, el mismo día; versión 1.12, el redondeo y el perfil de agosto sin la división solar, el mismo día; versión 1.13, la previsión igual a lo aprobado es «sin desviación», el mismo día; versión 1.14, la previsión de un proyecto completo es su real, el mismo día; versión 1.15, D7 sin el gasto pendiente de revisar, el mismo día; versión 1.16, D17 con su cifra de falsas alarmas, el mismo día; versión 1.17, la 607 en aprovisionamientos, el mismo día; versión 1.18, las tasas de la sensibilidad de D6, el mismo día; versión 1.19, el mes de baja en D11, el mismo día; versión 1.20, la amortización de 2027 con el registro de activos, el mismo día; versión 1.21, cuándo una desviación es estructural, el mismo día; versión 1.22, la amortización de los meses que quedan con el registro de activos y el motivo de la energía en D4, el 30/11/2026
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -253,7 +253,10 @@ El presupuesto va en euros, sin cantidades. Para separar en la planta lo que se 
 lo que se gastó de más por tonelada, hacen falta tres reglas:
 1. **Cuentas que se flexibilizan:** las de comportamiento variable de los datos (otros aprovisionamientos, trabajos de
    otras empresas y transportes) y la energía de los suministros. Las fijas, las mixtas (reparaciones) y el resto de
-   suministros no se flexibilizan: su desviación se explica por su causa.
+   suministros no se flexibilizan: su desviación se explica por su causa. La energía se flexibiliza entera aunque la
+   tabla de cuentas la clasifica como semivariable: en los datos su importe es solo kilovatios hora × 0,12 €, sin un
+   término fijo de potencia, así que la factura entera sigue al consumo (versión 1.22). Si una parte del consumo no
+   dependiera de las toneladas, los datos no permiten separarla.
 2. **Medida de actividad:** toneladas tratadas en trituración, molienda y flotación; toneladas de concentrado en
    expedición; en los auxiliares, las toneladas tratadas en trituración, que son las que entran en la planta.
 3. **Actividad presupuestada:** 1,2 millones de toneladas al año (briefing), repartidas por meses con el perfil del
@@ -381,8 +384,11 @@ con planes de actividad que los datos no traen.
 
 ### La reprevisión
 
-**Cierre previsto de un año** = real de los meses cerrados + presupuesto de los meses que quedan. Para medir cuánto
-acierta, se rehace a junio de 2023, 2024 y 2025 y se compara con el real de cada año.
+**Cierre previsto de un año** = real de los meses cerrados + presupuesto de los meses que quedan, salvo la amortización
+(681): la de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen
+en el último mes cerrado (versión 1.22). El presupuesto de la 681 se aprobó antes de las altas del año y no las lleva.
+Para medir cuánto acierta, se rehace a junio de 2023, 2024 y 2025 con la misma regla, con los activos que había en
+junio, y se compara con el real de cada año.
 
 ### La fotovoltaica de la planta
 
@@ -498,7 +504,7 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | centro principal | trituración, molienda, flotación o expedición | centro de beneficio |
 | centro auxiliar | mantenimiento, energía y servicios, laboratorio o administración | centro sin coste propio |
 | elemento de proyecto | parte de un proyecto con su presupuesto; cada obra es uno | proyecto |
-| cierre previsto | real de los meses cerrados + presupuesto de los que quedan | presupuesto del año |
+| cierre previsto | real de los meses cerrados + presupuesto de los que quedan; la amortización que queda, del registro de activos | presupuesto del año |
 | mes cerrado | octubre de 2026 o anterior | mes con datos |
 | desviación en precio | lo que se pagó de más o de menos por cada kilo, sobre los kilos reales | desviación en cantidad |
 | desviación en cantidad | los kilos de más o de menos sobre los que tocaban para las toneladas tratadas, al precio estándar | desviación por actividad |
@@ -557,3 +563,4 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | 1.19 | 28/11/2026 | D11: el mes de baja cuenta como mes de uso (CP-006); antes no se había fijado. Con él, la fiscal del registro sigue la tabla en todos los activos | dirección financiera | apartado 7, D11 |
 | 1.20 | 28/11/2026 | D7: la amortización se presupuesta con el calendario del registro de activos, no con el incremental (CP-012). Antes se copiaba el cierre de 2026: unos 428.000 € de más en la planta | dirección financiera | apartado 7, D7 |
 | 1.21 | 28/11/2026 | D15: una desviación es estructural con 8 meses cerrados seguidos del mismo signo, por la regla de rachas del control estadístico (NIST, apartado 6.3.2); se busca su causa y, si es el estándar, se corrige (CP-013). Antes decía «que se repite mes a mes», sin número. La cantidad de reactivos lleva 46 meses favorable y la de bolas, 11: las dos son estructurales | dirección financiera | apartado 7, D15 |
+| 1.22 | 30/11/2026 | la reprevisión: la amortización (681) de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen en el último mes cerrado; antes, de su presupuesto, que no llevaba las altas del año. La reprevisión rehecha a junio de 2023 a 2025 aplica la misma regla. D4: el motivo de flexibilizar entera la energía, semivariable en la tabla de cuentas. Lo encontró una auditoría externa del repositorio publicado | dirección financiera | apartado 7, D4 y «La reprevisión»; apartado 12 |

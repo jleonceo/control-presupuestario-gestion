@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-14
 titulo: "Reglas de transformación de Coureval: las tablas del modelo con sus columnas nuevas y la tabla de real y presupuesto por centro, cuenta y mes"
-version: "1.2"
-fecha: 2026-11-28
-estado: aprobado por la dirección financiera el 27/11/2026; versión 1.1 el 28/11/2026, con las toneladas de molienda y flotación; versión 1.2 el mismo día, con las toneladas calculadas con todos sus decimales
+version: "1.3"
+fecha: 2026-11-30
+estado: aprobado por la dirección financiera el 27/11/2026; versión 1.1 el 28/11/2026, con las toneladas de molienda y flotación; versión 1.2 el mismo día, con las toneladas calculadas con todos sus decimales; versión 1.3 el 30/11/2026, con la amortización de noviembre y diciembre fuera del presupuesto que entra en el cierre previsto
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -151,7 +151,8 @@ sale de algún cálculo (reglas de negocio §7, «Población del análisis»), c
 registro del diseño (EX-01 a EX-10):
 
 - partidas fuera de enero de 2023 a octubre de 2026;
-- el presupuesto de noviembre y diciembre de 2026, que sale de la desviación y entra en el cierre previsto;
+- el presupuesto de noviembre y diciembre de 2026, que sale de la desviación y entra en el cierre previsto, salvo el de
+  la amortización (681): esos dos meses de amortización salen del registro de activos (reglas de negocio 1.22);
 - las partidas sin centro o de una cuenta que no es de gasto, que van a su propio cálculo;
 - las partidas de gasto sin presupuesto ese año (D10);
 - los centros que no son principales, en el coste por tonelada;
@@ -191,3 +192,4 @@ Al lado de cada clase, si se puede recuperar, como lo dice el diseño.
 | 1.0 | 27/11/2026 | aprobado entero, con los cruces 1 a 7 en la transformación y los 8 a 23 en el análisis | dirección financiera |
 | 1.1 | 28/11/2026 | las toneladas presupuestadas de molienda y flotación, con su propio rendimiento (reglas de negocio 1.8, D4) | dirección financiera |
 | 1.2 | 28/11/2026 | las toneladas presupuestadas se calculan con los datos y todos sus decimales; agosto al 73,00 %, sin la división solar (reglas de negocio 1.12); antes, cifras redondeadas escritas a mano y agosto al 73,09 % | dirección financiera |
+| 1.3 | 30/11/2026 | el registro de exclusiones dice que el presupuesto de la amortización (681) de noviembre y diciembre no entra en el cierre previsto: va la del registro de activos (reglas de negocio 1.22). No cambia ninguna tabla | dirección financiera |

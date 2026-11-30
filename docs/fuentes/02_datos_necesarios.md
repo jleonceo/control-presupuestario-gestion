@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-12
 titulo: "Datos necesarios del caso: qué tablas entrega el ERP de Coureval, para qué pregunta sirve cada una, en qué orden se usan y qué no dejan saber"
-version: "1.3"
-fecha: 2026-11-28
+version: "1.4"
+fecha: 2026-11-30
 estado: aprobado por la dirección financiera el 27/11/2026
 clasificacion: confidencial
 elabora: equipo de análisis de datos
@@ -101,7 +101,7 @@ Una fila por cada factor que mueve la pregunta según el negocio.
 | 1 | el perfil de cada mes | real de 2023 a 2025 por mes | — |
 | 1 | la subida de precios | falta: no hay previsión de precios | se puede pedir a compras; mientras, sin subida (D7) |
 | 2 · Cierre de 2026 por centro | el real de enero a octubre | `extracto_sap` | — |
-| 2 | lo que queda del año | `presupuesto` de noviembre y diciembre | — |
+| 2 | lo que queda del año | `presupuesto` de noviembre y diciembre; la amortización de esos dos meses, de `activos_fijos` y `amortizaciones` (reglas 1.22) | — |
 | 2 | lo ya pedido | comprometido de `pedidos` | — |
 | 3 · Pedidos antiguos y gasto mal imputado | la antigüedad de cada pedido abierto | fecha de pedido, importe pedido y recibido | — |
 | 3 | el centro y la cuenta con presupuesto | `presupuesto` frente al centro y la cuenta de cada partida | — |
@@ -170,3 +170,4 @@ manifiesto. No se modifican: todo cambio se hace en una copia con un script y qu
 | 1.1 | 27/11/2026 | llega el presupuesto de mantenimiento en tres partes: veintidós tablas; la fila del mantenimiento, con D16 |
 | 1.2 | 27/11/2026 | las fuentes nombran las decisiones hasta D17 |
 | 1.3 | 28/11/2026 | «desviación global» en lugar de «eficiencia» (reglas 1.11) |
+| 1.4 | 30/11/2026 | la pregunta 2 usa también el registro de activos para la amortización de noviembre y diciembre (reglas 1.22) |

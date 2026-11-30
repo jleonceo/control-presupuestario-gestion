@@ -6,7 +6,7 @@ Control presupuestario y de gestión de Coureval, un grupo industrial ficticio c
 una división solar. Los datos simulan la información que sale de SAP: 22 tablas de enero de 2023 a octubre de 2026.
 
 Con el cierre de octubre de 2026, el proyecto contesta las once preguntas de la dirección financiera. La planta cerrará
-2026 en 17.399.390 € y hay que presupuestar 17.230.580 € para 2027. La ampliación de la flotación acabará 350.000 € por
+2026 en 17.428.787 € y hay que presupuestar 17.230.580 € para 2027. La ampliación de la flotación acabará 350.000 € por
 encima de lo aprobado.
 
 Cada cifra la calcula Python por dos caminos. Power BI la rehace con sus propias medidas y Access repite la pregunta 3.
@@ -48,7 +48,7 @@ completa de cada pregunta, con su recomendación, está en el anexo A del
 | Pregunta | Cifra del informe final | Indicador (`preguntas`, `cifras`) | Función |
 |---|---|---|---|
 | 1. ¿Cuánto hay que presupuestar en 2027? | [17.230.580 € para la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L564) |
-| 2. ¿En cuánto cerrará 2026 cada centro? | [17.399.390 € en la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L507) |
+| 2. ¿En cuánto cerrará 2026 cada centro? | [17.428.787 € en la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L507) |
 | 3. ¿Qué pedidos llevan más de seis meses abiertos? ¿Qué gasto no tiene presupuesto? | [26 pedidos con 962.471 €](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); 120.245 € de gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L715), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L745) |
 | 4. ¿Cuánto disponible le queda a cada centro? | [−74.622 € en los diez centros](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centros en negativo | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L759) |
 | 5. ¿Qué desviaciones pasan del umbral y por qué? | [297 de 2.189 filas de centro, cuenta y mes](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 de ellas desfavorables | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L781) |
@@ -128,7 +128,7 @@ El informe tiene cinco páginas, con el cierre de octubre de 2026 y segmentadore
 
 | Página | Qué responde | Qué enseña |
 |---|---|---|
-| [1. Resumen del mes](powerbi/capturas/01_resumen_del_mes.png) | La desviación de cada mes y el cierre previsto (P2) | La planta cerrará 2026 en 17.399.390 €. De enero a octubre gasta 261.343 € menos de lo presupuestado y queda por debajo en seis de los diez meses cerrados. |
+| [1. Resumen del mes](powerbi/capturas/01_resumen_del_mes.png) | La desviación de cada mes y el cierre previsto (P2) | La planta cerrará 2026 en 17.428.787 €. De enero a octubre gasta 261.343 € menos de lo presupuestado y queda por debajo en seis de los diez meses cerrados. |
 | [2. Disponible por centro](powerbi/capturas/02_disponible_por_centro.png) | Lo que le queda a cada centro (P4) | −74.622 € en los diez centros. Cinco están en negativo, con mantenimiento en −698.454 €; otros tres quedan por debajo del 5 % de su presupuesto anual. |
 | [3. Desviaciones](powerbi/capturas/03_desviaciones.png) | Las que pasan el umbral por centro, cuenta y mes (P5) | En 2026 pasan a la vez del 5 % y de 5.000 € 84 desviaciones: 27 desfavorables y 57 favorables. |
 | [4. Pedidos y proyectos](powerbi/capturas/04_pedidos_y_proyectos.png) | Los pedidos de más de seis meses (P3) y los proyectos de inversión (P7) | 26 pedidos con 962.471 € comprometidos, el 82,58 % del comprometido de todos los pedidos abiertos. La ampliación de la flotación acabará 350.000 € por encima de lo aprobado, un 14,6 % más. |
