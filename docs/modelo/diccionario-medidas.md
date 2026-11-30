@@ -1,6 +1,6 @@
 ---
-titulo: Diccionario de medidas · las 102 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: vigente a 30/11/2026, con las 102 medidas cuadradas; los cambios, en el historial de cambios
+titulo: Diccionario de medidas · las 105 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
+estado: vigente a 30/11/2026, con las 105 medidas cuadradas; los cambios, en el historial de cambios
 fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
@@ -8,7 +8,7 @@ dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 # Diccionario de medidas de Power BI
 
 Las medidas viven en la tabla `_Medidas` del modelo de `powerbi/`, que no tiene datos.
-Son 102. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Para las otras 74, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
+Son 105. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. «Mes de cierre», en `99 Auxiliares`, da a las demás la fecha del cierre. Para las otras 76, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
 las cinco que son una diferencia entre vías. Las diez cifras de la sensibilidad del valor actual neto comparten una sola
 medida, que toma la tasa de la tabla `sensibilidad_tasas`. Cada una calcula su cifra desde las tablas del modelo. Ninguna lee el JSON ni
 redondea dentro de la fórmula.
@@ -19,7 +19,7 @@ el modelo. Si cambia la fórmula en el modelo, la ficha queda obsoleta hasta que
 ## Cómo están ordenadas
 
 - Carpetas por nivel: `01 Estratégicas` para la dirección, `02 Tácticas` y `03 Operativas`. La carpeta `99 Auxiliares`
-  no existe: ninguna medida necesita una auxiliar, porque cada fórmula lleva dentro sus variables.
+  tiene una sola medida, «Mes de cierre»: las que dependen del cierre toman de ella sus fechas.
 - El paquete mensual: la carpeta `04 Paquete mensual` reúne las 28 medidas de las páginas del informe. Responden a
   los filtros de año y de centro, porque el lector elige qué mes y qué centro mira; las demás no cambian con ellos.
 - **Una subcarpeta por pregunta,** con su tema, por ejemplo `Pregunta 4 · disponible`. La cifra que mide valor tiene la suya.
@@ -34,7 +34,7 @@ el modelo. Si cambia la fórmula en el modelo, la ficha queda obsoleta hasta que
 
 Cada medida tiene su fila en la tabla `comprobaciones`, grupo `indicadores`, con su cifra de Python en `esperado`, que sale de
 `control_python`. La diferencia cuenta como cero si es menor de 0,005 en euros, exacta en recuentos y menor de 1e-9 en
-porcentajes, ratios y plazos. Las 77 filas de indicadores de `comprobaciones` y las 4 de `comprobaciones_amortizacion` dan cero. La diferencia que aparece abajo es la cruda: valor de Power BI menos valor de
+porcentajes, ratios y plazos. Las 79 filas de indicadores de `comprobaciones` y las 6 de `comprobaciones_amortizacion` dan cero. La diferencia que aparece abajo es la cruda: valor de Power BI menos valor de
 Python, sin tolerancia.
 
 Las 28 del paquete mensual no tienen fila en `comprobaciones`, porque su valor depende del filtro. Se
@@ -44,24 +44,58 @@ color o el final de un eje no tienen cifra que cuadrar. Sin filtros dan las cifr
 `informes/indicadores.json` que repiten: el disponible de los diez centros, las filas sobre el umbral y la previsión de
 cada proyecto.
 
+## El mes de cierre
+
+Ninguna medida lleva escrita la fecha del cierre. La medida «Mes de cierre» toma del Calendario el último mes con
+`mes_cerrado` verdadero, que marca Python al construirlo (D8). Hoy es octubre de 2026. Las medidas que dependen del cierre
+declaran al principio las variables que usan; las fichas y las fórmulas largas de abajo las dan por declaradas:
+
+| Variable | Fórmula | Con el cierre de octubre de 2026 |
+|---|---|---|
+| `_mc` | `[Mes de cierre]` | 01/10/2026 |
+| `_ac` | `YEAR(_mc)` | 2026 |
+| `_fc` | `EOMONTH(_mc, 0)` | 31/10/2026 |
+| `_ma` | `EDATE(_mc, 1)` | 01/11/2026, el primer mes sin cerrar |
+| `_fa` | `EOMONTH(_mc, -6)` | 30/04/2026, el límite del pedido antiguo (D3) |
+| `_mq` | `12 - MONTH(_mc)` | 2, los meses que quedan del año |
+
+Son 58 medidas. En las que usaban la columna `real_presupuesto_mes[mes_cerrado]`, la comparación pasa a ser
+`real_presupuesto_mes[mes] <= _mc`, para que todo salga del mismo dato. Su etiqueta acaba con la frase «Las fechas salen
+de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026)».
+
+Se quedan con sus años las medidas cuyas fechas fija una regla y no el cierre, igual que en Python:
+- «kWh por tonelada abr a oct 2026» y «% Variación kWh por tonelada»: la fotovoltaica se mide de abril a octubre de 2025
+  y de 2026 (reglas, apartado 7, «La fotovoltaica»);
+- los años 2023 a 2025 del rendimiento (D4) dentro del presupuesto del año siguiente, de la reprevisión y de los dos
+  errores de la amortización de julio a diciembre.
+
+La prueba con otro cierre está en `tests/probar_powerbi_otro_cierre.py`. Con «Mes de cierre» cambiada en memoria a
+septiembre de 2026, siete medidas dan lo mismo que Python para ese cierre: el real hasta el cierre, el presupuesto de los
+meses abiertos, los pedidos antiguos, las altas del año, las obras terminadas, la amortización de los meses abiertos de la
+planta y el cierre previsto de la planta, que pasa a 17.517.213,36 €. Antes del cambio, seis de las siete seguían dando la
+cifra de octubre.
+
 ## Las medidas y su cuadre
 
 | Medida | Carpeta | Python | Diferencia cruda |
 |---|---|---|---|
-| Presupuesto 2027 diez centros € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 17.760.407,67871593 | 0 |
-| Presupuesto 2027 planta € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 17.230.579,708715927 | 0 |
-| Amortización 2027 diez centros € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 2.210.591,56 | 0 |
-| Amortización 2027 planta € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 2.181.313,80 | 0 |
+| Presupuesto del año siguiente diez centros € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 17.760.407,67871593 | 0 |
+| Presupuesto del año siguiente planta € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 17.230.579,708715927 | 0 |
+| Amortización del año siguiente diez centros € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 2.210.591,56 | 0 |
+| Amortización del año siguiente planta € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 2.181.313,80 | 0 |
 | Ampliación en curso sin fecha € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 1.930.000,00 | 0 |
-| Gasto 2026 pendiente de revisar € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 37.414,64 | 0 |
-| Presupuesto nov y dic 2026 € | 02 Tácticas\Pregunta 2 · cierre del año | 3.157.930,60 | 0 |
-| Amortización nov y dic 2026 planta € | 02 Tácticas\Pregunta 2 · cierre del año | 412.765,67 | 0 |
-| Amortización nov y dic 2026 diez centros € | 02 Tácticas\Pregunta 2 · cierre del año | 418.349,03 (sin cifra propia en el JSON: entra en el cierre de los diez centros) | — |
-| Presupuesto amortización nov y dic 2026 planta € | 02 Tácticas\Pregunta 2 · cierre del año | 383.369,63 | 0 |
-| Cierre previsto 2026 planta € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.428.786,53 | 0 |
-| Cierre previsto 2026 diez centros € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.960.059,10 | 0 |
+| Gasto pendiente de revisar € | 01 Estratégicas\Pregunta 1 · presupuesto 2027 | 37.414,64 | 0 |
+| Presupuesto de los meses abiertos € | 02 Tácticas\Pregunta 2 · cierre del año | 3.157.930,60 | 0 |
+| Amortización de los meses abiertos planta € | 02 Tácticas\Pregunta 2 · cierre del año | 412.765,67 | 0 |
+| Amortización de los meses abiertos diez centros € | 02 Tácticas\Pregunta 2 · cierre del año | 418.349,03 (sin cifra propia en el JSON: entra en el cierre de los diez centros) | — |
+| Presupuesto amortización de los meses abiertos planta € | 02 Tácticas\Pregunta 2 · cierre del año | 383.369,63 | 0 |
+| Cierre previsto planta € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.428.786,53 | 0 |
+| Cierre previsto diez centros € | 01 Estratégicas\Pregunta 2 · cierre del año | 17.960.059,10 | 0 |
 | % Error máximo reprevisión planta | 02 Tácticas\Pregunta 2 · cierre del año | 2,0271952841537284 | 1,5e-14 |
 | % Error máximo reprevisión centro | 02 Tácticas\Pregunta 2 · cierre del año | 7,138843261972368 | −2,0e-14 |
+| % Error amortización jul a dic 2023 a 2025 presupuesto | 02 Tácticas\Pregunta 2 · cierre del año | −8,711948247686571 | −1,1e-14 |
+| % Error amortización jul a dic 2023 a 2025 registro | 02 Tácticas\Pregunta 2 · cierre del año | −1,009951639183435 | −2,0e-14 |
+| Mes de cierre | 99 Auxiliares | sin cifra propia en el JSON: es la fecha de los datos, octubre de 2026 | — |
 | Pedidos abiertos | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 98 | 0 |
 | Pedidos antiguos | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 26 | 0 |
 | Comprometido antiguos € | 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto | 962.470,92 | 0 |
@@ -83,13 +117,13 @@ cada proyecto.
 | Filas sobre el umbral D | 03 Operativas\Pregunta 5 · desviaciones | 96 | 0 |
 | Filas sobre el umbral F | 03 Operativas\Pregunta 5 · desviaciones | 201 | 0 |
 | Reactivos y bolas, suma de las tres partes € | 02 Tácticas\Pregunta 5 · desviaciones | −1.463.500,61 | −2,3e-10 |
-| Correctivo de mantenimiento 2026 € | 02 Tácticas\Pregunta 5 · desviaciones | 115.307,10 | 2,9e-11 |
+| Correctivo de mantenimiento € | 02 Tácticas\Pregunta 5 · desviaciones | 115.307,10 | 2,9e-11 |
 | Horas de más de las obras € | 02 Tácticas\Pregunta 5 · desviaciones | 47.380,0656 | −1,5e-11 |
 | Coste de los principales tras el reparto € | 02 Tácticas\Pregunta 6 · coste por tonelada | 65.988.712,60 | −1,5e-08 |
-| Coste por tonelada TRIT oct 2026 € | 02 Tácticas\Pregunta 6 · coste por tonelada | 2,4163062505250874 | 0 |
-| Coste por tonelada MOLI oct 2026 € | 02 Tácticas\Pregunta 6 · coste por tonelada | 5,9882698605279865 | 0 |
-| Coste por tonelada FLOT oct 2026 € | 02 Tácticas\Pregunta 6 · coste por tonelada | 4,625067606078462 | 8,9e-16 |
-| Coste por tonelada EXPE oct 2026 € | 02 Tácticas\Pregunta 6 · coste por tonelada | 149,07372607678246 | 0 |
+| Coste por tonelada TRIT del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 2,4163062505250874 | 0 |
+| Coste por tonelada MOLI del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 5,9882698605279865 | 0 |
+| Coste por tonelada FLOT del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 4,625067606078462 | 8,9e-16 |
+| Coste por tonelada EXPE del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 149,07372607678246 | 0 |
 | Previsión a terminación P1 € | 01 Estratégicas\Pregunta 7 · proyectos | 1.520.644 | 0 |
 | Previsión a terminación P2 € | 01 Estratégicas\Pregunta 7 · proyectos | 2.750.000 | 0 |
 | Previsión a terminación P3 € | 01 Estratégicas\Pregunta 7 · proyectos | 1.800.000 | 0 |
@@ -104,8 +138,8 @@ cada proyecto.
 | kWh por tonelada abr a oct 2026 | 02 Tácticas\Pregunta 8 · fotovoltaica | 21,925610608076195 | 0 |
 | % Variación kWh por tonelada | 02 Tácticas\Pregunta 8 · fotovoltaica | −12,050264541304912 | 0 |
 | Meses que cuadran | 03 Operativas\Pregunta 9 · inmovilizado | 46 | 0 |
-| Altas 2026 | 03 Operativas\Pregunta 9 · inmovilizado | 4 | 0 |
-| Bajas 2026 | 03 Operativas\Pregunta 9 · inmovilizado | 3 | 0 |
+| Altas del año | 03 Operativas\Pregunta 9 · inmovilizado | 4 | 0 |
+| Bajas del año | 03 Operativas\Pregunta 9 · inmovilizado | 3 | 0 |
 | Parejas activo y mes sin cuadrar | 03 Operativas\Pregunta 10 · amortización | 0 | 0 |
 | Ajuste del impuesto 2023 a 2025 € | 03 Operativas\Pregunta 10 · amortización | −380.271,75 | −1,2e-10 |
 | Activo-años fiscal sin tabla | 03 Operativas\Pregunta 10 · amortización | 0 | 0 |
@@ -128,7 +162,7 @@ cada proyecto.
 | % Desviación | 04 Paquete mensual | −0,017066161782210557 en 2026 | 3e-18 |
 | Comprometido € | 04 Paquete mensual | 331.094,10; centro a centro, la tabla de la pregunta 4 | 0 |
 | Disponible € | 04 Paquete mensual | −74.622,23; centro a centro, la tabla de la pregunta 4 | 0 |
-| Presupuesto anual 2026 € | 04 Paquete mensual | 18.186.023,81 | 0 |
+| Presupuesto anual € | 04 Paquete mensual | 18.186.023,81 | 0 |
 | Aviso del disponible | 04 Paquete mensual | el aviso de cada centro en la tabla de la pregunta 4 | igual en los diez |
 | Desviaciones sobre el umbral | 04 Paquete mensual | 297; 84 en 2026 | 0 |
 | Desviaciones sobre el umbral D | 04 Paquete mensual | 96; 27 en 2026 | 0 |
@@ -137,8 +171,8 @@ cada proyecto.
 | Previsión a terminación € | 04 Paquete mensual | 1.520.644, 2.750.000 y 1.800.000 por proyecto | 0 |
 | Importe aprobado € | 04 Paquete mensual | 1.600.000, 2.400.000 y 1.800.000 por proyecto | 0 |
 | Coste por tonelada € | 04 Paquete mensual | 40 cifras de 2026; las de octubre, las cuatro de la pregunta 6 | 0 en octubre; menos de 0,0001 en el resto |
-| Presupuesto a octubre 2026 € | 04 Paquete mensual | 15.028.093,21; centro a centro, el de pandas | 0 |
-| Real a octubre 2026 € | 04 Paquete mensual | 14.771.621,34; centro a centro, el de pandas | 0 |
+| Presupuesto hasta el cierre € | 04 Paquete mensual | 15.028.093,21; centro a centro, el de pandas | 0 |
+| Real hasta el cierre € | 04 Paquete mensual | 14.771.621,34; centro a centro, el de pandas | 0 |
 | % Disponible sobre el anual | 04 Paquete mensual | de −0,195199 en mantenimiento a 0,089982 en expedición | menos de 1e-6 |
 | Comprometido antiguo del pedido € | 04 Paquete mensual | 962.470,92 de 26 pedidos | 0 |
 | Previsión por encima de lo aprobado € | 04 Paquete mensual | 350.000 en la ampliación de la flotación; en blanco en los otros dos | 0 |
@@ -172,27 +206,27 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 
 ### Pregunta 1 · presupuesto de 2027
 
-**Presupuesto 2027 diez centros €**
+**Presupuesto del año siguiente diez centros €**
 - Carpeta: 01 Estratégicas\Pregunta 1 · presupuesto 2027.
 - Etiqueta: «Cifra «presupuesto de 2027 de los diez centros». Suma por centro y cuenta el cierre previsto de 2026,
   multiplicado por 1,2 millones de toneladas × rendimiento del centro ÷ toneladas del cierre previsto donde la cuenta se
   flexibiliza. D7, sin subida de precios. Quedan fuera las combinaciones de centro y cuenta sin presupuesto, o con
-  presupuesto cero, en 2026 (D10): van aparte en 'Gasto 2026 pendiente de revisar €' (reglas 1.15, CP-010)».
+  presupuesto cero, en 2026 (D10): van aparte en 'Gasto pendiente de revisar €' (reglas 1.15, CP-010)».
 - Fórmula: L1.
 - Regla: D7 y reglas 1.15. El perfil mensual suma 1 en cada combinación, así que la suma de los doce meses es el total
   anual. Una combinación se queda fuera si la suma de su presupuesto de 2026 es cero o está en blanco.
 - Cuadre: Python 17.760.407,67871593; diferencia 0. Con el cierre previsto copiado para la 681 eran 18.272.647,39: la diferencia
-  son los 512.239,71 € de amortización (reglas 1.20). La fórmula excluye la 681 de `combos` y suma `[Amortización 2027 diez centros €]`.
+  son los 512.239,71 € de amortización (reglas 1.20). La fórmula excluye la 681 de `combos` y suma `[Amortización del año siguiente diez centros €]`.
 
-**Presupuesto 2027 planta €**
+**Presupuesto del año siguiente planta €**
 - Carpeta: 01 Estratégicas\Pregunta 1 · presupuesto 2027.
 - Etiqueta: «Cifra «presupuesto de 2027 de la planta». Lo mismo que el presupuesto de 2027 de los diez centros, sin los
   centros de clase_centro division_solar. D7».
 - Fórmula: L1 con `&& real_presupuesto_mes[clase_centro] <> "division_solar"` en el filtro de `combos0`.
 - Regla: D7 y reglas 1.15.
-- Cuadre: Python 17.230.579,708715927; diferencia 0. Con el cierre previsto copiado para la 681 eran 17.742.485,94. Suma `[Amortización 2027 planta €]`.
+- Cuadre: Python 17.230.579,708715927; diferencia 0. Con el cierre previsto copiado para la 681 eran 17.742.485,94. Suma `[Amortización del año siguiente planta €]`.
 
-**Amortización 2027 diez centros €** y **Amortización 2027 planta €** (reglas 1.20, CP-012)
+**Amortización del año siguiente diez centros €** y **Amortización del año siguiente planta €** (reglas 1.20, CP-012)
 - Carpeta: 01 Estratégicas\Pregunta 1 · presupuesto 2027.
 - Etiqueta: cifra «amortización (681) de 2027 con el registro de activos». Para cada activo que no es inmovilizado en
   curso y que no se da de baja antes de 2027: lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro
@@ -210,7 +244,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   baja (la ampliación de la flotación). No se presupuesta: no hay vida útil ni cuota.
 - Cuadre: Python 1.930.000,00 €; diferencia 0.
 
-**Gasto 2026 pendiente de revisar €**
+**Gasto pendiente de revisar €**
 - Carpeta: 01 Estratégicas\Pregunta 1 · presupuesto 2027.
 - Etiqueta: «Cifra «gasto de 2026 pendiente de revisar, fuera del presupuesto de 2027 (D10)». Cierre previsto de 2026
   (real de enero a octubre más presupuesto que queda) de las combinaciones de centro y cuenta sin presupuesto, o con
@@ -222,15 +256,15 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 
 ### Pregunta 2 · cierre del año
 
-**Presupuesto nov y dic 2026 €**
+**Presupuesto de los meses abiertos €**
 - Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «presupuesto de noviembre y diciembre de 2026». Suma real_presupuesto_mes[presupuesto] de las filas de
   2026 con mes_cerrado falso. Esos meses entran en el cierre previsto con su presupuesto y nunca con un real (D8)».
-- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && NOT real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[presupuesto])`
+- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && NOT (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[presupuesto])`
 - Regla: D8.
 - Cuadre: Python 3.157.930,60; diferencia 0.
 
-**Amortización nov y dic 2026 planta €** y **Amortización nov y dic 2026 diez centros €**
+**Amortización de los meses abiertos planta €** y **Amortización de los meses abiertos diez centros €**
 - Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos». Para cada
   activo de la planta que no es inmovilizado en curso, dado de alta hasta octubre de 2026 y sin baja hasta octubre (una baja
@@ -242,27 +276,27 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Cuadre: Python 412.765,67 la planta (la forma cerrada de Python, con las dotaciones de la 681 del extracto); diferencia 0.
   La de los diez centros, 418.349,03, cuadra dentro del cierre de los diez centros.
 
-**Presupuesto amortización nov y dic 2026 planta €**
+**Presupuesto amortización de los meses abiertos planta €**
 - Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa».
   Suma real_presupuesto_mes[presupuesto] de la cuenta 681 en los meses sin cerrar de 2026, sin la división solar».
 - Regla: reglas 1.22. El cierre previsto la cambia por la amortización del registro.
 - Cuadre: Python 383.369,63; diferencia 0.
 
-**Cierre previsto 2026 planta €**
+**Cierre previsto planta €**
 - Carpeta: 01 Estratégicas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y
   [presupuesto] de los que quedan, salvo la cuenta 681, sin los centros de clase_centro division_solar; más la amortización
   de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22».
-- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 planta €]`
+- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[clase_centro] <> "division_solar"), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización de los meses abiertos planta €]`
 - Regla: reglas, apartado 7, «La reprevisión», versión 1.22.
 - Cuadre: Python 17.428.786,53; diferencia 0. Antes de las reglas 1.22, 17.399.390,49.
 
-**Cierre previsto 2026 diez centros €**
+**Cierre previsto diez centros €**
 - Carpeta: 01 Estratégicas\Pregunta 2 · cierre del año.
 - Etiqueta: «Cifra «cierre previsto de 2026 de los diez centros». Lo mismo en todos los centros, con la amortización de
   noviembre y diciembre de los diez centros. Reglas 7, La reprevisión, versión 1.22».
-- Fórmula: la anterior sin la condición de `clase_centro` y con `[Amortización nov y dic 2026 diez centros €]`.
+- Fórmula: la anterior sin la condición de `clase_centro` y con `[Amortización de los meses abiertos diez centros €]`.
 - Regla: reglas, apartado 7, «La reprevisión», versión 1.22.
 - Cuadre: Python 17.960.059,10; diferencia 0. Antes de las reglas 1.22, 17.929.551,94.
 
@@ -296,7 +330,27 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Fórmula: la anterior, con un `CROSSJOIN` de los tres años y los ocho centros de la planta y el filtro por año y centro;
   la amortización que queda, de los activos del centro.
 - Regla: reglas, apartado 7, «La reprevisión».
-- Cuadre: Python 7,13884326197235; diferencia −1,8e-15.
+- Cuadre: Python 7,138843261972368; diferencia −2,0e-14, dentro de la tolerancia.
+
+**% Error amortización jul a dic 2023 a 2025 presupuesto** y **% Error amortización jul a dic 2023 a 2025 registro**
+- Carpeta: 02 Tácticas\Pregunta 2 · cierre del año.
+- Etiqueta: cifras «error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el presupuesto»
+  y «…, con el registro de activos». (previsto − real) ÷ real de la cuenta 681 de la planta, sumados julio a diciembre de
+  2023, 2024 y 2025. El registro es, cada año, lo menor entre lo que queda por amortizar y seis cuotas de los activos
+  que había en junio, como en la reprevisión. Negativo: se queda corto.
+- Fórmula: la del presupuesto suma `real_presupuesto_mes[presupuesto]` y `[real]` de la 681 de la planta en esos meses;
+  la del registro repite, año a año con `GENERATESERIES(2023, 2025, 1)`, el cálculo de la amortización que queda con el
+  corte en julio.
+- Regla: reglas, apartado 7, «La reprevisión», versión 1.22. Explican por qué el error de la reprevisión pasó del 1,16 %
+  al 2,03 %: el presupuesto de la amortización se quedaba corto y tapaba el menor gasto de las demás cuentas.
+- Cuadre: Python −8,711948247686571 y −1,009951639183435; diferencias −1,1e-14 y −2,0e-14, dentro de la tolerancia.
+
+**Mes de cierre**
+- Carpeta: 99 Auxiliares.
+- Etiqueta: «Último mes cerrado: el mayor inicio de mes del Calendario con mes_cerrado verdadero (D8)».
+- Fórmula: `CALCULATE(MAX(Calendario[inicio_mes]), Calendario[mes_cerrado] = TRUE(), REMOVEFILTERS(Calendario))`.
+- Regla: D8. Ver «El mes de cierre», arriba.
+- Cuadre: da 01/10/2026, el mes de `fecha_datos` de `informes/indicadores.json`.
 
 ### Pregunta 3 · pedidos y gasto sin presupuesto
 
@@ -312,7 +366,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto.
 - Etiqueta: «Cifra «pedidos antiguos (más de seis meses)». Cuenta los pedidos abiertos de hechos_pedidos con fecha_pedido
   del 30/04/2026 o antes, aunque se haya recibido una parte. D3».
-- Fórmula: la anterior con `&& hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)`.
+- Fórmula: la anterior con `&& hechos_pedidos[fecha_pedido] <= _fa`.
 - Regla: D3.
 - Cuadre: Python 26; diferencia 0.
 
@@ -320,7 +374,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto.
 - Etiqueta: «Cifra «comprometido de los pedidos antiguos». Suma importe_pedido − importe_recibido de hechos_pedidos en los
   pedidos abiertos con fecha_pedido del 30/04/2026 o antes. D2 y D3».
-- Fórmula: `SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])`
+- Fórmula: `SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])`
 - Regla: D2 y D3.
 - Cuadre: Python 962.470,92; diferencia 0.
 
@@ -366,7 +420,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   100, con los totales. D3».
 - Fórmula: la de `Comprometido total €` con `&& NOT ISBLANK(hechos_pedidos[centro_coste])` en las de centros y
   `&& NOT ISBLANK(hechos_pedidos[elemento_pep])` en las de proyectos; las antiguas añaden
-  `&& hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)`. El porcentaje usa tres variables como el de todos los pedidos.
+  `&& hechos_pedidos[fecha_pedido] <= _fa`. El porcentaje usa tres variables como el de todos los pedidos.
 - Regla: D2 y D3. Un porcentaje se calcula con totales.
 - Cuadre: Python 331.094,10, 834.420,57, 262.470,92, 700.000,00 y 79,27381369828093; diferencias −5,8e-11, 0, 0, 0 y 0.
   Centros más proyectos suman el comprometido total (1.165.514,67 €). El 79,3 % de los centros frente al 82,6 % de todos los
@@ -382,8 +436,8 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   menos el comprometido de todos los pedidos abiertos con centro menos [real] de esos meses. Reglas 6, Disponible».
 - Fórmula:
   ```
-  VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto])
-  VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real])
+  VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+  VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real])
   VAR comp = SUMX(FILTER(ALL(hechos_pedidos), NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
   RETURN pres - comp - rea
   ```
@@ -406,7 +460,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 03 Operativas\Pregunta 5 · desviaciones.
 - Etiqueta: «Cifra «filas con presupuesto». Cuenta las filas de real_presupuesto_mes con mes_cerrado verdadero y
   presupuesto distinto de cero. Es la población de D1».
-- Fórmula: `COUNTROWS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0))`
+- Fórmula: `COUNTROWS(FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0))`
 - Regla: D1, D8.
 - Cuadre: Python 2.189; diferencia 0.
 
@@ -432,11 +486,11 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Regla: D4 (cuadro de las desviaciones) y D15. La cantidad se compara con los kilos de las toneladas reales.
 - Cuadre: Python −1.463.500,61; diferencia −2,3e-10.
 
-**Correctivo de mantenimiento 2026 €**
+**Correctivo de mantenimiento €**
 - Carpeta: 02 Tácticas\Pregunta 5 · desviaciones.
 - Etiqueta: «Cifra «correctivo de mantenimiento en 2026 (D16)». Suma hechos_partidas[importe] de MANT y la 602 de enero a
   octubre de 2026 con clase_d16 correctivo, menos hechos_presupuesto_mantenimiento[importe] de la clase correctivo. D16».
-- Fórmula: `SUMX(FILTER(ALL(hechos_partidas), hechos_partidas[centro_coste] = "MANT" && hechos_partidas[cuenta] = "602" && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1) && hechos_partidas[clase_d16] = "correctivo"), hechos_partidas[importe]) - SUMX(FILTER(ALL(hechos_presupuesto_mantenimiento), YEAR(hechos_presupuesto_mantenimiento[mes]) = 2026 && hechos_presupuesto_mantenimiento[mes] <= DATE(2026, 10, 1) && hechos_presupuesto_mantenimiento[clase] = "correctivo"), hechos_presupuesto_mantenimiento[importe])`
+- Fórmula: `SUMX(FILTER(ALL(hechos_partidas), hechos_partidas[centro_coste] = "MANT" && hechos_partidas[cuenta] = "602" && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc && hechos_partidas[clase_d16] = "correctivo"), hechos_partidas[importe]) - SUMX(FILTER(ALL(hechos_presupuesto_mantenimiento), YEAR(hechos_presupuesto_mantenimiento[mes]) = _ac && hechos_presupuesto_mantenimiento[mes] <= _mc && hechos_presupuesto_mantenimiento[clase] = "correctivo"), hechos_presupuesto_mantenimiento[importe])`
 - Regla: D16. Positiva es D.
 - Cuadre: Python 115.307,10; diferencia 2,9e-11.
 
@@ -444,7 +498,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 02 Tácticas\Pregunta 5 · desviaciones.
 - Etiqueta: «Cifra «horas de más de las obras terminadas, en euros». Suma (horas_reales − horas_presupuestadas) × 22,58 de
   hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, la tarifa es fija».
-- Fórmula: `SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)), (hechos_obras[horas_reales] - hechos_obras[horas_presupuestadas]) * 22.58)`
+- Fórmula: `SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc), (hechos_obras[horas_reales] - hechos_obras[horas_presupuestadas]) * 22.58)`
 - Regla: reglas, apartado 6. Toda la desviación de las horas es de cantidad.
 - Cuadre: Python 47.380,0656; diferencia −1,5e-11.
 
@@ -456,8 +510,8 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   mes, el real de cada auxiliar por su porcentaje en claves_reparto, de enero de 2023 a octubre de 2026. D5, método directo».
 - Fórmula:
   ```
-  VAR prop = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] = "principal" && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real]), DOUBLE)
-  VAR rec = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] <= DATE(2026, 10, 1)),
+  VAR prop = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] = "principal" && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real]), DOUBLE)
+  VAR rec = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] <= _mc),
       claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = claves_reparto[mes]), real_presupuesto_mes[real]), DOUBLE))
   RETURN prop + rec
   ```
@@ -583,11 +637,11 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Regla: reglas, apartado 7, «El cuadre del inmovilizado».
 - Cuadre: Python 46; diferencia 0.
 
-**Altas 2026** y **Bajas 2026**
+**Altas del año** y **Bajas del año**
 - Carpeta: 03 Operativas\Pregunta 9 · inmovilizado.
 - Etiquetas: «Cifra «altas de 2026». Cuenta los activos de dim_activo, sin el inmovilizado en curso (cuenta 232), con
   fecha_alta entre el 01/01/2026 y el 31/10/2026. Reglas 7, el cuadre del inmovilizado» · lo mismo con fecha_baja.
-- Fórmula: `COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_alta]) && dim_activo[fecha_alta] >= DATE(2026, 1, 1) && dim_activo[fecha_alta] <= DATE(2026, 10, 31)))`; la de bajas usa `fecha_baja`.
+- Fórmula: `COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_alta]) && dim_activo[fecha_alta] >= DATE(_ac, 1, 1) && dim_activo[fecha_alta] <= _fc))`; la de bajas usa `fecha_baja`.
 - Regla: reglas, apartado 7.
 - Cuadre: Python 4 y 3; diferencia 0.
 
@@ -628,7 +682,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 02 Tácticas\Pregunta 11 · obras.
 - Etiqueta: «Cifra «obras terminadas». Cuenta las filas de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, solo
   las obras terminadas».
-- Fórmula: `COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)))`
+- Fórmula: `COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc))`
 - Regla: reglas, apartados 5 y 6. Una obra sin terminar no tiene horas ni margen.
 - Cuadre: Python 558; diferencia 0.
 
@@ -692,7 +746,7 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Carpeta: 01 Estratégicas\Cifra que mide valor.
 - Etiqueta: «Cifra «desviación neta de la planta de 2026». Suma real_presupuesto_mes[real] − [presupuesto] de enero a octubre
   de 2026 en los centros de la planta, sin la división solar. Negativa es F. Reglas 6, F o D».
-- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])`
+- Fórmula: `SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])`
 - Regla: reglas, apartado 6 (F o D).
 - Cuadre: Python −261.343,48; diferencia 2,0e-10.
 
@@ -709,14 +763,14 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   'Real €': solo meses cerrados, para comparar lo mismo con lo mismo» · «Paquete mensual. Real menos presupuesto de los meses
   cerrados: positiva es desfavorable (D), negativa es favorable (F)» · «Paquete mensual. Desviación sobre el valor absoluto
   del presupuesto de los meses cerrados».
-- Fórmula: `SUMX(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real])`; la misma
+- Fórmula: `SUMX(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real])`; la misma
   con `[presupuesto]`; `[Real €] - [Presupuesto €]`; `DIVIDE([Desviación €], ABS([Presupuesto €]))`.
 - Regla: reglas, apartado 6 (F o D).
 - Cuadre: los diez meses cerrados de 2026 coinciden uno a uno al céntimo. En el año suman 14.771.621,34 € de real y
   15.028.093,21 € de presupuesto. La desviación del año es −256.471,87 €, con diferencia 0. El porcentaje del año,
   −0,017066161782210557, difiere en 3e-18.
 
-**Comprometido €**, **Disponible €**, **Presupuesto anual 2026 €** y **Aviso del disponible**
+**Comprometido €**, **Disponible €**, **Presupuesto anual €** y **Aviso del disponible**
 - Carpeta: 04 Paquete mensual.
 - Etiquetas: «Paquete mensual. Importe pedido menos recibido de los pedidos abiertos con centro de coste, a 31/10/2026.
   No depende del año ni del mes elegidos: el comprometido es el de la fecha de corte. Un centro sin pedidos abiertos da 0.
@@ -733,13 +787,13 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   VAR v = CALCULATE(SUMX(FILTER(hechos_pedidos, NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido]), REMOVEFILTERS(Calendario))
   RETURN IF(ISBLANK(v) && NOT ISBLANK(SELECTEDVALUE(dim_centro_coste[centro_coste])), 0, v)
   'Disponible €' =
-  VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
+  VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
   RETURN presMenosReal - [Comprometido €]
-  'Presupuesto anual 2026 €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
+  'Presupuesto anual €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
   'Aviso del disponible' =
   IF(NOT ISBLANK(SELECTEDVALUE(dim_centro_coste[centro_coste])),
       VAR d = [Disponible €]
-      VAR a = [Presupuesto anual 2026 €]
+      VAR a = [Presupuesto anual €]
       RETURN IF(d <= -0.005, "Negativo", IF(d < 5 / 100 * a, "Menos del 5 % del anual", "Sin aviso")))
   ```
 - Regla: reglas, apartado 6, «Disponible»; políticas, apartado 4.
@@ -780,7 +834,7 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 **Coste por tonelada €**
 - Carpeta: 04 Paquete mensual.
 - Etiqueta: «Paquete mensual. Para un centro principal y un mes cerrado: su real más lo que recibe de cada auxiliar con
-  la clave de ese mes, ÷ toneladas_reales del mes. La misma regla que 'Coste por tonelada TRIT oct 2026 €', para cualquier
+  la clave de ese mes, ÷ toneladas_reales del mes. La misma regla que 'Coste por tonelada TRIT del mes de cierre €', para cualquier
   centro principal y mes. En blanco para un auxiliar, un mes abierto o varios a la vez. D5».
 - Fórmula:
   ```
@@ -798,7 +852,7 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 - Cuadre: las 40 cifras de 2026, cuatro centros principales por diez meses, coinciden con pandas a cuatro decimales. Las de
   octubre son iguales, sin diferencia, a las cuatro medidas de la pregunta 6.
 
-**Presupuesto a octubre 2026 €**, **Real a octubre 2026 €** y **% Disponible sobre el anual**
+**Presupuesto hasta el cierre €**, **Real hasta el cierre €** y **% Disponible sobre el anual**
 - Carpeta: 04 Paquete mensual.
 - Etiquetas: «Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos. Es el primer
   término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible» · «Paquete mensual. Real de enero a
@@ -807,9 +861,9 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   elegidos. Por debajo del 5 % hay aviso. Políticas, apartado 4».
 - Fórmula:
   ```
-  'Presupuesto a octubre 2026 €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
-  'Real a octubre 2026 €' = la misma con real_presupuesto_mes[real]
-  '% Disponible sobre el anual' = DIVIDE([Disponible €], [Presupuesto anual 2026 €])
+  'Presupuesto hasta el cierre €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
+  'Real hasta el cierre €' = la misma con real_presupuesto_mes[real]
+  '% Disponible sobre el anual' = DIVIDE([Disponible €], [Presupuesto anual €])
   ```
 - Regla: reglas, apartado 6, «Disponible»; políticas, apartado 4.
 - Cuadre: los diez centros coinciden al céntimo con pandas. Sin filtro dan 15.028.093,21 € de presupuesto y
@@ -820,7 +874,7 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 - Carpeta: 04 Paquete mensual.
 - Etiqueta: «Paquete mensual. Importe pedido menos recibido de los pedidos abiertos con fecha de pedido del 30/04/2026 o
   anterior, dentro de los filtros. Con todos los pedidos da 'Comprometido antiguos €'. D3».
-- Fórmula: `SUMX(FILTER(hechos_pedidos, hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])`.
+- Fórmula: `SUMX(FILTER(hechos_pedidos, hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])`.
 - Regla: D3.
 - Cuadre: 26 pedidos que suman 962.470,92 €, igual que pandas. Es el 82,58 % del comprometido de todos los pedidos
   abiertos, 1.165.514,67 €.
@@ -908,23 +962,23 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 
 ## Fórmulas largas
 
-**L1 · Presupuesto 2027 diez centros €**
+**L1 · Presupuesto del año siguiente diez centros €**
 ```
 VAR R = ALL(real_presupuesto_mes)
 VAR tm = ADDCOLUMNS(
     SUMMARIZE(FILTER(R, NOT ISBLANK(real_presupuesto_mes[medida_actividad])), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes], real_presupuesto_mes[mes_cerrado]),
     "_tr", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_reales]),
     "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]))
-VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr])
+VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr])
 VAR fac = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(tm, "c", real_presupuesto_mes[centro_coste])), "_f",
     VAR cc = [c]
-    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr]), tritReal)
-    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], [_tr], [_tp]))
+    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr]), tritReal)
+    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = _ac), IF((real_presupuesto_mes[mes] <= _mc), [_tr], [_tp]))
     RETURN 1200000 * rend / tcierre)
 VAR combos0 = ADDCOLUMNS(
-    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
-    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
-    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
+    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
+    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
+    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
 VAR combos = FILTER(combos0, NOT (ISBLANK([_pres]) || [_pres] = 0))
 RETURN SUMX(combos, VAR cc = real_presupuesto_mes[centro_coste] RETURN CONVERT([_cierre], DOUBLE) * IF(real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad]), MAXX(FILTER(fac, [c] = cc), [_f]), 1.0))
 ```
@@ -942,9 +996,9 @@ RETURN SUMX(sin, [gn])
 ```
 VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
     VAR cv = [c]
-    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto])
+    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
         - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
-        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real]))
+        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]))
 RETURN COUNTROWS(FILTER(t, [_d] <= -0.005))
 ```
 La de aviso añade la columna `_a`, el presupuesto anual de 2026 del centro. Cuenta `[_d] < 0 || [_d] < 5 / 100 * [_a]`.
@@ -952,7 +1006,7 @@ La de aviso añade la columna `_a`, el presupuesto anual de 2026 del centro. Cue
 **L4 · reactivos y bolas**
 ```
 SUMX(
-    FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[cuenta] = "602" && real_presupuesto_mes[flexibiliza] && real_presupuesto_mes[presupuesto] <> 0 && NOT ISBLANK(real_presupuesto_mes[toneladas_reales]) && NOT ISBLANK(real_presupuesto_mes[toneladas_presupuestadas])),
+    FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[cuenta] = "602" && real_presupuesto_mes[flexibiliza] && real_presupuesto_mes[presupuesto] <> 0 && NOT ISBLANK(real_presupuesto_mes[toneladas_reales]) && NOT ISBLANK(real_presupuesto_mes[toneladas_presupuestadas])),
     VAR c = real_presupuesto_mes[centro_coste]
     VAR m = real_presupuesto_mes[mes]
     VAR p = CONVERT(real_presupuesto_mes[presupuesto], DOUBLE)
@@ -970,7 +1024,7 @@ SUMX(
 
 **L5 · coste por tonelada de un principal (TRIT)**
 ```
-VAR m = DATE(2026, 10, 1)
+VAR m = _mc
 VAR propio = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = "TRIT" && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
 VAR recibido = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = "TRIT"),
     claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE))
@@ -1056,10 +1110,10 @@ El mes de baja cuenta como mes de uso, en la cuota contable y en el tope fiscal:
 **L10 · cifra que mide valor (base común)**
 ```
 VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 VAR t = ADDCOLUMNS(centros,
-    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
     "_n", VAR cv = [c] RETURN COUNTROWS(FILTER(pp, hechos_partidas[centro_coste] = cv)),
     "_rp", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv), hechos_partidas[importe]), DOUBLE),
     "_av", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv && hechos_partidas[avisado] = TRUE()), hechos_partidas[importe]), DOUBLE))
@@ -1078,3 +1132,4 @@ RETURN 100 * DIVIDE(num, den)
 | 28/11/2026 | las 71 medidas de las once preguntas, con las reglas 1.14 a 1.19: creadas, refrescadas y cuadradas con las cifras de `informes/indicadores.json` |
 | 28/11/2026 | las 28 medidas del paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila |
 | 30/11/2026 | con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas |
+| 30/11/2026 | las fechas del cierre salen de la medida «Mes de cierre» (58 medidas); 21 medidas sin el año en el nombre; dos medidas nuevas para el error de la amortización de julio a diciembre; prueba con otro cierre |

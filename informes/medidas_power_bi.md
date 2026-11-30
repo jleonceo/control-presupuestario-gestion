@@ -1,17 +1,35 @@
 ---
 titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
-estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22 desde el 30/11/2026
+estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22 y el mes de cierre desde el 30/11/2026
 fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
 ---
 
 # Las medidas de Power BI
 
-El modelo `powerbi/control_presupuestario.pbip` tiene 102 medidas. Las 28 del paquete mensual se explican en el apartado siguiente. Cada una de las otras 74 calcula en
+El modelo `powerbi/control_presupuestario.pbip` tiene 105 medidas. Las 28 del paquete mensual se explican más abajo y «Mes de cierre» da a todas la fecha del cierre. Cada una de las otras 76 calcula en
 Power BI una cifra de
 `informes/indicadores.json`, desde las tablas del modelo y sin leer el JSON; la de la sensibilidad calcula diez cifras, una
-por tasa. Las 83 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
+por tasa. Las 85 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
 Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la cifra que mide valor.
+
+## Qué cambió con el mes de cierre (30/11/2026)
+
+- **Ninguna medida lleva escrita la fecha del cierre.** La medida «Mes de cierre», en `99 Auxiliares`, toma del
+  Calendario el último mes cerrado, que marca Python (D8). Las 58 medidas que dependen del cierre sacan de ella el año,
+  el fin de mes, los meses que quedan y el límite del pedido antiguo. Las que usaban la columna `mes_cerrado` de la tabla
+  de trabajo la comparan ahora con el mes de cierre. El diccionario de medidas lo explica en «El mes de cierre».
+- **Se quedan con sus años** las dos de la fotovoltaica, que se mide de abril a octubre de 2025 y de 2026, y los años
+  2023 a 2025 que fija una regla dentro de otras medidas. Python los tiene igual de fijos.
+- **21 medidas cambian de nombre:** pierden el año o el mes, por ejemplo «Cierre previsto 2026 planta €» pasa a «Cierre
+  previsto planta €». Se cambiaron también en las tablas de comprobación y en las páginas del informe; las 32 medidas
+  que nombran las páginas existen en el modelo.
+- **Dos medidas nuevas** en la pregunta 2: el error de la amortización de julio a diciembre de 2023 a 2025, con el
+  presupuesto (−8,71 %) y con el registro de activos (−1,01 %). Tienen su fila en `comprobaciones`.
+- **La prueba con otro cierre.** Con «Mes de cierre» cambiada en memoria a septiembre de 2026, siete medidas dan lo mismo
+  que Python para ese cierre (`tests/probar_powerbi_otro_cierre.py`). Antes del cambio, seis de las siete daban la cifra
+  de octubre.
+- **Comprobación.** Refrescado el 30/11/2026: las 181 filas de las dos tablas de comprobación dan diferencia cero.
 
 ## Qué cambió con el paquete mensual (28/11/2026)
 
@@ -87,7 +105,7 @@ Están en la tabla `_Medidas`, que no tiene datos. Cada una está en una sola ca
   las obras.
 - 03 Operativas, para el día a día: los recuentos de pedidos, partidas y filas sobre el umbral, el cuadre del inmovilizado
   y la amortización.
-- 99 Auxiliares: no hay ninguna. Cada fórmula lleva dentro sus variables.
+- 99 Auxiliares: «Mes de cierre», de la que las demás toman la fecha del cierre.
 
 Cada nivel tiene una subcarpeta por pregunta, como `Pregunta 4 · disponible`. El signo del nombre dice qué es la cifra: €
 para los importes y % para los porcentajes. El «nombre» de la cifra del JSON va al principio de la etiqueta de cada medida.
