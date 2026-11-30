@@ -38,11 +38,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Presupuesto a octubre 2026 €"
+                  "Property": "Presupuesto hasta el cierre €"
                 }
               },
-              "queryRef": "_Medidas.Presupuesto a octubre 2026 €",
-              "nativeQueryRef": "Presupuesto a octubre 2026 €",
+              "queryRef": "_Medidas.Presupuesto hasta el cierre €",
+              "nativeQueryRef": "Presupuesto hasta el cierre €",
               "displayName": "Ppto. ene-oct"
             },
             {
@@ -53,11 +53,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Real a octubre 2026 €"
+                  "Property": "Real hasta el cierre €"
                 }
               },
-              "queryRef": "_Medidas.Real a octubre 2026 €",
-              "nativeQueryRef": "Real a octubre 2026 €",
+              "queryRef": "_Medidas.Real hasta el cierre €",
+              "nativeQueryRef": "Real hasta el cierre €",
               "displayName": "Real ene-oct"
             },
             {

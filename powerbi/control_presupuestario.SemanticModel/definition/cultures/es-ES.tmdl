@@ -72,7 +72,7 @@ cultureInfo es-ES
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Medidas",
-			          "ConceptualProperty": "Presupuesto a octubre 2026 €"
+			          "ConceptualProperty": "Presupuesto hasta el cierre €"
 			        }
 			      },
 			      "State": "Generated",
@@ -93,7 +93,7 @@ cultureInfo es-ES
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Medidas",
-			          "ConceptualProperty": "Real a octubre 2026 €"
+			          "ConceptualProperty": "Real hasta el cierre €"
 			        }
 			      },
 			      "State": "Generated",

@@ -1,0 +1,14 @@
+{
+  "mes_cierre": "2026-09-01",
+  "como_se_lanza": "Con el modelo abierto en Power BI Desktop, la medida 'Mes de cierre' se cambia en memoria a DATE(2026, 9, 1), se evalúan las siete medidas de abajo con EVALUATE ROW y la medida se devuelve a su fórmula, sin guardar. Una consulta con DEFINE MEASURE no sirve: las medidas del modelo siguen leyendo la suya.",
+  "fecha": "2026-11-30",
+  "medidas": {
+    "Real hasta el cierre €": 13382773.11,
+    "Presupuesto de los meses abiertos €": 4619923.49,
+    "Pedidos antiguos": 20,
+    "Altas del año": 4,
+    "Obras terminadas": 536,
+    "Amortización de los meses abiertos planta €": 636410.11,
+    "Cierre previsto planta €": 17517213.36
+  }
+}

@@ -2,45 +2,95 @@
 table _Medidas
 	lineageTag: ea842766-71d7-43a5-83fc-cfa1a0ac393a
 
-	/// Cifra «presupuesto de noviembre y diciembre de 2026». Suma real_presupuesto_mes[presupuesto] de las filas de 2026 con mes_cerrado falso. Esos meses entran en el cierre previsto con su presupuesto y nunca con un real (D8).
-	measure 'Presupuesto nov y dic 2026 €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && NOT real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[presupuesto])
+	/// Último mes cerrado: el mayor inicio de mes del Calendario con mes_cerrado verdadero (D8). Lo marca Python al construir el Calendario, así que Power BI y Python cierran en el mismo mes. Las medidas que dependen del cierre toman de aquí sus fechas: el año del cierre, el fin de mes, los meses que quedan y el límite del pedido antiguo (D3, seis meses antes).
+	measure 'Mes de cierre' = CALCULATE(MAX(Calendario[inicio_mes]), Calendario[mes_cerrado] = TRUE(), REMOVEFILTERS(Calendario))
+		formatString: mmm yyyy
+		displayFolder: 99 Auxiliares
+
+	/// Cifra «error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el presupuesto». (presupuesto − real) ÷ real de la cuenta 681 de la planta, sumados julio a diciembre de 2023, 2024 y 2025. Negativo: el presupuesto se quedaba corto. Explica por qué cambia el error de la reprevisión con las reglas 1.22.
+	measure '% Error amortización jul a dic 2023 a 2025 presupuesto' =
+			VAR f = FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && MONTH(real_presupuesto_mes[mes]) > 6)
+			VAR r = SUMX(f, real_presupuesto_mes[real])
+			RETURN 100 * DIVIDE(SUMX(f, real_presupuesto_mes[presupuesto]) - r, r)
+		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
+
+	/// Cifra «error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el registro de activos». (registro − real) ÷ real de la cuenta 681 de la planta, sumados julio a diciembre de 2023, 2024 y 2025. El registro es, cada año, lo menor entre lo que queda por amortizar y seis cuotas de los activos que había en junio, como en la reprevisión (reglas 1.22).
+	measure '% Error amortización jul a dic 2023 a 2025 registro' =
+			VAR r = SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && MONTH(real_presupuesto_mes[mes]) > 6), real_presupuesto_mes[real])
+			VAR g = SUMX(GENERATESERIES(2023, 2025, 1),
+			    VAR corte = DATE([Value], 7, 1)
+			    RETURN SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && dim_activo[fecha_alta] < corte && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= corte)),
+				    VAR xa = dim_activo[activo]
+				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < corte)
+				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
+				    RETURN MAX(0, MIN(quedaPorAmortizar, 6 * cuota))))
+			RETURN 100 * DIVIDE(g - r, r)
+		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
+
+	/// Cifra «presupuesto de noviembre y diciembre de 2026». Suma real_presupuesto_mes[presupuesto] de las filas de 2026 con mes_cerrado falso. Esos meses entran en el cierre previsto con su presupuesto y nunca con un real (D8). Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto de los meses abiertos €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && NOT (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[presupuesto])
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 		lineageTag: 40ce14f8-0da0-48c8-8c04-1ada366a594f
 
-	/// Cifra «amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos». Para cada activo de la planta que no es inmovilizado en curso, dado de alta hasta octubre de 2026 y sin baja hasta octubre (una baja posterior no se sabía al corte): lo menor entre lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro hasta octubre) y dos cuotas (coste ÷ meses de vida, redondeada al céntimo). Reglas 7, La reprevisión, versión 1.22; D11.
-	measure 'Amortización nov y dic 2026 planta €' =
-			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && dim_activo[fecha_alta] < DATE(2026, 11, 1) && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2026, 11, 1))),
+	/// Cifra «amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos». Para cada activo de la planta que no es inmovilizado en curso, dado de alta hasta octubre de 2026 y sin baja hasta octubre (una baja posterior no se sabía al corte): lo menor entre lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro hasta octubre) y dos cuotas (coste ÷ meses de vida, redondeada al céntimo). Reglas 7, La reprevisión, versión 1.22; D11. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Amortización de los meses abiertos planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ma = EDATE(_mc, 1)
+			VAR _mq = 12 - MONTH(_mc)
+			RETURN
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && dim_activo[fecha_alta] < _ma && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= _ma)),
 				    VAR xa = dim_activo[activo]
 				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
-				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < DATE(2026, 11, 1))
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < _ma)
 				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
-				    RETURN MAX(0, MIN(quedaPorAmortizar, 2 * cuota)))
+				    RETURN MAX(0, MIN(quedaPorAmortizar, _mq * cuota)))
 		formatString: #,0.00
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 
-	/// Lo mismo que la amortización de noviembre y diciembre de 2026 de la planta, en los diez centros. Entra en el cierre previsto de los diez centros. Reglas 1.22.
-	measure 'Amortización nov y dic 2026 diez centros €' =
-			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && dim_activo[fecha_alta] < DATE(2026, 11, 1) && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2026, 11, 1))),
+	/// Lo mismo que la amortización de noviembre y diciembre de 2026 de la planta, en los diez centros. Entra en el cierre previsto de los diez centros. Reglas 1.22. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Amortización de los meses abiertos diez centros €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ma = EDATE(_mc, 1)
+			VAR _mq = 12 - MONTH(_mc)
+			RETURN
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && dim_activo[fecha_alta] < _ma && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= _ma)),
 				    VAR xa = dim_activo[activo]
 				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
-				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < DATE(2026, 11, 1))
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < _ma)
 				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
-				    RETURN MAX(0, MIN(quedaPorAmortizar, 2 * cuota)))
+				    RETURN MAX(0, MIN(quedaPorAmortizar, _mq * cuota)))
 		formatString: #,0.00
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 
-	/// Cifra «presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa». Suma real_presupuesto_mes[presupuesto] de la cuenta 681 en los meses sin cerrar de 2026, sin la división solar: el cierre previsto lo cambia por la amortización del registro (reglas 1.22).
-	measure 'Presupuesto amortización nov y dic 2026 planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && NOT real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[presupuesto])
+	/// Cifra «presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa». Suma real_presupuesto_mes[presupuesto] de la cuenta 681 en los meses sin cerrar de 2026, sin la división solar: el cierre previsto lo cambia por la amortización del registro (reglas 1.22). Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto amortización de los meses abiertos planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && NOT (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[presupuesto])
 		formatString: #,0.00
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 
-	/// Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, sin los centros de clase_centro division_solar; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22.
-	measure 'Cierre previsto 2026 planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 planta €]
+	/// Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, sin los centros de clase_centro division_solar; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Cierre previsto planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[clase_centro] <> "division_solar"), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización de los meses abiertos planta €]
 		displayFolder: 01 Estratégicas\Pregunta 2 · cierre del año
 		lineageTag: 0d34759a-fba3-45a1-bd37-2bc55353d2e4
 
-	/// Cifra «cierre previsto de 2026 de los diez centros». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, en todos los centros; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22.
-	measure 'Cierre previsto 2026 diez centros €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 diez centros €]
+	/// Cifra «cierre previsto de 2026 de los diez centros». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, en todos los centros; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Cierre previsto diez centros €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización de los meses abiertos diez centros €]
 		displayFolder: 01 Estratégicas\Pregunta 2 · cierre del año
 		lineageTag: 1da23102-c3c2-42c0-b943-ea69a8b3db15
 
@@ -86,47 +136,51 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 		lineageTag: 3eeeeead-b749-4ca1-adcd-2672b55bf6da
 
-	/// Cifra «presupuesto de 2027 de los diez centros». Suma por centro y cuenta el cierre previsto de 2026, multiplicado por 1,2 millones de toneladas × rendimiento del centro ÷ toneladas del cierre previsto donde la cuenta se flexibiliza, más la amortización (681) de 2027, que no sale del cierre previsto sino del registro de activos ('Amortización 2027 diez centros €'; reglas 1.20, CP-012). D7, sin subida de precios. Quedan fuera las combinaciones de centro y cuenta sin presupuesto, o con presupuesto cero, en 2026 (D10): van aparte en 'Gasto 2026 pendiente de revisar €' (reglas 1.15, CP-010).
-	measure 'Presupuesto 2027 diez centros €' =
+	/// Cifra «presupuesto de 2027 de los diez centros». Suma por centro y cuenta el cierre previsto de 2026, multiplicado por 1,2 millones de toneladas × rendimiento del centro ÷ toneladas del cierre previsto donde la cuenta se flexibiliza, más la amortización (681) de 2027, que no sale del cierre previsto sino del registro de activos ('Amortización del año siguiente diez centros €'; reglas 1.20, CP-012). D7, sin subida de precios. Quedan fuera las combinaciones de centro y cuenta sin presupuesto, o con presupuesto cero, en 2026 (D10): van aparte en 'Gasto pendiente de revisar €' (reglas 1.15, CP-010). Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto del año siguiente diez centros €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR R = ALL(real_presupuesto_mes)
 			VAR tm = ADDCOLUMNS(
 			    SUMMARIZE(FILTER(R, NOT ISBLANK(real_presupuesto_mes[medida_actividad])), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes], real_presupuesto_mes[mes_cerrado]),
 			    "_tr", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_reales]),
 			    "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]))
-			VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr])
+			VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr])
 			VAR fac = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(tm, "c", real_presupuesto_mes[centro_coste])), "_f",
 			    VAR cc = [c]
-			    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr]), tritReal)
-			    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], [_tr], [_tp]))
+			    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr]), tritReal)
+			    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = _ac), IF((real_presupuesto_mes[mes] <= _mc), [_tr], [_tp]))
 			    RETURN 1200000 * rend / tcierre)
 			VAR combos0 = ADDCOLUMNS(
-			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
-			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
-			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
+			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
+			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
+			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
 			VAR combos = FILTER(combos0, NOT (ISBLANK([_pres]) || [_pres] = 0) && real_presupuesto_mes[cuenta] <> "681")
-			RETURN SUMX(combos, VAR cc = real_presupuesto_mes[centro_coste] RETURN CONVERT([_cierre], DOUBLE) * IF(real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad]), MAXX(FILTER(fac, [c] = cc), [_f]), 1.0)) + [Amortización 2027 diez centros €]
+			RETURN SUMX(combos, VAR cc = real_presupuesto_mes[centro_coste] RETURN CONVERT([_cierre], DOUBLE) * IF(real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad]), MAXX(FILTER(fac, [c] = cc), [_f]), 1.0)) + [Amortización del año siguiente diez centros €]
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: ce26c403-ce7e-4809-b434-9a8e87c4096b
 
-	/// Cifra «presupuesto de 2027 de la planta». Lo mismo que el presupuesto de 2027 de los diez centros, sin los centros de clase_centro division_solar, con la amortización (681) del registro de activos ('Amortización 2027 planta €'; reglas 1.20, CP-012). D7; sin las combinaciones sin presupuesto en 2026 (D10, reglas 1.15).
-	measure 'Presupuesto 2027 planta €' =
+	/// Cifra «presupuesto de 2027 de la planta». Lo mismo que el presupuesto de 2027 de los diez centros, sin los centros de clase_centro division_solar, con la amortización (681) del registro de activos ('Amortización del año siguiente planta €'; reglas 1.20, CP-012). D7; sin las combinaciones sin presupuesto en 2026 (D10, reglas 1.15). Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto del año siguiente planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR R = ALL(real_presupuesto_mes)
 			VAR tm = ADDCOLUMNS(
 			    SUMMARIZE(FILTER(R, NOT ISBLANK(real_presupuesto_mes[medida_actividad])), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes], real_presupuesto_mes[mes_cerrado]),
 			    "_tr", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_reales]),
 			    "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]))
-			VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr])
+			VAR tritReal = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = "TRIT" && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr])
 			VAR fac = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(tm, "c", real_presupuesto_mes[centro_coste])), "_f",
 			    VAR cc = [c]
-			    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && real_presupuesto_mes[mes_cerrado]), [_tr]), tritReal)
-			    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], [_tr], [_tp]))
+			    VAR rend = DIVIDE(SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) >= 2023 && YEAR(real_presupuesto_mes[mes]) <= 2025 && (real_presupuesto_mes[mes] <= _mc)), [_tr]), tritReal)
+			    VAR tcierre = SUMX(FILTER(tm, real_presupuesto_mes[centro_coste] = cc && YEAR(real_presupuesto_mes[mes]) = _ac), IF((real_presupuesto_mes[mes] <= _mc), [_tr], [_tp]))
 			    RETURN 1200000 * rend / tcierre)
 			VAR combos0 = ADDCOLUMNS(
-			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
-			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
-			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
+			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta], real_presupuesto_mes[flexibiliza], real_presupuesto_mes[medida_actividad]),
+			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
+			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
 			VAR combos = FILTER(combos0, NOT (ISBLANK([_pres]) || [_pres] = 0) && real_presupuesto_mes[cuenta] <> "681")
-			RETURN SUMX(combos, VAR cc = real_presupuesto_mes[centro_coste] RETURN CONVERT([_cierre], DOUBLE) * IF(real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad]), MAXX(FILTER(fac, [c] = cc), [_f]), 1.0)) + [Amortización 2027 planta €]
+			RETURN SUMX(combos, VAR cc = real_presupuesto_mes[centro_coste] RETURN CONVERT([_cierre], DOUBLE) * IF(real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad]), MAXX(FILTER(fac, [c] = cc), [_f]), 1.0)) + [Amortización del año siguiente planta €]
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: e361698a-da7e-40da-a757-2913310e612d
 
@@ -135,13 +189,21 @@ table _Medidas
 		displayFolder: 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: ab899529-4609-4b15-a321-f2c958ebd523
 
-	/// Cifra «pedidos antiguos (más de seis meses)». Cuenta los pedidos abiertos de hechos_pedidos con fecha_pedido del 30/04/2026 o antes, aunque se haya recibido una parte. D3.
-	measure 'Pedidos antiguos' = COUNTROWS(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)))
+	/// Cifra «pedidos antiguos (más de seis meses)». Cuenta los pedidos abiertos de hechos_pedidos con fecha_pedido del 30/04/2026 o antes, aunque se haya recibido una parte. D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Pedidos antiguos' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
+			RETURN
+			COUNTROWS(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= _fa))
 		displayFolder: 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 48b443ce-23ba-43b4-bb38-8d8a521f2467
 
-	/// Cifra «comprometido de los pedidos antiguos». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con fecha_pedido del 30/04/2026 o antes. D2 y D3.
-	measure 'Comprometido antiguos €' = SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+	/// Cifra «comprometido de los pedidos antiguos». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con fecha_pedido del 30/04/2026 o antes. D2 y D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Comprometido antiguos €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
+			RETURN
+			SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: c9413f1b-f957-4751-ad04-39477204a149
 
@@ -150,10 +212,12 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 7d8107cb-db2c-413d-b39c-5f5e94c7537f
 
-	/// Cifra «parte del comprometido en pedidos antiguos». Comprometido de los pedidos antiguos ÷ comprometido total de hechos_pedidos, por 100, con los totales. D3.
+	/// Cifra «parte del comprometido en pedidos antiguos». Comprometido de los pedidos antiguos ÷ comprometido total de hechos_pedidos, por 100, con los totales. D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Comprometido en pedidos antiguos' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
 			VAR ab = FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido])
-			VAR ant = SUMX(FILTER(ab, hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+			VAR ant = SUMX(FILTER(ab, hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			VAR tot = SUMX(ab, hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			RETURN 100 * DIVIDE(ant, tot)
 		formatString: 0.00" %"
@@ -190,65 +254,85 @@ table _Medidas
 		displayFolder: 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 548d738c-6162-4ec6-8bbd-22cf2b32d19c
 
-	/// Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de enero a octubre de 2026 menos el comprometido de todos los pedidos abiertos con centro menos [real] de esos meses. Reglas 6, Disponible.
+	/// Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de enero a octubre de 2026 menos el comprometido de todos los pedidos abiertos con centro menos [real] de esos meses. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Disponible diez centros €' =
-			VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto])
-			VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real])
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+			VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real])
 			VAR comp = SUMX(FILTER(ALL(hechos_pedidos), NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			RETURN pres - comp - rea
 		displayFolder: 02 Tácticas\Pregunta 4 · disponible
 		lineageTag: 3014ccd7-37a6-4a82-8c87-bd06a2c93179
 
-	/// Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de enero a octubre de 2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D.
+	/// Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de enero a octubre de 2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Centros con disponible negativo' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto])
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
 			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
-			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real]))
+			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]))
 			RETURN COUNTROWS(FILTER(t, [_d] <= -0.005))
 		displayFolder: 02 Tácticas\Pregunta 4 · disponible
 		lineageTag: 6d05f0f4-9070-43e0-a098-374303493c1d
 
-	/// Cifra «centros con aviso». Cuenta los centros con disponible negativo o menor del 5 % de su presupuesto anual de 2026. Políticas, apartado 4.
+	/// Cifra «centros con aviso». Cuenta los centros con disponible negativo o menor del 5 % de su presupuesto anual de 2026. Políticas, apartado 4. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Centros con aviso' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])),
 			    "_d",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto])
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
 			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
-			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real]),
+			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]),
 			    "_a",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[presupuesto]))
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto]))
 			RETURN COUNTROWS(FILTER(t, [_d] < 0 || [_d] < 5 / 100 * [_a]))
 		displayFolder: 02 Tácticas\Pregunta 4 · disponible
 		lineageTag: 71ed08ec-ac31-4ca6-8ba2-c5e24242c226
 
-	/// Cifra «filas con presupuesto». Cuenta las filas de real_presupuesto_mes con mes_cerrado verdadero y presupuesto distinto de cero. Es la población de D1.
-	measure 'Filas con presupuesto' = COUNTROWS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0))
+	/// Cifra «filas con presupuesto». Cuenta las filas de real_presupuesto_mes con mes_cerrado verdadero y presupuesto distinto de cero. Es la población de D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Filas con presupuesto' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0))
 		displayFolder: 03 Operativas\Pregunta 5 · desviaciones
 		lineageTag: 0f0397d9-68e2-41e2-a036-afeffd4510ba
 
-	/// Cifra «filas que pasan el umbral de D1». Cuenta las filas cerradas con presupuesto cuya desviación real − presupuesto, sin signo, es mayor que el 5 % del presupuesto y mayor que 5.000 € a la vez. D1.
-	measure 'Filas sobre el umbral' = COUNTROWS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000))
+	/// Cifra «filas que pasan el umbral de D1». Cuenta las filas cerradas con presupuesto cuya desviación real − presupuesto, sin signo, es mayor que el 5 % del presupuesto y mayor que 5.000 € a la vez. D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Filas sobre el umbral' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000))
 		displayFolder: 03 Operativas\Pregunta 5 · desviaciones
 		lineageTag: 44db0e77-4c47-4df6-9a62-ba38a4c2991e
 
-	/// Cifra «de ellas, desfavorables (D)». Cuenta las filas que pasan el umbral de D1 con real_presupuesto_mes[real] por encima del presupuesto: en un gasto, D. Reglas 6, F o D.
-	measure 'Filas sobre el umbral D' = COUNTROWS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))
+	/// Cifra «de ellas, desfavorables (D)». Cuenta las filas que pasan el umbral de D1 con real_presupuesto_mes[real] por encima del presupuesto: en un gasto, D. Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Filas sobre el umbral D' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))
 		displayFolder: 03 Operativas\Pregunta 5 · desviaciones
 		lineageTag: 915013f0-4812-4e43-a13f-0bddcbee857c
 
-	/// Cifra «de ellas, favorables (F)». Cuenta las filas que pasan el umbral de D1 con real_presupuesto_mes[real] por debajo del presupuesto: en un gasto, F. Reglas 6, F o D.
-	measure 'Filas sobre el umbral F' = COUNTROWS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] < real_presupuesto_mes[presupuesto]))
+	/// Cifra «de ellas, favorables (F)». Cuenta las filas que pasan el umbral de D1 con real_presupuesto_mes[real] por debajo del presupuesto: en un gasto, F. Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Filas sobre el umbral F' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] < real_presupuesto_mes[presupuesto]))
 		displayFolder: 03 Operativas\Pregunta 5 · desviaciones
 		lineageTag: 5551e4d4-95fc-46c9-a746-0e31f4a55875
 
-	/// Cifra «reactivos y bolas: actividad + precio + cantidad». Suma, en las filas de la cuenta 602 que se flexibilizan y tienen consumo en hechos_consumos, actividad + precio + cantidad calculadas con kilos y precio estándar. D4 y D15.
+	/// Cifra «reactivos y bolas: actividad + precio + cantidad». Suma, en las filas de la cuenta 602 que se flexibilizan y tienen consumo en hechos_consumos, actividad + precio + cantidad calculadas con kilos y precio estándar. D4 y D15. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Reactivos y bolas, suma de las tres partes €' =
+			VAR _mc = [Mes de cierre]
+			RETURN
 			SUMX(
-			    FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[cuenta] = "602" && real_presupuesto_mes[flexibiliza] && real_presupuesto_mes[presupuesto] <> 0 && NOT ISBLANK(real_presupuesto_mes[toneladas_reales]) && NOT ISBLANK(real_presupuesto_mes[toneladas_presupuestadas])),
+			    FILTER(ALL(real_presupuesto_mes), (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[cuenta] = "602" && real_presupuesto_mes[flexibiliza] && real_presupuesto_mes[presupuesto] <> 0 && NOT ISBLANK(real_presupuesto_mes[toneladas_reales]) && NOT ISBLANK(real_presupuesto_mes[toneladas_presupuestadas])),
 			    VAR c = real_presupuesto_mes[centro_coste]
 			    VAR m = real_presupuesto_mes[mes]
 			    VAR p = CONVERT(real_presupuesto_mes[presupuesto], DOUBLE)
@@ -265,28 +349,38 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 5 · desviaciones
 		lineageTag: a138db64-8711-4a32-97cb-0d2e9735b228
 
-	/// Cifra «correctivo de mantenimiento en 2026 (D16)». Suma hechos_partidas[importe] de MANT y la 602 de enero a octubre de 2026 con clase_d16 correctivo, menos hechos_presupuesto_mantenimiento[importe] de la clase correctivo. D16.
-	measure 'Correctivo de mantenimiento 2026 €' = SUMX(FILTER(ALL(hechos_partidas), hechos_partidas[centro_coste] = "MANT" && hechos_partidas[cuenta] = "602" && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1) && hechos_partidas[clase_d16] = "correctivo"), hechos_partidas[importe]) - SUMX(FILTER(ALL(hechos_presupuesto_mantenimiento), YEAR(hechos_presupuesto_mantenimiento[mes]) = 2026 && hechos_presupuesto_mantenimiento[mes] <= DATE(2026, 10, 1) && hechos_presupuesto_mantenimiento[clase] = "correctivo"), hechos_presupuesto_mantenimiento[importe])
+	/// Cifra «correctivo de mantenimiento en 2026 (D16)». Suma hechos_partidas[importe] de MANT y la 602 de enero a octubre de 2026 con clase_d16 correctivo, menos hechos_presupuesto_mantenimiento[importe] de la clase correctivo. D16. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Correctivo de mantenimiento €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(hechos_partidas), hechos_partidas[centro_coste] = "MANT" && hechos_partidas[cuenta] = "602" && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc && hechos_partidas[clase_d16] = "correctivo"), hechos_partidas[importe]) - SUMX(FILTER(ALL(hechos_presupuesto_mantenimiento), YEAR(hechos_presupuesto_mantenimiento[mes]) = _ac && hechos_presupuesto_mantenimiento[mes] <= _mc && hechos_presupuesto_mantenimiento[clase] = "correctivo"), hechos_presupuesto_mantenimiento[importe])
 		displayFolder: 02 Tácticas\Pregunta 5 · desviaciones
 		lineageTag: 0e8c8ba4-af8b-4604-b0e3-752bb1062a4d
 
-	/// Cifra «horas de más de las obras terminadas, en euros». Suma (horas_reales − horas_presupuestadas) × 22,58 de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, la tarifa es fija.
-	measure 'Horas de más de las obras €' = SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)), (hechos_obras[horas_reales] - hechos_obras[horas_presupuestadas]) * 22.58)
+	/// Cifra «horas de más de las obras terminadas, en euros». Suma (horas_reales − horas_presupuestadas) × 22,58 de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, la tarifa es fija. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Horas de más de las obras €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc), (hechos_obras[horas_reales] - hechos_obras[horas_presupuestadas]) * 22.58)
 		displayFolder: 02 Tácticas\Pregunta 5 · desviaciones
 		lineageTag: 02e2c556-b973-4929-95b9-44e5e043826a
 
-	/// Cifra «coste de los principales tras el reparto, 46 meses». Suma el real de los centros principales más, cada mes, el real de cada auxiliar por su porcentaje en claves_reparto, de enero de 2023 a octubre de 2026. D5, método directo.
+	/// Cifra «coste de los principales tras el reparto, 46 meses». Suma el real de los centros principales más, cada mes, el real de cada auxiliar por su porcentaje en claves_reparto, de enero de 2023 a octubre de 2026. D5, método directo. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Coste de los principales tras el reparto €' =
-			VAR prop = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] = "principal" && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real]), DOUBLE)
-			VAR rec = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] <= DATE(2026, 10, 1)),
+			VAR _mc = [Mes de cierre]
+			VAR prop = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] = "principal" && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real]), DOUBLE)
+			VAR rec = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] <= _mc),
 			    claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = claves_reparto[mes]), real_presupuesto_mes[real]), DOUBLE))
 			RETURN prop + rec
 		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
 		lineageTag: eab3d355-5b28-4ec4-9849-bb537adbe47b
 
-	/// Cifra «coste por tonelada de TRIT en 2026-10». Real de TRIT más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada.
-	measure 'Coste por tonelada TRIT oct 2026 €' =
-			VAR m = DATE(2026, 10, 1)
+	/// Cifra «coste por tonelada de TRIT en 2026-10». Real de TRIT más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Coste por tonelada TRIT del mes de cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR m = _mc
 			VAR propio = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = "TRIT" && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
 			VAR recibido = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = "TRIT"),
 			    claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE))
@@ -295,9 +389,10 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
 		lineageTag: 9f082faf-a758-4542-9623-605231481b4f
 
-	/// Cifra «coste por tonelada de MOLI en 2026-10». Real de MOLI más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada.
-	measure 'Coste por tonelada MOLI oct 2026 €' =
-			VAR m = DATE(2026, 10, 1)
+	/// Cifra «coste por tonelada de MOLI en 2026-10». Real de MOLI más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Coste por tonelada MOLI del mes de cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR m = _mc
 			VAR propio = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = "MOLI" && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
 			VAR recibido = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = "MOLI"),
 			    claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE))
@@ -306,9 +401,10 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
 		lineageTag: d97a91b0-4d32-4d68-becd-484deb0c9800
 
-	/// Cifra «coste por tonelada de FLOT en 2026-10». Real de FLOT más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada.
-	measure 'Coste por tonelada FLOT oct 2026 €' =
-			VAR m = DATE(2026, 10, 1)
+	/// Cifra «coste por tonelada de FLOT en 2026-10». Real de FLOT más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas_reales del mes. D5. € por tonelada tratada. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Coste por tonelada FLOT del mes de cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR m = _mc
 			VAR propio = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = "FLOT" && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
 			VAR recibido = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = "FLOT"),
 			    claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE))
@@ -317,9 +413,10 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
 		lineageTag: 058ab377-2a5d-4041-8d17-ca5d4e6329eb
 
-	/// Cifra «coste por tonelada de EXPE en 2026-10». Real de EXPE más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas de concentrado del mes. D5. € por tonelada de concentrado.
-	measure 'Coste por tonelada EXPE oct 2026 €' =
-			VAR m = DATE(2026, 10, 1)
+	/// Cifra «coste por tonelada de EXPE en 2026-10». Real de EXPE más lo que recibe de cada auxiliar con la clave de octubre de 2026, ÷ toneladas de concentrado del mes. D5. € por tonelada de concentrado. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Coste por tonelada EXPE del mes de cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR m = _mc
 			VAR propio = CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = "EXPE" && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
 			VAR recibido = SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = "EXPE"),
 			    claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE))
@@ -469,13 +566,23 @@ table _Medidas
 		displayFolder: 03 Operativas\Pregunta 9 · inmovilizado
 		lineageTag: d7573a98-61cc-4719-8014-1b87429abf56
 
-	/// Cifra «altas de 2026». Cuenta los activos de dim_activo, sin el inmovilizado en curso (cuenta 232), con fecha_alta entre el 01/01/2026 y el 31/10/2026. Reglas 7, el cuadre del inmovilizado.
-	measure 'Altas 2026' = COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_alta]) && dim_activo[fecha_alta] >= DATE(2026, 1, 1) && dim_activo[fecha_alta] <= DATE(2026, 10, 31)))
+	/// Cifra «altas de 2026». Cuenta los activos de dim_activo, sin el inmovilizado en curso (cuenta 232), con fecha_alta entre el 01/01/2026 y el 31/10/2026. Reglas 7, el cuadre del inmovilizado. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Altas del año' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_alta]) && dim_activo[fecha_alta] >= DATE(_ac, 1, 1) && dim_activo[fecha_alta] <= _fc))
 		displayFolder: 03 Operativas\Pregunta 9 · inmovilizado
 		lineageTag: 410d01d4-6819-4062-8d5b-bc03d4dbc881
 
-	/// Cifra «bajas de 2026». Cuenta los activos de dim_activo, sin el inmovilizado en curso (cuenta 232), con fecha_baja entre el 01/01/2026 y el 31/10/2026. Reglas 7, el cuadre del inmovilizado.
-	measure 'Bajas 2026' = COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_baja]) && dim_activo[fecha_baja] >= DATE(2026, 1, 1) && dim_activo[fecha_baja] <= DATE(2026, 10, 31)))
+	/// Cifra «bajas de 2026». Cuenta los activos de dim_activo, sin el inmovilizado en curso (cuenta 232), con fecha_baja entre el 01/01/2026 y el 31/10/2026. Reglas 7, el cuadre del inmovilizado. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Bajas del año' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			COUNTROWS(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && NOT ISBLANK(dim_activo[fecha_baja]) && dim_activo[fecha_baja] >= DATE(_ac, 1, 1) && dim_activo[fecha_baja] <= _fc))
 		displayFolder: 03 Operativas\Pregunta 9 · inmovilizado
 		lineageTag: 50f6016f-36d5-4e14-a2c3-8be11189e832
 
@@ -524,54 +631,80 @@ table _Medidas
 		displayFolder: 03 Operativas\Pregunta 10 · amortización
 		lineageTag: cef350ae-1654-4a2a-bb2a-9b8089010e24
 
-	/// Cifra «obras terminadas». Cuenta las filas de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, solo las obras terminadas.
-	measure 'Obras terminadas' = COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)))
+	/// Cifra «obras terminadas». Cuenta las filas de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, solo las obras terminadas. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Obras terminadas' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc))
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: 0814c1f5-f1fb-4c4e-9106-5be14c652395
 
-	/// Cifra «margen directo de la división». Suma importe − horas_reales × 22,58 − coste_materiales de las obras de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, margen directo.
-	measure 'Margen directo €' = SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)), CONVERT(hechos_obras[importe], DOUBLE) - hechos_obras[horas_reales] * 22.58 - CONVERT(hechos_obras[coste_materiales], DOUBLE))
+	/// Cifra «margen directo de la división». Suma importe − horas_reales × 22,58 − coste_materiales de las obras de hechos_obras con fecha_fin a 31/10/2026 o antes. Reglas 6, margen directo. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Margen directo €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc), CONVERT(hechos_obras[importe], DOUBLE) - hechos_obras[horas_reales] * 22.58 - CONVERT(hechos_obras[coste_materiales], DOUBLE))
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: 9469d17e-66c0-4d5b-8650-c480e9ef2398
 
-	/// Cifra «margen directo sobre el importe». Margen directo ÷ suma de hechos_obras[importe] de las obras terminadas, por 100, con los totales. Reglas 6, margen directo.
+	/// Cifra «margen directo sobre el importe». Margen directo ÷ suma de hechos_obras[importe] de las obras terminadas, por 100, con los totales. Reglas 6, margen directo. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Margen directo' =
-			VAR t = FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31))
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			VAR t = FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc)
 			VAR margen = SUMX(t, CONVERT(hechos_obras[importe], DOUBLE) - hechos_obras[horas_reales] * 22.58 - CONVERT(hechos_obras[coste_materiales], DOUBLE))
 			VAR importe = SUMX(t, CONVERT(hechos_obras[importe], DOUBLE))
 			RETURN 100 * DIVIDE(margen, importe)
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: 7c53f504-63b5-45a3-9226-e4cf3d50cc82
 
-	/// Cifra «horas de más con los totales». Suma horas_reales ÷ suma horas_presupuestadas de hechos_obras terminadas, menos 1, por 100. Positivo es D. Reglas 6, F o D.
+	/// Cifra «horas de más con los totales». Suma horas_reales ÷ suma horas_presupuestadas de hechos_obras terminadas, menos 1, por 100. Positivo es D. Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Horas de más' =
-			VAR t = FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31))
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			VAR t = FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc)
 			RETURN 100 * (DIVIDE(SUMX(t, hechos_obras[horas_reales]), SUMX(t, hechos_obras[horas_presupuestadas])) - 1)
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: bc83add7-c90f-4b69-9571-20868251ed44
 
-	/// Cifra «obras en revisión (más del 10 % de horas de más)». Cuenta las obras terminadas de hechos_obras con horas_reales ÷ horas_presupuestadas − 1 mayor que 0,10. Ficha, indicadores.
-	measure 'Obras en revisión' = COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31) && DIVIDE(hechos_obras[horas_reales], hechos_obras[horas_presupuestadas]) - 1 > 0.1))
+	/// Cifra «obras en revisión (más del 10 % de horas de más)». Cuenta las obras terminadas de hechos_obras con horas_reales ÷ horas_presupuestadas − 1 mayor que 0,10. Ficha, indicadores. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Obras en revisión' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			COUNTROWS(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc && DIVIDE(hechos_obras[horas_reales], hechos_obras[horas_presupuestadas]) - 1 > 0.1))
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: be934c11-b535-47b0-b0eb-2d729f89218a
 
-	/// Cifra «margen que se va en el descuento». Suma precio_kw × kw − importe de las obras terminadas de hechos_obras. Reglas 6, importe de una obra.
-	measure 'Descuento €' = SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)), hechos_obras[precio_kw] * hechos_obras[kw] - CONVERT(hechos_obras[importe], DOUBLE))
+	/// Cifra «margen que se va en el descuento». Suma precio_kw × kw − importe de las obras terminadas de hechos_obras. Reglas 6, importe de una obra. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Descuento €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc), hechos_obras[precio_kw] * hechos_obras[kw] - CONVERT(hechos_obras[importe], DOUBLE))
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: b2f47009-1931-4b2c-993d-a7971df42f56
 
-	/// Cifra «mano de obra». Suma hechos_obras[horas_reales] × 22,58 de las obras terminadas. Reglas 6, mano de obra de una obra.
-	measure 'Mano de obra €' = SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= DATE(2026, 10, 31)), hechos_obras[horas_reales] * 22.58)
+	/// Cifra «mano de obra». Suma hechos_obras[horas_reales] × 22,58 de las obras terminadas. Reglas 6, mano de obra de una obra. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Mano de obra €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fc = EOMONTH(_mc, 0)
+			RETURN
+			SUMX(FILTER(ALL(hechos_obras), NOT ISBLANK(hechos_obras[fecha_fin]) && hechos_obras[fecha_fin] <= _fc), hechos_obras[horas_reales] * 22.58)
 		displayFolder: 02 Tácticas\Pregunta 11 · obras
 		lineageTag: 1dfc3cf4-8214-42f3-b842-135fe0ce20f4
 
-	/// Cifra «cifra que mide valor de 2026». Sobrecoste avisado ÷ sobrecoste de los centros de la planta con pedidos, por 100, de enero a octubre de 2026. El pedido avisado es el de hechos_partidas[avisado] verdadero. D17.
+	/// Cifra «cifra que mide valor de 2026». Sobrecoste avisado ÷ sobrecoste de los centros de la planta con pedidos, por 100, de enero a octubre de 2026. El pedido avisado es el de hechos_partidas[avisado] verdadero. D17. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Sobrecoste avisado' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR t = ADDCOLUMNS(centros,
-			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
 			    "_n", VAR cv = [c] RETURN COUNTROWS(FILTER(pp, hechos_partidas[centro_coste] = cv)),
 			    "_rp", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv), hechos_partidas[importe]), DOUBLE),
 			    "_av", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv && hechos_partidas[avisado] = TRUE()), hechos_partidas[importe]), DOUBLE))
@@ -583,13 +716,15 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: 1231d885-6f64-48c4-bcd5-818208cfc5ad
 
-	/// Cifra «sobrecoste de los centros con pedidos de 2026». Suma, en los centros de la planta con partidas de pedido, la desviación real − presupuesto de enero a octubre de 2026 cuando es positiva. D17.
+	/// Cifra «sobrecoste de los centros con pedidos de 2026». Suma, en los centros de la planta con partidas de pedido, la desviación real − presupuesto de enero a octubre de 2026 cuando es positiva. D17. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Sobrecoste con pedidos €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR t = ADDCOLUMNS(centros,
-			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
 			    "_n", VAR cv = [c] RETURN COUNTROWS(FILTER(pp, hechos_partidas[centro_coste] = cv)),
 			    "_rp", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv), hechos_partidas[importe]), DOUBLE))
 			VAR con = FILTER(t, [_n] > 0 && ABS([_rp]) >= 0.005)
@@ -597,13 +732,15 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: 465dbd7e-7548-465b-927c-2be723a2d0fd
 
-	/// Cifra «sobrecoste avisado de 2026». Suma, en los centros con pedidos, el sobrecoste por la parte avisada: importe de hechos_partidas con avisado verdadero ÷ importe de sus partidas de pedido. D17.
+	/// Cifra «sobrecoste avisado de 2026». Suma, en los centros con pedidos, el sobrecoste por la parte avisada: importe de hechos_partidas con avisado verdadero ÷ importe de sus partidas de pedido. D17. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Sobrecoste avisado €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR t = ADDCOLUMNS(centros,
-			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
 			    "_n", VAR cv = [c] RETURN COUNTROWS(FILTER(pp, hechos_partidas[centro_coste] = cv)),
 			    "_rp", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv), hechos_partidas[importe]), DOUBLE),
 			    "_av", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv && hechos_partidas[avisado] = TRUE()), hechos_partidas[importe]), DOUBLE))
@@ -612,13 +749,15 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: 8741583a-a477-4f3c-a97a-26fee118029c
 
-	/// Cifra «sobrecoste sin pedidos de 2026». Suma el sobrecoste de los centros de la planta sin partidas de pedido en enero a octubre de 2026: contratos, nóminas, seguros y amortización. No entra en la cifra y se da aparte. D17.
+	/// Cifra «sobrecoste sin pedidos de 2026». Suma el sobrecoste de los centros de la planta sin partidas de pedido en enero a octubre de 2026: contratos, nóminas, seguros y amortización. No entra en la cifra y se da aparte. D17. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Sobrecoste sin pedidos €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR t = ADDCOLUMNS(centros,
-			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
 			    "_n", VAR cv = [c] RETURN COUNTROWS(FILTER(pp, hechos_partidas[centro_coste] = cv)),
 			    "_rp", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv), hechos_partidas[importe]), DOUBLE))
 			VAR sin = FILTER(t, NOT ([_n] > 0 && ABS([_rp]) >= 0.005))
@@ -626,8 +765,12 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: 75e617d2-3eb7-49af-940b-48a49e30973a
 
-	/// Cifra «desviación neta de la planta de 2026». Suma real_presupuesto_mes[real] − [presupuesto] de enero a octubre de 2026 en los centros de la planta, sin la división solar. Negativa es F. Reglas 6, F o D.
-	measure 'Desviación neta planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])
+	/// Cifra «desviación neta de la planta de 2026». Suma real_presupuesto_mes[real] − [presupuesto] de enero a octubre de 2026 en los centros de la planta, sin la división solar. Negativa es F. Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Desviación neta planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: 727ae2f0-985b-44cd-aa57-cdae55c4afcc
 
@@ -641,32 +784,44 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 2db1d8af-8128-4e30-a563-2e1e53317ec6
 
-	/// Cifra «comprometido antiguo de los pedidos de centros de coste». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con centro_coste y fecha_pedido del 30/04/2026 o antes. D2 y D3.
-	measure 'Comprometido antiguos centros €' = SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+	/// Cifra «comprometido antiguo de los pedidos de centros de coste». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con centro_coste y fecha_pedido del 30/04/2026 o antes. D2 y D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Comprometido antiguos centros €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
+			RETURN
+			SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: ee18d1f3-0dee-4a45-a49f-aa778673f1cd
 
-	/// Cifra «comprometido antiguo de los pedidos de proyectos». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con elemento_pep y fecha_pedido del 30/04/2026 o antes. D2 y D3.
-	measure 'Comprometido antiguos proyectos €' = SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && NOT ISBLANK(hechos_pedidos[elemento_pep]) && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+	/// Cifra «comprometido antiguo de los pedidos de proyectos». Suma importe_pedido − importe_recibido de hechos_pedidos en los pedidos abiertos con elemento_pep y fecha_pedido del 30/04/2026 o antes. D2 y D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Comprometido antiguos proyectos €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
+			RETURN
+			SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && NOT ISBLANK(hechos_pedidos[elemento_pep]) && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 57771dea-2af3-46c4-8909-d4d21c065314
 
-	/// Cifra «parte del comprometido de los centros de coste en pedidos antiguos». Comprometido antiguo de los pedidos de centros ÷ comprometido de los pedidos de centros, por 100, con los totales. D3.
+	/// Cifra «parte del comprometido de los centros de coste en pedidos antiguos». Comprometido antiguo de los pedidos de centros ÷ comprometido de los pedidos de centros, por 100, con los totales. D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Comprometido en pedidos antiguos de centros' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
 			VAR ab = FILTER(ALL(hechos_pedidos), hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && NOT ISBLANK(hechos_pedidos[centro_coste]))
-			VAR ant = SUMX(FILTER(ab, hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+			VAR ant = SUMX(FILTER(ab, hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			VAR tot = SUMX(ab, hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			RETURN 100 * DIVIDE(ant, tot)
 		displayFolder: 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: da377927-5d71-4fa2-932b-f4016861b166
 
-	/// Cifra «gasto de 2026 pendiente de revisar, fuera del presupuesto de 2027 (D10)». Cierre previsto de 2026 (real de enero a octubre más presupuesto que queda) de las combinaciones de centro y cuenta sin presupuesto, o con presupuesto cero, en 2026. No pasa a 2027 hasta revisarlo con su responsable. D7, reglas 1.15, CP-010.
-	measure 'Gasto 2026 pendiente de revisar €' =
+	/// Cifra «gasto de 2026 pendiente de revisar, fuera del presupuesto de 2027 (D10)». Cierre previsto de 2026 (real de enero a octubre más presupuesto que queda) de las combinaciones de centro y cuenta sin presupuesto, o con presupuesto cero, en 2026. No pasa a 2027 hasta revisarlo con su responsable. D7, reglas 1.15, CP-010. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Gasto pendiente de revisar €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR R = ALL(real_presupuesto_mes)
 			VAR combos0 = ADDCOLUMNS(
-			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta]),
-			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
-			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
+			    SUMMARIZE(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[centro_coste], real_presupuesto_mes[cuenta]),
+			    "_cierre", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), IF((real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])),
+			    "_pres", VAR c = real_presupuesto_mes[centro_coste] VAR k = real_presupuesto_mes[cuenta] RETURN SUMX(FILTER(R, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[cuenta] = k), real_presupuesto_mes[presupuesto]))
 			RETURN SUMX(FILTER(combos0, ISBLANK([_pres]) || [_pres] = 0), CONVERT([_cierre], DOUBLE))
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: abf3cc6e-5584-4511-a8c3-2a27b1241267
@@ -679,13 +834,15 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Pregunta 8 · inversión
 		lineageTag: 3cefb5f3-61a5-4da2-907f-98116986d567
 
-	/// Cifra «falsas alarmas de 2026». Real de los pedidos avisados (hechos_partidas[avisado] verdadero) de los centros de la planta sin sobrecoste de enero a octubre de 2026 ÷ real de todos los pedidos avisados de los centros de la planta, por 100. Va al lado de la cifra que mide valor. D17, reglas 1.16, CP-011.
+	/// Cifra «falsas alarmas de 2026». Real de los pedidos avisados (hechos_partidas[avisado] verdadero) de los centros de la planta sin sobrecoste de enero a octubre de 2026 ÷ real de todos los pedidos avisados de los centros de la planta, por 100. Va al lado de la cifra que mide valor. D17, reglas 1.16, CP-011. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Falsas alarmas' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
 			VAR cg = SELECTCOLUMNS(FILTER(ALL(dim_cuenta), dim_cuenta[naturaleza] = "gasto"), "cu", dim_cuenta[cuenta])
-			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = 2026 && hechos_partidas[mes] <= DATE(2026, 10, 1))
-			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
+			VAR pp = FILTER(ALL(hechos_partidas), NOT ISBLANK(hechos_partidas[pedido]) && NOT ISBLANK(hechos_partidas[centro_coste]) && hechos_partidas[cuenta] IN cg && YEAR(hechos_partidas[mes]) = _ac && hechos_partidas[mes] <= _mc)
+			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc) && real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR t = ADDCOLUMNS(centros,
-			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
+			    "_des", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]), DOUBLE),
 			    "_av", VAR cv = [c] RETURN CONVERT(SUMX(FILTER(pp, hechos_partidas[centro_coste] = cv && hechos_partidas[avisado] = TRUE()), hechos_partidas[importe]), DOUBLE))
 			VAR den = SUMX(t, [_av])
 			VAR num = SUMX(FILTER(t, MAX([_des], 0) < 0.005), [_av])
@@ -693,30 +850,38 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Cifra que mide valor
 		lineageTag: f3d6d595-cfa7-43c8-8f66-5a7eeaf4ee2b
 
-	/// Cifra «amortización (681) de 2027 de los diez centros, con el registro de activos». Para cada activo que no es inmovilizado en curso y que no se da de baja antes de 2027: lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro hasta octubre de 2026) topado por la cuota (coste ÷ meses de vida, redondeada al céntimo) por los meses hasta diciembre de 2027, menos lo mismo hasta diciembre de 2026. Con el mes de baja contado. D7, D11, reglas 1.20, CP-012.
-	measure 'Amortización 2027 diez centros €' =
-			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2027, 1, 1))),
+	/// Cifra «amortización (681) de 2027 de los diez centros, con el registro de activos». Para cada activo que no es inmovilizado en curso y que no se da de baja antes de 2027: lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro hasta octubre de 2026) topado por la cuota (coste ÷ meses de vida, redondeada al céntimo) por los meses hasta diciembre de 2027, menos lo mismo hasta diciembre de 2026. Con el mes de baja contado. D7, D11, reglas 1.20, CP-012. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Amortización del año siguiente diez centros €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR _mq = 12 - MONTH(_mc)
+			RETURN
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(_ac + 1, 1, 1))),
 			    VAR a = dim_activo[activo]
 			    VAR coste = dim_activo[coste]
 			    VAR cuota = ROUND(coste / (dim_activo[vida_util_anios] * 12), 2)
-			    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = a, hechos_amortizacion_contable[mes] <= DATE(2026, 10, 1))
+			    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = a, hechos_amortizacion_contable[mes] <= _mc)
 			    VAR queda = coste - dim_activo[acumulada_inicial] - hecho
-			    VAR mesesBaja = IF(ISBLANK(dim_activo[fecha_baja]), 99, (YEAR(dim_activo[fecha_baja]) - 2026) * 12 + MONTH(dim_activo[fecha_baja]) - 10)
-			    RETURN MAX(0, MIN(queda, MIN(14, mesesBaja) * cuota) - MIN(queda, MIN(2, mesesBaja) * cuota)))
+			    VAR mesesBaja = IF(ISBLANK(dim_activo[fecha_baja]), 99, (YEAR(dim_activo[fecha_baja]) - _ac) * 12 + MONTH(dim_activo[fecha_baja]) - MONTH(_mc))
+			    RETURN MAX(0, MIN(queda, MIN(_mq + 12, mesesBaja) * cuota) - MIN(queda, MIN(_mq, mesesBaja) * cuota)))
 		formatString: #,0.00
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: 2a44d168-4c61-4ae5-87ec-1cb4cc524512
 
-	/// Cifra «amortización (681) de 2027 de la planta, con el registro de activos». Lo mismo que la amortización de 2027 de los diez centros, sin los activos de los centros de clase_centro division_solar. D7, D11, reglas 1.20, CP-012.
-	measure 'Amortización 2027 planta €' =
-			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2027, 1, 1))),
+	/// Cifra «amortización (681) de 2027 de la planta, con el registro de activos». Lo mismo que la amortización de 2027 de los diez centros, sin los activos de los centros de clase_centro division_solar. D7, D11, reglas 1.20, CP-012. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Amortización del año siguiente planta €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR _mq = 12 - MONTH(_mc)
+			RETURN
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(_ac + 1, 1, 1))),
 			    VAR a = dim_activo[activo]
 			    VAR coste = dim_activo[coste]
 			    VAR cuota = ROUND(coste / (dim_activo[vida_util_anios] * 12), 2)
-			    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = a, hechos_amortizacion_contable[mes] <= DATE(2026, 10, 1))
+			    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = a, hechos_amortizacion_contable[mes] <= _mc)
 			    VAR queda = coste - dim_activo[acumulada_inicial] - hecho
-			    VAR mesesBaja = IF(ISBLANK(dim_activo[fecha_baja]), 99, (YEAR(dim_activo[fecha_baja]) - 2026) * 12 + MONTH(dim_activo[fecha_baja]) - 10)
-			    RETURN MAX(0, MIN(queda, MIN(14, mesesBaja) * cuota) - MIN(queda, MIN(2, mesesBaja) * cuota)))
+			    VAR mesesBaja = IF(ISBLANK(dim_activo[fecha_baja]), 99, (YEAR(dim_activo[fecha_baja]) - _ac) * 12 + MONTH(dim_activo[fecha_baja]) - MONTH(_mc))
+			    RETURN MAX(0, MIN(queda, MIN(_mq + 12, mesesBaja) * cuota) - MIN(queda, MIN(_mq, mesesBaja) * cuota)))
 		formatString: #,0.00
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: 24563519-31f2-47b0-ac6c-167bcbaa89c3
@@ -727,14 +892,20 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Pregunta 1 · presupuesto 2027
 		lineageTag: a745b437-07be-4ba0-8a16-8829dfc9c82f
 
-	/// Paquete mensual. Suma real_presupuesto_mes[real] de las filas con mes_cerrado verdadero que dejan pasar los filtros (año, centro, cuenta, mes).
-	measure 'Real €' = SUMX(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real])
+	/// Paquete mensual. Suma real_presupuesto_mes[real] de las filas con mes_cerrado verdadero que dejan pasar los filtros (año, centro, cuenta, mes). Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Real €' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			SUMX(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[real])
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: e6f43b2d-e9b4-40d7-ae2f-6f2e84443adb
 
-	/// Paquete mensual. Suma real_presupuesto_mes[presupuesto] de las mismas filas que 'Real €': solo meses cerrados, para comparar lo mismo con lo mismo.
-	measure 'Presupuesto €' = SUMX(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[presupuesto])
+	/// Paquete mensual. Suma real_presupuesto_mes[presupuesto] de las mismas filas que 'Real €': solo meses cerrados, para comparar lo mismo con lo mismo. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto €' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			SUMX(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc)), real_presupuesto_mes[presupuesto])
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 72002c48-22f6-41c7-9cd4-4fc4fcdc8895
@@ -759,16 +930,22 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: 78b6cf5c-7a53-4ac1-9098-cfd32ca049f6
 
-	/// Paquete mensual. Presupuesto de enero a octubre de 2026 menos el comprometido menos el real de esos meses, del centro o centros elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6, Disponible.
+	/// Paquete mensual. Presupuesto de enero a octubre de 2026 menos el comprometido menos el real de esos meses, del centro o centros elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Disponible €' =
-			VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
 			RETURN presMenosReal - [Comprometido €]
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: be9eb6ca-2ad1-42b2-a91d-bf0a570ecfaa
 
-	/// Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es la base del aviso del 5 %.
-	measure 'Presupuesto anual 2026 €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
+	/// Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es la base del aviso del 5 %. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto anual €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 2c61e44a-0c4d-4c50-8e89-8daca56ea0fc
@@ -777,31 +954,43 @@ table _Medidas
 	measure 'Aviso del disponible' =
 			IF(NOT ISBLANK(SELECTEDVALUE(dim_centro_coste[centro_coste])),
 			    VAR d = [Disponible €]
-			    VAR a = [Presupuesto anual 2026 €]
+			    VAR a = [Presupuesto anual €]
 			    RETURN IF(d <= -0.005, "Negativo", IF(d < 5 / 100 * a, "Menos del 5 % del anual", "Sin aviso")))
 		displayFolder: 04 Paquete mensual
 		lineageTag: befd96ad-5399-4fa2-a6b8-026167787925
 
-	/// Paquete mensual. Cuenta las filas de centro, cuenta y mes cerrado con presupuesto cuya desviación pasa a la vez del 5 % y de 5.000 €, dentro de los filtros. Con todos los años da 'Filas sobre el umbral'. D1.
-	measure 'Desviaciones sobre el umbral' = COUNTROWS(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000))
+	/// Paquete mensual. Cuenta las filas de centro, cuenta y mes cerrado con presupuesto cuya desviación pasa a la vez del 5 % y de 5.000 €, dentro de los filtros. Con todos los años da 'Filas sobre el umbral'. D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Desviaciones sobre el umbral' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: fdb6ce65-79fb-4578-bc07-64775c60bd16
 
-	/// Paquete mensual. Las desviaciones sobre el umbral en que el real supera al presupuesto: desfavorables (D). D1.
-	measure 'Desviaciones sobre el umbral D' = COUNTROWS(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))
+	/// Paquete mensual. Las desviaciones sobre el umbral en que el real supera al presupuesto: desfavorables (D). D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Desviaciones sobre el umbral D' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 01143493-eb61-4ec1-ac1c-5144faffe5c9
 
-	/// Paquete mensual. Las desviaciones sobre el umbral en que el real queda por debajo del presupuesto: favorables (F). D1.
-	measure 'Desviaciones sobre el umbral F' = COUNTROWS(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] < real_presupuesto_mes[presupuesto]))
+	/// Paquete mensual. Las desviaciones sobre el umbral en que el real queda por debajo del presupuesto: favorables (F). D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Desviaciones sobre el umbral F' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			COUNTROWS(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000 && real_presupuesto_mes[real] < real_presupuesto_mes[presupuesto]))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: a44ebe3a-7cf3-4d7f-97b1-2b7b497f0ae1
 
-	/// Paquete mensual. Real menos presupuesto solo de las filas que pasan el umbral; en blanco en las demás, para que la tabla de desviaciones enseñe solo esas. D1.
-	measure 'Desviación sobre el umbral €' = SUMX(FILTER(real_presupuesto_mes, real_presupuesto_mes[mes_cerrado] && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])
+	/// Paquete mensual. Real menos presupuesto solo de las filas que pasan el umbral; en blanco en las demás, para que la tabla de desviaciones enseñe solo esas. D1. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Desviación sobre el umbral €' =
+			VAR _mc = [Mes de cierre]
+			RETURN
+			SUMX(FILTER(real_presupuesto_mes, (real_presupuesto_mes[mes] <= _mc) && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0 && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto]) && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto])
 		formatString: +#,0;-#,0;0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 88f7218b-639b-4f80-8b65-893ff8156248
@@ -823,7 +1012,7 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: 7079b0d1-a035-400d-a85a-5f452d0b95ef
 
-	/// Paquete mensual. Para un centro principal y un mes cerrado: su real más lo que recibe de cada auxiliar con la clave de ese mes, ÷ toneladas_reales del mes. La misma regla que 'Coste por tonelada TRIT oct 2026 €', para cualquier centro principal y mes. En blanco para un auxiliar, un mes abierto o varios a la vez. D5.
+	/// Paquete mensual. Para un centro principal y un mes cerrado: su real más lo que recibe de cada auxiliar con la clave de ese mes, ÷ toneladas_reales del mes. La misma regla que 'Coste por tonelada TRIT del mes de cierre €', para cualquier centro principal y mes. En blanco para un auxiliar, un mes abierto o varios a la vez. D5.
 	measure 'Coste por tonelada €' =
 			VAR c = SELECTEDVALUE(dim_centro_coste[centro_coste])
 			VAR m = IF(HASONEVALUE(Calendario[inicio_mes]), VALUES(Calendario[inicio_mes]))
@@ -838,26 +1027,38 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: becca56d-1b92-4203-824f-82a4804f9dc8
 
-	/// Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos. Es el primer término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible.
-	measure 'Presupuesto a octubre 2026 €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
+	/// Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos. Es el primer término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Presupuesto hasta el cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 605839a2-d4ab-4147-b800-119dfa50cc89
 
-	/// Paquete mensual. Real de enero a octubre de 2026 del centro o centros elegidos. Es el tercer término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible.
-	measure 'Real a octubre 2026 €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[mes] <= DATE(2026, 10, 1)), real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
+	/// Paquete mensual. Real de enero a octubre de 2026 del centro o centros elegidos. Es el tercer término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Real hasta el cierre €' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			RETURN
+			CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: 6d536863-2e62-450d-a59d-7e894f96c450
 
 	/// Paquete mensual. El disponible sobre el presupuesto anual de 2026 del centro o centros elegidos. Por debajo del 5 % hay aviso. Políticas, apartado 4.
-	measure '% Disponible sobre el anual' = DIVIDE([Disponible €], [Presupuesto anual 2026 €])
+	measure '% Disponible sobre el anual' = DIVIDE([Disponible €], [Presupuesto anual €])
 		formatString: 0.0%
 		displayFolder: 04 Paquete mensual
 		lineageTag: 0b87fd8b-cc8f-4554-a708-339060dafddc
 
-	/// Paquete mensual. Importe pedido menos recibido de los pedidos abiertos con fecha de pedido del 30/04/2026 o anterior, dentro de los filtros. Con todos los pedidos da 'Comprometido antiguos €'. D3.
-	measure 'Comprometido antiguo del pedido €' = SUMX(FILTER(hechos_pedidos, hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= DATE(2026, 4, 30)), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
+	/// Paquete mensual. Importe pedido menos recibido de los pedidos abiertos con fecha de pedido del 30/04/2026 o anterior, dentro de los filtros. Con todos los pedidos da 'Comprometido antiguos €'. D3. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	measure 'Comprometido antiguo del pedido €' =
+			VAR _mc = [Mes de cierre]
+			VAR _fa = EOMONTH(_mc, -6)
+			RETURN
+			SUMX(FILTER(hechos_pedidos, hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido] && hechos_pedidos[fecha_pedido] <= _fa), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: d9582d26-3ec4-48b2-8768-fa585841f454

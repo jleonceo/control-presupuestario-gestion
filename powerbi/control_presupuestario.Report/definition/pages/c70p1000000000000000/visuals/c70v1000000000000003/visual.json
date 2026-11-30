@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Cierre previsto 2026 planta €"
+                  "Property": "Cierre previsto planta €"
                 }
               },
-              "queryRef": "_Medidas.Cierre previsto 2026 planta €",
-              "nativeQueryRef": "Cierre previsto 2026 planta €"
+              "queryRef": "_Medidas.Cierre previsto planta €",
+              "nativeQueryRef": "Cierre previsto planta €"
             }
           ]
         }
