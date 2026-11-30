@@ -11,8 +11,7 @@ amount.
 
 Python calculates each figure in two ways. Power BI recomputes it with its own measures and Access repeats question 3.
 
-The main limit is that the data are synthetic: they describe a company that does not exist. The 2027 depreciation of the
-expansion is still undecided.
+The 2027 depreciation of the expansion is still undecided.
 
 [![CI](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml/badge.svg)](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml)
 
@@ -123,11 +122,11 @@ centre slicers. The pages are in Spanish:
 
 | Page | What it answers | What it shows |
 |---|---|---|
-| [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (Q2) | The plant will close 2026 at €17,428,787. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
-| [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (Q4) | −€74,622 across the ten centres. Five are below zero, with maintenance at −€698,454; three more are under 5% of their annual budget. |
-| [3. Variances](powerbi/capturas/03_desviaciones.png) | Those over the threshold by cost centre, account and month (Q5) | In 2026, 84 variances exceed both 5% and €5,000: 27 adverse and 57 favourable. |
-| [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (Q3) and investment projects (Q7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. |
-| [5. Cost and checks](powerbi/capturas/05_coste_y_cuadres.png) | The cost per tonne of each month (Q6) and the fixed asset reconciliation (Q9) | The asset register reconciles with the balance sheet in all 46 months. August is the most expensive month per tonne in crushing, grinding and shipping, when between 32% and 42% less ore was processed. |
+| [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (question 2) | The plant will close 2026 at €17,428,787. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
+| [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (question 4) | −€74,622 across the ten centres. Five are below zero, with maintenance at −€698,454; three more are under 5% of their annual budget. |
+| [3. Variances](powerbi/capturas/03_desviaciones.png) | Those over the threshold by cost centre, account and month (question 5) | In 2026, 84 variances exceed both 5% and €5,000: 27 adverse and 57 favourable. |
+| [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (question 3) and investment projects (question 7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. |
+| [5. Cost and checks](powerbi/capturas/05_coste_y_cuadres.png) | The cost per tonne of each month (question 6) and the fixed asset reconciliation (question 9) | The asset register reconciles with the balance sheet in all 46 months. August is the most expensive month per tonne in crushing, grinding and shipping, when between 32% and 42% less ore was processed. |
 
 Colours: orange for adverse variances, overruns and negative available budget; blue for favourable variances and the
 project forecast; amber for available budget under 5% of the annual budget; grey for approved amounts and centres

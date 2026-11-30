@@ -11,8 +11,7 @@ encima de lo aprobado.
 
 Cada cifra la calcula Python por dos caminos. Power BI la rehace con sus propias medidas y Access repite la pregunta 3.
 
-Lo limita que los datos son sintéticos: describen una empresa que no existe. La amortización de 2027 de la ampliación
-sigue sin decidir.
+La amortización de 2027 de la ampliación sigue sin decidir.
 
 [![CI](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml/badge.svg)](https://github.com/jleonceo/control-presupuestario-gestion/actions/workflows/ci.yml)
 
@@ -121,11 +120,11 @@ El informe tiene cinco páginas, con el cierre de octubre de 2026 y segmentadore
 
 | Página | Qué responde | Qué enseña |
 |---|---|---|
-| [1. Resumen del mes](powerbi/capturas/01_resumen_del_mes.png) | La desviación de cada mes y el cierre previsto (P2) | La planta cerrará 2026 en 17.428.787 €. De enero a octubre gasta 261.343 € menos de lo presupuestado y queda por debajo en seis de los diez meses cerrados. |
-| [2. Disponible por centro](powerbi/capturas/02_disponible_por_centro.png) | Lo que le queda a cada centro (P4) | −74.622 € en los diez centros. Cinco están en negativo, con mantenimiento en −698.454 €; otros tres quedan por debajo del 5 % de su presupuesto anual. |
-| [3. Desviaciones](powerbi/capturas/03_desviaciones.png) | Las que pasan el umbral por centro, cuenta y mes (P5) | En 2026 pasan a la vez del 5 % y de 5.000 € 84 desviaciones: 27 desfavorables y 57 favorables. |
-| [4. Pedidos y proyectos](powerbi/capturas/04_pedidos_y_proyectos.png) | Los pedidos de más de seis meses (P3) y los proyectos de inversión (P7) | 26 pedidos con 962.471 € comprometidos, el 82,58 % del comprometido de todos los pedidos abiertos. La ampliación de la flotación acabará 350.000 € por encima de lo aprobado, un 14,6 % más. |
-| [5. Coste y cuadres](powerbi/capturas/05_coste_y_cuadres.png) | El coste por tonelada de cada mes (P6) y el cuadre del inmovilizado (P9) | El registro de activos cuadra con el balance los 46 meses. Agosto es el mes más caro por tonelada en trituración, molienda y expedición, cuando se trató entre un 32 % y un 42 % menos. |
+| [1. Resumen del mes](powerbi/capturas/01_resumen_del_mes.png) | La desviación de cada mes y el cierre previsto (pregunta 2) | La planta cerrará 2026 en 17.428.787 €. De enero a octubre gasta 261.343 € menos de lo presupuestado y queda por debajo en seis de los diez meses cerrados. |
+| [2. Disponible por centro](powerbi/capturas/02_disponible_por_centro.png) | Lo que le queda a cada centro (pregunta 4) | −74.622 € en los diez centros. Cinco están en negativo, con mantenimiento en −698.454 €; otros tres quedan por debajo del 5 % de su presupuesto anual. |
+| [3. Desviaciones](powerbi/capturas/03_desviaciones.png) | Las que pasan el umbral por centro, cuenta y mes (pregunta 5) | En 2026 pasan a la vez del 5 % y de 5.000 € 84 desviaciones: 27 desfavorables y 57 favorables. |
+| [4. Pedidos y proyectos](powerbi/capturas/04_pedidos_y_proyectos.png) | Los pedidos de más de seis meses (pregunta 3) y los proyectos de inversión (pregunta 7) | 26 pedidos con 962.471 € comprometidos, el 82,58 % del comprometido de todos los pedidos abiertos. La ampliación de la flotación acabará 350.000 € por encima de lo aprobado, un 14,6 % más. |
+| [5. Coste y cuadres](powerbi/capturas/05_coste_y_cuadres.png) | El coste por tonelada de cada mes (pregunta 6) y el cuadre del inmovilizado (pregunta 9) | El registro de activos cuadra con el balance los 46 meses. Agosto es el mes más caro por tonelada en trituración, molienda y expedición, cuando se trató entre un 32 % y un 42 % menos. |
 
 Colores: naranja para lo desfavorable, el sobrecoste y el disponible negativo; azul para lo favorable y la previsión
 de los proyectos; ámbar para el disponible por debajo del 5 % del anual; gris para lo aprobado y los centros sin aviso.
