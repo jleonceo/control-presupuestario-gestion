@@ -1,4 +1,4 @@
-/// Filas del grupo indicadores para la amortización de 2027 con el registro de activos (reglas 1.20, CP-012). Mismas columnas y misma regla de diferencia que comprobaciones: diferencia tiene que dar cero.
+/// Filas del grupo indicadores para la amortización con el registro de activos: la de 2027 (reglas 1.20, CP-012) y la de noviembre y diciembre de 2026 en el cierre previsto (reglas 1.22). Mismas columnas y misma regla de diferencia que comprobaciones: diferencia tiene que dar cero.
 table comprobaciones_amortizacion
 	lineageTag: ded8dbd8-e21c-4520-83cd-d0d303f3664c
 
@@ -43,7 +43,9 @@ table comprobaciones_amortizacion
 				VAR Indicadores = UNION(
 				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de los diez centros, con el registro de activos","valor_power_bi",[Amortización 2027 diez centros €]*1.0),
 				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de la planta, con el registro de activos","valor_power_bi",[Amortización 2027 planta €]*1.0),
-				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de la planta menos el cierre previsto de 2026","valor_power_bi",([Amortización 2027 planta €] - SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto])))*1.0),
+				  ROW("grupo","indicadores","control","P1 · amortización (681) de 2027 de la planta menos el cierre previsto de 2026","valor_power_bi",([Amortización 2027 planta €] - SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar" && real_presupuesto_mes[mes_cerrado]), real_presupuesto_mes[real]) - [Amortización nov y dic 2026 planta €])*1.0),
+				  ROW("grupo","indicadores","control","P2 · amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos","valor_power_bi",[Amortización nov y dic 2026 planta €]*1.0),
+				  ROW("grupo","indicadores","control","P2 · presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa","valor_power_bi",[Presupuesto amortización nov y dic 2026 planta €]*1.0),
 				  ROW("grupo","indicadores","control","P1 · coste del inmovilizado en curso sin fecha de entrada en servicio (ampliación de la flotación en curso (P2)), que no se presupuesta en 2027","valor_power_bi",[Ampliación en curso sin fecha €]*1.0)
 				)
 				VAR Con = ADDCOLUMNS(Indicadores, "esperado", LOOKUPVALUE(control_python[valor_python], control_python[control], [control]), "fuente", "Python: informes/indicadores.json")

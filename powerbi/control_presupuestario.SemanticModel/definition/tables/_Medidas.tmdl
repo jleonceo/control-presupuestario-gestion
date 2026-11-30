@@ -7,30 +7,64 @@ table _Medidas
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 		lineageTag: 40ce14f8-0da0-48c8-8c04-1ada366a594f
 
-	/// Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, sin los centros de clase_centro division_solar. Reglas 7, La reprevisión.
-	measure 'Cierre previsto 2026 planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))
+	/// Cifra «amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos». Para cada activo de la planta que no es inmovilizado en curso, dado de alta hasta octubre de 2026 y sin baja hasta octubre (una baja posterior no se sabía al corte): lo menor entre lo que queda por amortizar (coste − acumulada inicial − dotaciones del registro hasta octubre) y dos cuotas (coste ÷ meses de vida, redondeada al céntimo). Reglas 7, La reprevisión, versión 1.22; D11.
+	measure 'Amortización nov y dic 2026 planta €' =
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && dim_activo[fecha_alta] < DATE(2026, 11, 1) && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2026, 11, 1))),
+				    VAR xa = dim_activo[activo]
+				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < DATE(2026, 11, 1))
+				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
+				    RETURN MAX(0, MIN(quedaPorAmortizar, 2 * cuota)))
+		formatString: #,0.00
+		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
+
+	/// Lo mismo que la amortización de noviembre y diciembre de 2026 de la planta, en los diez centros. Entra en el cierre previsto de los diez centros. Reglas 1.22.
+	measure 'Amortización nov y dic 2026 diez centros €' =
+			SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && dim_activo[fecha_alta] < DATE(2026, 11, 1) && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= DATE(2026, 11, 1))),
+				    VAR xa = dim_activo[activo]
+				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < DATE(2026, 11, 1))
+				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
+				    RETURN MAX(0, MIN(quedaPorAmortizar, 2 * cuota)))
+		formatString: #,0.00
+		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
+
+	/// Cifra «presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa». Suma real_presupuesto_mes[presupuesto] de la cuenta 681 en los meses sin cerrar de 2026, sin la división solar: el cierre previsto lo cambia por la amortización del registro (reglas 1.22).
+	measure 'Presupuesto amortización nov y dic 2026 planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && NOT real_presupuesto_mes[mes_cerrado] && real_presupuesto_mes[cuenta] = "681" && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[presupuesto])
+		formatString: #,0.00
+		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
+
+	/// Cifra «cierre previsto de 2026 de la planta». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, sin los centros de clase_centro division_solar; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22.
+	measure 'Cierre previsto 2026 planta €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026 && real_presupuesto_mes[clase_centro] <> "division_solar"), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 planta €]
 		displayFolder: 01 Estratégicas\Pregunta 2 · cierre del año
 		lineageTag: 0d34759a-fba3-45a1-bd37-2bc55353d2e4
 
-	/// Cifra «cierre previsto de 2026 de los diez centros». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, en todos los centros. Reglas 7, La reprevisión.
-	measure 'Cierre previsto 2026 diez centros €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))
+	/// Cifra «cierre previsto de 2026 de los diez centros». Suma real_presupuesto_mes[real] de los meses cerrados de 2026 y [presupuesto] de los que quedan, salvo la cuenta 681, en todos los centros; más la amortización de noviembre y diciembre del registro de activos. Reglas 7, La reprevisión, versión 1.22.
+	measure 'Cierre previsto 2026 diez centros €' = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = 2026), IF(real_presupuesto_mes[mes_cerrado], real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + [Amortización nov y dic 2026 diez centros €]
 		displayFolder: 01 Estratégicas\Pregunta 2 · cierre del año
 		lineageTag: 1da23102-c3c2-42c0-b943-ea69a8b3db15
 
-	/// Cifra «error máximo de la reprevisión de la planta, sin signo». Mayor valor absoluto de (previsto − real) ÷ real de 2023, 2024 y 2025, con previsto = real hasta junio más presupuesto del resto, en la planta sin división solar. Reglas 7, La reprevisión.
+	/// Cifra «error máximo de la reprevisión de la planta, sin signo». Mayor valor absoluto de (previsto − real) ÷ real de 2023, 2024 y 2025, con previsto = real hasta junio más presupuesto del resto, salvo la cuenta 681, cuyos seis meses salen del registro de activos con los activos que había en junio, en la planta sin división solar. Reglas 7, La reprevisión, versión 1.22.
 	measure '% Error máximo reprevisión planta' =
 			VAR planta = FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] <> "division_solar")
 			VAR t = ADDCOLUMNS(GENERATESERIES(2023, 2025, 1), "_e",
 			    VAR a = [Value]
 			    VAR f = FILTER(planta, YEAR(real_presupuesto_mes[mes]) = a)
-			    VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))
+			    VAR corte = DATE(a, 7, 1)
+			    VAR amort = SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && LOOKUPVALUE(dim_centro_coste[clase_centro], dim_centro_coste[centro_coste], dim_activo[centro_coste]) <> "division_solar" && dim_activo[fecha_alta] < corte && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= corte)),
+				    VAR xa = dim_activo[activo]
+				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < corte)
+				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
+				    RETURN MAX(0, MIN(quedaPorAmortizar, 6 * cuota)))
+			    VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + amort
 			    VAR realanio = SUMX(f, real_presupuesto_mes[real])
 			    RETURN ABS(100 * DIVIDE(previsto - realanio, realanio)))
 			RETURN MAXX(t, [_e])
 		displayFolder: 02 Tácticas\Pregunta 2 · cierre del año
 		lineageTag: af83d243-e702-4c24-9ff0-60907f3664ff
 
-	/// Cifra «error máximo de la reprevisión de un centro, sin signo». Mayor valor absoluto de (previsto − real) ÷ real de cada uno de los ocho centros de la planta en 2023, 2024 y 2025, rehecha a junio. Reglas 7, La reprevisión.
+	/// Cifra «error máximo de la reprevisión de un centro, sin signo». Mayor valor absoluto de (previsto − real) ÷ real de cada uno de los ocho centros de la planta en 2023, 2024 y 2025, rehecha a junio; la cuenta 681 de julio a diciembre, del registro de activos con los activos que había en junio. Reglas 7, La reprevisión, versión 1.22.
 	measure '% Error máximo reprevisión centro' =
 			VAR centros = DISTINCT(SELECTCOLUMNS(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[clase_centro] <> "division_solar"), "c", real_presupuesto_mes[centro_coste]))
 			VAR anios = SELECTCOLUMNS(GENERATESERIES(2023, 2025, 1), "a", [Value])
@@ -38,7 +72,14 @@ table _Medidas
 			    VAR av = [a]
 			    VAR cv = [c]
 			    VAR f = FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = av && real_presupuesto_mes[centro_coste] = cv)
-			    VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], real_presupuesto_mes[presupuesto]))
+			    VAR corte = DATE(av, 7, 1)
+			    VAR amort = SUMX(FILTER(ALL(dim_activo), dim_activo[cuenta] <> "232" && dim_activo[centro_coste] = cv && dim_activo[fecha_alta] < corte && (ISBLANK(dim_activo[fecha_baja]) || dim_activo[fecha_baja] >= corte)),
+				    VAR xa = dim_activo[activo]
+				    VAR cuota = ROUND(dim_activo[coste] / (dim_activo[vida_util_anios] * 12), 2)
+				    VAR hecho = CALCULATE(SUM(hechos_amortizacion_contable[dotacion]), ALL(hechos_amortizacion_contable), hechos_amortizacion_contable[activo] = xa, hechos_amortizacion_contable[mes] < corte)
+				    VAR quedaPorAmortizar = dim_activo[coste] - dim_activo[acumulada_inicial] - hecho
+				    RETURN MAX(0, MIN(quedaPorAmortizar, 6 * cuota)))
+			    VAR previsto = SUMX(f, IF(MONTH(real_presupuesto_mes[mes]) <= 6, real_presupuesto_mes[real], IF(real_presupuesto_mes[cuenta] = "681", 0, real_presupuesto_mes[presupuesto]))) + amort
 			    VAR realanio = SUMX(f, real_presupuesto_mes[real])
 			    RETURN ABS(100 * DIVIDE(previsto - realanio, realanio)))
 			RETURN MAXX(t, [_e])
