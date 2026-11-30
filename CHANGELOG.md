@@ -1,5 +1,20 @@
 # Cambios
 
+## v1.6 · 30/11/2026
+
+Los títulos, las notas y los textos alternativos de las cinco páginas de Power BI dejan de llevar escritas las
+conclusiones del cierre de octubre de 2026. No cambia ninguna cifra.
+
+- 18 medidas nuevas en la carpeta «05 Textos de las páginas» escriben cada texto con el periodo, la fecha y las cifras
+  de «Mes de cierre». Con el cierre de octubre dan el mismo texto que había, carácter a carácter.
+- Los títulos y las notas de cada página muestran su medida y se parten en varias líneas. Las dos cabeceras de la
+  tabla del disponible pasan a «Ppto. hasta el cierre» y «Real hasta el cierre».
+- La prueba del otro cierre compara también los textos con Python, con el cierre en septiembre de 2026. Con los
+  textos de octubre fallan 13 de sus 14 casos.
+- Una prueba nueva lee las páginas y para si un texto escrito lleva un mes, un año, una fecha o una cifra del cierre,
+  o si una página nombra una medida que no existe. Entra en la integración continua.
+- La descripción del modelo de datos cita las toneladas de 2027 como las del briefing, igual que las reglas.
+
 ## v1.5 · 30/11/2026
 
 La portada y los dos informes se leen sin conocer el proyecto: sin códigos internos y con una idea por frase. No
