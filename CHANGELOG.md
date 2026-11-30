@@ -1,5 +1,23 @@
 # Cambios
 
+## v1.3 · 30/11/2026
+
+Esta versión explica por qué crece el error de la reprevisión desde la v1.2 y ordena la portada y la documentación
+para quien llega por primera vez. No cambia ninguna cifra.
+
+- El error máximo de la reprevisión de la planta subió en la v1.2 del 1,16 % al 2,03 %. De julio a diciembre, el
+  presupuesto de la amortización se quedaba corto y compensaba el menor gasto de las demás cuentas; el registro de
+  activos acierta la amortización casi entera. La página 6 del informe final y los planteamientos lo dicen ahora; la
+  prueba B12 lo comprueba (`00b607b`).
+- Los dos README ponen las once preguntas y los informes antes de cómo se ejecuta. Avisan de que el Power BI está
+  fijado al cierre de octubre de 2026: 49 de sus 102 medidas llevan el año escrito en la fórmula. Las cifras del modelo
+  y los enlaces a cada función de `scripts/07_indicadores.py` quedan al día; desde la v1.2 apuntaban a líneas
+  anteriores (`f253bb6`).
+- El índice de la documentación separa en un apartado propio los cuatro documentos de gobierno: datos, IA, protección
+  de datos e ISO. Las versiones de la tabla quedan al día (`3e51142`).
+- La cabecera de cinco documentos dice la versión vigente. El detalle de cada versión está en su historial de cambios,
+  que el modelo de datos y el diccionario de medidas estrenan (`c5182d8`).
+
 ## v1.2 · 30/11/2026
 
 El cierre previsto de 2026 lleva ahora la amortización del registro de activos. Hasta esta versión sumaba el
