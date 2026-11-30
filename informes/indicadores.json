@@ -3,7 +3,7 @@
   "version_metodo": "27/11/2026",
   "script": "scripts/07_indicadores.py",
   "fecha_datos": "2026-10-31",
-  "fecha_ejecucion": "2026-11-30T14:06:53",
+  "fecha_ejecucion": "2026-11-30T19:35:39",
   "entradas": [
     {
       "ruta": "data/processed/real_presupuesto_mes.parquet",
@@ -291,7 +291,7 @@
           "valor": 17760407.67871593,
           "unidad": "€",
           "filas": 576,
-          "segunda_via": 17760407.678715922,
+          "segunda_via": 17760407.67871593,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto; toneladas de hechos_actividad",
           "coinciden": true
         },
@@ -5199,6 +5199,24 @@
           "segunda_via": 7.138843261972367,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto",
           "coinciden": true
+        },
+        {
+          "nombre": "error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el presupuesto",
+          "valor": -8.711948247686571,
+          "unidad": "%",
+          "filas": 3,
+          "segunda_via": -8.711948247686571,
+          "origen_segunda_via": "partidas de gasto + hechos_presupuesto",
+          "coinciden": true
+        },
+        {
+          "nombre": "error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el registro de activos",
+          "valor": -1.009951639183435,
+          "unidad": "%",
+          "filas": 3,
+          "segunda_via": -1.009951639183447,
+          "origen_segunda_via": "partidas de gasto + amortización en forma cerrada",
+          "coinciden": true
         }
       ],
       "referencia": {
@@ -6149,6 +6167,32 @@
             "cierre": 441666.6,
             "frente_al_presupuesto": -5.820766091346741e-11,
             "fd": "sin desviación"
+          }
+        ],
+        "amortizacion_tras_corte": [
+          {
+            "anio": 2023,
+            "real": 1151674.0499999998,
+            "presupuesto": 1030701.87,
+            "registro": 1119035.19,
+            "error_presupuesto_pct": -10.504029330173744,
+            "error_registro_pct": -2.8340362448906333
+          },
+          {
+            "anio": 2024,
+            "real": 1304511.8399999999,
+            "presupuesto": 1155702.2999999998,
+            "registro": 1304511.8399999999,
+            "error_presupuesto_pct": -11.40729700084593,
+            "error_registro_pct": 0.0
+          },
+          {
+            "anio": 2025,
+            "real": 1353123.2399999998,
+            "presupuesto": 1291039.92,
+            "registro": 1347289.9200000002,
+            "error_presupuesto_pct": -4.588149709112959,
+            "error_registro_pct": -0.43110042216107386
           }
         ]
       }
@@ -30436,5 +30480,5 @@
       "por_que": "porcentajes de varios meses u obras con los totales, nunca media de porcentajes"
     }
   ],
-  "duracion_segundos": 4.46
+  "duracion_segundos": 4.26
 }

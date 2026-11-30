@@ -748,6 +748,38 @@ def parte_a(m):
                   f"A18 la reprevisión a junio usa también la amortización del registro: {rep.iloc[0].to_dict()}")
     intentar("A18 cierre previsto con la amortización del registro (reglas 1.22)", cierre_con_registro)
 
+    # --- A19 · El error de la amortización de julio a diciembre, con el presupuesto y con el registro (revisión 30/11) -
+    # TRIT, 681 de 2023: 1.000 de real y 1.000 de presupuesto cada mes. De julio a diciembre, real 6.000, presupuesto
+    # 6.000 (0 %) y registro 6.600 (+10 %). MOLI no tiene 681 y no entra. Un año sin la amortización del registro para.
+    def error_amortizacion():
+        """El error de la 681 tras el corte, año a año y en el conjunto, con el presupuesto y con el registro."""
+        extra = pd.DataFrame([rpm_fila(pd, "TRIT", "681", mes, 1000.0, 1000.0, "principal", False, 100.0, 100.0)
+                              for mes in pd.date_range("2023-01-01", "2023-12-01", freq="MS")])
+        extra["mes"] = extra["mes"].astype("datetime64[us]")
+        r = guardar(m, pd, "rpm_681_e", extra)
+        e = m.error_amortizacion_tras_corte(r, [2023], 6, ["TRIT", "MOLI"], {2023: pd.Series({"TRIT": 6600.0})})
+        fila = e["por_anio"].iloc[0]
+        comprobar(cerca(fila["real"], 6000) and cerca(fila["presupuesto"], 6000) and cerca(fila["registro"], 6600),
+                  f"A19 julio a diciembre: real, presupuesto y registro de la 681: {fila.to_dict()}")
+        comprobar(abs(e["conjunto"]["error_presupuesto_pct"]) < 1e-9 and abs(e["conjunto"]["error_registro_pct"] - 10) < 1e-9,
+                  f"A19 el error del conjunto: 0 % con el presupuesto y +10 % con el registro: {e['conjunto']}")
+        comprobar(para(m, m.error_amortizacion_tras_corte, r, [2023], 6, ["TRIT"], {}),
+                  "A19 un año sin la amortización del registro para el script")
+    intentar("A19 error de la amortización tras el corte", error_amortizacion)
+
+    # --- A20 · La fecha del pedido antiguo sale de la fecha de referencia (D3), no va escrita ------------------------
+    def fecha_antiguo():
+        """Seis meses naturales antes de la fecha de referencia, con los finales de mes cortos."""
+        casos = {"2026-10-31": "2026-04-30", "2026-08-31": "2026-02-28", "2026-03-31": "2025-09-30", "2024-08-31": "2024-02-29", "2026-09-30": "2026-03-31"}
+        for ref, esperado in casos.items():
+            r = m.fecha_pedido_antiguo(pd.Timestamp(ref))
+            comprobar(r == pd.Timestamp(esperado), f"A20 pedido antiguo con referencia {ref}: {r.date()} y no {esperado}")
+        comprobar(m.FECHA_ANTIGUO == m.fecha_pedido_antiguo(m.FECHA_REF), "A20 la constante sale de la fecha de referencia")
+        codigo = (CASO / "scripts" / "07_indicadores.py").read_text(encoding="utf-8")
+        comprobar(not re.search(r"^FECHA_ANTIGUO = pd\.Timestamp\(\"", codigo, flags=re.M),
+                  "A20 FECHA_ANTIGUO no va escrita a mano en el script")
+    intentar("A20 fecha del pedido antiguo desde la fecha de referencia", fecha_antiguo)
+
 
 # =====================================================================================================================
 # Parte B · comprobación por otro camino sobre los datos reales (solo con --datos)
@@ -837,6 +869,31 @@ def parte_b():
               + queda_681)
     v1 = next((x["valor"] for x in P["P2"]["cifras"] if x["nombre"] == "cierre previsto de 2026 de la planta"), None)
     comprobar(cerca(v1, cierre), f"B1 cierre previsto de 2026 de la planta: JSON {v1}, Decimal {cierre}")
+
+    # --- B1b · El error de la amortización de julio a diciembre de 2023 a 2025, con el presupuesto y con el registro --
+    # Real y presupuesto de la 681 de la planta de julio a diciembre; el registro, con la acumulada de junio de cada año:
+    # lo menor entre lo que queda y seis cuotas, en los activos dados de alta hasta junio y sin baja hasta junio
+    r681 = p681 = g681 = Decimal(0)
+    for anio in (2023, 2024, 2025):
+        r681 += sum((v for (c, k, y, mm), v in real.items() if c in planta and k == "681" and y == anio and mm > 6), Decimal(0))
+        p681 += sum((v for (c, k, y, mm), v in pres.items() if c in planta and k == "681" and y == anio and mm > 6), Decimal(0))
+        acum_jun = {}
+        for a_, mes_, ac_ in sorted(zip(hac["activo"], hac["mes"], hac["acumulada"]), key=lambda x: (x[0], x[1])):
+            if ym(mes_) <= (anio, 6):
+                acum_jun[a_] = dec(ac_)
+        for a_, c, k, fa, coste, vida, ini_, fb in zip(acv["activo"], acv["centro_coste"], acv["cuenta"], acv["fecha_alta"],
+                                                        acv["coste"], acv["vida_util_anios"], acv["acumulada_inicial"],
+                                                        acv["fecha_baja"]):
+            if c not in planta or k == "232" or ym(fa) > (anio, 6) or (fb is not None and ym(fb) <= (anio, 6)):
+                continue
+            cuota = (dec(coste) / (int(vida) * 12)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            g681 += max(min(dec(coste) - acum_jun.get(a_, dec(ini_)), 6 * cuota), Decimal(0))
+    for via, valor in (("presupuesto", p681), ("registro de activos", g681)):
+        nombre = f"error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el {via}"
+        vj = next((x["valor"] for x in P["P2"]["cifras"] if x["nombre"] == nombre), None)
+        esperado = 100 * (valor - r681) / r681
+        comprobar(vj is not None and abs(Decimal(str(vj)) - esperado) < Decimal("1e-6"),
+                  f"B1b {nombre}: JSON {vj}, Decimal {esperado}")
 
     # --- B2 · Disponible de cada centro ----------------------------------------------------------------------------
     comp = {}

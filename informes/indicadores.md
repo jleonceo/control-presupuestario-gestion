@@ -102,6 +102,8 @@ Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos. 
 | cierre previsto de 2026 de los diez centros | 17.960.059,10 € |  | sí | partidas de gasto + hechos_presupuesto |
 | error máximo de la reprevisión de la planta, sin signo | 2,0 % |  | sí | partidas de gasto + hechos_presupuesto |
 | error máximo de la reprevisión de un centro, sin signo | 7,1 % |  | sí | partidas de gasto + hechos_presupuesto |
+| error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el presupuesto | −8,7 % |  | sí | partidas de gasto + hechos_presupuesto |
+| error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el registro de activos | −1,0 % |  | sí | partidas de gasto + amortización en forma cerrada |
 
 Referencia: presupuesto de los doce meses de 2026 de la planta (17.660.733,97 €).
 

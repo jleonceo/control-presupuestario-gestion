@@ -76,10 +76,18 @@ ULTIMO_MES_CERRADO = pd.Timestamp("2026-10-01")     # D8: octubre de 2026 o ante
 ANIO_CIERRE = FECHA_REF.year                         # el año que se cierra y se reprevé
 ANIO_SIGUIENTE = ANIO_CIERRE + 1                     # el presupuesto que se pide (pregunta 1)
 
+
+def fecha_pedido_antiguo(fecha_ref):
+    """D3: un pedido es antiguo si se pidió seis meses naturales antes de la fecha de referencia o más pronto. La
+    referencia es un final de mes (D8), así que el límite es el último día del mes de seis meses antes: el 31/10/2026 da
+    el 30/04/2026, el 30/09/2026 da el 31/03/2026 y el 31/08/2026, el 28/02/2026."""
+    return fecha_ref - pd.DateOffset(months=MESES_ANTIGUO) + pd.offsets.MonthEnd(0)
+
 # --- 0.3 · Parámetros que fijan las reglas, cada uno con su origen --------------------------------------------------
 UMBRAL_PCT = 5                    # D1: mayor que el 5 % del presupuesto
 UMBRAL_EUR = 5000                 # D1: y mayor que 5.000 €, a la vez, sin signo
-FECHA_ANTIGUO = pd.Timestamp("2026-04-30")   # D3: pedido el 30/04/2026 o antes
+MESES_ANTIGUO = 6                 # D3: más de seis meses naturales antes de la fecha de referencia
+FECHA_ANTIGUO = fecha_pedido_antiguo(FECHA_REF)   # D3: con el cierre de octubre de 2026, el 30/04/2026
 AVISO_DISPONIBLE_PCT = 5          # políticas §4 e indicadores de la ficha: aviso si es menor del 5 % del anual
 VIGILANCIA_PROYECTO = 0.90        # D9: vigilancia si real + comprometido pasa del 90 % de lo aprobado
 TASA_DESCUENTO = 0.082            # D6: 8,20 %, en tanto por uno
@@ -572,6 +580,27 @@ def reprevision(rpm, anios, mes_corte, centros, amort_por_anio):
     total["error"] = total["previsto"] - total["real"]
     total["error_pct"] = 100 * total["error"] / total["real"]
     return {"por_centro": por_centro, "conjunto": total}
+
+
+def error_amortizacion_tras_corte(rpm, anios, mes_corte, centros, amort_por_anio):
+    """La amortización (681) de los meses tras el corte de la reprevisión, año a año: el real, el presupuesto y lo que
+    prevé el registro de activos con los activos del corte (`amort_por_anio`). Dice por qué el error de la reprevisión
+    cambia con las reglas 1.22. Error en % del real: (previsto − real) ÷ real, con signo; negativo, se queda corto."""
+    filas = []
+    for anio in anios:
+        if anio not in amort_por_anio:
+            raise Parada(f"el error de la amortización de {anio} no trae la amortización del registro de activos")
+        t = rpm[(rpm["mes"].dt.year == anio) & rpm["centro_coste"].isin(centros) & (rpm["mes"].dt.month > mes_corte)
+                & (rpm["cuenta"] == CUENTA_AMORTIZACION)]
+        q = amort_por_anio[anio]
+        filas.append({"anio": anio, "real": float(t["real"].sum()), "presupuesto": float(t["presupuesto"].sum()),
+                      "registro": float(q[q.index.isin(list(centros))].astype(float).sum())})
+    por_anio = pd.DataFrame(filas)
+    for via in ("presupuesto", "registro"):
+        por_anio[f"error_{via}_pct"] = 100 * (por_anio[via] - por_anio["real"]) / por_anio["real"]
+    suma = por_anio[["real", "presupuesto", "registro"]].sum()
+    conjunto = {f"error_{via}_pct": float(100 * (suma[via] - suma["real"]) / suma["real"]) for via in ("presupuesto", "registro")}
+    return {"por_anio": por_anio, "conjunto": conjunto}
 
 
 def toneladas_por_centro(rpm):
@@ -1400,6 +1429,22 @@ def calcular(T):
     q2["cifras"][-1] = cifra("error máximo de la reprevisión de un centro, sin signo",
                              float(rep["por_centro"]["error_pct"].abs().max()), "%", int(len(rep["por_centro"])),
                              max(err_c), "partidas de gasto + hechos_presupuesto", tolerancia=1e-6)
+    # Por qué cambia el error de la reprevisión: la 681 de julio a diciembre con el presupuesto y con el registro. Segunda
+    # vía: las tablas de hechos y la amortización en forma cerrada
+    err_681 = error_amortizacion_tras_corte(rpm, ANIOS_REPREVISION, MES_REPREVISION, planta, que_queda_rep)
+    tras = [(corte + pd.offsets.MonthBegin(1), pd.Timestamp(anio, 12, 1)) for anio, corte in cortes.items()]
+    real_681_h = sum(m_h(real_h, planta, d, h, cuenta=CUENTA_AMORTIZACION) for d, h in tras)
+    pres_681_h = sum(m_h(pres_h, planta, d, h, cuenta=CUENTA_AMORTIZACION) for d, h in tras)
+    reg_681_h = sum(float(que_queda_rep_c[anio].reindex(planta).fillna(0.0).sum()) for anio in ANIOS_REPREVISION)
+    q2["cifras"] += [
+        cifra("error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el presupuesto",
+              err_681["conjunto"]["error_presupuesto_pct"], "%", len(ANIOS_REPREVISION),
+              100 * (pres_681_h - real_681_h) / real_681_h, "partidas de gasto + hechos_presupuesto", tolerancia=1e-6),
+        cifra("error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el registro de activos",
+              err_681["conjunto"]["error_registro_pct"], "%", len(ANIOS_REPREVISION),
+              100 * (reg_681_h - real_681_h) / real_681_h,
+              "partidas de gasto + amortización en forma cerrada", tolerancia=1e-6),
+    ]
     q2["referencia"] = {"que_es": "presupuesto de los doce meses de 2026 de la planta", "valor": pres_planta,
                         "filas": int(rpm[(rpm["mes"].dt.year == ANIO_CIERRE) & rpm["centro_coste"].isin(planta)
                                          & rpm["presupuesto"].notna()].shape[0])}
@@ -1411,7 +1456,8 @@ def calcular(T):
                             "periodos": bool(nd["real"].isna().all() and nd["mes"].dt.month.min() > ULTIMO_MES_CERRADO.month),
                             "hacia_adelante": bool(len(rep["conjunto"]) == len(ANIOS_REPREVISION))}
     q2["tablas"] = {"por_centro": registros(por_centro), "reprevision_conjunto": registros(rep["conjunto"]),
-                    "reprevision_por_centro": registros(rep["por_centro"]), "por_centro_y_cuenta": registros(cierre)}
+                    "reprevision_por_centro": registros(rep["por_centro"]), "por_centro_y_cuenta": registros(cierre),
+                    "amortizacion_tras_corte": registros(err_681["por_anio"])}
     q2["limites"] = [f"{len(sin_que_queda)} combinaciones tienen real en {ANIO_CIERRE} y ningún presupuesto en noviembre "
                      f"y diciembre ({', '.join(f'{c} {k}' for c, k in sin_que_queda)}): su cierre previsto es solo su "
                      "real, porque la fórmula suma el presupuesto que queda y no hay",
