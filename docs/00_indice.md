@@ -1,7 +1,7 @@
 ---
 codigo: CV-CG-00
 titulo: "Índice de la documentación del proyecto: qué documento contesta cada cosa y en qué orden se lee"
-version: "1.11"
+version: "1.12"
 fecha: 2026-11-30
 estado: vigente; se añade una fila con cada documento nuevo
 clasificacion: uso interno
@@ -28,8 +28,8 @@ apartado 7.5.
 | 5 | CV-CG-03 | [El sector](empresa/03_el_sector.md) | 1.1 | cómo funcionan una concentradora de cobre y una instaladora de autoconsumo, con sus cifras de referencia |
 | 6 | CV-CG-04 | [Marco normativo y encaje](empresa/04_marco_normativo.md) | 1.5 | qué parte de cada pregunta rige una norma, qué parte decide la empresa y qué parte es trabajo de datos |
 | 7 | CV-CG-05 | [Políticas y puntos de corte](empresa/05_politicas_y_puntos_de_corte.md) | 1.3 | el calendario de cierre, quién aprueba qué y a partir de qué cifra algo se explica, se avisa o se para |
-| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.22 | qué significa cada término y las diecisiete decisiones del control de gestión |
-| 9 | CV-CG-13 | [Registro de decisiones](negocio/registro-de-decisiones.md) | 1.18 | qué decidió la dirección, cuándo y dónde quedó escrito |
+| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.23 | qué significa cada término y las diecisiete decisiones del control de gestión |
+| 9 | CV-CG-13 | [Registro de decisiones](negocio/registro-de-decisiones.md) | 1.19 | qué decidió la dirección, cuándo y dónde quedó escrito |
 | 10 | CV-CG-12 | [Datos necesarios](fuentes/02_datos_necesarios.md) | 1.4 | qué tablas entrega el ERP, para qué pregunta sirve cada una y qué no dejan saber |
 | 11 | — | [Diccionario de datos del origen](fuentes/diccionario-datos-origen.md) | 27/11/2026 | qué contiene cada columna de las 22 tablas y dónde contradice al diccionario de la empresa |
 | 12 | — | [Modelo de datos](modelo/modelo-datos.md) | aprobado | qué es una fila en cada tabla, cómo se relacionan, el calendario y el orden de los cruces |
@@ -88,3 +88,4 @@ Cada documento nuevo entra en este índice al crearse, con su fila en el orden d
 | 1.9 | 28/11/2026 | versiones al día tras la desviación estructural (CP-013) |
 | 1.10 | 28/11/2026 | los planteamientos, el diccionario de medidas y los informes del análisis, de la transformación a los dos informes |
 | 1.11 | 30/11/2026 | la documentación de gobierno, en un apartado propio después del orden de lectura; versiones al día tras las reglas 1.22 |
+| 1.12 | 30/11/2026 | versiones al día tras las reglas 1.23 y las decisiones 47 y 48 |

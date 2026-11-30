@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-11
 titulo: "Reglas de negocio de Coureval para el control presupuestario y de gestión: qué es cada objeto de coste, cada importe y cada fecha; las decisiones que se toman antes de mirar los datos"
-version: "1.22"
+version: "1.23"
 fecha: 2026-11-30
-estado: vigente (v1.22); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
+estado: vigente (v1.23); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -169,6 +169,9 @@ Todos los importes van en euros, sin IVA. El IVA queda fuera del caso.
   (favorable) o D (desfavorable): una desviación en euros o en porcentaje, un indicador, un recuento y una conclusión.
   Se decide por el efecto en el resultado, como en la práctica profesional. Un recuento se da partido: cuántas F y
   cuántas D. Una diferencia de cero se escribe «sin desviación».
+- **En el texto, la palabra entera.** En el README, el informe ejecutivo y el texto del informe final se escribe
+  «favorable» o «desfavorable». La letra se queda en las tablas, en los gráficos y en la documentación técnica, donde se
+  lee con la tabla de abajo al lado. Lo lee alguien que llega sin conocer el proyecto (versión 1.23).
 
 | Comparación | D, desfavorable | F, favorable |
 |---|---|---|
@@ -564,3 +567,4 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | 1.20 | 28/11/2026 | D7: la amortización se presupuesta con el calendario del registro de activos, no con el incremental (CP-012). Antes se copiaba el cierre de 2026: unos 428.000 € de más en la planta | dirección financiera | apartado 7, D7 |
 | 1.21 | 28/11/2026 | D15: una desviación es estructural con 8 meses cerrados seguidos del mismo signo, por la regla de rachas del control estadístico (NIST, apartado 6.3.2); se busca su causa y, si es el estándar, se corrige (CP-013). Antes decía «que se repite mes a mes», sin número. La cantidad de reactivos lleva 46 meses favorable y la de bolas, 11: las dos son estructurales | dirección financiera | apartado 7, D15 |
 | 1.22 | 30/11/2026 | la reprevisión: la amortización (681) de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen en el último mes cerrado; antes, de su presupuesto, que no llevaba las altas del año. La reprevisión rehecha a junio de 2023 a 2025 aplica la misma regla. D4: el motivo de flexibilizar entera la energía, semivariable en la tabla de cuentas. Lo encontró una auditoría externa del repositorio publicado | dirección financiera | apartado 7, D4 y «La reprevisión»; apartado 12 |
+| 1.23 | 30/11/2026 | F y D: en el texto que lee quien llega sin conocer el proyecto (README, informe ejecutivo y texto del informe final) se escribe la palabra entera; la letra se queda en tablas, gráficos y documentación técnica. Lo pidió una revisión externa del repositorio por los códigos que el lector tiene que descifrar | dirección financiera | apartado 6; scripts 09 y 10 y sus pruebas; textos de los dos informes |

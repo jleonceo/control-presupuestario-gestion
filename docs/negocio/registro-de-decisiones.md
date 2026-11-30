@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-13
 titulo: "Registro de decisiones del proyecto: qué decidió la dirección financiera, cuándo y dónde quedó escrito"
-version: "1.18"
-fecha: 2026-11-28
+version: "1.19"
+fecha: 2026-11-30
 estado: vigente; se añade una fila con cada decisión nueva y ninguna se borra
 clasificacion: uso interno
 elabora: equipo de análisis de datos
@@ -66,6 +66,8 @@ donde se aplica. Es el registro que piden el sistema de gestión ISO (CV-CG-09, 
 | 44 | 28/11/2026 | el mes de baja de un activo cuenta como mes de uso, en la contable y en la fiscal | dirección financiera | reglas 1.19, D11; cuestión CP-006 |
 | 45 | 28/11/2026 | la amortización del presupuesto se calcula con el registro de activos, nunca con el incremental | dirección financiera | reglas 1.20, D7; cuestión CP-012 |
 | 46 | 28/11/2026 | una desviación es estructural con 8 meses cerrados seguidos del mismo signo; se busca su causa y, si es el estándar, se corrige el estándar y el presupuesto | dirección financiera | reglas 1.21, D15; cuestión CP-013 |
+| 47 | 30/11/2026 | la amortización de los meses que quedan del cierre previsto, y de la reprevisión, sale del registro de activos con los activos del último mes cerrado | dirección financiera | reglas 1.22, apartado 7 |
+| 48 | 30/11/2026 | favorable y desfavorable se escriben enteras en el texto que lee quien llega sin conocer el proyecto; la letra F o D se queda en tablas, gráficos y documentación técnica | dirección financiera | reglas 1.23, apartado 6 |
 
 ## 2. Cómo se lleva
 
@@ -102,3 +104,4 @@ donde se aplica. Es el registro que piden el sistema de gestión ISO (CV-CG-09, 
 | 1.16 | 28/11/2026 | decisión 44: el mes de baja (CP-006) |
 | 1.17 | 28/11/2026 | decisión 45: la amortización de 2027 con el registro (CP-012) |
 | 1.18 | 28/11/2026 | decisión 46: cuándo una desviación es estructural (CP-013) |
+| 1.19 | 30/11/2026 | decisiones 47 (reglas 1.22) y 48 (reglas 1.23) |
