@@ -465,8 +465,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'En €. La ampliación pasa de lo aprobado en 350.000 €, un 14,6 % más'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Subtítulo de los proyectos"
                 }
               }
             },

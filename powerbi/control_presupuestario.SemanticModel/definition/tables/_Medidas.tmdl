@@ -1131,6 +1131,199 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: 020734a8-4a15-4e69-8a30-a888442adc93
 
+	/// Texto de las páginas. El periodo del año del cierre, «enero a octubre de 2026». Sale de «Mes de cierre».
+	measure 'Texto periodo del año' =
+			VAR _mc = [Mes de cierre]
+			RETURN IF(MONTH(_mc) = 1, "enero de " & YEAR(_mc), "enero a " & FORMAT(_mc, "mmmm") & " de " & YEAR(_mc))
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 39942b1e-d651-5267-b056-fd88275c815d
+
+	/// Texto de las páginas. El último día del mes de cierre, «31/10/2026».
+	measure 'Texto fecha de cierre' =
+			FORMAT(EOMONTH([Mes de cierre], 0), "dd/mm/yyyy")
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 8c2d43e8-123e-591e-a182-e2ef044c2f08
+
+	/// Texto de las páginas. Titular de la página 1: la desviación neta de la planta en el año del cierre, con «menos» o «más».
+	measure 'Título resumen del mes' =
+			VAR d = [Desviación neta planta €]
+			RETURN "La planta gasta " & FORMAT(ABS(d), "#,0") & " € " & IF(d <= 0, "menos", "más")
+			    & " de lo presupuestado de " & [Texto periodo del año]
+		displayFolder: 05 Textos de las páginas
+		lineageTag: d793b915-3985-5575-a684-e4c004882921
+
+	/// Texto de las páginas. Encabezado de las tarjetas de la página 1, con el periodo del año del cierre.
+	measure 'Texto encabezado de las tarjetas' =
+			"Planta, " & [Texto periodo del año]
+			    & " · no cambian con los filtros · azul: a favor, naranja: en contra. La desviación es real menos presupuesto: negativa es ahorro"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: cebea959-680e-5043-ba81-89cc17dc24e8
+
+	/// Texto de las páginas. Rótulo de la tarjeta del cierre previsto, con el año del cierre.
+	measure 'Rótulo cierre previsto' =
+			"Cierre previsto " & YEAR([Mes de cierre]) & " (€)"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 234eb3c7-5a1b-5e1f-b0f1-5142816fd340
+
+	/// Texto de las páginas. Título del gráfico de la página 1: en cuántos meses cerrados del año el real de la planta queda por debajo del presupuesto.
+	measure 'Título meses por debajo' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR meses = ADDCOLUMNS(
+			    CALCULATETABLE(VALUES(real_presupuesto_mes[mes]), ALL(real_presupuesto_mes),
+			        YEAR(real_presupuesto_mes[mes]) = _ac, real_presupuesto_mes[mes] <= _mc),
+			    "_d", VAR m = real_presupuesto_mes[mes]
+			          RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes] = m
+			              && real_presupuesto_mes[clase_centro] <> "division_solar"), real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]))
+			VAR n = COUNTROWS(FILTER(meses, [_d] < 0))
+			VAR t = COUNTROWS(meses)
+			VAR palabra = SWITCH(n, 0, "ninguno", 1, "uno", 2, "dos", 3, "tres", 4, "cuatro", 5, "cinco", 6, "seis", 7, "siete", 8, "ocho", 9, "nueve", 10, "diez", 11, "once", 12, "doce")
+			VAR total = SWITCH(t, 1, "un", 2, "dos", 3, "tres", 4, "cuatro", 5, "cinco", 6, "seis", 7, "siete", 8, "ocho", 9, "nueve", 10, "diez", 11, "once", 12, "doce")
+			RETURN "El real queda por debajo del presupuesto en " & palabra & " de los " & total & " meses cerrados de " & _ac
+		displayFolder: 05 Textos de las páginas
+		lineageTag: d178756b-5248-5a20-ad87-3ea03e1442a1
+
+	/// Texto de las páginas. Titular de la página 2: cuántos centros tienen el disponible en negativo y el centro que más, con su disponible (reglas 6, Disponible).
+	measure 'Título disponible' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
+			    VAR cv = [c]
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real])
+			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido]))
+			VAR n = COUNTROWS(FILTER(t, [_d] < 0))
+			VAR peor = TOPN(1, t, [_d], ASC)
+			VAR cpeor = MAXX(peor, [c])
+			VAR nombre = LOWER(MAXX(FILTER(ALL(dim_centro_coste), dim_centro_coste[centro_coste] = cpeor), dim_centro_coste[nombre]))
+			VAR valor = MAXX(peor, [_d])
+			VAR inicio = SWITCH(n, 1, "Un centro tiene", 2, "Dos centros tienen", 3, "Tres centros tienen", 4, "Cuatro centros tienen", 5, "Cinco centros tienen", 6, "Seis centros tienen", 7, "Siete centros tienen", 8, "Ocho centros tienen", 9, "Nueve centros tienen", 10, "Diez centros tienen")
+			RETURN IF(n = 0, "Ningún centro tiene el disponible en negativo",
+			    inicio & " el disponible en negativo; el de " & nombre & " es de −" & FORMAT(ABS(valor), "#,0") & " €")
+		displayFolder: 05 Textos de las páginas
+		lineageTag: b3e9471f-b5a5-567b-8955-ad4e930b8a35
+
+	/// Texto de las páginas. Nota de la página 2 con la fecha del cierre y la definición del disponible.
+	measure 'Texto nota del disponible' =
+			VAR _mc = [Mes de cierre]
+			VAR hasta = IF(MONTH(_mc) = 1, "enero", "enero a " & FORMAT(_mc, "mmmm"))
+			RETURN "A " & [Texto fecha de cierre] & ". Disponible = presupuesto de " & hasta & " − real de " & hasta
+			    & " − comprometido de los pedidos abiertos. Hay aviso si es negativo o si queda por debajo del 5 % del presupuesto de "
+			    & YEAR(_mc) & "."
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 80dd3dfa-a427-5837-b18f-9cfb9ab1c682
+
+	/// Texto de las páginas. Texto alternativo del gráfico del disponible, con la fecha del cierre.
+	measure 'Texto alternativo del disponible' =
+			"Gráfico de barras: disponible de cada centro a " & [Texto fecha de cierre]
+			    & ", en naranja si es negativo, en ámbar si está por debajo del 5 % y en gris si no tiene aviso"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 9bf937e6-e8c6-546f-bd7e-998b6d5036c4
+
+	/// Texto de las páginas. Titular de la página 3: desviaciones del año del cierre que pasan el umbral y cuántas son desfavorables (D1).
+	measure 'Título desviaciones del año' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR f = FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc
+			    && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0
+			    && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto])
+			    && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000)
+			VAR n = COUNTROWS(f)
+			VAR nd = COUNTROWS(FILTER(f, real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))
+			RETURN "En " & _ac & " pasan el umbral " & n & " desviaciones, " & nd & " de ellas desfavorables"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 51967c60-10c6-55d8-abf5-b2721e80b9c4
+
+	/// Texto de las páginas. Titular de la página 4: lo que la ampliación pasa de lo aprobado y los pedidos antiguos (D3).
+	measure 'Título pedidos y proyectos' =
+			VAR s = CALCULATE([Previsión por encima de lo aprobado €], REMOVEFILTERS())
+			VAR p = [Pedidos antiguos]
+			VAR proyecto = IF(s > 0, "La ampliación de la flotación pasará " & FORMAT(s, "#,0") & " € de lo aprobado", "Ningún proyecto pasa de lo aprobado")
+			RETURN proyecto & " y " & p & " pedidos llevan más de seis meses abiertos"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 92066c34-0db8-5c0d-80db-e9dca8acaba0
+
+	/// Texto de las páginas. Nota de la página 4 con la fecha del cierre y la del pedido antiguo (D3).
+	measure 'Texto nota de los pedidos' =
+			"A " & [Texto fecha de cierre] & ". Un pedido antiguo es uno abierto con fecha de pedido del "
+			    & FORMAT(EOMONTH([Mes de cierre], -6), "dd/mm/yyyy") & " o anterior."
+		displayFolder: 05 Textos de las páginas
+		lineageTag: a38c962e-6168-562d-b148-4f912f29c0dc
+
+	/// Texto de las páginas. Subtítulo del gráfico de proyectos: lo que la ampliación pasa de lo aprobado, en euros y en porcentaje.
+	measure 'Subtítulo de los proyectos' =
+			VAR s = CALCULATE([Previsión por encima de lo aprobado €], REMOVEFILTERS())
+			VAR a = CALCULATE(SUMX(FILTER(VALUES(dim_proyecto[proyecto]), [Previsión a terminación €] - [Importe aprobado €] >= 0.005), [Importe aprobado €]), REMOVEFILTERS())
+			RETURN IF(s > 0, "En €. La ampliación pasa de lo aprobado en " & FORMAT(s, "#,0") & " €, un " & FORMAT(100 * s / a, "0.0") & " % más", "En €. Ningún proyecto pasa de lo aprobado")
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 8af543c9-4cda-56a7-b706-85878fa77c10
+
+	/// Texto de las páginas. Título de la tabla de pedidos antiguos, con su número.
+	measure 'Título tabla de pedidos antiguos' =
+			"Los " & [Pedidos antiguos] & " pedidos antiguos, de mayor a menor"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: f0a63b1a-5cfe-5cc0-89f9-6c785be45b32
+
+	/// Texto de las páginas. Nota de la página 5 con los años y los meses que cubren los cuadres del inmovilizado.
+	measure 'Texto nota de los cuadres' =
+			VAR _mc = [Mes de cierre]
+			VAR meses = COUNTROWS(FILTER(ALL(hechos_balance_inmovilizado[mes]), hechos_balance_inmovilizado[mes] <= _mc))
+			VAR primero = YEAR(CALCULATE(MIN(hechos_balance_inmovilizado[mes]), REMOVEFILTERS()))
+			RETURN "Cuadres de " & primero & " a " & YEAR(_mc) & ", " & meses & " meses · no cambian con el filtro"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: c894cfb1-5ac5-57ee-aab2-1c95762a820f
+
+	/// Texto de las páginas. Titular de la página 5: el mes más caro por tonelada en más centros principales del año del cierre y cuántas toneladas menos se trataron ese mes en los cuatro, frente a la media de los otros meses cerrados.
+	measure 'Título coste por tonelada' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR centros = SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), dim_centro_coste[clase_centro] = "principal"), "c", dim_centro_coste[centro_coste])
+			VAR meses = SELECTCOLUMNS(FILTER(ALL(Calendario[inicio_mes]), YEAR(Calendario[inicio_mes]) = _ac && Calendario[inicio_mes] <= _mc), "m", Calendario[inicio_mes])
+			VAR caros = ADDCOLUMNS(centros, "_m",
+			VAR c = [c]
+			VAR k = ADDCOLUMNS(meses, "_k", VAR m = [m] RETURN CALCULATE([Coste por tonelada €], REMOVEFILTERS(Calendario), REMOVEFILTERS(dim_centro_coste), TREATAS({c}, dim_centro_coste[centro_coste]), TREATAS({m}, Calendario[inicio_mes])))
+			RETURN MAXX(TOPN(1, k, [_k], DESC), [m]))
+			VAR modo = TOPN(1, GROUPBY(caros, [_m], "_n", COUNTX(CURRENTGROUP(), 1)), [_n], DESC, [_m], ASC)
+			VAR mm = MAXX(modo, [_m])
+			VAR n = MAXX(modo, [_n])
+			VAR caidas = ADDCOLUMNS(centros, "_c",
+			VAR c = [c]
+			VAR tm = MAXX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = mm), real_presupuesto_mes[toneladas_reales])
+			VAR resto = AVERAGEX(FILTER(meses, [m] <> mm), VAR x = [m] RETURN MAXX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = x), real_presupuesto_mes[toneladas_reales]))
+			RETURN 1 - DIVIDE(tm, resto))
+			VAR nombre = FORMAT(mm, "mmmm")
+			VAR palabra = SWITCH(n, 1, "un centro", 2, "dos centros", 3, "tres centros", 4, "los cuatro centros")
+			RETURN UPPER(LEFT(nombre, 1)) & MID(nombre, 2, 20) & " es el mes más caro por tonelada en " & palabra & ": se trató entre un " & FORMAT(100 * MINX(caidas, [_c]), "0") & " % y un " & FORMAT(100 * MAXX(caidas, [_c]), "0") & " % menos"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 88dc68e2-6af8-5fd1-831f-46848d86d1cd
+
+	/// Texto de las páginas. Título del gráfico de la página 3: en cuántos meses cerrados del año pasan el umbral más desviaciones favorables que desfavorables, en los diez centros (D1).
+	measure 'Título favorables y desfavorables por mes' =
+			VAR _mc = [Mes de cierre]
+			VAR _ac = YEAR(_mc)
+			VAR f = FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc
+			    && NOT ISBLANK(real_presupuesto_mes[presupuesto]) && real_presupuesto_mes[presupuesto] <> 0
+			    && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) * 100 > 5 * ABS(real_presupuesto_mes[presupuesto])
+			    && ABS(real_presupuesto_mes[real] - real_presupuesto_mes[presupuesto]) > 5000)
+			VAR meses = SELECTCOLUMNS(FILTER(ALL(Calendario[inicio_mes]), YEAR(Calendario[inicio_mes]) = _ac && Calendario[inicio_mes] <= _mc), "m", Calendario[inicio_mes])
+			VAR n = COUNTROWS(FILTER(meses,
+			    VAR x = [m]
+			    RETURN COUNTROWS(FILTER(f, real_presupuesto_mes[mes] = x && real_presupuesto_mes[real] < real_presupuesto_mes[presupuesto]))
+			        > COUNTROWS(FILTER(f, real_presupuesto_mes[mes] = x && real_presupuesto_mes[real] > real_presupuesto_mes[presupuesto]))))
+			VAR t = COUNTROWS(meses)
+			VAR palabra = SWITCH(n, 0, "ninguno", 1, "uno", 2, "dos", 3, "tres", 4, "cuatro", 5, "cinco", 6, "seis", 7, "siete", 8, "ocho", 9, "nueve", 10, "diez", 11, "once", 12, "doce")
+			VAR total = SWITCH(t, 1, "un", 2, "dos", 3, "tres", 4, "cuatro", 5, "cinco", 6, "seis", 7, "siete", 8, "ocho", 9, "nueve", 10, "diez", 11, "once", 12, "doce")
+			RETURN "Las favorables pasan el umbral más que las desfavorables en " & palabra & " de los " & total & " meses"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 3deeda70-658d-50b4-9846-b055910b4aa8
+
+	/// Texto de las páginas. Texto alternativo de la tabla del disponible, con el periodo del año del cierre.
+	measure 'Texto alternativo de la tabla del disponible' =
+			VAR _mc = [Mes de cierre]
+			VAR hasta = IF(MONTH(_mc) = 1, "enero", "enero a " & FORMAT(_mc, "mmmm"))
+			RETURN "Tabla por centro: presupuesto y real de " & hasta & ", comprometido, disponible y su parte del presupuesto anual"
+		displayFolder: 05 Textos de las páginas
+		lineageTag: 77275f52-1f46-5487-96f0-7bec26a9fc8b
+
 	column soporte
 		lineageTag: 5a0f7ec7-1625-4249-981c-266faf8f2d10
 		isNameInferred

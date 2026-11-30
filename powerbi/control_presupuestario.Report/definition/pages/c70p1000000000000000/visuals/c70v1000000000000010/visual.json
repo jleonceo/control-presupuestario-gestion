@@ -354,8 +354,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'El real queda por debajo del presupuesto en seis de los diez meses cerrados de 2026'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título meses por debajo"
                 }
               }
             },

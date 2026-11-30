@@ -43,7 +43,7 @@
               },
               "queryRef": "_Medidas.Presupuesto hasta el cierre €",
               "nativeQueryRef": "Presupuesto hasta el cierre €",
-              "displayName": "Ppto. ene-oct"
+              "displayName": "Ppto. hasta el cierre"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Medidas.Real hasta el cierre €",
               "nativeQueryRef": "Real hasta el cierre €",
-              "displayName": "Real ene-oct"
+              "displayName": "Real hasta el cierre"
             },
             {
               "field": {
@@ -261,8 +261,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'Tabla por centro: presupuesto y real de enero a octubre, comprometido, disponible y su parte del presupuesto anual'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Texto alternativo de la tabla del disponible"
                 }
               }
             }

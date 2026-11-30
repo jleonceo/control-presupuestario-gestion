@@ -296,8 +296,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Los 26 pedidos antiguos, de mayor a menor'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título tabla de pedidos antiguos"
                 }
               }
             },

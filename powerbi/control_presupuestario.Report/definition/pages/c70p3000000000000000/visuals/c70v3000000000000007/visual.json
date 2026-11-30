@@ -395,8 +395,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Las favorables pasan el umbral más que las desfavorables en nueve de los diez meses'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título favorables y desfavorables por mes"
                 }
               }
             },

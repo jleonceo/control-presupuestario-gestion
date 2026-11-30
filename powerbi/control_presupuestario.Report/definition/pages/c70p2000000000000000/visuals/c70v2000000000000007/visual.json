@@ -341,8 +341,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'Gráfico de barras: disponible de cada centro a 31/10/2026, en naranja si es negativo, en ámbar si está por debajo del 5 % y en gris si no tiene aviso'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Texto alternativo del disponible"
                 }
               }
             }
