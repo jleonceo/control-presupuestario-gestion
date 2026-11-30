@@ -58,4 +58,6 @@ pedidos dados aparte. Caso en rojo: un centro sin pedidos que entra en la cifra.
 - Cambio del 30/11/2026 (reglas 1.22): en la pregunta 2 la amortización de los meses que quedan sale del registro de
   activos, también en la reprevisión de 2023 a 2025. Con el presupuesto, el cierre de la planta quedaba en
   17.399.390,49 € y el error de la reprevisión en el 1,2 %; ahora 17.428.786,53 € y el 2,0 %. La amortización
-  presupuestada se aprobó antes de las altas del año y no las lleva.
+  presupuestada se aprobó antes de las altas del año y no las lleva. El error de la reprevisión crece porque, de julio
+  a diciembre, la amortización presupuestada se quedaba corta y compensaba el menor gasto de las demás cuentas; el
+  registro la acierta casi entera.

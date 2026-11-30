@@ -150,6 +150,9 @@ def parte_b():
     comprobar("y el presupuesto de noviembre y diciembre. " not in html and "noviembre y diciembre presupuestados;" not in html
               and html.count("la amortización que queda, del registro de activos") == 2,
               "B11 el cierre previsto se explica con la amortización de noviembre y diciembre del registro de activos")
+    # B12 · La página 6 dice por qué el error de la reprevisión crece con la amortización del registro
+    comprobar("corto y compensaba el menor gasto del resto." in html,
+              "B12 la página 6 explica que el presupuesto de la amortización se quedaba corto y compensaba el resto")
 
 
 if __name__ == "__main__":
