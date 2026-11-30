@@ -258,16 +258,15 @@ def apartados(j, P):
         f"<h1>La ampliación del área de flotación costará {eur(amp['sobre_aprobado'])} más de lo aprobado si se "
         f"confirma un pedido de {eur(p700['comprometido'])}</h1>"
         f"<p>Informe para el equipo directivo · datos de enero de 2023 a octubre de 2026 · cierre de octubre de 2026 · "
-        f"emitido el {FECHA_EMISION} · preparado por control de gestión. Junto a cada comparación con el presupuesto, F "
-        "es favorable y D, desfavorable.</p>")
+        f"emitido el {FECHA_EMISION} · preparado por control de gestión.</p>")
     A["resumen"] = (
         "<h2>Resumen ejecutivo</h2><ul>"
         "<li>La ampliación del área de flotación, la etapa que separa el cobre del mineral, costará "
-        f"<b>{eur(amp['sobre_aprobado'])} más de lo aprobado (D)</b>. Todo el exceso sale de un pedido de equipos de "
+        f"<b>{eur(amp['sobre_aprobado'])} más de lo aprobado (desfavorable)</b>. Todo el exceso sale de un pedido de equipos de "
         f"<b>{eur(p700['comprometido'])}</b>, hecho el {fecha_p} y sin recibir nada.</li>"
-        f"<li>Mantenimiento se ha pasado en <b>{eur(sob_ped)} (D)</b> de enero a octubre. De ellos, "
+        f"<li>Mantenimiento se ha pasado en <b>{eur(sob_ped)} (desfavorable)</b> de enero a octubre. De ellos, "
         f"<b>{eur(avisado)}</b> venían de pedidos hechos antes del mes en que llegaron.</li>"
-        f"<li>La planta gastará en 2026 un <b>{pct(bajo_pct)} menos</b> de lo presupuestado (F). No es ahorro: la "
+        f"<li>La planta gastará en 2026 un <b>{pct(bajo_pct)} menos</b> de lo presupuestado (favorable). No es ahorro: la "
         f"cantidad de reactivos y bolas va <b>{eur(-cant26)}</b> por debajo de un consumo estándar que hay que "
         "revisar.</li>"
         f"<li>El <b>{pct(cifra(P, 'P3', 'parte del comprometido en pedidos antiguos'))}</b> del comprometido, lo pedido y "
@@ -288,24 +287,24 @@ def apartados(j, P):
         f"presupuesto y ya se han recibido {eur(e['real'])}. El pedido de {eur(p700['comprometido'])} es del mismo día "
         f"que lo recibido. Si no hace falta, la ampliación acaba en lo aprobado, {eur(amp['importe_aprobado'])}.</li>"
         f"<li><b>La mayor parte está en reparaciones.</b> Mantenimiento se pasa {eur(rep)} en reparaciones y conservación "
-        f"(D). Su disponible, el presupuesto menos lo gastado y lo comprometido, es de {eur(disp['MANT']['disponible'])} "
-        f"(D). De todo lo avisado con pedidos en la planta, el {pct(falsas)} era de centros que acabaron sin "
+        f"(desfavorable). Su disponible, el presupuesto menos lo gastado y lo comprometido, es de {eur(disp['MANT']['disponible'])} "
+        f"(desfavorable). De todo lo avisado con pedidos en la planta, el {pct(falsas)} era de centros que acabaron sin "
         "sobrecoste.</li>"
         f"<li><b>Los reactivos se consumen menos y se pagan más.</b> De enero a octubre, la cantidad va "
-        f"{eur(-cant26)} por debajo del estándar (F). El precio va {eur(precio26)} por encima (D).</li>"
-        f"<li><b>Casi todo lo antiguo de los centros es de mantenimiento.</b> Uno de los 26 pedidos antiguos es el de la "
+        f"{eur(-cant26)} por debajo del estándar (favorable). El precio va {eur(precio26)} por encima (desfavorable).</li>"
+        f"<li><b>Casi todos los pedidos antiguos de los centros son de mantenimiento.</b> Uno de los 26 pedidos antiguos es el de la "
         f"ampliación. De los otros {len(restos)}, {len(r_mant)} son de mantenimiento, con "
         f"{eur(sum(f['comprometido'] for f in r_mant))}.</li>"
         f"<li><b>El presupuesto de 2027 baja {eur(cierre - pres27)} frente al cierre previsto de 2026.</b> La amortización "
-        f"baja {eur(-am)} (F). Las cuentas que dependen de las toneladas suben {eur(flex)} (D): de 2023 a 2025 la planta "
+        f"baja {eur(-am)} (favorable). Las cuentas que dependen de las toneladas suben {eur(flex)} (desfavorable): de 2023 a 2025 la planta "
         f"trató entre {g.numero(min(ton_hist) / 1e6, 2)} y {g.numero(max(ton_hist) / 1e6, 2)} millones de toneladas. "
         f"Quedan aparte {eur(pend)} de gasto sin presupuesto.</li>"
         f"<li><b>La inversión es rentable con poco margen.</b> Su tasa interna es del {pct(100 * tir)} sobre "
         f"{anios_inv} años. Con los flujos descontados se recupera en {g.numero(plazo, 2, chr(160) + 'años')}.</li></ul>")
     A["limites"] = (
         "<h3>Límites</h3><ul>"
-        "<li>2026 lleva diez meses: noviembre y diciembre van con su presupuesto; la amortización, con el registro de "
-        "activos. La previsión de un centro se ha "
+        "<li>De 2026 hay diez meses cerrados. El cierre previsto usa el presupuesto de noviembre y diciembre, salvo la "
+        "amortización, que sale del registro de activos. La previsión de un centro se ha "
         f"desviado hasta un {pct(err_centro)} en años anteriores.</li>"
         "<li>Ningún pedido indica si está anulado.</li>"
         "<li>Los flujos de la inversión los facilita la empresa.</li>"
@@ -315,21 +314,21 @@ def apartados(j, P):
     A["recomendaciones"] = (
         "<h3>Recomendaciones</h3><ol>"
         f"<li><b>Comprobar el pedido de {eur(p700['comprometido'])} de la ampliación.</b> Si no hace falta, anularlo; si hace falta, "
-        f"ampliar lo aprobado o recortar alcance. Dirección financiera, este mes. Por los {eur(amp['sobre_aprobado'])} "
-        "de más (D).</li>"
+        f"ampliar lo aprobado o recortar alcance. Dirección financiera, este mes. Sale de los {eur(amp['sobre_aprobado'])} "
+        "por encima de lo aprobado (desfavorable).</li>"
         "<li><b>Explicar el sobrecoste de mantenimiento.</b> Sobre todo, reparaciones. Mientras su disponible sea "
         "negativo, cada pedido nuevo pasa por la dirección financiera. Responsable de mantenimiento, plazo "
-        f"por fijar. Por los {eur(sob_ped)} (D).</li>"
-        f"<li><b>Aprobar el presupuesto de 2027.</b> Dirección financiera, antes del 01/01/2027. Por los {eur(pres27)} "
+        f"por fijar. Sale del sobrecoste de {eur(sob_ped)} (desfavorable).</li>"
+        f"<li><b>Aprobar el presupuesto de 2027.</b> Dirección financiera, antes del 01/01/2027. Propone {eur(pres27)} "
         "para la planta.</li>"
-        f"<li><b>Decidir la inversión propuesta.</b> Dirección financiera, antes del {inicio}, su inicio previsto. Por su "
-        f"valor actual neto de {eur(van)}.</li>"
-        f"<li><b>Revisar los pedidos antiguos de los centros.</b> Compras, plazo por fijar. Por los "
-        f"{eur(org['centros de coste']['comprometido_antiguo'])} que restan del disponible y pueden no llegar.</li>"
+        f"<li><b>Decidir la inversión propuesta.</b> Dirección financiera, antes del {inicio}, su inicio previsto. Su "
+        f"valor actual neto es de {eur(van)}.</li>"
+        f"<li><b>Revisar los pedidos antiguos de los centros.</b> Compras, plazo por fijar. Sus "
+        f"{eur(org['centros de coste']['comprometido_antiguo'])} restan del disponible y pueden no llegar.</li>"
         f"<li><b>Revisar el consumo estándar de reactivos y bolas.</b> Flotación lleva {racha} meses por debajo. Control "
-        f"de gestión, plazo por fijar. Por los {eur(-cant26)} de 2026 (F).</li>"
+        f"de gestión, plazo por fijar. En 2026 va {eur(-cant26)} por debajo (favorable).</li>"
         f"<li><b>Revisar las horas presupuestadas de montaje.</b> {obras['obras_en_revision']} de {obras['obras']} obras "
-        "terminadas superan en más de un 10 % sus horas. Jefe de montaje, plazo por fijar. Por los "
+        "terminadas superan en más de un 10 % sus horas. Jefe de montaje, plazo por fijar. Hay "
         f"{eur(sin_cargar)} de nóminas de montaje sin cargar a ninguna obra desde 2023.</li></ol>")
     A["anexo"] = (
         "<h2>Anexo: trabajo realizado</h2><ul>"
@@ -353,7 +352,7 @@ def rec_texto(P):
     """El recuento del umbral de explicación, con su F y su D."""
     rec = P["P5"]["tablas"]["recuento"]
     return (f"{rec['pasan']} de {g.numero(rec['filas_con_presupuesto'], 0)} desviaciones mensuales superan el umbral a "
-            f"partir del cual se explican ({rec['D']} D y {rec['F']} F)")
+            f"partir del cual se explican ({rec['D']} desfavorables y {rec['F']} favorables)")
 
 
 # =====================================================================================================================

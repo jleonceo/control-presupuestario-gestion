@@ -20,6 +20,7 @@ Sale con 0 si todo pasa y con 1 si algo falla.
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -82,7 +83,7 @@ def parte_a(m):
               "A6 el anexo en la página 2 para el script")
     comprobar(not para(m, m.comprobar_paginas, ["a", "b", "Anexo: trabajo realizado"]),
               "A6 tres páginas con el anexo en la tercera pasan")
-    # Ninguna comprobación escrita a mano
+    # Error 24
     codigo = SCRIPT.read_text(encoding="utf-8")
     comprobar(m.buscar_si_escritos('x = {"paginas_ok": True}') != [], "A7 el buscador de síes escritos encuentra uno")
     comprobar(m.buscar_si_escritos(codigo) == [], f"A7 el script no lleva síes escritos: {m.buscar_si_escritos(codigo)}")
@@ -134,6 +135,21 @@ def parte_b():
     # B11 · Los límites dicen que la amortización de noviembre y diciembre sale del registro de activos (reglas 1.22)
     comprobar("noviembre y diciembre van con su presupuesto." not in html and "registro de activos" in html,
               "B11 los límites dicen que la amortización que queda sale del registro de activos")
+    crudo = (CASO / "informes" / "informe_ejecutivo.html").read_text(encoding="utf-8")
+
+    # B12 · Fuera de las tablas, favorable y desfavorable se escriben enteras: el lector no tiene que saber qué es F o D
+    # (reglas de negocio, apartado 6, versión 1.23)
+    sin_tablas = re.sub(r"<table.*?</table>|<svg.*?</svg>|<style.*?</style>|<script.*?</script>", " ", crudo, flags=re.S)
+    texto_fd = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sin_tablas))
+    letras = re.findall(r"\((?:F|D)\)|\d+ D y \d+ F", texto_fd)
+    comprobar(not letras, f"B12 sin F ni D sueltas fuera de las tablas: {letras[:5]}")
+    comprobar("F es favorable" not in texto_fd, "B12 sin la definición de F y D, que ya no hace falta")
+    # B13 · Ninguna frase comprimida: los límites en frases enteras y cada recomendación dice de qué hallazgo sale
+    # (revisión de densidad del 30/11)
+    for comprimida in ("lleva diez meses:", "; la amortización, con", "Casi todo lo antiguo", ". Por los ", ". Por su "):
+        comprobar(comprimida not in texto_fd, f"B13 el texto no dice «{comprimida}»")
+    comprobar("salvo la amortización, que sale del registro de activos" in texto_fd,
+              "B13 los límites dicen en una frase de dónde sale la amortización de noviembre y diciembre")
     comprobar(sal["paginas"] <= 3 and sal["pagina_del_anexo"] == 3, f"B5 páginas: {sal['paginas']}, anexo en {sal['pagina_del_anexo']}")
     comprobar(all(v <= sal["topes"][k] for k, v in sal["palabras"].items()), f"B6 palabras dentro de sus topes: {sal['palabras']}")
 

@@ -45,8 +45,7 @@ ENTORNO = "control_presupuestario"  # el entorno de conda de environment.yml
 # El título del informe lleva la condición del pedido, como el del ejecutivo: sin él, la ampliación acaba en lo aprobado
 TITULO = "La ampliación del área de flotación costará {sobre} más de lo aprobado si se confirma un pedido de {pedido}"
 LECTOR = ("Para la dirección financiera. Datos de enero de 2023 a octubre de 2026; el mes que se cierra es octubre de "
-          "2026. Preparado por control de gestión. Junto a cada comparación con el presupuesto, F es favorable y D, "
-          "desfavorable.")
+          "2026. Preparado por control de gestión. En las tablas, F es favorable y D, desfavorable.")
 
 # Orden fijo de las páginas que no son anexo: de él salen los números de página que citan otras páginas
 CLAVES = ["resumen", "ampliacion", "mantenimiento", "avisos", "antiguos", "cierre", "reactivos", "desviaciones",
@@ -356,20 +355,19 @@ def pagina_resumen(inf, c, pos, filas):
                    "resumen", panel="Resumen")
     exigir(round(c["p700"]["comprometido"]) == 700000 and c["decisiones"][0][2] == "Este mes",
            "el título nombra el pedido de 700.000 € y su plazo es este mes")
-    p.cifra_clave(eur(c["amp"]["sobre_aprobado"]), "por encima de lo aprobado en la ampliación del área de flotación (D)",
+    p.cifra_clave(eur(c["amp"]["sobre_aprobado"]), "por encima de lo aprobado en la ampliación del área de flotación (desfavorable)",
                   f"Si se confirma un pedido de {eur(c['p700']['comprometido'])}")
-    p.cifra_clave(eur(c["sob"]), "sobrecoste de mantenimiento (D)", "De enero a octubre")
+    p.cifra_clave(eur(c["sob"]), "sobrecoste de mantenimiento (desfavorable)", "De enero a octubre")
     p.cifra_clave(eur(c["pres27"]), "presupuesto de 2027 para la planta",
                   f"Con {g.numero(c['ton27'] / 1e6, 1)} millones de toneladas")
     p.cifra_clave(eur(c["van"]), f"valor actual neto de la inversión propuesta de {eur(P['P8']['tablas']['inversion'])}",
                   "Con una tasa del 8,20 %")
     p.apartado("Análisis ejecutivo",
-               f"El cierre previsto de la planta para 2026 queda un {pct(bajo)} por debajo de su presupuesto (F), pero no "
-               f"es ahorro. La cantidad de reactivos y bolas va {eur(-c['cant'])} por debajo de un consumo estándar que "
-               "lleva años sin cumplirse. El dinero en riesgo está en un pedido de la ampliación y en las reparaciones "
-               "de mantenimiento. El inmovilizado y la amortización cuadran con la contabilidad todos los meses. Tres "
-               "límites pesan en las decisiones: el presupuesto de 2027 supone más toneladas que cualquier año de 2023 "
-               "a 2025, no lleva la amortización de la ampliación y las horas de las obras se calculan sin fichar.")
+               f"El cierre previsto de la planta para 2026 queda un {pct(bajo)} por debajo de su presupuesto (favorable), pero no "
+               "es un ahorro. "
+               f"El consumo de reactivos y bolas va {eur(-c['cant'])} por debajo de su estándar, que lleva años sin "
+               "cumplirse y hay que revisar. El dinero en riesgo está en dos sitios: un pedido de la ampliación y las "
+               "reparaciones de mantenimiento.")
     p.apartado("Próximo paso", f"Dirección financiera: aprueba este mes las {LETRA[len(c['decisiones'])]} decisiones de "
                                f"la página {pos['decision']}. La primera es comprobar ese pedido.")
     disp = {f["centro_coste"]: f for f in P["P4"]["tablas"]["por_centro"]}
@@ -378,26 +376,26 @@ def pagina_resumen(inf, c, pos, filas):
         ["1. Presupuesto de 2027", f"{eur(c['pres27'])} para la planta, {eur(c['cierre'] - c['pres27'])} menos que el "
                                    "cierre previsto de 2026", "Aprobar el presupuesto de 2027"],
         ["2. Cierre de 2026", f"{eur(c['cierre'])} en la planta, {eur(c['pres26'] - c['cierre'])} por debajo del "
-                              "presupuesto (F)", "Usar este cierre como base del presupuesto de 2027"],
+                              "presupuesto (favorable)", "Usar este cierre como base del presupuesto de 2027"],
         ["3. Pedidos antiguos y gasto sin presupuesto",
          f"{cifra(P, 'P3', 'pedidos antiguos (más de seis meses)')} pedidos con "
          f"{eur(cifra(P, 'P3', 'comprometido de los pedidos antiguos'))}; "
          f"{eur(cifra(P, 'P3', 'gasto sin presupuesto en su centro y cuenta (D10)'))} de gasto sin presupuesto de 2023 "
          "a 2026", "Revisar los pedidos antiguos y el gasto sin presupuesto con su responsable"],
         ["4. Disponible de cada centro", f"{eur(cifra(P, 'P4', 'disponible de los diez centros'))} en los diez centros; "
-                                         f"mantenimiento, {eur(disp['MANT']['disponible'])} (D)",
+                                         f"mantenimiento, {eur(disp['MANT']['disponible'])} (desfavorable)",
          "Explicar el sobrecoste de mantenimiento"],
         ["5. Desviaciones que superan el umbral", f"{rec['pasan']} de {g.numero(rec['filas_con_presupuesto'], 0)}; en "
-                                                  f"reactivos y bolas, la cantidad va {eur(-c['cant'])} por debajo (F) "
+                                                  f"reactivos y bolas, la cantidad va {eur(-c['cant'])} por debajo (favorable) "
                                                   "en 2026", "Revisar el consumo estándar de reactivos y bolas"],
         ["6. Coste por tonelada", f"De {g.numero(p6[(c['anio'], 'TRIT')], 4, ' €')} en trituración a "
                                   f"{g.numero(p6[(c['anio'], 'MOLI')], 4, ' €')} en molienda en 2026",
          "Ninguna decisión: sirve de referencia"],
         ["7. Proyecto por encima de lo aprobado", f"La ampliación del área de flotación, {eur(c['amp']['sobre_aprobado'])} "
-                                                  "(D)", f"Comprobar el pedido de {eur(c['p700']['comprometido'])}"],
+                                                  "(desfavorable)", f"Comprobar el pedido de {eur(c['p700']['comprometido'])}"],
         ["8. Inversión propuesta y fotovoltaica", f"Valor actual neto de {eur(c['van'])}, tasa interna del "
                                                   f"{pct(100 * c['tir'])}; {pct(-fv['variacion_pct'])} menos kWh "
-                                                  "comprados por tonelada (F)", "Decidir la inversión propuesta"],
+                                                  "comprados por tonelada (favorable)", "Decidir la inversión propuesta"],
         ["9. Cuadre del inmovilizado", f"Cuadra al céntimo los {cifra(P, 'P9', 'meses que cuadran al céntimo')} meses",
          "Ninguna decisión: está cuadrado"],
         ["10. Amortización contable y fiscal", "Cuadra con la contabilidad; la base del impuesto de 2023 a 2025 sube "
@@ -449,23 +447,23 @@ def pagina_mantenimiento(inf, c, pos, filas):
     corr, a = c["corr"], c["anio"]
     p = inf.pagina(f"El cierre previsto de mantenimiento para 2026 supera su presupuesto en {eur(c['sob'])}", "resultado",
                    panel="Mantenimiento")
-    p.cifra_clave(eur(disp["MANT"]["disponible"]), "disponible a 31/10/2026 (D)",
+    p.cifra_clave(eur(disp["MANT"]["disponible"]), "disponible a 31/10/2026 (desfavorable)",
                   "El presupuesto de enero a octubre menos lo gastado y lo comprometido")
-    p.cifra_clave(eur(c["rep"]), "por encima del presupuesto en reparaciones y conservación (D)", "De enero a octubre")
+    p.cifra_clave(eur(c["rep"]), "por encima del presupuesto en reparaciones y conservación (desfavorable)", "De enero a octubre")
     # El correctivo es de la cuenta de repuestos y las reparaciones, de otra: las dos cifras se suman, no se solapan
     p.cifra_clave(eur(corr[(a, "correctivo")]["desviacion"]),
-                  "por encima en repuestos del mantenimiento correctivo, el de averías (D)", "De enero a octubre")
+                  "por encima en repuestos del mantenimiento correctivo, el de averías (desfavorable)", "De enero a octubre")
     etiquetas = [str(x) if x < a else f"{x}, enero a octubre" for x in c["anios"]]
     valores = [corr[(x, "correctivo")]["desviacion"] for x in c["anios"]]
     for et, v in zip(etiquetas, valores):
         apuntar(filas, pos["mantenimiento"], "correctivo frente a su presupuesto", et, "desviación (D)", v, "€")
     p.grafico(g.barras_ordenadas(etiquetas, valores, decimales=0, unidad=" €", ordenar=False, medida="desviación"), "",
-              f"Desviación de los repuestos del mantenimiento correctivo frente a su presupuesto, en euros (D). {a} lleva diez meses y no "
+              f"Desviación de los repuestos del mantenimiento correctivo frente a su presupuesto, en euros (desfavorable). {a} lleva diez meses y no "
               f"se compara con los años completos. Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
                "Reparaciones y repuestos son cuentas distintas. Los repuestos del correctivo pasan de su presupuesto los "
                "cuatro años; de 2023 a 2025 el exceso bajó cada año. El "
-               f"preventivo de 2026 va {eur(-corr[(a, 'preventivo')]['desviacion'])} por debajo (F). Mantenimiento es el "
+               f"preventivo de 2026 va {eur(-corr[(a, 'preventivo')]['desviacion'])} por debajo (favorable). Mantenimiento es el "
                "único centro con pedidos que acaba con sobrecoste.")
     p.apartado("Próximo paso", "Pide al responsable de mantenimiento que explique el sobrecoste, empezando por las "
                                "reparaciones.")
@@ -509,7 +507,7 @@ def pagina_avisos(inf, c, pos, filas):
     p.apartado("Análisis ejecutivo",
                "Un sobrecoste está avisado si viene de un pedido hecho antes del mes en que llegó. Ese pedido se pudo "
                "parar o recortar con el disponible a la vista. Energía y administración no compran con pedidos y van "
-               f"aparte. Su sobrecoste neto es de {eur(sin_ped)} (D). Lo empujan {eur(altas)} de amortización de "
+               f"aparte. Su sobrecoste neto es de {eur(sin_ped)} (desfavorable). Lo empujan {eur(altas)} de amortización de "
                "activos dados de alta en marzo, que el presupuesto no llevaba; el resto de sus cuentas va por debajo y "
                "lo compensa en parte.")
     p.apartado("Próximo paso", "Revisa el disponible de mantenimiento antes de aprobar cada pedido nuevo.")
@@ -577,10 +575,10 @@ def pagina_cierre(inf, c, pos, filas):
         f"Cierre previsto menos presupuesto de 2026 de los cuatro centros que más se separan, en euros. Fuente: {c['fuente']}",
         decimales=[0, 0])
     p.apartado("Análisis ejecutivo",
-               "El cierre previsto suma lo real hasta octubre y el presupuesto de noviembre y diciembre; la amortización, del "
-               "registro de activos. A junio de 2023 a 2025 erró como mucho un "
-               f"{pct(err_planta)} en la planta y un {pct(err_centro)} en un centro. Con el presupuesto, la amortización "
-               f"fallaba un {pct(e_pres)} y tapaba el menor gasto del resto; con el registro falla un {pct(e_reg)}.")
+               "Suma lo gastado hasta octubre y lo presupuestado para noviembre y diciembre. Hecha en junio de cada año "
+               f"de 2023 a 2025, habría fallado como mucho un {pct(err_planta)} en la planta y un {pct(err_centro)} en un "
+               f"centro. La amortización sale del registro de activos, que falla un {pct(e_reg)}; el presupuesto se "
+               f"quedaba un {pct(e_pres)} corto y tapaba el menor gasto del resto.")
     p.apartado("Próximo paso", "Usa este cierre como base del presupuesto de 2027.")
 
 
@@ -591,11 +589,11 @@ def pagina_reactivos(inf, c, pos, filas):
     a = c["anio"]
     p = inf.pagina(f"Flotación lleva {c['racha']['FLOT']} meses seguidos consumiendo menos reactivos que su estándar",
                    "resultado", panel="Reactivos y bolas")
-    p.cifra_clave(eur(-c["cant"]), "por debajo del estándar en cantidad de reactivos y bolas en 2026 (F)",
+    p.cifra_clave(eur(-c["cant"]), "por debajo del estándar en cantidad de reactivos y bolas en 2026 (favorable)",
                   "De enero a octubre")
-    p.cifra_clave(eur(c["precio"]), "por encima del estándar en precio en 2026 (D)", "De enero a octubre")
-    p.cifra_clave(pct(kt[("FLOT", a)]["diferencia_pct"]), "kilos por tonelada en flotación frente al estándar en 2026 (F)",
-                  f"En molienda, {pct(kt[('MOLI', a)]['diferencia_pct'])} (F)")
+    p.cifra_clave(eur(c["precio"]), "por encima del estándar en precio en 2026 (desfavorable)", "De enero a octubre")
+    p.cifra_clave(pct(kt[("FLOT", a)]["diferencia_pct"]), "kilos por tonelada en flotación frente al estándar en 2026 (favorable)",
+                  f"En molienda, {pct(kt[('MOLI', a)]['diferencia_pct'])} (favorable)")
     anios = sorted({x for _, x in kt})
     series = {"Flotación, real": [kt[("FLOT", x)]["kilos_real_t"] for x in anios],
               "Flotación, estándar": [kt[("FLOT", x)]["kilos_estandar_t"] for x in anios],
@@ -611,10 +609,10 @@ def pagina_reactivos(inf, c, pos, filas):
                   f"Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
                "El consumo estándar son los kilos de reactivos y bolas que el presupuesto asigna a las toneladas "
-               f"tratadas de verdad. Flotación está por debajo {c['racha']['FLOT']} meses seguidos; molienda, "
-               f"{c['racha']['MOLI']}. Una desviación de ocho meses seguidos con el mismo signo es estructural: se busca "
-               "su causa; si es el estándar, se corrige. Ese menor consumo no es un ahorro que se pueda atribuir a los "
-               "centros.")
+               f"tratadas de verdad. Flotación lleva {c['racha']['FLOT']} meses seguidos por debajo y molienda, "
+               f"{c['racha']['MOLI']}. Cuando una desviación mantiene el mismo signo ocho meses seguidos, es estructural "
+               "y hay que buscar su causa, que puede ser el propio estándar. Ese menor consumo no es un ahorro que se "
+               "pueda atribuir a los centros.")
     p.apartado("Próximo paso", "Revisa el consumo estándar de flotación y de molienda antes de aprobar el presupuesto "
                                "de 2027.")
 
@@ -649,9 +647,9 @@ def pagina_desviaciones(inf, c, pos, filas):
     p.apartado("Análisis ejecutivo",
                "Una desviación supera el umbral si pasa a la vez del 5 % de su presupuesto y de 5.000 €. Lo superan "
                f"{rec['pasan']} de {g.numero(rec['filas_con_presupuesto'], 0)} combinaciones de centro, cuenta y mes: "
-               f"{rec['D']} D y {rec['F']} F. Las otras {sin_partir}, de cuentas que no dependen de las toneladas, "
-               "no se parten: cada una se explica por su causa. Las que más se repiten son las de mantenimiento en "
-               "reparaciones y en aprovisionamientos.")
+               f"{rec['D']} desfavorables y {rec['F']} favorables. Las de cuentas que dependen de las toneladas se separan en "
+               f"actividad, cantidad y precio. Las otras {sin_partir} se explican una a una. Las que más se repiten son las "
+               "de mantenimiento en reparaciones y en aprovisionamientos.")
     p.apartado("Próximo paso", "Pide a cada responsable que explique sus desviaciones en cantidad y global; a compras, "
                                "las de precio.")
 
@@ -734,7 +732,7 @@ def pagina_inversion(inf, c, pos, filas):
                   "para recuperar la inversión con los flujos descontados",
                   f"{g.numero(cifra(P, 'P8', 'plazo de recuperación sin descontar'), 2)} sin descontar")
     # La pieza pone en mayúscula la primera letra de la etiqueta: no puede empezar por «kWh»
-    p.cifra_clave(pct(fv["variacion_pct"]), "energía comprada por tonelada, en kWh, tras la fotovoltaica (F)",
+    p.cifra_clave(pct(fv["variacion_pct"]), "energía comprada por tonelada, en kWh, tras la fotovoltaica (favorable)",
                   "De abril a octubre de 2026 frente a los mismos meses de 2025")
     # Solo las tasas enteras: el eje de la pieza es de categorías, y el 8,20 % entre el 8 y el 9 deformaría la curva
     tasas = [t for t in sorted(c["sens"]) if abs(100 * t - round(100 * t)) < 1e-9]
@@ -792,7 +790,7 @@ def pagina_obras(inf, c, pos, filas):
     p = inf.pagina(f"{o['obras_en_revision']} de las {o['obras']} obras terminadas superan en más de un 10 % sus horas "
                    "presupuestadas", "resultado", panel="Las obras solares")
     p.cifra_clave(eur(o["margen"]), "margen directo de las obras terminadas", f"El {pct(o['margen_pct'])} de su importe")
-    p.cifra_clave(pct(o["horas_de_mas_pct"]), "horas de más sobre las presupuestadas (D)",
+    p.cifra_clave(pct(o["horas_de_mas_pct"]), "horas de más sobre las presupuestadas (desfavorable)",
                   f"{eur(o['desviacion_horas_eur'])} de sobrecoste en horas, a 22,58 € la hora")
     p.cifra_clave(eur(o["descuento_eur"]), "margen que se cede en descuentos",
                   f"Sin ellos, el margen sería del {pct(o['margen_sin_descuento_pct'])}")
@@ -834,7 +832,7 @@ def pagina_limites(inf, c, pos, filas):
         ["Presupuesto de 2027: punto de partida",
          f"El cierre previsto lleva noviembre y diciembre presupuestados, salvo la amortización; en un centro se "
          f"desvió hasta un {pct(err_centro)}"],
-        # Las toneladas de 2027 son la actividad del encargo (reglas, apartado 7), no una previsión de control de gestión
+        # Las toneladas de 2027 son la actividad de la petición (reglas, apartado 7), no una previsión de control de gestión
         ["Presupuesto de 2027: toneladas",
          f"Supone {g.numero(c['ton27'] / 1e6, 1)} millones, las del briefing; en 2026 lleva "
          f"{g.numero(c['ton26'], 0, ' t')} de enero a octubre"],

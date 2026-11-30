@@ -156,10 +156,25 @@ def parte_b():
         v = next(x["valor"] for x in P["P2"]["cifras"] if x["nombre"] == nombre)
         return f"{abs(v):.1f}".replace(".", ",") + " %"
     e681 = "error de la amortización (681) de julio a diciembre de 2023 a 2025 de la planta, con el "
-    comprobar(f"fallaba un {pct1(e681 + 'presupuesto')} y tapaba el menor gasto del resto; con el registro falla un "
-              f"{pct1(e681 + 'registro de activos')}." in html
-              and f"en la planta y un {pct1('error máximo de la reprevisión de un centro, sin signo')} en un centro." in html,
-              "B12 la página 6 da el error por centro y el de la amortización con el presupuesto y con el registro")
+    # La frase se lee de una vez: sin la forma comprimida «A junio de 2023 a 2025 erró» (revisión de densidad del 30/11)
+    comprobar(f"que falla un {pct1(e681 + 'registro de activos')}; el presupuesto se quedaba un "
+              f"{pct1(e681 + 'presupuesto')} corto y tapaba el menor gasto del resto." in html
+              and f"en la planta y un {pct1('error máximo de la reprevisión de un centro, sin signo')} en un centro." in html
+              and "A junio de" not in html,
+              "B12 la página 6 da el error por centro y el de la amortización con el registro y con el presupuesto")
+    # B14 · Los resúmenes de las páginas 1 y 8, una idea por frase (revisión de densidad del 30/11)
+    comprobar("por debajo de su presupuesto (favorable), pero no es un ahorro." in html
+              and "se separan en actividad, cantidad y precio." in html,
+              "B14 la página 1 dice que no es un ahorro y la 8 cómo se separan las desviaciones de las toneladas")
+    comprobar("es estructural: se busca su causa;" not in html and "es estructural y hay que buscar su causa" in html,
+              "B14 la página 7 explica qué es una desviación estructural sin encadenar dos signos")
+
+    # B13 · Fuera de las tablas, favorable y desfavorable se escriben enteras: el lector no tiene que saber qué es F o D
+    # (reglas de negocio, apartado 6, versión 1.23)
+    sin_tablas = re.sub(r"<table.*?</table>|<svg.*?</svg>|<style.*?</style>|<script.*?</script>", " ", crudo, flags=re.S)
+    texto_fd = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sin_tablas))
+    letras = re.findall(r"\((?:F|D)\)|\d+ D y \d+ F", texto_fd)
+    comprobar(not letras, f"B13 sin F ni D sueltas fuera de las tablas: {letras[:5]}")
 
 
 if __name__ == "__main__":

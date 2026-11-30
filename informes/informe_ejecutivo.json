@@ -1,11 +1,11 @@
 {
   "fecha_datos": "2026-10-31",
-  "fecha_ejecucion": "2026-11-30T14:07:01",
+  "fecha_ejecucion": "2026-11-30T20:37:56",
   "palabras": {
-    "resumen": 281,
-    "encontrado": 245,
-    "limites": 79,
-    "recomendaciones": 195,
+    "resumen": 268,
+    "encontrado": 246,
+    "limites": 86,
+    "recomendaciones": 198,
     "anexo": 164
   },
   "topes": {
