@@ -46,12 +46,6 @@ The plant is the eight cost centres of the concentrator: four production centres
 shipping) and four service centres (maintenance, energy and utilities, laboratory and administration). The ten
 centres add the two of the solar division.
 
-Python computes each main figure along two paths that start from different tables. If they do not match to the cent,
-the script stops with an error.
-
-Power BI recomputes the same figures with its own measures ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)).
-Access recomputes question 3 from the input data ([`access/README.md`](access/README.md)).
-
 ## The reports
 
 - **Final report** ([open](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html),
@@ -122,8 +116,8 @@ pattern for each report.
 
 **Power Query and Power BI.** The semantic model in [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) uses
 Power Query to load the tables in `data/processed/` and the control JSON files in `informes/`: 29 tables, 47
-relationships and 105 DAX measures. The 76 measures of the eleven questions recompute the Python figures and match
-`informes/indicadores.json` in the `comprobaciones` and `control_python` tables. The 28 dashboard measures were checked
+relationships and 105 DAX measures. The 76 measures of the eleven questions recompute the Python figures
+([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) and match `informes/indicadores.json` in the `comprobaciones` and `control_python` tables. The 28 dashboard measures were checked
 with pandas against `data/processed/`. The report has five pages, with the October 2026 close and year and cost
 centre slicers. The pages are in Spanish:
 
@@ -197,7 +191,10 @@ documents, all in Spanish:
 Each answer comes from an indicator in [`informes/indicadores.json`](informes/indicadores.json), which carries the
 number of its question (P1 to P11), and from a function in [`scripts/07_indicadores.py`](scripts/07_indicadores.py).
 Codes D1 to D17 are the management accounting decisions numbered in the
-[business rules](docs/negocio/reglas-negocio.md). The indicator names are in Spanish, like the rules.
+[business rules](docs/negocio/reglas-negocio.md). The indicator names are in Spanish, like the rules. The figures in
+the table of the eleven questions were also recomputed with pandas for this README, from the fact tables in
+`data/processed/` rather than from the analysis working table. They all match. The one partial exception is the
+budgeted tonnage for November and December 2026 used by question 1, which comes from that working table.
 
 | Question | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|
@@ -212,10 +209,6 @@ Codes D1 to D17 are the management accounting decisions numbered in the
 | 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
 | 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
 | 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
-
-The figures in the table of the eleven questions were also recomputed with pandas for this README, from the fact
-tables in `data/processed/` rather than from the analysis working table. They all match. The one partial exception is
-the budgeted tonnage for November and December 2026 used by question 1, which comes from that working table.
 
 ## The tests
 

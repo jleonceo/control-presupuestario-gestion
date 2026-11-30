@@ -46,12 +46,6 @@ La planta son los ocho centros de la concentradora: cuatro principales (triturac
 expedición) y cuatro auxiliares (mantenimiento, energía y servicios, laboratorio y administración). Los diez centros
 suman además los dos de la división solar.
 
-Cada cifra principal se calcula en Python por dos caminos que parten de tablas distintas. Si no coinciden al céntimo,
-el script para con un error.
-
-Power BI rehace las mismas cifras con sus propias medidas ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)).
-Access rehace la pregunta 3 desde los datos de entrada ([`access/README.md`](access/README.md)).
-
 ## Los informes
 
 - **Informe final** ([abrir](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html),
@@ -119,7 +113,8 @@ y los patrones de cada informe.
 
 **Power Query y Power BI.** El modelo semántico de [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) carga
 con Power Query las tablas de `data/processed/` y los JSON de control de `informes/`: 29 tablas, 47 relaciones y 105
-medidas DAX. Las 76 de las once preguntas rehacen las cifras de Python y cuadran con `informes/indicadores.json` en las
+medidas DAX. Las 76 de las once preguntas rehacen las cifras de Python
+([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) y cuadran con `informes/indicadores.json` en las
 tablas `comprobaciones` y `control_python`. Las 28 del cuadro de mando se cuadraron con pandas sobre `data/processed/`.
 El informe tiene cinco páginas, con el cierre de octubre de 2026 y segmentadores de año y de centro de coste:
 
@@ -194,6 +189,10 @@ principal:
 Cada respuesta sale de un indicador de [`informes/indicadores.json`](informes/indicadores.json), que lleva el número de
 su pregunta (P1 a P11), y de una función de [`scripts/07_indicadores.py`](scripts/07_indicadores.py). Los códigos D1 a
 D17 son las decisiones de control de gestión numeradas en las [reglas de negocio](docs/negocio/reglas-negocio.md).
+Las cifras de la tabla de las once preguntas se recalcularon además con pandas para este README, desde las tablas de
+hechos de `data/processed/` y no desde la tabla de trabajo del análisis. Coinciden todas. La única excepción parcial
+son las toneladas presupuestadas de noviembre y diciembre de 2026 que usa la pregunta 1, que salen de esa tabla de
+trabajo.
 
 | Pregunta | Indicador (`preguntas`, `cifras`) | Función |
 |---|---|---|
@@ -208,11 +207,6 @@ D17 son las decisiones de control de gestión numeradas en las [reglas de negoci
 | 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
 | 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
 | 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
-
-Las cifras de la tabla de las once preguntas se recalcularon además con pandas para este README, desde las tablas de
-hechos de `data/processed/` y no desde la tabla de trabajo del análisis. Coinciden todas. La única excepción parcial
-son las toneladas presupuestadas de noviembre y diciembre de 2026 que usa la pregunta 1, que salen de esa tabla de
-trabajo.
 
 ## Las pruebas
 
