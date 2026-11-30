@@ -1,5 +1,26 @@
 # Cambios
 
+## v1.4 · 30/11/2026
+
+El modelo de Power BI deja de estar atado al cierre de octubre de 2026: ninguna medida lleva la fecha escrita. Las
+cifras de las once preguntas no cambian. Se añaden dos que explican el error de la reprevisión.
+
+- La medida «Mes de cierre» toma del calendario el último mes cerrado, que marca Python. De ella sacan sus fechas 58
+  medidas: el año, el fin de mes, los meses que quedan y el límite del pedido antiguo. Se quedan con sus años las dos de
+  la fotovoltaica y los años 2023 a 2025 que fija una regla, igual que en Python (`c5ffcb3`).
+- 21 medidas pierden el año o el mes del nombre, por ejemplo «Cierre previsto planta €». Las tablas de comprobación y
+  las páginas del informe usan ya los nombres nuevos; las 181 filas de comprobación dan diferencia cero (`c5ffcb3`).
+- Una prueba nueva pone el cierre en septiembre de 2026 y compara siete medidas con Python para ese mes. Antes del
+  cambio fallaban seis; ahora coinciden las siete (`c5ffcb3`).
+- El error de la amortización de julio a diciembre de 2023 a 2025 es del −8,7 % con el presupuesto y del −1,0 % con el
+  registro de activos. Son dos cifras nuevas de la pregunta 2, con su segunda vía y su medida en Power BI (`9d324e5`).
+- La página 6 del informe final recupera el error máximo de un centro (7,1 %) y da esas dos cifras, leídas del JSON
+  (`00eb4b9`).
+- En Python, la fecha del pedido antiguo (D3) se calcula desde la fecha de referencia y deja de ir escrita. Con un
+  cierre a final de septiembre da el 31 de marzo (`9d324e5`).
+- El diccionario de medidas explica el mes de cierre y sus variables; los README dicen que el modelo sirve para
+  cualquier cierre y dónde se fija en Python (`b03951a`, `6664343`).
+
 ## v1.3 · 30/11/2026
 
 Esta versión explica por qué crece el error de la reprevisión desde la v1.2 y ordena la portada y la documentación
