@@ -131,6 +131,9 @@ def parte_b():
               "B9 sin «de los … € de menor gasto» ni la decisión 3 justificada por el cierre previsto")
     comprobar("cada pedido nuevo pasa por la dirección financiera" in html,
               "B10 la recomendación de mantenimiento lleva la aprobación de pedidos por la dirección financiera")
+    # B11 · Los límites dicen que la amortización de noviembre y diciembre sale del registro de activos (reglas 1.22)
+    comprobar("noviembre y diciembre van con su presupuesto." not in html and "registro de activos" in html,
+              "B11 los límites dicen que la amortización que queda sale del registro de activos")
     comprobar(sal["paginas"] <= 3 and sal["pagina_del_anexo"] == 3, f"B5 páginas: {sal['paginas']}, anexo en {sal['pagina_del_anexo']}")
     comprobar(all(v <= sal["topes"][k] for k, v in sal["palabras"].items()), f"B6 palabras dentro de sus topes: {sal['palabras']}")
 

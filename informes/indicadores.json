@@ -3,7 +3,7 @@
   "version_metodo": "27/11/2026",
   "script": "scripts/07_indicadores.py",
   "fecha_datos": "2026-10-31",
-  "fecha_ejecucion": "2026-11-28T20:25:17",
+  "fecha_ejecucion": "2026-11-30T14:06:53",
   "entradas": [
     {
       "ruta": "data/processed/real_presupuesto_mes.parquet",
@@ -291,7 +291,7 @@
           "valor": 17760407.67871593,
           "unidad": "€",
           "filas": 576,
-          "segunda_via": 17760407.67871593,
+          "segunda_via": 17760407.678715922,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto; toneladas de hechos_actividad",
           "coinciden": true
         },
@@ -333,10 +333,10 @@
         },
         {
           "nombre": "amortización (681) de 2027 de la planta menos el cierre previsto de 2026",
-          "valor": -511906.2300000001,
+          "valor": -541302.2700000001,
           "unidad": "€",
           "filas": null,
-          "segunda_via": -511906.23,
+          "segunda_via": -541302.27,
           "origen_segunda_via": "forma cerrada menos el real y el presupuesto de la 681 de las tablas de hechos",
           "coinciden": true,
           "fd": "F"
@@ -353,7 +353,7 @@
       ],
       "referencia": {
         "que_es": "cierre previsto de 2026 de los diez centros",
-        "valor": 17929551.939999998,
+        "valor": 17960059.1,
         "filas": 50
       },
       "comprobaciones": {
@@ -428,7 +428,7 @@
           {
             "centro_coste": "ADMI",
             "cuenta": "681",
-            "cierre": 102888.88,
+            "cierre": 114000.0,
             "flexibiliza": false,
             "se_flexibiliza": false,
             "factor": null,
@@ -468,7 +468,7 @@
           {
             "centro_coste": "ENER",
             "cuenta": "681",
-            "cierre": 226636.1,
+            "cierre": 243532.14,
             "flexibiliza": false,
             "se_flexibiliza": false,
             "factor": null,
@@ -628,7 +628,7 @@
           {
             "centro_coste": "GGSO",
             "cuenta": "681",
-            "cierre": 22111.239999999998,
+            "cierre": 23222.36,
             "flexibiliza": false,
             "se_flexibiliza": false,
             "factor": null,
@@ -738,7 +738,7 @@
           {
             "centro_coste": "MANT",
             "cuenta": "681",
-            "cierre": 75027.72,
+            "cierre": 76416.6,
             "flexibiliza": false,
             "se_flexibiliza": false,
             "factor": null,
@@ -4985,13 +4985,13 @@
           },
           {
             "centro_coste": "MANT",
-            "cierre": 3972653.7399999998,
+            "cierre": 3974042.62,
             "anual": 4046333.2137803966,
             "pendiente_de_revisar": 0.0
           },
           {
             "centro_coste": "ENER",
-            "cierre": 592923.06,
+            "cierre": 609819.1,
             "anual": 626317.0366462036,
             "pendiente_de_revisar": 0.0
           },
@@ -5003,7 +5003,7 @@
           },
           {
             "centro_coste": "ADMI",
-            "cierre": 1349721.94,
+            "cierre": 1360833.0599999998,
             "anual": 1380476.060088843,
             "pendiente_de_revisar": 0.0
           },
@@ -5015,7 +5015,7 @@
           },
           {
             "centro_coste": "GGSO",
-            "cierre": 322866.47,
+            "cierre": 323977.58999999997,
             "anual": 322532.99,
             "pendiente_de_revisar": 0.0
           }
@@ -5065,16 +5065,16 @@
           },
           {
             "centro_coste": "MANT",
-            "cierre_previsto_anterior": 75027.72,
+            "cierre_previsto_anterior": 76416.6,
             "calendario_registro": 78499.92,
-            "diferencia": 3472.199999999997,
+            "diferencia": 2083.3199999999924,
             "fd": "D"
           },
           {
             "centro_coste": "ENER",
-            "cierre_previsto_anterior": 226636.1,
+            "cierre_previsto_anterior": 243532.14,
             "calendario_registro": 255543.68,
-            "diferencia": 28907.579999999987,
+            "diferencia": 12011.539999999979,
             "fd": "D"
           },
           {
@@ -5086,9 +5086,9 @@
           },
           {
             "centro_coste": "ADMI",
-            "cierre_previsto_anterior": 102888.88,
+            "cierre_previsto_anterior": 114000.0,
             "calendario_registro": 130666.68000000001,
-            "diferencia": 27777.800000000003,
+            "diferencia": 16666.680000000008,
             "fd": "D"
           },
           {
@@ -5100,9 +5100,9 @@
           },
           {
             "centro_coste": "GGSO",
-            "cierre_previsto_anterior": 22111.239999999998,
+            "cierre_previsto_anterior": 23222.36,
             "calendario_registro": 21777.76,
-            "diferencia": -333.47999999999956,
+            "diferencia": -1444.6000000000022,
             "fd": "F"
           }
         ],
@@ -5122,14 +5122,14 @@
       "pregunta": "¿En cuántos euros cerrará 2026 cada centro?",
       "decision": "el cierre del año",
       "planteamiento": "metodo/04_planteamientos.md, fila P2",
-      "medida": "cierre previsto = real de los meses cerrados + presupuesto de los que quedan",
-      "referencia_planteada": "el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025 frente a su real",
-      "caso_en_rojo": "un mes sin cerrar que entra con real cero",
+      "medida": "cierre previsto = real de los meses cerrados + presupuesto de los que quedan, salvo la amortización (681), que sale del registro de activos (reglas 1.22)",
+      "referencia_planteada": "el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025, con la misma regla, frente a su real",
+      "caso_en_rojo": "un mes sin cerrar que entra con real cero; la amortización que queda tomada del presupuesto",
       "funcion": "otra",
       "funcion_adaptada": null,
       "estado": "OK",
       "poblacion": {
-        "regla": "real de los meses cerrados + presupuesto de noviembre y diciembre; reprevisión de 2023 a 2025 rehecha a junio en los ocho centros de la planta",
+        "regla": "real de los meses cerrados + presupuesto de noviembre y diciembre, salvo la amortización, que sale del registro de activos; reprevisión de 2023 a 2025 rehecha a junio en los ocho centros de la planta, con la misma regla",
         "periodo": "2026; reprevisión 2023 a 2025",
         "filas": 586,
         "unidad": "centro y cuenta",
@@ -5146,36 +5146,54 @@
           "coinciden": true
         },
         {
+          "nombre": "amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos",
+          "valor": 412765.6699999999,
+          "unidad": "€",
+          "filas": null,
+          "segunda_via": 412765.6699999999,
+          "origen_segunda_via": "dotaciones de la 681 del extracto y cuota de cada activo, en forma cerrada",
+          "coinciden": true
+        },
+        {
+          "nombre": "presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa",
+          "valor": 383369.62999999995,
+          "unidad": "€",
+          "filas": null,
+          "segunda_via": 383369.62999999995,
+          "origen_segunda_via": "real_presupuesto_mes de noviembre y diciembre",
+          "coinciden": true
+        },
+        {
           "nombre": "cierre previsto de 2026 de la planta",
-          "valor": 17399390.490000002,
+          "valor": 17428786.53,
           "unidad": "€",
           "filas": 8,
-          "segunda_via": 17399390.490000002,
+          "segunda_via": 17428786.53,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto",
           "coinciden": true,
           "fd": "F"
         },
         {
           "nombre": "cierre previsto de 2026 de los diez centros",
-          "valor": 17929551.94,
+          "valor": 17960059.1,
           "unidad": "€",
           "filas": 10,
-          "segunda_via": 17929551.939999998,
+          "segunda_via": 17960059.099999998,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto",
           "coinciden": true
         },
         {
           "nombre": "error máximo de la reprevisión de la planta, sin signo",
-          "valor": 1.1597220907161825,
+          "valor": 2.0271952841537284,
           "unidad": "%",
           "filas": 3,
-          "segunda_via": 1.1597220907162042,
+          "segunda_via": 2.0271952841537506,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto",
           "coinciden": true
         },
         {
           "nombre": "error máximo de la reprevisión de un centro, sin signo",
-          "valor": 7.13884326197235,
+          "valor": 7.138843261972368,
           "unidad": "%",
           "filas": 24,
           "segunda_via": 7.138843261972367,
@@ -5217,6 +5235,7 @@
             "centro_coste": "TRIT",
             "real_cerrado": 1115880.83,
             "presupuesto_sin_cerrar": 257040.41,
+            "que_queda": 257040.41,
             "cierre": 1372921.24,
             "presupuesto_anual": 1431666.67,
             "frente_al_presupuesto": -58745.429999999935,
@@ -5226,6 +5245,7 @@
             "centro_coste": "MOLI",
             "real_cerrado": 3527076.08,
             "presupuesto_sin_cerrar": 779800.5,
+            "que_queda": 779800.5,
             "cierre": 4306876.58,
             "presupuesto_anual": 4603766.550000001,
             "frente_al_presupuesto": -296889.97000000067,
@@ -5235,6 +5255,7 @@
             "centro_coste": "FLOT",
             "real_cerrado": 3029599.23,
             "presupuesto_sin_cerrar": 668122.64,
+            "que_queda": 668122.64,
             "cierre": 3697721.87,
             "presupuesto_anual": 3895733.85,
             "frente_al_presupuesto": -198011.97999999998,
@@ -5244,6 +5265,7 @@
             "centro_coste": "EXPE",
             "real_cerrado": 1083957.12,
             "presupuesto_sin_cerrar": 253071.59999999998,
+            "que_queda": 253071.59999999998,
             "cierre": 1337028.7200000002,
             "presupuesto_anual": 1469233.44,
             "frente_al_presupuesto": -132204.71999999974,
@@ -5253,24 +5275,27 @@
             "centro_coste": "MANT",
             "real_cerrado": 3375214.23,
             "presupuesto_sin_cerrar": 597439.51,
-            "cierre": 3972653.7399999998,
+            "que_queda": 598828.39,
+            "cierre": 3974042.62,
             "presupuesto_anual": 3578166.55,
-            "frente_al_presupuesto": 394487.18999999994,
+            "frente_al_presupuesto": 395876.0700000003,
             "fd": "D"
           },
           {
             "centro_coste": "ENER",
             "real_cerrado": 491777.45999999996,
             "presupuesto_sin_cerrar": 101145.6,
-            "cierre": 592923.06,
+            "que_queda": 118041.64,
+            "cierre": 609819.1,
             "presupuesto_anual": 545499.99,
-            "frente_al_presupuesto": 47423.070000000065,
+            "frente_al_presupuesto": 64319.109999999986,
             "fd": "D"
           },
           {
             "centro_coste": "LABO",
             "real_cerrado": 621903.18,
             "presupuesto_sin_cerrar": 147640.16,
+            "que_queda": 147640.16,
             "cierre": 769543.3400000001,
             "presupuesto_anual": 810666.89,
             "frente_al_presupuesto": -41123.54999999993,
@@ -5280,15 +5305,17 @@
             "centro_coste": "ADMI",
             "real_cerrado": 1099001.88,
             "presupuesto_sin_cerrar": 250720.06,
-            "cierre": 1349721.94,
+            "que_queda": 261831.18,
+            "cierre": 1360833.0599999998,
             "presupuesto_anual": 1326000.03,
-            "frente_al_presupuesto": 23721.909999999916,
+            "frente_al_presupuesto": 34833.029999999795,
             "fd": "D"
           },
           {
             "centro_coste": "MONT",
             "real_cerrado": 165704.68,
             "presupuesto_sin_cerrar": 41590.299999999996,
+            "que_queda": 41590.299999999996,
             "cierre": 207294.97999999998,
             "presupuesto_anual": 206203.96000000002,
             "frente_al_presupuesto": 1091.0199999999604,
@@ -5298,43 +5325,44 @@
             "centro_coste": "GGSO",
             "real_cerrado": 261506.65,
             "presupuesto_sin_cerrar": 61359.82,
-            "cierre": 322866.47,
+            "que_queda": 62470.94,
+            "cierre": 323977.58999999997,
             "presupuesto_anual": 319085.88,
-            "frente_al_presupuesto": 3780.5899999999674,
+            "frente_al_presupuesto": 4891.709999999963,
             "fd": "D"
           }
         ],
         "reprevision_conjunto": [
           {
             "anio": 2023,
-            "previsto": 17030969.74,
+            "previsto": 17119303.06,
             "real": 16871203.939999998,
-            "error": 159765.80000000075,
-            "error_pct": 0.9469733195578973
+            "error": 248099.12000000104,
+            "error_pct": 1.4705478096425706
           },
           {
             "anio": 2024,
-            "previsto": 17353310.54,
+            "previsto": 17502120.08,
             "real": 17154367.55,
-            "error": 198942.98999999836,
-            "error_pct": 1.1597220907161825
+            "error": 347752.52999999747,
+            "error_pct": 2.0271952841537284
           },
           {
             "anio": 2025,
-            "previsto": 17632835.32,
+            "previsto": 17689085.32,
             "real": 17618731.1,
-            "error": 14104.219999998808,
-            "error_pct": 0.08005241648758012
+            "error": 70354.21999999881,
+            "error_pct": 0.3993149086655781
           }
         ],
         "reprevision_por_centro": [
           {
             "anio": 2023,
             "centro_coste": "ADMI",
-            "previsto": 1350930.1,
+            "previsto": 1350930.0999999999,
             "real": 1350508.21,
-            "error": 421.8900000001304,
-            "error_pct": 0.031239350999586326
+            "error": 421.88999999989755,
+            "error_pct": 0.031239350999569086
           },
           {
             "anio": 2023,
@@ -5347,34 +5375,34 @@
           {
             "anio": 2023,
             "centro_coste": "EXPE",
-            "previsto": 1406691.8599999999,
+            "previsto": 1406691.86,
             "real": 1312961.5899999999,
-            "error": 93730.27000000002,
-            "error_pct": 7.13884326197235
+            "error": 93730.27000000025,
+            "error_pct": 7.138843261972368
           },
           {
             "anio": 2023,
             "centro_coste": "FLOT",
-            "previsto": 3641811.71,
+            "previsto": 3666811.7299999995,
             "real": 3464703.3,
-            "error": 177108.41000000015,
-            "error_pct": 5.111791534934612
+            "error": 202108.4299999997,
+            "error_pct": 5.833354619427289
           },
           {
             "anio": 2023,
             "centro_coste": "LABO",
-            "previsto": 791504.56,
+            "previsto": 796504.5399999999,
             "real": 777067.23,
-            "error": 14437.330000000075,
-            "error_pct": 1.8579254719054457
+            "error": 19437.30999999994,
+            "error_pct": 2.5013678674881117
           },
           {
             "anio": 2023,
             "centro_coste": "MANT",
-            "previsto": 3691585.62,
+            "previsto": 3691585.6199999996,
             "real": 3880586.17,
-            "error": -189000.5499999998,
-            "error_pct": -4.870412399578279
+            "error": -189000.55000000028,
+            "error_pct": -4.870412399578291
           },
           {
             "anio": 2023,
@@ -5387,18 +5415,18 @@
           {
             "anio": 2023,
             "centro_coste": "TRIT",
-            "previsto": 1268142.5699999998,
+            "previsto": 1326475.89,
             "real": 1313256.74,
-            "error": -45114.17000000016,
-            "error_pct": -3.435289431676563
+            "error": 13219.149999999907,
+            "error_pct": 1.0065929682569081
           },
           {
             "anio": 2024,
             "centro_coste": "ADMI",
-            "previsto": 1319497.13,
+            "previsto": 1327830.47,
             "real": 1323394.33,
-            "error": -3897.2000000001863,
-            "error_pct": -0.294485166790777
+            "error": 4436.139999999898,
+            "error_pct": 0.33520923427259186
           },
           {
             "anio": 2024,
@@ -5411,10 +5439,10 @@
           {
             "anio": 2024,
             "centro_coste": "EXPE",
-            "previsto": 1394897.81,
+            "previsto": 1413647.8099999998,
             "real": 1334782.42,
-            "error": 60115.39000000013,
-            "error_pct": 4.503759496622688
+            "error": 78865.3899999999,
+            "error_pct": 5.908482822241538
           },
           {
             "anio": 2024,
@@ -5427,26 +5455,26 @@
           {
             "anio": 2024,
             "centro_coste": "LABO",
-            "previsto": 797254.55,
+            "previsto": 797254.5499999999,
             "real": 771869.6,
-            "error": 25384.95000000007,
-            "error_pct": 3.288761469553934
+            "error": 25384.949999999953,
+            "error_pct": 3.288761469553919
           },
           {
             "anio": 2024,
             "centro_coste": "MANT",
-            "previsto": 3861199.26,
+            "previsto": 3875782.6199999996,
             "real": 3991282.76,
-            "error": -130083.5,
-            "error_pct": -3.259190285982144
+            "error": -115500.14000000013,
+            "error_pct": -2.8938100090909153
           },
           {
             "anio": 2024,
             "centro_coste": "MOLI",
-            "previsto": 4352975.24,
+            "previsto": 4460118.08,
             "real": 4334075.1,
-            "error": 18900.140000000596,
-            "error_pct": 0.4360824296745711
+            "error": 126042.98000000045,
+            "error_pct": 2.908186339456842
           },
           {
             "anio": 2024,
@@ -5459,18 +5487,18 @@
           {
             "anio": 2025,
             "centro_coste": "ADMI",
-            "previsto": 1301922.52,
+            "previsto": 1301922.5200000003,
             "real": 1301685.02,
-            "error": 237.5,
-            "error_pct": 0.018245581408012208
+            "error": 237.50000000023283,
+            "error_pct": 0.018245581408030096
           },
           {
             "anio": 2025,
             "centro_coste": "ENER",
-            "previsto": 506173.24,
+            "previsto": 524923.24,
             "real": 524011.62,
-            "error": -17838.380000000005,
-            "error_pct": -3.404195502382181
+            "error": 911.6199999999953,
+            "error_pct": 0.17396942457115652
           },
           {
             "anio": 2025,
@@ -5491,18 +5519,18 @@
           {
             "anio": 2025,
             "centro_coste": "LABO",
-            "previsto": 794384.8,
+            "previsto": 794384.7999999999,
             "real": 787128.79,
-            "error": 7256.010000000009,
-            "error_pct": 0.9218326266531311
+            "error": 7256.009999999893,
+            "error_pct": 0.9218326266531164
           },
           {
             "anio": 2025,
             "centro_coste": "MANT",
-            "previsto": 3794182.33,
+            "previsto": 3794182.3299999996,
             "real": 3987010.09,
-            "error": -192827.75999999978,
-            "error_pct": -4.83640010050739
+            "error": -192827.76000000024,
+            "error_pct": -4.836400100507401
           },
           {
             "anio": 2025,
@@ -5515,10 +5543,10 @@
           {
             "anio": 2025,
             "centro_coste": "TRIT",
-            "previsto": 1358487.25,
+            "previsto": 1395987.25,
             "real": 1382694.95,
-            "error": -24207.699999999953,
-            "error_pct": -1.7507621619649334
+            "error": 13292.300000000047,
+            "error_pct": 0.961332794337612
           }
         ],
         "por_centro_y_cuenta": [
@@ -5529,6 +5557,7 @@
             "presupuesto_sin_cerrar": 63333.34,
             "presupuesto_anual": 380000.04,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 63333.34,
             "cierre": 370500.0399999999,
             "frente_al_presupuesto": -9500.000000000058,
             "fd": "F"
@@ -5540,6 +5569,7 @@
             "presupuesto_sin_cerrar": 12276.22,
             "presupuesto_anual": 72000.03,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 12276.22,
             "cierre": 63315.26,
             "frente_al_presupuesto": -8684.769999999997,
             "fd": "F"
@@ -5551,6 +5581,7 @@
             "presupuesto_sin_cerrar": 132497.28,
             "presupuesto_anual": 618320.64,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 132497.28,
             "cierre": 620559.33,
             "frente_al_presupuesto": 2238.689999999944,
             "fd": "D"
@@ -5562,6 +5593,7 @@
             "presupuesto_sin_cerrar": 31946.56,
             "presupuesto_anual": 191679.36000000002,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 31946.56,
             "cierre": 192458.43,
             "frente_al_presupuesto": 779.0699999999779,
             "fd": "D"
@@ -5573,8 +5605,9 @@
             "presupuesto_sin_cerrar": 10666.66,
             "presupuesto_anual": 63999.96,
             "sin_presupuesto_que_queda": false,
-            "cierre": 102888.88,
-            "frente_al_presupuesto": 38888.920000000006,
+            "que_queda": 21777.780000000002,
+            "cierre": 114000.0,
+            "frente_al_presupuesto": 50000.04,
             "fd": "D"
           },
           {
@@ -5584,6 +5617,7 @@
             "presupuesto_sin_cerrar": 18414.32,
             "presupuesto_anual": 107999.98999999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 18414.32,
             "cierre": 95439.12,
             "frente_al_presupuesto": -12560.869999999995,
             "fd": "F"
@@ -5595,6 +5629,7 @@
             "presupuesto_sin_cerrar": 44165.76,
             "presupuesto_anual": 206106.88,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 44165.76,
             "cierre": 206721.66,
             "frente_al_presupuesto": 614.7799999999988,
             "fd": "D"
@@ -5606,6 +5641,7 @@
             "presupuesto_sin_cerrar": 10648.86,
             "presupuesto_anual": 63893.16,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 10648.86,
             "cierre": 64126.18,
             "frente_al_presupuesto": 233.0199999999968,
             "fd": "D"
@@ -5617,8 +5653,9 @@
             "presupuesto_sin_cerrar": 27916.66,
             "presupuesto_anual": 167499.96,
             "sin_presupuesto_que_queda": false,
-            "cierre": 226636.1,
-            "frente_al_presupuesto": 59136.140000000014,
+            "que_queda": 44812.7,
+            "cierre": 243532.14,
+            "frente_al_presupuesto": 76032.18000000002,
             "fd": "D"
           },
           {
@@ -5628,6 +5665,7 @@
             "presupuesto_sin_cerrar": 134765.56,
             "presupuesto_anual": 790400.01,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 134765.56,
             "cierre": 668783.6200000001,
             "frente_al_presupuesto": -121616.3899999999,
             "fd": "F"
@@ -5639,6 +5677,7 @@
             "presupuesto_sin_cerrar": 18414.32,
             "presupuesto_anual": 107999.98999999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 18414.32,
             "cierre": 95435.19,
             "frente_al_presupuesto": -12564.799999999988,
             "fd": "F"
@@ -5650,6 +5689,7 @@
             "presupuesto_sin_cerrar": 58887.67999999999,
             "presupuesto_anual": 274809.19999999995,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 58887.67999999999,
             "cierre": 276287.31,
             "frente_al_presupuesto": 1478.1100000000442,
             "fd": "D"
@@ -5661,6 +5701,7 @@
             "presupuesto_sin_cerrar": 14198.48,
             "presupuesto_anual": 85190.88,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 14198.48,
             "cierre": 85689.23999999999,
             "frente_al_presupuesto": 498.35999999998603,
             "fd": "D"
@@ -5672,6 +5713,7 @@
             "presupuesto_sin_cerrar": 26805.56,
             "presupuesto_anual": 210833.36,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 26805.56,
             "cierre": 210833.36,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -5683,6 +5725,7 @@
             "presupuesto_sin_cerrar": 341074.16,
             "presupuesto_anual": 2000399.95,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 341074.16,
             "cierre": 1848808.49,
             "frente_al_presupuesto": -151591.45999999996,
             "fd": "F"
@@ -5694,6 +5737,7 @@
             "presupuesto_sin_cerrar": null,
             "presupuesto_anual": null,
             "sin_presupuesto_que_queda": true,
+            "que_queda": 0.0,
             "cierre": 23623.67,
             "frente_al_presupuesto": null,
             "fd": null
@@ -5705,6 +5749,7 @@
             "presupuesto_sin_cerrar": 104347.82,
             "presupuesto_anual": 611999.9700000001,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 104347.82,
             "cierre": 541076.62,
             "frente_al_presupuesto": -70923.3500000001,
             "fd": "F"
@@ -5716,6 +5761,7 @@
             "presupuesto_sin_cerrar": 117775.34999999999,
             "presupuesto_anual": 549618.2999999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 117775.34999999999,
             "cierre": 550284.29,
             "frente_al_presupuesto": 665.9900000001071,
             "fd": "D"
@@ -5727,6 +5773,7 @@
             "presupuesto_sin_cerrar": 28396.94,
             "presupuesto_anual": 170381.63999999998,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 28396.94,
             "cierre": 170594.81,
             "frente_al_presupuesto": 213.1700000000128,
             "fd": "D"
@@ -5738,6 +5785,7 @@
             "presupuesto_sin_cerrar": 76528.37,
             "presupuesto_anual": 563333.99,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 76528.37,
             "cierre": 563333.99,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -5749,6 +5797,7 @@
             "presupuesto_sin_cerrar": 9458.74,
             "presupuesto_anual": 56752.44,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 9458.74,
             "cierre": 56752.439999999995,
             "frente_al_presupuesto": -7.275957614183426e-12,
             "fd": "sin desviación"
@@ -5760,6 +5809,7 @@
             "presupuesto_sin_cerrar": 1000.0,
             "presupuesto_anual": 6000.0,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 1000.0,
             "cierre": 6000.0,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -5771,6 +5821,7 @@
             "presupuesto_sin_cerrar": 2000.0,
             "presupuesto_anual": 12000.0,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 2000.0,
             "cierre": 12000.0,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -5782,6 +5833,7 @@
             "presupuesto_sin_cerrar": 36804.8,
             "presupuesto_anual": 171755.76,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 36804.8,
             "cierre": 172509.28999999998,
             "frente_al_presupuesto": 753.5299999999697,
             "fd": "D"
@@ -5793,6 +5845,7 @@
             "presupuesto_sin_cerrar": 8874.04,
             "presupuesto_anual": 53244.240000000005,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 8874.04,
             "cierre": 53493.5,
             "frente_al_presupuesto": 249.25999999999476,
             "fd": "D"
@@ -5804,8 +5857,9 @@
             "presupuesto_sin_cerrar": 3222.24,
             "presupuesto_anual": 19333.44,
             "sin_presupuesto_que_queda": false,
-            "cierre": 22111.239999999998,
-            "frente_al_presupuesto": 2777.7999999999993,
+            "que_queda": 4333.36,
+            "cierre": 23222.36,
+            "frente_al_presupuesto": 3888.920000000002,
             "fd": "D"
           },
           {
@@ -5815,6 +5869,7 @@
             "presupuesto_sin_cerrar": 50000.0,
             "presupuesto_anual": 300000.0,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 50000.0,
             "cierre": 264202.65,
             "frente_al_presupuesto": -35797.34999999998,
             "fd": "F"
@@ -5826,6 +5881,7 @@
             "presupuesto_sin_cerrar": 12276.22,
             "presupuesto_anual": 72000.03,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 12276.22,
             "cierre": 64294.53,
             "frente_al_presupuesto": -7705.5,
             "fd": "F"
@@ -5837,6 +5893,7 @@
             "presupuesto_sin_cerrar": 58887.67999999999,
             "presupuesto_anual": 274809.19999999995,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 58887.67999999999,
             "cierre": 276661.41000000003,
             "frente_al_presupuesto": 1852.2100000000792,
             "fd": "D"
@@ -5848,6 +5905,7 @@
             "presupuesto_sin_cerrar": 14198.48,
             "presupuesto_anual": 85190.88,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 14198.48,
             "cierre": 85717.97,
             "frente_al_presupuesto": 527.0899999999965,
             "fd": "D"
@@ -5859,6 +5917,7 @@
             "presupuesto_sin_cerrar": 12277.78,
             "presupuesto_anual": 78666.78,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 12277.779999999999,
             "cierre": 78666.78,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -5870,6 +5929,7 @@
             "presupuesto_sin_cerrar": 198923.08,
             "presupuesto_anual": 1293000.02,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 198923.08,
             "cierre": 1397262.53,
             "frente_al_presupuesto": 104262.51000000001,
             "fd": "D"
@@ -5881,6 +5941,7 @@
             "presupuesto_sin_cerrar": 185692.3,
             "presupuesto_anual": 1206999.96,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 185692.3,
             "cierre": 1489135.55,
             "frente_al_presupuesto": 282135.5900000001,
             "fd": "D"
@@ -5892,6 +5953,7 @@
             "presupuesto_sin_cerrar": 18414.32,
             "presupuesto_anual": 107999.98999999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 18414.32,
             "cierre": 96256.87,
             "frente_al_presupuesto": -11743.119999999995,
             "fd": "F"
@@ -5903,6 +5965,7 @@
             "presupuesto_sin_cerrar": 147219.19,
             "presupuesto_anual": 687022.86,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 147219.19,
             "cierre": 697951.3999999999,
             "frente_al_presupuesto": 10928.53999999992,
             "fd": "D"
@@ -5914,6 +5977,7 @@
             "presupuesto_sin_cerrar": 35496.18,
             "presupuesto_anual": 212977.08000000002,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 35496.18,
             "cierre": 217019.66999999998,
             "frente_al_presupuesto": 4042.5899999999674,
             "fd": "D"
@@ -5925,8 +5989,9 @@
             "presupuesto_sin_cerrar": 11694.44,
             "presupuesto_anual": 70166.64,
             "sin_presupuesto_que_queda": false,
-            "cierre": 75027.72,
-            "frente_al_presupuesto": 4861.080000000002,
+            "que_queda": 13083.32,
+            "cierre": 76416.6,
+            "frente_al_presupuesto": 6249.960000000006,
             "fd": "D"
           },
           {
@@ -5936,6 +6001,7 @@
             "presupuesto_sin_cerrar": 170434.78,
             "presupuesto_anual": 999599.99,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 170434.78,
             "cierre": 905579.64,
             "frente_al_presupuesto": -94020.34999999998,
             "fd": "F"
@@ -5947,6 +6013,7 @@
             "presupuesto_sin_cerrar": null,
             "presupuesto_anual": null,
             "sin_presupuesto_que_queda": true,
+            "que_queda": 0.0,
             "cierre": 13790.970000000001,
             "frente_al_presupuesto": null,
             "fd": null
@@ -5958,6 +6025,7 @@
             "presupuesto_sin_cerrar": 337595.9,
             "presupuesto_anual": 1979999.9600000002,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 337595.9,
             "cierre": 1760239.75,
             "frente_al_presupuesto": -219760.2100000002,
             "fd": "F"
@@ -5969,6 +6037,7 @@
             "presupuesto_sin_cerrar": 103053.44,
             "presupuesto_anual": 480916.08,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 103053.44,
             "cierre": 483291.38,
             "frente_al_presupuesto": 2375.2999999999884,
             "fd": "D"
@@ -5980,6 +6049,7 @@
             "presupuesto_sin_cerrar": 24847.32,
             "presupuesto_anual": 149083.91999999998,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 24847.32,
             "cierre": 149808.24,
             "frente_al_presupuesto": 724.320000000007,
             "fd": "D"
@@ -5991,6 +6061,7 @@
             "presupuesto_sin_cerrar": 143869.06,
             "presupuesto_anual": 994166.6000000001,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 143869.06,
             "cierre": 994166.6000000001,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -6002,6 +6073,7 @@
             "presupuesto_sin_cerrar": 32503.379999999997,
             "presupuesto_anual": 151682.44,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 32503.379999999997,
             "cierre": 152502.15,
             "frente_al_presupuesto": 819.7099999999919,
             "fd": "D"
@@ -6013,6 +6085,7 @@
             "presupuesto_sin_cerrar": 7836.92,
             "presupuesto_anual": 47021.520000000004,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 7836.92,
             "cierre": 47292.829999999994,
             "frente_al_presupuesto": 271.3099999999904,
             "fd": "D"
@@ -6024,6 +6097,7 @@
             "presupuesto_sin_cerrar": 1250.0,
             "presupuesto_anual": 7500.0,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 1250.0,
             "cierre": 7500.0,
             "frente_al_presupuesto": 0.0,
             "fd": "sin desviación"
@@ -6035,6 +6109,7 @@
             "presupuesto_sin_cerrar": 92071.62,
             "presupuesto_anual": 540000.0499999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 92071.62,
             "cierre": 480419.41,
             "frente_al_presupuesto": -59580.639999999956,
             "fd": "F"
@@ -6046,6 +6121,7 @@
             "presupuesto_sin_cerrar": 73609.59,
             "presupuesto_anual": 343511.42,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 73609.59,
             "cierre": 344115.55000000005,
             "frente_al_presupuesto": 604.1300000000629,
             "fd": "D"
@@ -6057,6 +6133,7 @@
             "presupuesto_sin_cerrar": 17748.1,
             "presupuesto_anual": 106488.59999999999,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 17748.1,
             "cierre": 106719.68,
             "frente_al_presupuesto": 231.08000000000175,
             "fd": "D"
@@ -6068,6 +6145,7 @@
             "presupuesto_sin_cerrar": 73611.1,
             "presupuesto_anual": 441666.60000000003,
             "sin_presupuesto_que_queda": false,
+            "que_queda": 73611.1,
             "cierre": 441666.6,
             "frente_al_presupuesto": -5.820766091346741e-11,
             "fd": "sin desviación"
@@ -30358,5 +30436,5 @@
       "por_que": "porcentajes de varios meses u obras con los totales, nunca media de porcentajes"
     }
   ],
-  "duracion_segundos": 5.96
+  "duracion_segundos": 4.46
 }

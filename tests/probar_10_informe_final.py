@@ -146,6 +146,10 @@ def parte_b():
     comprobar(sum(barras) == len(P["P11"]["tablas"]["obras"]) and len(barras) > 1,
               f"B10 las barras del histograma suman las {len(P['P11']['tablas']['obras'])} obras: {barras}")
     comprobar(not any(f.split(";")[4] == "-0" for f in filas_csv), "B10 el CSV no lleva ningún «-0»")
+    # B11 · El cierre previsto se explica con la amortización del registro de activos (reglas 1.22), en sus dos frases
+    comprobar("y el presupuesto de noviembre y diciembre. " not in html and "noviembre y diciembre presupuestados;" not in html
+              and html.count("la amortización que queda, del registro de activos") == 2,
+              "B11 el cierre previsto se explica con la amortización de noviembre y diciembre del registro de activos")
 
 
 if __name__ == "__main__":

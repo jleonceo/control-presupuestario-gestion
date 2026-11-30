@@ -574,7 +574,8 @@ def pagina_cierre(inf, c, pos, filas):
         f"Cierre previsto menos presupuesto de 2026 de los cuatro centros que más se separan, en euros. Fuente: {c['fuente']}",
         decimales=[0, 0])
     p.apartado("Análisis ejecutivo",
-               "El cierre previsto suma lo gastado de enero a octubre y el presupuesto de noviembre y diciembre. "
+               "El cierre previsto suma lo gastado de enero a octubre y el presupuesto de noviembre y diciembre, salvo la "
+               "amortización, que sale del registro de activos. "
                "Calculado a cierre de junio de 2023 a 2025, este método se desvió como máximo un "
                f"{pct(err_planta)} en la planta. En un centro, la desviación llegó al {pct(err_centro)}.")
     p.apartado("Próximo paso", "Usa este cierre como base del presupuesto de 2027.")
@@ -828,8 +829,9 @@ def pagina_limites(inf, c, pos, filas):
         ["Presupuesto de 2027: amortización",
          f"No lleva la de la ampliación, que acaba el {c['fin_amp']}: falta fijar su vida útil"],
         ["Presupuesto de 2027: punto de partida",
-         f"El cierre previsto lleva noviembre y diciembre presupuestados; en un centro se desvió hasta un {pct(err_centro)}"],
-        # Las toneladas de 2027 son la actividad del briefing (reglas, apartado 7), no una previsión de control de gestión
+         f"El cierre previsto lleva noviembre y diciembre presupuestados, salvo la amortización; en un centro se "
+         f"desvió hasta un {pct(err_centro)}"],
+        # Las toneladas de 2027 son la actividad del encargo (reglas, apartado 7), no una previsión de control de gestión
         ["Presupuesto de 2027: toneladas",
          f"Supone {g.numero(c['ton27'] / 1e6, 1)} millones, las del briefing; en 2026 lleva "
          f"{g.numero(c['ton26'], 0, ' t')} de enero a octubre"],
@@ -866,7 +868,8 @@ def paginas_anexo(inf, c, pos, filas):
         ["Comprometido", "Lo pedido y todavía sin recibir"],
         ["Pedido antiguo", "El que lleva más de seis meses abierto"],
         ["Disponible", "Presupuesto de enero a octubre menos lo gastado y lo comprometido"],
-        ["Cierre previsto", "Lo gastado más el presupuesto de los meses que quedan"],
+        ["Cierre previsto", "Lo gastado más el presupuesto de los meses que quedan; la amortización que queda, del "
+                            "registro de activos"],
         ["Umbral", "Más del 5 % del presupuesto y más de 5.000 € a la vez"],
         ["Desviación estructural", "Ocho meses cerrados seguidos con el mismo signo"],
         ["Sobrecoste avisado", "El que viene de un pedido hecho antes del mes en que llegó"]],
@@ -877,7 +880,7 @@ def paginas_anexo(inf, c, pos, filas):
         ["1. Presupuesto de 2027", "El cierre previsto de 2026 de cada centro y cuenta; las cuentas que dependen de las "
                                    "toneladas, movidas por las de 2027; cada mes, con su peso en el real de 2023 a 2025; "
                                    "la amortización, del registro de activos"],
-        ["2. Cierre de 2026", "Real de los meses cerrados más el presupuesto de los que quedan"],
+        ["2. Cierre de 2026", "Real de los meses cerrados más el presupuesto de los que quedan; la amortización que queda, del registro de activos"],
         ["3. Pedidos antiguos", "Pedidos abiertos hechos el 30/04/2026 o antes; gasto sin presupuesto: real en un centro y "
                                 "una cuenta sin presupuesto ese año"],
         ["4. Disponible", "Presupuesto de enero a octubre menos lo comprometido en todos sus pedidos abiertos menos lo "

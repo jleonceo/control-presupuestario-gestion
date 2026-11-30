@@ -151,10 +151,14 @@ PLANTEAMIENTOS = {
            "referencia": "el cierre previsto de 2026 de cada centro y cuenta",
            "rojo": "un reparto por meses con el peso del presupuesto en lugar del real", "funcion": "otra"},
     "P2": {"pregunta": "¿En cuántos euros cerrará 2026 cada centro?", "decision": "el cierre del año",
-           "filas": "real de enero a octubre y presupuesto de noviembre y diciembre de 2026",
-           "medida": "cierre previsto = real de los meses cerrados + presupuesto de los que quedan",
-           "referencia": "el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025 frente a su real",
-           "rojo": "un mes sin cerrar que entra con real cero", "funcion": "otra"},
+           "filas": "real de enero a octubre y presupuesto de noviembre y diciembre de 2026; la amortización de esos dos "
+                    "meses, del registro de activos",
+           "medida": "cierre previsto = real de los meses cerrados + presupuesto de los que quedan, salvo la amortización "
+                     "(681), que sale del registro de activos (reglas 1.22)",
+           "referencia": "el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025, con la misma regla, frente "
+                         "a su real",
+           "rojo": "un mes sin cerrar que entra con real cero; la amortización que queda tomada del presupuesto",
+           "funcion": "otra"},
     "P3": {"pregunta": "¿Qué pedidos llevan más de seis meses abiertos y por cuántos euros? ¿Cuánto gasto hay en un "
                        "centro y una cuenta sin presupuesto?",
            "decision": "qué pedidos se revisan y qué gasto se reasigna",
@@ -504,9 +508,11 @@ def van_tir_plazo(flujos, tasa):
 
 # --- 3.1 · Preguntas 2 y 1: cierre previsto, reprevisión y presupuesto del año siguiente ---------------------------
 
-def cierre_previsto(rpm, anio):
-    """Cierre previsto de un año por centro y cuenta: real de los meses cerrados + presupuesto de los que quedan
-    (reglas de negocio §7, «La reprevisión»). Un mes sin cerrar entra con su presupuesto y nunca con un real, ni de cero (D8)."""
+def cierre_previsto(rpm, anio, amort_que_queda):
+    """Cierre previsto de un año por centro y cuenta: real de los meses cerrados + presupuesto de los que quedan, salvo
+    la amortización (681), cuyos meses que quedan salen del registro de activos en `amort_que_queda`, una serie por
+    centro (reglas de negocio §7, «La reprevisión», versión 1.22). Un mes sin cerrar entra con su presupuesto y nunca con un real,
+    ni de cero (D8)."""
     t = rpm[rpm["mes"].dt.year == anio]
     cerrados, abiertos = t[t["mes_cerrado"]], t[~t["mes_cerrado"]]
     # Un mes sin cerrar con real, aunque sea cero, rompe la regla: el script para antes de sumarlo
@@ -519,25 +525,43 @@ def cierre_previsto(rpm, anio):
                      "presupuesto_sin_cerrar": abiertos.groupby(claves)["presupuesto"].sum(min_count=1),
                      "presupuesto_anual": t.groupby(claves)["presupuesto"].sum(min_count=1)}, axis=1)
     out["real_cerrado"] = out["real_cerrado"].fillna(0.0)
-    # Sin presupuesto en los meses que quedan no se añade nada: es lo que dice la fórmula, y se marca
-    out["sin_presupuesto_que_queda"] = out["presupuesto_sin_cerrar"].isna()
-    out["cierre"] = out["real_cerrado"] + out["presupuesto_sin_cerrar"].fillna(0.0)
+    # La amortización que queda va a la 681 de su centro; un centro con amortización y sin 681 en el año para
+    es_681 = out.index.get_level_values("cuenta") == CUENTA_AMORTIZACION
+    con_681 = set(out.index[es_681].get_level_values("centro_coste"))
+    sin_681 = sorted(c for c, v in amort_que_queda.items() if v != 0 and c not in con_681)
+    if sin_681:
+        raise Parada(f"amortización que queda en {anio} en centros sin cuenta {CUENTA_AMORTIZACION}: {sin_681}")
+    # Sin presupuesto en los meses que quedan no se añade nada: es lo que dice la fórmula, y se marca (la 681, no)
+    out["sin_presupuesto_que_queda"] = out["presupuesto_sin_cerrar"].isna() & ~es_681
+    out["que_queda"] = out["presupuesto_sin_cerrar"].fillna(0.0)
+    out.loc[es_681, "que_queda"] = [float(amort_que_queda.get(c, 0.0)) for c in out.index[es_681].get_level_values("centro_coste")]
+    out["cierre"] = out["real_cerrado"] + out["que_queda"]
     out["frente_al_presupuesto"] = out["cierre"] - out["presupuesto_anual"]
     out["fd"] = [fd(x) for x in out["frente_al_presupuesto"]]
     return out
 
 
-def reprevision(rpm, anios, mes_corte, centros):
-    """La reprevisión rehecha a un mes de corte de años ya cerrados: real hasta el corte + presupuesto del resto,
-    frente al real del año entero, por centro y para el conjunto de los centros (reglas de negocio §7). Error en % del real."""
+def reprevision(rpm, anios, mes_corte, centros, amort_por_anio):
+    """La reprevisión rehecha a un mes de corte de años ya cerrados: real hasta el corte + presupuesto del resto, salvo
+    la amortización (681), que sale del registro de activos con los activos que había al corte (`amort_por_anio`, una
+    serie por centro para cada año), frente al real del año entero, por centro y para el conjunto de los centros
+    (reglas de negocio §7, versión 1.22). Error en % del real."""
     filas = []
     for anio in anios:
+        if anio not in amort_por_anio:
+            raise Parada(f"la reprevisión de {anio} no trae la amortización que queda del registro de activos")
         t = rpm[(rpm["mes"].dt.year == anio) & rpm["centro_coste"].isin(centros)]
         if not t["mes_cerrado"].all():
             raise Parada(f"la reprevisión de {anio} pide el año cerrado")
         antes = t["mes"].dt.month <= mes_corte
-        previsto = t[antes].groupby("centro_coste")["real"].sum().add(
-            t[~antes].groupby("centro_coste")["presupuesto"].sum(), fill_value=0.0)
+        resto = t[~antes & (t["cuenta"] != CUENTA_AMORTIZACION)]
+        q = amort_por_anio[anio]
+        q = q[q.index.isin(list(centros))].astype(float)
+        sin_681 = sorted(set(q[q != 0].index) - set(t.loc[t["cuenta"] == CUENTA_AMORTIZACION, "centro_coste"]))
+        if sin_681:
+            raise Parada(f"amortización que queda en {anio} en centros sin cuenta {CUENTA_AMORTIZACION}: {sin_681}")
+        previsto = (t[antes].groupby("centro_coste")["real"].sum()
+                    .add(resto.groupby("centro_coste")["presupuesto"].sum(), fill_value=0.0).add(q, fill_value=0.0))
         real = t.groupby("centro_coste")["real"].sum()
         for c in real.index:
             filas.append({"anio": anio, "centro_coste": c, "previsto": float(previsto.get(c, 0.0)), "real": float(real[c])})
@@ -561,15 +585,17 @@ def toneladas_por_centro(rpm):
                                                        "toneladas_presupuestadas"]]
 
 
-def presupuesto_siguiente(rpm, anio_cierre, anios_perfil, anios_rendimiento, toneladas_anuales, centro_base, calendario):
+def presupuesto_siguiente(rpm, anio_cierre, anios_perfil, anios_rendimiento, toneladas_anuales, centro_base, calendario,
+                          amort_que_queda):
     """D7: presupuesto del año siguiente por centro, cuenta y mes. Parte del cierre previsto; las cuentas que se
     flexibilizan de los centros con medida de actividad se multiplican por las toneladas del año siguiente (las del
     briefing por el rendimiento del centro) ÷ las del cierre previsto del centro; las demás quedan en su cierre previsto.
     Se reparte por meses con el peso de cada mes en el real de los años del perfil, combinación a combinación. El gasto
     de un centro y una cuenta sin presupuesto en el año del cierre (D10) no pasa: va aparte, en `pendientes`. La
     amortización (681) no sale del cierre previsto: su total y sus meses son los del `calendario` del registro de activos
-    (reglas 1.20, CP-012), con la cifra del cierre solo como referencia."""
-    cierre = cierre_previsto(rpm, anio_cierre)
+    (reglas 1.20, CP-012), con la cifra del cierre solo como referencia. `amort_que_queda` es la amortización de los
+    meses sin cerrar del año del cierre, del registro de activos (reglas 1.22)."""
+    cierre = cierre_previsto(rpm, anio_cierre, amort_que_queda)
     ton = toneladas_por_centro(rpm)
     # Rendimiento de cada centro sobre el de la base, con las toneladas reales de los años del rendimiento
     en_rend = ton[ton["mes"].dt.year.between(*anios_rendimiento) & ton["mes_cerrado"]]
@@ -697,6 +723,48 @@ def amortizacion_cerrada(activos, p681, anio, ultimo_mes, cuenta_en_curso):
         n_antes, n_hasta = (antes, antes + 12) if baja is None else (min(antes, baja), min(antes + 12, baja))
         total = min(queda, n_hasta * cuota) - min(queda, n_antes * cuota)
         por_centro[x.centro_coste] = por_centro.get(x.centro_coste, Decimal(0)) + max(total, Decimal(0))
+    return pd.Series({c: float(v) for c, v in por_centro.items()}, dtype=float)
+
+
+def activos_al_corte(activos, ultimo_mes):
+    """Los activos como se conocían en el último mes cerrado: sin los dados de alta después y sin las bajas posteriores,
+    que entonces no se sabían (reglas 1.22, para que la reprevisión no use lo que pasó después del corte)."""
+    corte = pd.Period(ultimo_mes, "M")
+    a = activos[activos["fecha_alta"].dt.to_period("M") <= corte].copy()
+    baja_futura = a["fecha_baja"].notna() & (a["fecha_baja"].dt.to_period("M") > corte)
+    a.loc[baja_futura, "fecha_baja"] = pd.NaT
+    return a
+
+
+def amortizacion_que_queda(activos, amort, anio, ultimo_mes, cuenta_en_curso):
+    """La amortización de los meses que quedan de `anio` después del último mes cerrado, por centro, con el calendario
+    del registro de activos (D11) y los activos que existían en ese mes (reglas de negocio §7, versión 1.22)."""
+    if pd.Timestamp(ultimo_mes).year != anio:
+        raise Parada(f"la amortización que queda de {anio} pide un último mes cerrado del mismo año: {ultimo_mes}")
+    cal = calendario_amortizacion(activos_al_corte(activos, ultimo_mes), amort, anio, ultimo_mes, cuenta_en_curso)
+    return cal["mensual"].groupby("centro_coste")["importe"].sum().astype(float)
+
+
+def amortizacion_que_queda_cerrada(activos, p681, anio, ultimo_mes, cuenta_en_curso):
+    """Segunda vía de la amortización que queda, sin recorrer los meses: por activo, lo menor entre lo que queda por
+    amortizar (coste − acumulada inicial − dotaciones de la 681 hasta el último mes cerrado) y la cuota por los meses
+    que quedan del año. Un activo dado de baja hasta el corte no suma."""
+    getcontext().prec = 40
+    fin = pd.Period(ultimo_mes, "M")
+    if fin.year != anio:
+        raise Parada(f"la amortización que queda de {anio} pide un último mes cerrado del mismo año: {ultimo_mes}")
+    hecho = p681[p681["mes"] <= ultimo_mes].groupby("activo")["importe"].sum()
+    n = 12 - fin.month
+    por_centro = {}
+    for x in activos_al_corte(activos, ultimo_mes).itertuples():
+        if x.cuenta == cuenta_en_curso or pd.notna(x.fecha_baja):
+            continue
+        coste = Decimal(repr(float(x.coste)))
+        cuota = (coste / (int(x.vida_util_anios) * 12)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        queda = coste - Decimal(repr(float(x.acumulada_inicial))) - Decimal(repr(float(hecho.get(x.activo, 0.0))))
+        total = max(min(queda, n * cuota), Decimal(0))
+        if total > 0:
+            por_centro[x.centro_coste] = por_centro.get(x.centro_coste, Decimal(0)) + total
     return pd.Series({c: float(v) for c, v in por_centro.items()}, dtype=float)
 
 
@@ -1257,8 +1325,16 @@ def calcular(T):
 
     # --- Pregunta 2 (antes que la 1, que parte de ella) -------------------------------------------------------------
     q2 = pregunta_base("P2")
-    cierre = cierre_previsto(rpm, ANIO_CIERRE)
-    por_centro = cierre.groupby(level="centro_coste")[["real_cerrado", "presupuesto_sin_cerrar", "cierre",
+    # La amortización (681) de los meses que quedan sale del registro de activos (reglas 1.22): el calendario y, como
+    # segunda vía, la forma cerrada con las dotaciones de la 681 del extracto
+    que_queda = amortizacion_que_queda(activos, amort, ANIO_CIERRE, ULTIMO_MES_CERRADO, CUENTA_EN_CURSO)
+    que_queda_c = amortizacion_que_queda_cerrada(activos, p681, ANIO_CIERRE, ULTIMO_MES_CERRADO, CUENTA_EN_CURSO)
+    cortes = {anio: pd.Timestamp(anio, MES_REPREVISION, 1) for anio in ANIOS_REPREVISION}
+    que_queda_rep = {anio: amortizacion_que_queda(activos, amort, anio, corte, CUENTA_EN_CURSO) for anio, corte in cortes.items()}
+    que_queda_rep_c = {anio: amortizacion_que_queda_cerrada(activos, p681, anio, corte, CUENTA_EN_CURSO)
+                       for anio, corte in cortes.items()}
+    cierre = cierre_previsto(rpm, ANIO_CIERRE, que_queda)
+    por_centro = cierre.groupby(level="centro_coste")[["real_cerrado", "presupuesto_sin_cerrar", "que_queda", "cierre",
                                                        "presupuesto_anual"]].sum().reindex(orden)
     por_centro["frente_al_presupuesto"] = por_centro["cierre"] - por_centro["presupuesto_anual"]
     por_centro["fd"] = [fd(x) for x in por_centro["frente_al_presupuesto"]]
@@ -1268,24 +1344,41 @@ def calcular(T):
     nd_h = pres_h[pres_h.index.get_level_values("mes") > ULTIMO_MES_CERRADO]
     m_h = suma_h
     ini, fin_anio = pd.Timestamp(ANIO_CIERRE, 1, 1), pd.Timestamp(ANIO_CIERRE, 12, 1)
-    cierre_planta_h = m_h(real_h, planta, ini, ULTIMO_MES_CERRADO) + m_h(pres_h, planta, ULTIMO_MES_CERRADO + pd.offsets.MonthBegin(1), fin_anio)
-    cierre_total_h = m_h(real_h, orden, ini, ULTIMO_MES_CERRADO) + m_h(pres_h, orden, ULTIMO_MES_CERRADO + pd.offsets.MonthBegin(1), fin_anio)
-    rep = reprevision(rpm, ANIOS_REPREVISION, MES_REPREVISION, planta)
-    # Segunda vía de la reprevisión: con las tablas de hechos
+    def queda_h(centros, desde, hasta, amort_c):
+        """Segunda vía de lo que queda: el presupuesto de las tablas de hechos sin la 681 y la amortización en forma
+        cerrada (reglas 1.22)."""
+        return (m_h(pres_h, centros, desde, hasta) - m_h(pres_h, centros, desde, hasta, cuenta=CUENTA_AMORTIZACION)
+                + float(amort_c.reindex(list(centros)).fillna(0.0).sum()))
+
+    primer_abierto = ULTIMO_MES_CERRADO + pd.offsets.MonthBegin(1)
+    cierre_planta_h = m_h(real_h, planta, ini, ULTIMO_MES_CERRADO) + queda_h(planta, primer_abierto, fin_anio, que_queda_c)
+    cierre_total_h = m_h(real_h, orden, ini, ULTIMO_MES_CERRADO) + queda_h(orden, primer_abierto, fin_anio, que_queda_c)
+    rep = reprevision(rpm, ANIOS_REPREVISION, MES_REPREVISION, planta, que_queda_rep)
+    # Segunda vía de la reprevisión: con las tablas de hechos y la amortización en forma cerrada
     rep_h = []
     for anio in ANIOS_REPREVISION:
-        corte = pd.Timestamp(anio, MES_REPREVISION, 1)
-        prev = m_h(real_h, planta, pd.Timestamp(anio, 1, 1), corte) + m_h(pres_h, planta, corte + pd.offsets.MonthBegin(1), pd.Timestamp(anio, 12, 1))
+        corte = cortes[anio]
+        prev = (m_h(real_h, planta, pd.Timestamp(anio, 1, 1), corte)
+                + queda_h(planta, corte + pd.offsets.MonthBegin(1), pd.Timestamp(anio, 12, 1), que_queda_rep_c[anio]))
         realy = m_h(real_h, planta, pd.Timestamp(anio, 1, 1), pd.Timestamp(anio, 12, 1))
         rep_h.append(100 * abs(prev - realy) / realy)
-    q2["poblacion"] = {"regla": "real de los meses cerrados + presupuesto de noviembre y diciembre; reprevisión de "
-                                "2023 a 2025 rehecha a junio en los ocho centros de la planta",
+    q2["poblacion"] = {"regla": "real de los meses cerrados + presupuesto de noviembre y diciembre, salvo la amortización, "
+                                "que sale del registro de activos; reprevisión de 2023 a 2025 rehecha a junio en los "
+                                "ocho centros de la planta, con la misma regla",
                        "periodo": f"{ANIO_CIERRE}; reprevisión {ANIOS_REPREVISION[0]} a {ANIOS_REPREVISION[-1]}",
                        "filas": int((rpm["mes"].dt.year == ANIO_CIERRE).sum()), "unidad": "centro y cuenta",
                        "entidades": int(len(cierre))}
     q2["cifras"] = [
         cifra("presupuesto de noviembre y diciembre de 2026", float(nd["presupuesto"].sum()), "€", int(len(nd)),
               float(nd_h.sum()), "hechos_presupuesto de noviembre y diciembre"),
+        cifra("amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos",
+              float(que_queda.reindex(planta).fillna(0.0).sum()), "€", None,
+              float(que_queda_c.reindex(planta).fillna(0.0).sum()),
+              "dotaciones de la 681 del extracto y cuota de cada activo, en forma cerrada"),
+        cifra("presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa",
+              m_h(pres_h, planta, primer_abierto, fin_anio, cuenta=CUENTA_AMORTIZACION), "€", None,
+              float(nd.loc[nd["centro_coste"].isin(planta) & (nd["cuenta"] == CUENTA_AMORTIZACION), "presupuesto"].sum()),
+              "real_presupuesto_mes de noviembre y diciembre"),
         cifra("cierre previsto de 2026 de la planta", cierre_planta, "€", int(len(planta)), cierre_planta_h,
               "partidas de gasto + hechos_presupuesto", palabra=fd(cierre_planta - pres_planta)),
         cifra("cierre previsto de 2026 de los diez centros", float(por_centro["cierre"].sum()), "€", len(orden),
@@ -1300,7 +1393,8 @@ def calcular(T):
     for anio in ANIOS_REPREVISION:
         corte = pd.Timestamp(anio, MES_REPREVISION, 1)
         for c in planta:
-            prev = m_h(real_h, [c], pd.Timestamp(anio, 1, 1), corte) + m_h(pres_h, [c], corte + pd.offsets.MonthBegin(1), pd.Timestamp(anio, 12, 1))
+            prev = (m_h(real_h, [c], pd.Timestamp(anio, 1, 1), corte)
+                    + queda_h([c], corte + pd.offsets.MonthBegin(1), pd.Timestamp(anio, 12, 1), que_queda_rep_c[anio]))
             realy = m_h(real_h, [c], pd.Timestamp(anio, 1, 1), pd.Timestamp(anio, 12, 1))
             err_c.append(100 * abs(prev - realy) / realy)
     q2["cifras"][-1] = cifra("error máximo de la reprevisión de un centro, sin signo",
@@ -1329,7 +1423,7 @@ def calcular(T):
     q1 = pregunta_base("P1")
     cal = calendario_amortizacion(activos, amort, ANIO_SIGUIENTE, ULTIMO_MES_CERRADO, CUENTA_EN_CURSO)
     sig = presupuesto_siguiente(rpm, ANIO_CIERRE, ANIOS_PERFIL, ANIOS_RENDIMIENTO, TONELADAS_ANUALES, CENTRO_BASE,
-                                cal["mensual"])
+                                cal["mensual"], que_queda)
     amort_cerrada = amortizacion_cerrada(activos, p681, ANIO_SIGUIENTE, ULTIMO_MES_CERRADO, CUENTA_EN_CURSO)
     anual = sig["anual"]
     # Segunda vía: cierre con las tablas de hechos y toneladas reales de hechos_actividad
@@ -1380,7 +1474,7 @@ def calcular(T):
     am_tabla["fd"] = [fd(x) for x in am_tabla["diferencia"]]
     am_cerrada_planta = float(amort_cerrada.reindex(planta).fillna(0.0).sum())
     cierre_681_h = (m_h(real_h, planta, ini, ULTIMO_MES_CERRADO, cuenta=CUENTA_AMORTIZACION)
-                    + m_h(pres_h, planta, ULTIMO_MES_CERRADO + pd.offsets.MonthBegin(1), fin_anio, cuenta=CUENTA_AMORTIZACION))
+                    + float(que_queda_c.reindex(planta).fillna(0.0).sum()))
     sin_fecha = cal["sin_fecha"]
     bal = T["hechos_balance_inmovilizado"]
     en_curso_balance = float(bal.loc[bal["mes"] == ULTIMO_MES_CERRADO, "inmovilizado_en_curso"].sum())

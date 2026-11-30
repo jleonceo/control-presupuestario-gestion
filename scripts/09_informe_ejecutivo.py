@@ -304,7 +304,8 @@ def apartados(j, P):
         f"{anios_inv} años. Con los flujos descontados se recupera en {g.numero(plazo, 2, chr(160) + 'años')}.</li></ul>")
     A["limites"] = (
         "<h3>Límites</h3><ul>"
-        "<li>2026 lleva diez meses; noviembre y diciembre van con su presupuesto. La previsión de un centro se ha "
+        "<li>2026 lleva diez meses: noviembre y diciembre van con su presupuesto; la amortización, con el registro de "
+        "activos. La previsión de un centro se ha "
         f"desviado hasta un {pct(err_centro)} en años anteriores.</li>"
         "<li>Ningún pedido indica si está anulado.</li>"
         "<li>Los flujos de la inversión los facilita la empresa.</li>"

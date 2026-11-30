@@ -52,7 +52,7 @@ import json
 import re
 import shutil
 import sys
-from decimal import Decimal, getcontext
+from decimal import ROUND_HALF_UP, Decimal, getcontext
 from pathlib import Path
 
 CASO = Path(__file__).resolve().parents[1]
@@ -188,25 +188,28 @@ def parte_a(m):
     # Calendario de amortización vacío: las combinaciones de estas pruebas no llevan cuenta 681
     cal0 = pd.DataFrame({"centro_coste": pd.Series([], dtype=object), "activo": pd.Series([], dtype=object),
                          "mes": pd.Series([], dtype="datetime64[us]"), "importe": pd.Series([], dtype=float)})
-    cierre = m.cierre_previsto(rpm, 2026)
+    q0 = pd.Series(dtype=float)
+    cierre = m.cierre_previsto(rpm, 2026, q0)
     c628 = cierre.loc[("TRIT", "628"), "cierre"]
     # Rojo: si noviembre y diciembre entran con real cero, el cierre sería 1.100 y no 1.300
     comprobar(cerca(c628, 10 * 110 + 2 * 100), f"A2 cierre previsto = real de 10 meses + presupuesto de 2: {c628}")
     comprobar(cerca(cierre["cierre"].sum(), 1300 + 12000 + 120 + 60), f"A2 cierre total: {cierre['cierre'].sum()}")
     rojo = rpm.copy()
     rojo.loc[~rojo["mes_cerrado"], "real"] = 0.0
-    comprobar(para(m, m.cierre_previsto, rojo, 2026), "A2 un mes sin cerrar con real (aunque sea cero) para el script")
-    rep = m.reprevision(rpm, [2023], 6, ["TRIT", "MANT"])
+    comprobar(para(m, m.cierre_previsto, rojo, 2026, q0), "A2 un mes sin cerrar con real (aunque sea cero) para el script")
+    rep = m.reprevision(rpm, [2023], 6, ["TRIT", "MANT"], {2023: q0})
     fila = rep["por_centro"].query("anio == 2023 and centro_coste == 'TRIT'")
     comprobar(len(fila) == 1, "A2 la reprevisión da una fila por centro y año")
     # TRIT 628 en 2023: real de enero a junio 700 + presupuesto de julio a diciembre 550, frente a un real de 1.300
-    rep628 = m.reprevision(rpm[rpm["cuenta"] == "628"], [2023], 6, ["TRIT"])["por_centro"]
+    rep628 = m.reprevision(rpm[rpm["cuenta"] == "628"], [2023], 6, ["TRIT"], {2023: q0})["por_centro"]
     e = rep628.iloc[0]
+    comprobar(para(m, m.reprevision, rpm, [2023], 6, ["TRIT"], {}),
+              "A2 una reprevisión sin la amortización que queda de su año para el script (reglas 1.22)")
     comprobar(cerca(e["previsto"], 700 + 550) and cerca(e["real"], 1300) and cerca(e["error_pct"], -50 / 1300 * 100, 1e-9),
               f"A2 reprevisión a junio de TRIT 628: {e.to_dict()}")
 
     # --- A3 · Pregunta 1: el presupuesto de 2027 --------------------------------------------------------------------
-    sig = m.presupuesto_siguiente(rpm, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0)
+    sig = m.presupuesto_siguiente(rpm, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0, q0)
     anual = sig["anual"]
     comprobar(cerca(anual.loc[("TRIT", "628"), "anual"], 2600), f"A3 TRIT 628 se flexibiliza ×2: {anual.loc[('TRIT', '628')].to_dict()}")
     comprobar(cerca(anual.loc[("MANT", "628"), "anual"], 240), "A3 el auxiliar se flexibiliza con las toneladas de TRIT")
@@ -231,7 +234,7 @@ def parte_a(m):
         extra_p = pd.DataFrame(filas_p)
         extra_p["mes"] = extra_p["mes"].astype("datetime64[us]")
         con_pend = guardar(m, pd, "rpm_2027_pendiente", pd.concat([rpm, extra_p], ignore_index=True))
-        sig_p = m.presupuesto_siguiente(con_pend, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0)
+        sig_p = m.presupuesto_siguiente(con_pend, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0, q0)
         men_p = sig_p["mensual"]
         comprobar(("FLOT", "622") not in set(zip(men_p["centro_coste"], men_p["cuenta"])),
                   "A3 el gasto de 2026 sin presupuesto no pasa a los meses de 2027 (D7, reglas 1.15)")
@@ -247,7 +250,7 @@ def parte_a(m):
         # Control: un centro y una cuenta con presupuesto cero en 2026 también va aparte (D10: sin presupuesto o cero)
         cero = con_pend.copy()
         cero.loc[(cero["centro_coste"] == "FLOT") & (cero["mes"].dt.year == 2026), "presupuesto"] = 0.0
-        sig_c = m.presupuesto_siguiente(guardar(m, pd, "rpm_2027_cero", cero), 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0)
+        sig_c = m.presupuesto_siguiente(guardar(m, pd, "rpm_2027_cero", cero), 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0, q0)
         comprobar(list(sig_c["pendientes"].index) == [("FLOT", "622")], "A3 un presupuesto cero en el año también va aparte (D10)")
     intentar("A3 gasto sin presupuesto (CP-010)", pendiente_d7)
 
@@ -624,7 +627,7 @@ def parte_a(m):
         r681["mes"] = r681["mes"].astype("datetime64[us]")
         r681 = guardar(m, pd, "rpm_681", r681)
         sig_c = m.presupuesto_siguiente(r681, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT",
-                                        men_c[men_c["centro_coste"] == "TRIT"])
+                                        men_c[men_c["centro_coste"] == "TRIT"], pd.Series(dtype=float))
         comprobar(cerca(sig_c["anual"].loc[("TRIT", "681"), "anual"], 600),
                   f"A14 la 681 de 2027 sale del calendario (600) y no del cierre de 2026 (12.000): {sig_c['anual'].loc[('TRIT', '681')].to_dict()}")
         mm = sig_c["mensual"]
@@ -634,7 +637,8 @@ def parte_a(m):
                   f"A14 los meses siguen el calendario, no el peso del real de 2023 a 2025: {por_mes}")
         comprobar(bool(sig_c["comprobaciones"]["doce_meses_suman_el_anual"]) and bool(sig_c["comprobaciones"]["pesos_suman_uno"]),
                   "A14 doce meses suman el anual y los pesos suman uno con la 681 del calendario")
-        comprobar(para(m, m.presupuesto_siguiente, r681, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", men_c),
+        comprobar(para(m, m.presupuesto_siguiente, r681, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", men_c,
+                       pd.Series(dtype=float)),
                   "A14 un centro con amortización en 2027 y sin cuenta 681 en 2026 para el script")
     intentar("A14 calendario de amortización (CP-012)", calendario)
 
@@ -702,6 +706,48 @@ def parte_a(m):
                   f"A17 solo las altas de 2026 de los centros pedidos, 7 × 100 cada una: {a.to_dict('list')}")
     intentar("A17 altas del año sin presupuestar", altas_del_anio)
 
+    # --- A18 · El cierre previsto con la amortización que queda del registro de activos (reglas 1.22) ----------------
+    # TRIT: X (cuota 100, 400 amortizados a octubre) y B (cuota 100, 900 a octubre, baja el 30/11/2026, que en octubre no
+    # se sabía): noviembre y diciembre son 200 + 200 = 400. MOLI: Z (cuota 83,33) suma 166,66; V se da de alta en
+    # noviembre y en octubre no existía: no suma. Con el presupuesto, la 681 de TRIT cerraría en 12.000 y no en 10.400.
+    def cierre_con_registro():
+        """La amortización que queda, por las dos vías, y su uso en el cierre previsto y en la reprevisión."""
+        act_q = guardar(m, pd, "dim_activo_q", pd.DataFrame({
+            "activo": ["X", "B", "Z", "V", "Y"], "centro_coste": ["TRIT", "TRIT", "MOLI", "MOLI", "TRIT"],
+            "cuenta": ["213", "213", "213", "213", "213"],
+            "fecha_alta": pd.to_datetime(["2026-06-30", "2026-01-31", "2026-09-30", "2026-11-15", "2020-01-31"]),
+            "coste": [1200.0, 1200.0, 1000.0, 600.0, 2400.0], "vida_util_anios": [1, 1, 1, 1, 2],
+            "acumulada_inicial": [0.0, 0.0, 0.0, 0.0, 2400.0],
+            "fecha_baja": pd.to_datetime([None, "2026-11-30", None, None, None])}))
+        am_q = guardar(m, pd, "amort_q", pd.DataFrame({
+            "activo": ["X", "B", "Z"], "mes": pd.to_datetime(["2026-10-01"] * 3),
+            "dotacion": [100.0, 100.0, 83.33], "acumulada": [400.0, 900.0, 83.33]}))
+        p681_q = pd.DataFrame({"activo": ["X", "B", "Z"], "mes": pd.to_datetime(["2026-10-01"] * 3),
+                               "importe": [400.0, 900.0, 83.33]})
+        corte = pd.Timestamp("2026-10-01")
+        q = m.amortizacion_que_queda(act_q, am_q, 2026, corte, "232")
+        comprobar(cerca(q.get("TRIT", 0), 400) and cerca(q.get("MOLI", 0), 166.66),
+                  f"A18 amortización que queda por el registro, sin altas posteriores y sin la baja futura: {q.to_dict()}")
+        qc = m.amortizacion_que_queda_cerrada(act_q, p681_q, 2026, corte, "232")
+        comprobar(cerca(qc.get("TRIT", 0), 400) and cerca(qc.get("MOLI", 0), 166.66),
+                  f"A18 la misma cifra en forma cerrada, con las dotaciones del extracto: {qc.to_dict()}")
+        extra = pd.DataFrame([rpm_fila(pd, "TRIT", "681", mes, 1000.0, 1000.0, "principal", False, 100.0, 100.0)
+                              for mes in pd.date_range("2023-01-01", "2026-12-01", freq="MS")])
+        r = pd.concat([rpm_presupuesto_2027(pd), extra], ignore_index=True)
+        r["mes"] = r["mes"].astype("datetime64[us]")
+        r = guardar(m, pd, "rpm_681_q", r)
+        c = m.cierre_previsto(r, 2026, pd.Series({"TRIT": 400.0}))
+        comprobar(cerca(c.loc[("TRIT", "681"), "cierre"], 10 * 1000 + 400),
+                  f"A18 la 681 cierra con el real y la amortización que queda (10.400), no con su presupuesto (12.000): {c.loc[('TRIT', '681'), 'cierre']}")
+        comprobar(cerca(c.loc[("TRIT", "628"), "cierre"], 10 * 110 + 2 * 100),
+                  "A18 las demás cuentas siguen con el presupuesto de los meses que quedan")
+        comprobar(para(m, m.cierre_previsto, r, 2026, pd.Series({"MOLI": 100.0})),
+                  "A18 un centro con amortización que queda y sin cuenta 681 en el año para el script")
+        rep = m.reprevision(r[r["cuenta"] == "681"], [2023], 6, ["TRIT"], {2023: pd.Series({"TRIT": 3000.0})})["por_centro"]
+        comprobar(cerca(rep.iloc[0]["previsto"], 6 * 1000 + 3000),
+                  f"A18 la reprevisión a junio usa también la amortización del registro: {rep.iloc[0].to_dict()}")
+    intentar("A18 cierre previsto con la amortización del registro (reglas 1.22)", cierre_con_registro)
+
 
 # =====================================================================================================================
 # Parte B · comprobación por otro camino sobre los datos reales (solo con --datos)
@@ -768,8 +814,27 @@ def parte_b():
         pres[clave] = pres.get(clave, Decimal(0)) + dec(imp)
 
     # --- B1 · Cierre previsto de 2026 de la planta -----------------------------------------------------------------
+    # La amortización de noviembre y diciembre (reglas 1.22), con la acumulada de octubre del registro de amortización:
+    # lo menor entre lo que queda y dos cuotas, en los activos dados de alta hasta octubre y sin baja hasta octubre
+    acv = leer_listas("dim_activo", ["activo", "centro_coste", "cuenta", "fecha_alta", "coste", "vida_util_anios",
+                                     "acumulada_inicial", "fecha_baja"])
+    hac = leer_listas("hechos_amortizacion_contable", ["activo", "mes", "acumulada"])
+    acum_oct = {}
+    for a_, mes_, ac_ in sorted(zip(hac["activo"], hac["mes"], hac["acumulada"]), key=lambda x: (x[0], x[1])):
+        if ym(mes_) <= (2026, 10):
+            acum_oct[a_] = dec(ac_)
+    queda_681 = Decimal(0)
+    for a_, c, k, fa, coste, vida, ini_, fb in zip(acv["activo"], acv["centro_coste"], acv["cuenta"], acv["fecha_alta"],
+                                                    acv["coste"], acv["vida_util_anios"], acv["acumulada_inicial"],
+                                                    acv["fecha_baja"]):
+        if c not in planta or k == "232" or ym(fa) > (2026, 10) or (fb is not None and ym(fb) <= (2026, 10)):
+            continue
+        cuota = (dec(coste) / (int(vida) * 12)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        queda_681 += max(min(dec(coste) - acum_oct.get(a_, dec(ini_)), 2 * cuota), Decimal(0))
     cierre = (sum((v for (c, k, y, mm), v in real.items() if c in planta and y == 2026 and mm <= 10), Decimal(0))
-              + sum((v for (c, k, y, mm), v in pres.items() if c in planta and y == 2026 and mm >= 11), Decimal(0)))
+              + sum((v for (c, k, y, mm), v in pres.items() if c in planta and y == 2026 and mm >= 11 and k != "681"),
+                    Decimal(0))
+              + queda_681)
     v1 = next((x["valor"] for x in P["P2"]["cifras"] if x["nombre"] == "cierre previsto de 2026 de la planta"), None)
     comprobar(cerca(v1, cierre), f"B1 cierre previsto de 2026 de la planta: JSON {v1}, Decimal {cierre}")
 

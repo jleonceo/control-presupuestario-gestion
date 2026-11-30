@@ -11,7 +11,7 @@ Cada pregunta se calcula con el planteamiento aprobado el 28/11/2026. La última
 | Pregunta | Qué decide | Medida | Contra qué se compara | Caso en rojo |
 |---|---|---|---|---|
 | P1 | el presupuesto de 2027 | D7: incremental; las cuentas que se flexibilizan, por las toneladas de 2027 ÷ las del cierre previsto; reparto por meses con el peso de cada mes en el real de 2023 a 2025 | el cierre previsto de 2026 de cada centro y cuenta | un reparto por meses con el peso del presupuesto en lugar del real |
-| P2 | el cierre del año | cierre previsto = real de los meses cerrados + presupuesto de los que quedan | el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025 frente a su real | un mes sin cerrar que entra con real cero |
+| P2 | el cierre del año | cierre previsto = real de los meses cerrados + presupuesto de los que quedan, salvo la amortización (681), que sale del registro de activos (reglas 1.22) | el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025, con la misma regla, frente a su real | un mes sin cerrar que entra con real cero; la amortización que queda tomada del presupuesto |
 | P3 | qué pedidos se revisan y qué gasto se reasigna | D3: pedido el 30/04/2026 o antes; D10 | el comprometido total | un pedido del 01/05/2026 contado como antiguo; una partida sin presupuesto dada por ahorro o por error |
 | P4 | qué pedido se para | disponible = presupuesto de enero a octubre − comprometido de todos sus pedidos abiertos − real | el aviso: negativo o menor del 5 % del presupuesto anual | un disponible sin los pedidos antiguos en el comprometido |
 | P5 | qué desviación se explica y a quién | D1; el cuadro de las desviaciones de D4; D15; D16 | el umbral de D1; la suma de las partes contra la total | la cantidad comparada con los kilos del presupuesto en lugar de los de las toneladas reales |
@@ -34,10 +34,10 @@ Cada pregunta se calcula con el planteamiento aprobado el 28/11/2026. La última
 | gasto de 2026 pendiente de revisar, fuera del presupuesto de 2027 (D10) | 37.414,64 € |  | sí | partidas de gasto y hechos_presupuesto de las combinaciones sin presupuesto del año |
 | amortización (681) de 2027 de los diez centros, con el registro de activos | 2.210.591,56 € |  | sí | dotaciones de la 681 del extracto y cuota de cada activo, en forma cerrada |
 | amortización (681) de 2027 de la planta, con el registro de activos | 2.181.313,80 € |  | sí | dotaciones de la 681 del extracto y cuota de cada activo, en forma cerrada |
-| amortización (681) de 2027 de la planta menos el cierre previsto de 2026 | −511.906,23 € | F | sí | forma cerrada menos el real y el presupuesto de la 681 de las tablas de hechos |
+| amortización (681) de 2027 de la planta menos el cierre previsto de 2026 | −541.302,27 € | F | sí | forma cerrada menos el real y el presupuesto de la 681 de las tablas de hechos |
 | coste del inmovilizado en curso sin fecha de entrada en servicio (ampliación de la flotación en curso (P2)), que no se presupuesta en 2027 | 1.930.000,00 € |  | sí | balance del inmovilizado de octubre, inmovilizado en curso |
 
-Referencia: cierre previsto de 2026 de los diez centros (17.929.551,94 €).
+Referencia: cierre previsto de 2026 de los diez centros (17.960.059,10 €).
 
 | Centro | Cierre previsto 2026 | Presupuesto 2027 | Gasto pendiente de revisar (D10) |
 |---|---|---|---|
@@ -45,12 +45,12 @@ Referencia: cierre previsto de 2026 de los diez centros (17.929.551,94 €).
 | MOLI | 4.306.876,58 € | 4.100.123,63 € | 13.790,97 € |
 | FLOT | 3.697.721,87 € | 3.557.967,39 € | 23.623,67 € |
 | EXPE | 1.337.028,72 € | 1.343.872,39 € | 0,00 € |
-| MANT | 3.972.653,74 € | 4.046.333,21 € | 0,00 € |
-| ENER | 592.923,06 € | 626.317,04 € | 0,00 € |
+| MANT | 3.974.042,62 € | 4.046.333,21 € | 0,00 € |
+| ENER | 609.819,10 € | 626.317,04 € | 0,00 € |
 | LABO | 769.543,34 € | 779.985,22 € | 0,00 € |
-| ADMI | 1.349.721,94 € | 1.380.476,06 € | 0,00 € |
+| ADMI | 1.360.833,06 € | 1.380.476,06 € | 0,00 € |
 | MONT | 207.294,98 € | 207.294,98 € | 0,00 € |
-| GGSO | 322.866,47 € | 322.532,99 € | 0,00 € |
+| GGSO | 323.977,59 € | 322.532,99 € | 0,00 € |
 
 El gasto de 2026 en un centro y una cuenta sin presupuesto (D10) no pasa a 2027 hasta que se revise con su responsable: va aparte, como pendiente de revisar. Si se confirma, se añade.
 
@@ -67,12 +67,12 @@ La amortización (681) de 2027 sale del registro de activos: la cuota de cada ac
 | MOLI | 994.166,60 € | 679.880,68 € | −314.285,92 € | F |
 | FLOT | 563.333,99 € | 360.556,20 € | −202.777,79 € | F |
 | EXPE | 210.833,36 € | 160.833,36 € | −50.000,00 € | F |
-| MANT | 75.027,72 € | 78.499,92 € | 3.472,20 € | D |
-| ENER | 226.636,10 € | 255.543,68 € | 28.907,58 € | D |
+| MANT | 76.416,60 € | 78.499,92 € | 2.083,32 € | D |
+| ENER | 243.532,14 € | 255.543,68 € | 12.011,54 € | D |
 | LABO | 78.666,78 € | 73.666,68 € | −5.000,10 € | F |
-| ADMI | 102.888,88 € | 130.666,68 € | 27.777,80 € | D |
+| ADMI | 114.000,00 € | 130.666,68 € | 16.666,68 € | D |
 | MONT | 7.500,00 € | 7.500,00 € | 0,00 € | sin desviación |
-| GGSO | 22.111,24 € | 21.777,76 € | −333,48 € | F |
+| GGSO | 23.222,36 € | 21.777,76 € | −1.444,60 € | F |
 
 Sin fecha de entrada en servicio, no se presupuesta: AEC-P2 (ampliación de la flotación en curso (P2), FLOT), coste 1.930.000,00 €. No tiene vida útil ni cuota que calcular.
 
@@ -96,9 +96,11 @@ Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos. 
 | Cifra | Valor | F o D | Segunda vía coincide | Segunda vía |
 |---|---|---|---|---|
 | presupuesto de noviembre y diciembre de 2026 | 3.157.930,60 € |  | sí | hechos_presupuesto de noviembre y diciembre |
-| cierre previsto de 2026 de la planta | 17.399.390,49 € | F | sí | partidas de gasto + hechos_presupuesto |
-| cierre previsto de 2026 de los diez centros | 17.929.551,94 € |  | sí | partidas de gasto + hechos_presupuesto |
-| error máximo de la reprevisión de la planta, sin signo | 1,2 % |  | sí | partidas de gasto + hechos_presupuesto |
+| amortización (681) de noviembre y diciembre de 2026 de la planta, con el registro de activos | 412.765,67 € |  | sí | dotaciones de la 681 del extracto y cuota de cada activo, en forma cerrada |
+| presupuesto de la amortización (681) de noviembre y diciembre de 2026 de la planta, que no se usa | 383.369,63 € |  | sí | real_presupuesto_mes de noviembre y diciembre |
+| cierre previsto de 2026 de la planta | 17.428.786,53 € | F | sí | partidas de gasto + hechos_presupuesto |
+| cierre previsto de 2026 de los diez centros | 17.960.059,10 € |  | sí | partidas de gasto + hechos_presupuesto |
+| error máximo de la reprevisión de la planta, sin signo | 2,0 % |  | sí | partidas de gasto + hechos_presupuesto |
 | error máximo de la reprevisión de un centro, sin signo | 7,1 % |  | sí | partidas de gasto + hechos_presupuesto |
 
 Referencia: presupuesto de los doce meses de 2026 de la planta (17.660.733,97 €).
@@ -109,18 +111,18 @@ Referencia: presupuesto de los doce meses de 2026 de la planta (17.660.733,97 �
 | MOLI | 3.527.076,08 € | 779.800,50 € | 4.306.876,58 € | 4.603.766,55 € | −296.889,97 € | F |
 | FLOT | 3.029.599,23 € | 668.122,64 € | 3.697.721,87 € | 3.895.733,85 € | −198.011,98 € | F |
 | EXPE | 1.083.957,12 € | 253.071,60 € | 1.337.028,72 € | 1.469.233,44 € | −132.204,72 € | F |
-| MANT | 3.375.214,23 € | 597.439,51 € | 3.972.653,74 € | 3.578.166,55 € | 394.487,19 € | D |
-| ENER | 491.777,46 € | 101.145,60 € | 592.923,06 € | 545.499,99 € | 47.423,07 € | D |
+| MANT | 3.375.214,23 € | 597.439,51 € | 3.974.042,62 € | 3.578.166,55 € | 395.876,07 € | D |
+| ENER | 491.777,46 € | 101.145,60 € | 609.819,10 € | 545.499,99 € | 64.319,11 € | D |
 | LABO | 621.903,18 € | 147.640,16 € | 769.543,34 € | 810.666,89 € | −41.123,55 € | F |
-| ADMI | 1.099.001,88 € | 250.720,06 € | 1.349.721,94 € | 1.326.000,03 € | 23.721,91 € | D |
+| ADMI | 1.099.001,88 € | 250.720,06 € | 1.360.833,06 € | 1.326.000,03 € | 34.833,03 € | D |
 | MONT | 165.704,68 € | 41.590,30 € | 207.294,98 € | 206.203,96 € | 1.091,02 € | D |
-| GGSO | 261.506,65 € | 61.359,82 € | 322.866,47 € | 319.085,88 € | 3.780,59 € | D |
+| GGSO | 261.506,65 € | 61.359,82 € | 323.977,59 € | 319.085,88 € | 4.891,71 € | D |
 
 | Año | Previsto a junio | Real | Error (%) |
 |---|---|---|---|
-| 2023 | 17.030.969,74 € | 16.871.203,94 € | 0,9 % |
-| 2024 | 17.353.310,54 € | 17.154.367,55 € | 1,2 % |
-| 2025 | 17.632.835,32 € | 17.618.731,10 € | 0,1 % |
+| 2023 | 17.119.303,06 € | 16.871.203,94 € | 1,5 % |
+| 2024 | 17.502.120,08 € | 17.154.367,55 € | 2,0 % |
+| 2025 | 17.689.085,32 € | 17.618.731,10 € | 0,4 % |
 
 Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos; hacia adelante. Que fallan: ninguna. Las del mínimo de casos, los empates, el azar en grupos y los pesos no tocan a esta pregunta, que no compara grupos con el total.
 

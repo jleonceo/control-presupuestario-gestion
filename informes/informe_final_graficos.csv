@@ -19,7 +19,7 @@
 5;comprometido de los pedidos abiertos;Proyectos, recientes;comprometido;134420,57;€
 5;comprometido de los pedidos abiertos;Centros, antiguos;comprometido;262470,92;€
 5;comprometido de los pedidos abiertos;Centros, recientes;comprometido;68623,18;€
-6;cierre previsto menos presupuesto;Mantenimiento;cierre − presupuesto;394487,19;€
+6;cierre previsto menos presupuesto;Mantenimiento;cierre − presupuesto;395876,07;€
 6;cierre previsto menos presupuesto;Molienda;cierre − presupuesto;-296889,97;€
 6;cierre previsto menos presupuesto;Flotación;cierre − presupuesto;-198011,98;€
 6;cierre previsto menos presupuesto;Expedición;cierre − presupuesto;-132204,72;€
@@ -41,8 +41,8 @@
 7;kilos por tonelada;Molienda, estándar, 2026;kilos por tonelada;0,8133;kg/t
 9;presupuesto de 2027 menos cierre previsto;Molienda;2027 − cierre 2026;-206752,9496;€
 9;presupuesto de 2027 menos cierre previsto;Flotación;2027 − cierre 2026;-139754,4808;€
-9;presupuesto de 2027 menos cierre previsto;Mantenimiento;2027 − cierre 2026;73679,4738;€
-9;presupuesto de 2027 menos cierre previsto;Energía y servicios;2027 − cierre 2026;33393,9766;€
+9;presupuesto de 2027 menos cierre previsto;Mantenimiento;2027 − cierre 2026;72290,5938;€
+9;presupuesto de 2027 menos cierre previsto;Trituración;2027 − cierre 2026;22583,5279;€
 10;coste por tonelada;Trituración, 2023;coste por tonelada;2,6082;€/t
 10;coste por tonelada;Trituración, 2024;coste por tonelada;2,7526;€/t
 10;coste por tonelada;Trituración, 2025;coste por tonelada;2,5042;€/t
