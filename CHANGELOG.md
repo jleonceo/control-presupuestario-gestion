@@ -1,5 +1,20 @@
 # Cambios
 
+## v1.5 · 30/11/2026
+
+La portada y los dos informes se leen sin conocer el proyecto: sin códigos internos y con una idea por frase. No
+cambia ninguna cifra.
+
+- Fuera de las tablas, los informes escriben «favorable» y «desfavorable» enteras. La letra F o D se queda en las
+  tablas, los gráficos y la documentación técnica (reglas de negocio 1.23) (`03c32cc`, `bb269e6`).
+- El informe final reescribe el resumen de las páginas 1, 6, 7 y 8. La página 6, por ejemplo, cambia «A junio de 2023
+  a 2025 erró como mucho un 2,0 %» por una frase entera. Todas las páginas siguen cabiendo en pantalla (`bb269e6`).
+- El informe ejecutivo parte la frase de los límites. Cada recomendación dice de qué hallazgo sale, con su cifra
+  (`bb269e6`).
+- La tabla de las once preguntas de los README queda con la pregunta y su respuesta. El indicador y la función de
+  cada una pasan al apartado «Para revisar el código», que explica los códigos (`0a190d5`).
+- Este registro de cambios deja de citar las pruebas por su código.
+
 ## v1.4 · 30/11/2026
 
 El modelo de Power BI deja de estar atado al cierre de octubre de 2026: ninguna medida lleva la fecha escrita. Las
@@ -16,7 +31,7 @@ cifras de las once preguntas no cambian. Se añaden dos que explican el error de
   registro de activos. Son dos cifras nuevas de la pregunta 2, con su segunda vía y su medida en Power BI (`9d324e5`).
 - La página 6 del informe final recupera el error máximo de un centro (7,1 %) y da esas dos cifras, leídas del JSON
   (`00eb4b9`).
-- En Python, la fecha del pedido antiguo (D3) se calcula desde la fecha de referencia y deja de ir escrita. Con un
+- En Python, la fecha del pedido antiguo se calcula desde la fecha de referencia y deja de ir escrita. Con un
   cierre a final de septiembre da el 31 de marzo (`9d324e5`).
 - El diccionario de medidas explica el mes de cierre y sus variables; los README dicen que el modelo sirve para
   cualquier cierre y dónde se fija en Python (`b03951a`, `6664343`).
@@ -28,8 +43,8 @@ para quien llega por primera vez. No cambia ninguna cifra.
 
 - El error máximo de la reprevisión de la planta subió en la v1.2 del 1,16 % al 2,03 %. De julio a diciembre, el
   presupuesto de la amortización se quedaba corto y compensaba el menor gasto de las demás cuentas; el registro de
-  activos acierta la amortización casi entera. La página 6 del informe final y los planteamientos lo dicen ahora; la
-  prueba B12 lo comprueba (`00b607b`).
+  activos acierta la amortización casi entera. La página 6 del informe final y los planteamientos lo dicen ahora; una
+  prueba nueva del informe final lo comprueba (`00b607b`).
 - Los dos README ponen las once preguntas y los informes antes de cómo se ejecuta. Avisan de que el Power BI está
   fijado al cierre de octubre de 2026: 49 de sus 102 medidas llevan el año escrito en la fórmula. Las cifras del modelo
   y los enlaces a cada función de `scripts/07_indicadores.py` quedan al día; desde la v1.2 apuntaban a líneas
@@ -52,10 +67,10 @@ en junio de cada año (reglas de negocio 1.22) (`bf136f3`).
   centro sigue en el 7,14 %.
 - La amortización de 2027 queda 541.302,27 € por debajo del cierre previsto de 2026 (antes, 511.906,23 €). El
   presupuesto de 2027 no cambia: 17.230.579,71 € la planta.
-- D4 explica por qué la energía se ajusta entera a las toneladas aunque la tabla de cuentas la clasifica como
+- Las reglas de negocio explican por qué la energía se ajusta entera a las toneladas aunque la tabla de cuentas la clasifica como
   semivariable: en los datos su importe es solo kilovatios hora por precio, sin término fijo (`62464e0`).
 - En Power BI hay tres medidas nuevas y cuatro cambiadas; las 179 filas de comprobación dan diferencia cero con Python
-  (`0a5bf0f`). Las pruebas de los scripts 07, 09 y 10 llevan sus casos nuevos, A18 y B11 (`bf136f3`).
+  (`0a5bf0f`). Las pruebas de los scripts 07, 09 y 10 llevan un caso nuevo cada una (`bf136f3`).
 - Los dos README y la captura del resumen del mes dan el cierre nuevo (`62464e0`, `2ca83cf`).
 
 ## v1.1 · 29/11/2026
