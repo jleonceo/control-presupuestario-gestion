@@ -33,17 +33,17 @@ recommendation, is in appendix A of the
 
 | Question | Figure in the final report | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|---|
-| 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L588) |
-| 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L511) |
-| 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L783), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L813) |
-| 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centres below zero | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L827) |
-| 5. Which variances exceed the threshold, and why? | [297 of 2,189 cost centre, account and month rows](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 of them adverse | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L849) |
-| 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L941) |
-| 7. Which project will finish above its approved amount? | [The flotation area expansion, by €350,000](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L980) |
-| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1019) |
-| 9. Does the fixed asset register reconcile with the balance sheet? | [To the cent, in all 46 months](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1082) |
-| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1187) |
-| 11. What margin does each solar installation leave, and how many extra hours does it take? | [Direct margin of 48.4%; 320 of 558 jobs with more than 10% extra hours](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1203) |
+| 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
+| 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
+| 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
+| 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centres below zero | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
+| 5. Which variances exceed the threshold, and why? | [297 of 2,189 cost centre, account and month rows](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 of them adverse | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
+| 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
+| 7. Which project will finish above its approved amount? | [The flotation area expansion, by €350,000](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
+| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
+| 9. Does the fixed asset register reconcile with the balance sheet? | [To the cent, in all 46 months](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
+| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
+| 11. What margin does each solar installation leave, and how many extra hours does it take? | [Direct margin of 48.4%; 320 of 558 jobs with more than 10% extra hours](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
 
 The plant is the eight cost centres of the concentrator: four production centres (crushing, grinding, flotation and
 shipping) and four service centres (maintenance, energy and utilities, laboratory and administration). The ten
@@ -126,7 +126,7 @@ pattern for each report.
 
 **Power Query and Power BI.** The semantic model in [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) uses
 Power Query to load the tables in `data/processed/` and the control JSON files in `informes/`: 29 tables, 47
-relationships and 102 DAX measures. The 74 measures of the eleven questions recompute the Python figures and match
+relationships and 105 DAX measures. The 76 measures of the eleven questions recompute the Python figures and match
 `informes/indicadores.json` in the `comprobaciones` and `control_python` tables. The 28 dashboard measures were checked
 with pandas against `data/processed/`. The report has five pages, with the October 2026 close and year and cost
 centre slicers. The pages are in Spanish:
@@ -153,8 +153,11 @@ To open it:
 
 The measures, one by one, are in the [measure dictionary](docs/modelo/diccionario-medidas.md).
 
-The model is tied to the October 2026 close: 49 of its 102 measures have the year written into the formula. Another
-close means changing them by hand.
+The model works for any close: no measure has the date written into it. The «Mes de cierre» (closing month) measure
+takes the last closed month from the calendar, which Python marks. Every other date comes from it. With the close set
+to September 2026, seven measures match Python for that month
+([`tests/probar_powerbi_otro_cierre.py`](tests/probar_powerbi_otro_cierre.py)). In Python, the close is set in the
+header of scripts 04, 05 and 07. The titles of the five pages still carry the conclusions of the October 2026 close.
 
 **Access.** The question 3 database links the CSV files in `data/raw/` and repeats, in Access SQL, the calculation of
 the old purchase orders and of the unbudgeted spending. Its two outputs are in [`access/salidas/`](access/salidas/).
