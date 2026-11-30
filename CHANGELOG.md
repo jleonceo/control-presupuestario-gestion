@@ -1,5 +1,10 @@
 # Cambios
 
+## v1.6.1 · 30/11/2026
+
+- La portada de los README deja de presentar los datos sintéticos como límite; se dice una vez, en «Los datos».
+- La tabla de las páginas de Power BI nombra cada pregunta por su número, sin el código que se explica más abajo.
+
 ## v1.6 · 30/11/2026
 
 Los títulos, las notas y los textos alternativos de las cinco páginas de Power BI dejan de llevar escritas las
