@@ -116,9 +116,9 @@ pattern for each report.
 
 **Power Query and Power BI.** The semantic model in [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) uses
 Power Query to load the tables in `data/processed/` and the control JSON files in `informes/`: 29 tables, 47
-relationships and 105 DAX measures. The 76 measures of the eleven questions recompute the Python figures
+relationships and 123 DAX measures. The 76 measures of the eleven questions recompute the Python figures
 ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) and match `informes/indicadores.json` in the `comprobaciones` and `control_python` tables. The 28 dashboard measures were checked
-with pandas against `data/processed/`. The report has five pages, with the October 2026 close and year and cost
+with pandas against `data/processed/`. Another 18 write the titles and notes of the pages. The report has five pages, with the October 2026 close and year and cost
 centre slicers. The pages are in Spanish:
 
 | Page | What it answers | What it shows |
@@ -147,7 +147,10 @@ The model works for any close: no measure has the date written into it. The «Me
 takes the last closed month from the calendar, which Python marks. Every other date comes from it. With the close set
 to September 2026, seven measures match Python for that month
 ([`tests/probar_powerbi_otro_cierre.py`](tests/probar_powerbi_otro_cierre.py)). In Python, the close is set in the
-header of scripts 04, 05 and 07. The titles of the five pages still carry the conclusions of the October 2026 close.
+header of scripts 04, 05 and 07. The titles and notes of the five pages also follow the close: with September, the
+first page title reads «La planta gasta 187.615 € menos de lo presupuestado de enero a septiembre de 2026» (the plant
+spends €187,615 less than budgeted from January to September 2026). No page text has a month, a year or a closing
+figure written into it ([`tests/probar_powerbi_textos.py`](tests/probar_powerbi_textos.py)).
 
 **Access.** The question 3 database links the CSV files in `data/raw/` and repeats, in Access SQL, the calculation of
 the old purchase orders and of the unbudgeted spending. Its two outputs are in [`access/salidas/`](access/salidas/).

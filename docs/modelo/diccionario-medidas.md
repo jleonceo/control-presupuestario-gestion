@@ -1,6 +1,6 @@
 ---
-titulo: Diccionario de medidas · las 105 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: vigente a 30/11/2026, con las 105 medidas cuadradas; los cambios, en el historial de cambios
+titulo: Diccionario de medidas · las 123 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
+estado: vigente a 30/11/2026, con las 123 medidas cuadradas; los cambios, en el historial de cambios
 fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
@@ -8,7 +8,7 @@ dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 # Diccionario de medidas de Power BI
 
 Las medidas viven en la tabla `_Medidas` del modelo de `powerbi/`, que no tiene datos.
-Son 105. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. «Mes de cierre», en `99 Auxiliares`, da a las demás la fecha del cierre. Para las otras 76, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
+Son 123. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Las 18 de `05 Textos de las páginas` escriben sus títulos y notas, también con su apartado. «Mes de cierre», en `99 Auxiliares`, da a las demás la fecha del cierre. Para las otras 76, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
 las cinco que son una diferencia entre vías. Las diez cifras de la sensibilidad del valor actual neto comparten una sola
 medida, que toma la tasa de la tabla `sensibilidad_tasas`. Cada una calcula su cifra desde las tablas del modelo. Ninguna lee el JSON ni
 redondea dentro de la fórmula.
@@ -22,6 +22,8 @@ el modelo. Si cambia la fórmula en el modelo, la ficha queda obsoleta hasta que
   tiene una sola medida, «Mes de cierre»: las que dependen del cierre toman de ella sus fechas.
 - El paquete mensual: la carpeta `04 Paquete mensual` reúne las 28 medidas de las páginas del informe. Responden a
   los filtros de año y de centro, porque el lector elige qué mes y qué centro mira; las demás no cambian con ellos.
+- Los textos de las páginas: la carpeta `05 Textos de las páginas` reúne las 18 medidas que escriben los títulos, las
+  notas, los rótulos y los textos alternativos. Devuelven una frase y no una cifra.
 - **Una subcarpeta por pregunta,** con su tema, por ejemplo `Pregunta 4 · disponible`. La cifra que mide valor tiene la suya.
 - **Cada medida en una sola carpeta,** la del nivel donde nace.
 - El signo en el nombre: € para los importes y % para los porcentajes. Un nombre corto. El «nombre» de la cifra en el
@@ -960,6 +962,53 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   agosto y octubre. Expedición: febrero, agosto y octubre. Flotación solo lleva dos, marzo y octubre, porque octubre es a
   la vez su mes más barato y el último.
 
+### Textos de las páginas
+
+Las 18 medidas de la carpeta `05 Textos de las páginas` escriben los títulos, las notas, los rótulos y los textos
+alternativos del informe. Antes eran texto fijo con las conclusiones del cierre de octubre de 2026. Al cerrar noviembre
+habrían seguido diciendo «de enero a octubre» y sus cifras. Cada una devuelve una frase que toma el periodo, la fecha y
+las cifras del cierre de «Mes de cierre». Las cifras van en euros enteros y los recuentos de meses, en palabras.
+
+Los títulos y las notas de cada página son cuadros de texto vacíos que muestran la medida en su título, que se parte en
+varias líneas y no pinta marco. Los títulos de los gráficos y de las tablas, el subtítulo de los proyectos, el rótulo de
+la tarjeta y los textos alternativos toman la medida en lugar del literal. Las dos cabeceras de la tabla del disponible
+dicen «Ppto. hasta el cierre» y «Real hasta el cierre», sin meses.
+
+| Medida | Dónde se ve | De qué sale |
+|---|---|---|
+| Texto periodo del año | dentro de otros textos: «enero a octubre de 2026» | Mes de cierre |
+| Texto fecha de cierre | dentro de otros textos: «31/10/2026» | Mes de cierre |
+| Título resumen del mes | título de la página 1 | Desviación neta planta € |
+| Texto encabezado de las tarjetas | nota de las tarjetas de la página 1 | el periodo |
+| Rótulo cierre previsto | rótulo y texto alternativo de la tarjeta del cierre previsto | el año del cierre |
+| Título meses por debajo | título del gráfico de la página 1 | real y presupuesto por mes, en los diez centros |
+| Título disponible | título de la página 2 | disponible por centro, con el comprometido de los pedidos abiertos |
+| Texto nota del disponible | nota de la página 2 | la fecha y el periodo |
+| Texto alternativo del disponible | texto alternativo del gráfico de la página 2 | la fecha |
+| Texto alternativo de la tabla del disponible | texto alternativo de la tabla de la página 2 | el periodo |
+| Título desviaciones del año | título de la página 3 | las desviaciones sobre el umbral de D1 del año |
+| Título favorables y desfavorables por mes | título del gráfico de la página 3 | los meses en que pasan el umbral más favorables que desfavorables |
+| Título pedidos y proyectos | título de la página 4 | Pedidos antiguos y Previsión por encima de lo aprobado € |
+| Texto nota de los pedidos | nota de la página 4 | la fecha y el límite del pedido antiguo (D3) |
+| Subtítulo de los proyectos | subtítulo del gráfico de proyectos | lo aprobado y la previsión a terminación |
+| Título tabla de pedidos antiguos | título de la tabla de la página 4 | Pedidos antiguos |
+| Título coste por tonelada | título de la página 5 | el coste por tonelada de los centros principales en el último mes y en el más caro |
+| Texto nota de los cuadres | nota de los cuadres de la página 5 | los meses del balance del inmovilizado hasta el cierre |
+
+La fórmula de cada una está en el modelo, con su descripción.
+
+- **Cuadre con el cierre de octubre.** Las 16 que sustituyen un texto que ya estaba en las páginas dan, carácter a
+  carácter (`EXACT`), el texto que había. La consulta de control con un texto cambiado sale en falso.
+- **Cuadre con otro cierre.** Con «Mes de cierre» cambiada en memoria a septiembre de 2026, los textos llevan el periodo,
+  la fecha y las cifras que Python calcula para ese cierre. Por ejemplo, «La planta gasta 187.615 € menos de lo
+  presupuestado de enero a septiembre de 2026» y «Las favorables pasan el umbral más que las desfavorables en ocho de
+  los nueve meses». Lo comprueba `tests/probar_powerbi_otro_cierre.py`. Con los textos de octubre fallan 13 de sus 14
+  casos; el que pasa es el número de centros en negativo, que es cinco en los dos cierres.
+- **Ningún texto fijo con el cierre.** `tests/probar_powerbi_textos.py` lee las páginas y para si un texto escrito lleva
+  un mes, un año, una fecha o una cifra de tres dígitos o más. También para si una página nombra una medida que no está
+  en el modelo. Sobre las páginas anteriores al cambio encuentra 17 textos. El umbral de D1 («5 % del presupuesto y
+  5.000 €») se queda escrito porque lo fija una regla y no cambia con el cierre.
+
 ## Fórmulas largas
 
 **L1 · Presupuesto del año siguiente diez centros €**
@@ -1133,3 +1182,4 @@ RETURN 100 * DIVIDE(num, den)
 | 28/11/2026 | las 28 medidas del paquete mensual de cinco páginas, cuadradas por centro, por mes, por proyecto y por fila |
 | 30/11/2026 | con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas |
 | 30/11/2026 | las fechas del cierre salen de la medida «Mes de cierre» (58 medidas); 21 medidas sin el año en el nombre; dos medidas nuevas para el error de la amortización de julio a diciembre; prueba con otro cierre |
+| 30/11/2026 | 18 medidas nuevas en `05 Textos de las páginas`: los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas salen del cierre y no llevan escritas las conclusiones de octubre; comprobadas con el cierre de octubre y con el de septiembre |

@@ -1,17 +1,30 @@
 ---
 titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
-estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22 y el mes de cierre desde el 30/11/2026
+estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026
 fecha_documento: 2026-11-30
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
 ---
 
 # Las medidas de Power BI
 
-El modelo `powerbi/control_presupuestario.pbip` tiene 105 medidas. Las 28 del paquete mensual se explican más abajo y «Mes de cierre» da a todas la fecha del cierre. Cada una de las otras 76 calcula en
+El modelo `powerbi/control_presupuestario.pbip` tiene 123 medidas. Las 28 del paquete mensual y las 18 de los textos de las páginas se explican más abajo; «Mes de cierre» da a todas la fecha del cierre. Cada una de las otras 76 calcula en
 Power BI una cifra de
 `informes/indicadores.json`, desde las tablas del modelo y sin leer el JSON; la de la sensibilidad calcula diez cifras, una
 por tasa. Las 85 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
 Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la cifra que mide valor.
+
+## Qué cambió con los textos de las páginas (30/11/2026)
+
+- **Los textos salen del cierre.** Los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas
+  llevaban escritas las conclusiones de octubre de 2026, por ejemplo «La planta gasta 261.343 € menos de lo
+  presupuestado de enero a octubre de 2026». Ahora los escriben 18 medidas nuevas de la carpeta `05 Textos de las
+  páginas`, que toman el periodo, la fecha y las cifras de «Mes de cierre». Al cerrar noviembre dirán lo de noviembre.
+- **Dos cabeceras sin meses.** En la tabla del disponible, «Ppto. ene-oct» y «Real ene-oct» pasan a «Ppto. hasta el
+  cierre» y «Real hasta el cierre».
+- **El cuadre.** Con el cierre de octubre, las 16 medidas que sustituyen un texto que ya estaba dan el mismo texto,
+  carácter a carácter. Con el cierre cambiado en memoria a septiembre, los textos llevan las cifras que Python calcula
+  para ese mes (`tests/probar_powerbi_otro_cierre.py`). Una prueba nueva, `tests/probar_powerbi_textos.py`, para si
+  vuelve a aparecer un texto fijo con un mes, un año, una fecha o una cifra.
 
 ## Qué cambió con el mes de cierre (30/11/2026)
 
@@ -105,6 +118,7 @@ Están en la tabla `_Medidas`, que no tiene datos. Cada una está en una sola ca
   las obras.
 - 03 Operativas, para el día a día: los recuentos de pedidos, partidas y filas sobre el umbral, el cuadre del inmovilizado
   y la amortización.
+- 05 Textos de las páginas: las frases de los títulos, las notas, los rótulos y los textos alternativos del informe.
 - 99 Auxiliares: «Mes de cierre», de la que las demás toman la fecha del cierre.
 
 Cada nivel tiene una subcarpeta por pregunta, como `Pregunta 4 · disponible`. El signo del nombre dice qué es la cifra: €

@@ -112,10 +112,11 @@ HTML contra las reglas de forma) están en [`assets/`](assets/), con las [reglas
 y los patrones de cada informe.
 
 **Power Query y Power BI.** El modelo semántico de [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) carga
-con Power Query las tablas de `data/processed/` y los JSON de control de `informes/`: 29 tablas, 47 relaciones y 105
+con Power Query las tablas de `data/processed/` y los JSON de control de `informes/`: 29 tablas, 47 relaciones y 123
 medidas DAX. Las 76 de las once preguntas rehacen las cifras de Python
 ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) y cuadran con `informes/indicadores.json` en las
-tablas `comprobaciones` y `control_python`. Las 28 del cuadro de mando se cuadraron con pandas sobre `data/processed/`.
+tablas `comprobaciones` y `control_python`. Las 28 del cuadro de mando se cuadraron con pandas sobre `data/processed/`. Otras 18 escriben
+los títulos y las notas de las páginas.
 El informe tiene cinco páginas, con el cierre de octubre de 2026 y segmentadores de año y de centro de coste:
 
 | Página | Qué responde | Qué enseña |
@@ -144,8 +145,10 @@ El modelo sirve para cualquier cierre: ninguna medida lleva la fecha escrita. La
 calendario el último mes cerrado, que marca Python. De ella salen las fechas de las demás. Con el cierre puesto en
 septiembre de 2026, siete medidas dan lo mismo que Python para ese mes
 ([`tests/probar_powerbi_otro_cierre.py`](tests/probar_powerbi_otro_cierre.py)). En Python, el cierre se fija en la
-cabecera de los scripts 04, 05 y 07. Los títulos de las cinco páginas siguen llevando las conclusiones del cierre de
-octubre de 2026.
+cabecera de los scripts 04, 05 y 07. Los títulos y las notas de las cinco páginas también salen del cierre: con
+septiembre, el de la primera página dice «La planta gasta 187.615 € menos de lo presupuestado de enero a septiembre de
+2026». Ningún texto de las páginas lleva escrito un mes, un año ni una cifra del cierre
+([`tests/probar_powerbi_textos.py`](tests/probar_powerbi_textos.py)).
 
 **Access.** La base de la pregunta 3 vincula los CSV de `data/raw/` y repite en SQL de Access el cálculo de los pedidos
 antiguos y del gasto sin presupuesto. Sus dos salidas están en [`access/salidas/`](access/salidas/). La base no se
