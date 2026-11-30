@@ -22,39 +22,35 @@ Reports (in Spanish): [final report](https://jleonceo.github.io/control-presupue
 [executive report](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.html)
 ([PDF](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.pdf))
 
-## The eleven questions and where each figure is
+## The eleven questions and their answers
 
-Coureval's finance department asked for eleven questions to be answered with the October 2026 close. The table takes
-each question to its figure in the final report, from the figure to the indicator in
-[`informes/indicadores.json`](informes/indicadores.json), and from the indicator to the function in
-[`scripts/07_indicadores.py`](scripts/07_indicadores.py) that computes it. The full answer to each question, with its
-recommendation, is in appendix A of the
+Coureval's finance department asked for eleven questions to be answered with the October 2026 close. Each answer links
+to the page of the final report that explains it. The full answer, with its recommendation, is in appendix A of the
 [final report](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16).
 
-| Question | Figure in the final report | Indicator (`preguntas`, `cifras`) | Function |
-|---|---|---|---|
-| 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
-| 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
-| 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centres below zero | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
-| 5. Which variances exceed the threshold, and why? | [297 of 2,189 cost centre, account and month rows](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 of them adverse | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
-| 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
-| 7. Which project will finish above its approved amount? | [The flotation area expansion, by €350,000](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
-| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
-| 9. Does the fixed asset register reconcile with the balance sheet? | [To the cent, in all 46 months](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
-| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
-| 11. What margin does each solar installation leave, and how many extra hours does it take? | [Direct margin of 48.4%; 320 of 558 jobs with more than 10% extra hours](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+| Question | Answer |
+|---|---|
+| 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) |
+| 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) |
+| 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending |
+| 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); five centres below zero |
+| 5. Which variances exceed the threshold, and why? | [297 of 2,189 combinations of cost centre, account and month](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 are adverse |
+| 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 |
+| 7. Which project will finish above its approved amount? | [The flotation area expansion, €350,000 over](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
+| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) |
+| 9. Does the fixed asset register reconcile with the balance sheet? | [To the cent, in all 46 months](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) |
+| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up |
+| 11. What margin does each solar installation leave, and how many extra hours does it take? | [Direct margin of 48.4%; 320 of 558 jobs with more than 10% extra hours](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) |
 
 The plant is the eight cost centres of the concentrator: four production centres (crushing, grinding, flotation and
 shipping) and four service centres (maintenance, energy and utilities, laboratory and administration). The ten
-centres add the two of the solar division. D1, D10 and the other codes are the management accounting decisions
-numbered in the [business rules](docs/negocio/reglas-negocio.md) (in Spanish, like the indicator names). The script computes each main figure along two paths that start from different tables,
-and stops with an error if they do not match to the cent. Power BI recomputes the same figures with its own measures
-([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) and Access recomputes question 3 from the input data
-([`access/README.md`](access/README.md)). The figures in this table were also recomputed with pandas for this README,
-from the fact tables in `data/processed/` rather than from the analysis working table: they all match. The one partial
-exception is the budgeted tonnage for November and December 2026 used by question 1, which comes from that working
-table.
+centres add the two of the solar division.
+
+Python computes each main figure along two paths that start from different tables. If they do not match to the cent,
+the script stops with an error.
+
+Power BI recomputes the same figures with its own measures ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)).
+Access recomputes question 3 from the input data ([`access/README.md`](access/README.md)).
 
 ## The reports
 
@@ -195,6 +191,31 @@ documents, all in Spanish:
 - [Data model](docs/modelo/modelo-datos.md) and [transformation log](docs/modelo/registro-transformaciones.md): what a
   row is in each table, how tables are joined and what was changed in the data.
 - [Approach](docs/metodo/04_planteamientos.md): what is computed for each question and which case has to fail.
+
+## For code reviewers
+
+Each answer comes from an indicator in [`informes/indicadores.json`](informes/indicadores.json), which carries the
+number of its question (P1 to P11), and from a function in [`scripts/07_indicadores.py`](scripts/07_indicadores.py).
+Codes D1 to D17 are the management accounting decisions numbered in the
+[business rules](docs/negocio/reglas-negocio.md). The indicator names are in Spanish, like the rules.
+
+| Question | Indicator (`preguntas`, `cifras`) | Function |
+|---|---|---|
+| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
+| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
+| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
+| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
+| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
+| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
+| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
+| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
+| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
+| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
+| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+
+The figures in the table of the eleven questions were also recomputed with pandas for this README, from the fact
+tables in `data/processed/` rather than from the analysis working table. They all match. The one partial exception is
+the budgeted tonnage for November and December 2026 used by question 1, which comes from that working table.
 
 ## The tests
 

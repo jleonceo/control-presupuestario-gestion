@@ -22,38 +22,35 @@ Informes: [informe final](https://jleonceo.github.io/control-presupuestario-gest
 [informe ejecutivo](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.html)
 ([PDF](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_ejecutivo.pdf))
 
-## Las once preguntas y dónde está cada cifra
+## Las once preguntas y su respuesta
 
-La dirección financiera de Coureval pidió contestar once preguntas con el cierre de octubre de 2026. La tabla lleva
-cada pregunta a su cifra en el informe final, de la cifra al indicador de [`informes/indicadores.json`](informes/indicadores.json)
-y del indicador a la función de [`scripts/07_indicadores.py`](scripts/07_indicadores.py) que lo calcula. La respuesta
-completa de cada pregunta, con su recomendación, está en el anexo A del
-[informe final](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16).
+La dirección financiera de Coureval pidió contestar once preguntas con el cierre de octubre de 2026. Cada respuesta
+enlaza con la página del informe final que la explica. La respuesta completa, con su recomendación, está en el anexo A
+del [informe final](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16).
 
-| Pregunta | Cifra del informe final | Indicador (`preguntas`, `cifras`) | Función |
-|---|---|---|---|
-| 1. ¿Cuánto hay que presupuestar en 2027? | [17.230.580 € para la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
-| 2. ¿En cuánto cerrará 2026 cada centro? | [17.428.787 € en la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. ¿Qué pedidos llevan más de seis meses abiertos? ¿Qué gasto no tiene presupuesto? | [26 pedidos con 962.471 €](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); 120.245 € de gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
-| 4. ¿Cuánto disponible le queda a cada centro? | [−74.622 € en los diez centros](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); 5 centros en negativo | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
-| 5. ¿Qué desviaciones pasan del umbral y por qué? | [297 de 2.189 filas de centro, cuenta y mes](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8), 96 de ellas desfavorables | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
-| 6. ¿Cuánto cuesta la tonelada en cada centro principal? | [2,6182 € en trituración y 6,3401 € en molienda](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), de enero a octubre de 2026 | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
-| 7. ¿Qué proyecto acabará por encima de lo aprobado? | [La ampliación del área de flotación, 350.000 €](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
-| 8. ¿Merece la pena la inversión propuesta? | [Valor actual neto de 324.173 € al 8,20 %; tasa interna del 12,0 %](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
-| 9. ¿Cuadra el registro de activos con el balance? | [Cuadra al céntimo los 46 meses](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
-| 10. ¿Cuánto separa la amortización contable de la fiscal? | [380.272 € de 2023 a 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): la fiscal es menor y la base del impuesto sube | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
-| 11. ¿Qué margen deja cada obra solar y cuántas horas de más lleva? | [Margen directo del 48,4 %; 320 de 558 obras con más de un 10 % de horas de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+| Pregunta | Respuesta |
+|---|---|
+| 1. ¿Cuánto hay que presupuestar en 2027? | [17.230.580 € para la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) |
+| 2. ¿En cuánto cerrará 2026 cada centro? | [17.428.787 € en la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) |
+| 3. ¿Qué pedidos llevan más de seis meses abiertos? ¿Qué gasto no tiene presupuesto? | [26 pedidos con 962.471 €](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); 120.245 € de gasto sin presupuesto |
+| 4. ¿Cuánto disponible le queda a cada centro? | [−74.622 € en los diez centros](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); cinco centros en negativo |
+| 5. ¿Qué desviaciones pasan del umbral y por qué? | [297 de 2.189 combinaciones de centro, cuenta y mes](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 son desfavorables |
+| 6. ¿Cuánto cuesta la tonelada en cada centro principal? | [2,6182 € en trituración y 6,3401 € en molienda](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), de enero a octubre de 2026 |
+| 7. ¿Qué proyecto acabará por encima de lo aprobado? | [La ampliación del área de flotación, con 350.000 € de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
+| 8. ¿Merece la pena la inversión propuesta? | [Valor actual neto de 324.173 € al 8,20 %; tasa interna de rentabilidad del 12,0 %](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) |
+| 9. ¿Cuadra el registro de activos con el balance? | [Cuadra al céntimo los 46 meses](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) |
+| 10. ¿Cuánto separa la amortización contable de la fiscal? | [380.272 € de 2023 a 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): la fiscal es menor y la base del impuesto sube |
+| 11. ¿Qué margen deja cada obra solar y cuántas horas de más lleva? | [Margen directo del 48,4 %; 320 de 558 obras con más de un 10 % de horas de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) |
 
 La planta son los ocho centros de la concentradora: cuatro principales (trituración, molienda, flotación y
 expedición) y cuatro auxiliares (mantenimiento, energía y servicios, laboratorio y administración). Los diez centros
-suman además los dos de la división solar. D1, D10 y el resto de códigos son las decisiones de control de gestión
-numeradas en las [reglas de negocio](docs/negocio/reglas-negocio.md). Cada cifra principal la calcula el script por dos caminos que parten de tablas distintas, y
-para con error si no coinciden al céntimo. Power BI rehace las mismas cifras con sus propias medidas
-([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) y Access rehace la pregunta 3 desde los datos de
-entrada ([`access/README.md`](access/README.md)). Las cifras de esta tabla se recalcularon además con pandas para este
-README, desde las tablas de hechos de `data/processed/` y no desde la tabla de trabajo del análisis: coinciden todas.
-La única excepción parcial son las toneladas presupuestadas de noviembre y diciembre de 2026 que usa la pregunta 1,
-que salen de esa tabla de trabajo.
+suman además los dos de la división solar.
+
+Cada cifra principal se calcula en Python por dos caminos que parten de tablas distintas. Si no coinciden al céntimo,
+el script para con un error.
+
+Power BI rehace las mismas cifras con sus propias medidas ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)).
+Access rehace la pregunta 3 desde los datos de entrada ([`access/README.md`](access/README.md)).
 
 ## Los informes
 
@@ -191,6 +188,31 @@ principal:
 - [Modelo de datos](docs/modelo/modelo-datos.md) y [registro de transformaciones](docs/modelo/registro-transformaciones.md):
   qué es una fila en cada tabla, cómo se cruzan y qué se cambió en los datos.
 - [Planteamientos](docs/metodo/04_planteamientos.md): qué se calcula en cada pregunta y qué caso tiene que fallar.
+
+## Para revisar el código
+
+Cada respuesta sale de un indicador de [`informes/indicadores.json`](informes/indicadores.json), que lleva el número de
+su pregunta (P1 a P11), y de una función de [`scripts/07_indicadores.py`](scripts/07_indicadores.py). Los códigos D1 a
+D17 son las decisiones de control de gestión numeradas en las [reglas de negocio](docs/negocio/reglas-negocio.md).
+
+| Pregunta | Indicador (`preguntas`, `cifras`) | Función |
+|---|---|---|
+| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
+| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
+| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
+| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
+| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
+| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
+| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
+| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
+| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
+| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
+| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+
+Las cifras de la tabla de las once preguntas se recalcularon además con pandas para este README, desde las tablas de
+hechos de `data/processed/` y no desde la tabla de trabajo del análisis. Coinciden todas. La única excepción parcial
+son las toneladas presupuestadas de noviembre y diciembre de 2026 que usa la pregunta 1, que salen de esa tabla de
+trabajo.
 
 ## Las pruebas
 
