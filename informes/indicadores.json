@@ -3,7 +3,7 @@
   "version_metodo": "27/11/2026",
   "script": "scripts/07_indicadores.py",
   "fecha_datos": "2026-10-31",
-  "fecha_ejecucion": "2026-11-30T19:35:39",
+  "fecha_ejecucion": "2026-12-02T09:16:08",
   "entradas": [
     {
       "ruta": "data/processed/real_presupuesto_mes.parquet",
@@ -291,7 +291,7 @@
           "valor": 17760407.67871593,
           "unidad": "€",
           "filas": 576,
-          "segunda_via": 17760407.67871593,
+          "segunda_via": 17760407.678715933,
           "origen_segunda_via": "partidas de gasto + hechos_presupuesto; toneladas de hechos_actividad",
           "coinciden": true
         },
@@ -30480,5 +30480,5 @@
       "por_que": "porcentajes de varios meses u obras con los totales, nunca media de porcentajes"
     }
   ],
-  "duracion_segundos": 4.26
+  "duracion_segundos": 3.91
 }

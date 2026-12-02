@@ -775,10 +775,53 @@ def parte_a(m):
             r = m.fecha_pedido_antiguo(pd.Timestamp(ref))
             comprobar(r == pd.Timestamp(esperado), f"A20 pedido antiguo con referencia {ref}: {r.date()} y no {esperado}")
         comprobar(m.FECHA_ANTIGUO == m.fecha_pedido_antiguo(m.FECHA_REF), "A20 la constante sale de la fecha de referencia")
-        codigo = (CASO / "scripts" / "07_indicadores.py").read_text(encoding="utf-8")
+        # Se lee el script bajo prueba, que puede ser un mutante, y no el del caso
+        codigo = SCRIPT.read_text(encoding="utf-8")
         comprobar(not re.search(r"^FECHA_ANTIGUO = pd\.Timestamp\(\"", codigo, flags=re.M),
                   "A20 FECHA_ANTIGUO no va escrita a mano en el script")
     intentar("A20 fecha del pedido antiguo desde la fecha de referencia", fecha_antiguo)
+
+    # --- A21 · Una comprobación de una pregunta que sale falsa termina el script en ERROR ---------------------------
+    def comprobacion_falsa():
+        """Rojo: hasta el 02/12/2026 una comprobación falsa quedaba apuntada en el JSON y el script seguía en OK."""
+        v = {"segunda_via": True, "_cifras_que_no_coinciden": [], "_comprobaciones_falsas": [("P1", "cobertura")]}
+        comprobar(m.validaciones_que_fallan(v) != [], "A21 una comprobación falsa hace que el script termine en ERROR")
+        comprobar(m.validaciones_que_fallan(dict(v, _comprobaciones_falsas=[])) == [],
+                  "A21 sin comprobaciones falsas ni validaciones que no pasan no hay fallo")
+        comprobar(m.validaciones_que_fallan(dict(v, segunda_via=False, _comprobaciones_falsas=[])) == ["segunda_via"],
+                  "A21 una validación que no pasa sigue contando")
+        comprobar('validaciones_que_fallan(R["validaciones"])' in SCRIPT.read_text(encoding="utf-8"),
+                  "A21 el bloque principal decide el ERROR con validaciones_que_fallan")
+    intentar("A21 comprobación falsa", comprobacion_falsa)
+
+    # --- A22 · Sin toneladas en el cierre previsto o en el centro base no hay factor de flexibilización ---------------
+    def sin_toneladas():
+        """Rojo: con cero toneladas el factor salía infinito y el JSON lo escribía como vacío, sin parar."""
+        cero = rpm.copy()
+        es = (cero["centro_coste"] == "TRIT") & (cero["mes"].dt.year == 2026)
+        cero.loc[es, ["toneladas_reales", "toneladas_presupuestadas"]] = 0.0
+        comprobar(para(m, m.presupuesto_siguiente, guardar(m, pd, "rpm_sin_toneladas_cierre", cero), 2026,
+                       (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0, q0),
+                  "A22 un centro que se flexibiliza sin toneladas en el cierre previsto para el script")
+        base = rpm.copy()
+        es_b = (base["centro_coste"] == "TRIT") & base["mes"].dt.year.between(2023, 2025)
+        base.loc[es_b, "toneladas_reales"] = 0.0
+        comprobar(para(m, m.presupuesto_siguiente, guardar(m, pd, "rpm_sin_toneladas_base", base), 2026,
+                       (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT", cal0, q0),
+                  "A22 un centro base sin toneladas reales en los años del rendimiento para el script")
+        # Control: con las toneladas del caso pequeño no para
+        comprobar(not para(m, m.presupuesto_siguiente, rpm, 2026, (2023, 2024, 2025), (2023, 2025), 2400.0, "TRIT",
+                           cal0, q0), "A22 con toneladas en los dos sitios el presupuesto de 2027 se calcula")
+    intentar("A22 factor sin toneladas", sin_toneladas)
+
+    # --- A23 · El medio céntimo solo se escribe en la constante CENTIMO --------------------------------------------
+    sueltos = re.findall(r'(?<!["\d.])0\.005(?!\d)', SCRIPT.read_text(encoding="utf-8"))
+    comprobar(len(sueltos) == 1, f"A23 el medio céntimo en euros solo va en CENTIMO: aparece {len(sueltos)} veces")
+
+    # --- A24 · La segunda vía del presupuesto de 2027 recorre sus combinaciones en orden (error 7) --------------------
+    # Rojo: recorrer el conjunto sin ordenar hacía que la cifra cambiara en la octava decimal de una ejecución a otra
+    comprobar(not re.search(r"^\s*for c, k in combos:", SCRIPT.read_text(encoding="utf-8"), flags=re.M),
+              "A24 las combinaciones de la segunda vía se recorren ordenadas")
 
 
 # =====================================================================================================================

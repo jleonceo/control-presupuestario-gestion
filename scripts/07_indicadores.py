@@ -473,7 +473,7 @@ def reparto_secundario(costes, claves, principales, metodo="directo", orden=None
         for destino, parte in partes.items():
             c[destino] = c.get(destino, 0.0) + importe * parte
     repartido = c[list(principales)]
-    if abs(repartido.sum() - total) > 0.005:
+    if abs(repartido.sum() - total) > CENTIMO:
         raise ValueError(f"los principales suman {repartido.sum():.2f} y había {total:.2f}: queda coste sin repartir")
     return repartido
 
@@ -646,6 +646,13 @@ def presupuesto_siguiente(rpm, anio_cierre, anios_perfil, anios_rendimiento, ton
     pendientes = cierre.loc[sin_presupuesto, ["real_cerrado", "cierre"]].copy()
     anual = anual[~sin_presupuesto].copy()
     anual["se_flexibiliza"] = anual["flexibiliza"].astype(bool) & anual["medida_actividad"].notna()
+    # Un centro que se flexibiliza necesita toneladas en el cierre previsto y un rendimiento con toneladas en el centro
+    # base: con un cero, el factor sale infinito o vacío y el presupuesto de 2027 dejaría de ser una cifra
+    flexibles = sorted({c for (c, _), f in zip(anual.index, anual["se_flexibiliza"]) if f})
+    sin_factor = [c for c in flexibles if not (t_cierre.get(c, 0.0) > 0 and np.isfinite(factor.get(c, np.nan)))]
+    if sin_factor:
+        raise Parada(f"sin toneladas en el cierre previsto de {anio_cierre} o en el centro base {centro_base} no hay "
+                     f"factor de flexibilización para {sin_factor}")
     anual["factor"] = [float(factor[c]) if f else 1.0 for (c, _), f in zip(anual.index, anual["se_flexibiliza"])]
     anual["anual"] = anual["cierre"] * anual["factor"]
     # La 681 sale del calendario del registro de activos, por centro; un centro con cuota en 2027 y sin 681 en 2026 para
@@ -1493,7 +1500,8 @@ def calcular(T):
         set(pres_h[pres_h.index.get_level_values("mes").year == ANIO_CIERRE].index.droplevel("mes"))
     desde_rend, hasta_rend = pd.Timestamp(ANIOS_RENDIMIENTO[0], 1, 1), pd.Timestamp(ANIOS_RENDIMIENTO[1], 12, 1)
     base = ton_h(CENTRO_BASE, desde_rend, hasta_rend)
-    for c, k in combos:
+    # En orden: un conjunto se recorre distinto en cada ejecución y la suma cambiaría en la octava decimal
+    for c, k in sorted(combos):
         cier = (m_h(real_h, [c], ini, ULTIMO_MES_CERRADO, cuenta=k)
                 + m_h(pres_h, [c], ULTIMO_MES_CERRADO + pd.offsets.MonthBegin(1), fin_anio, cuenta=k))
         # Sin presupuesto en el año (D10): su gasto no pasa a 2027 y va aparte (D7, reglas 1.15, CP-010)
@@ -2309,6 +2317,14 @@ def validar(preguntas, reproducible, raw_intacto, processed_intacto, codigo):
             "_comprobaciones_falsas": falsas}
 
 
+def validaciones_que_fallan(validaciones):
+    """Lo que termina el script en ERROR: una validación que no pasa o una comprobación de una pregunta que sale falsa.
+    Una comprobación falsa no se queda solo apuntada en el JSON: si no para el script, nadie la ve."""
+    fallos = [k for k, v in validaciones.items() if not k.startswith("_") and v is not True]
+    fallos += [f"comprobación {q}.{k}" for q, k in validaciones.get("_comprobaciones_falsas", [])]
+    return fallos
+
+
 # =====================================================================================================================
 # 6 · El informe para la persona (generado del diccionario)
 # =====================================================================================================================
@@ -2664,7 +2680,7 @@ def principal():
             {"apartado": "amortización", "por_que": "leída y no usada: empieza el mes de alta, que es el rojo de la pregunta 10"},
             {"apartado": "población de cada cifra", "por_que": "cada cifra con su población, su filtro y su agregación escritos"},
             {"apartado": "porcentajes", "por_que": "porcentajes de varios meses u obras con los totales, nunca media de porcentajes"}]
-        fallos = [k for k, v in R["validaciones"].items() if not k.startswith("_") and v is not True]
+        fallos = validaciones_que_fallan(R["validaciones"])
         if fallos:
             R["resultado"].update(estado="ERROR", riesgo="alto",
                                   resumen=f"validaciones que no pasan: {fallos}; cifras: {R['validaciones']['_cifras_que_no_coinciden']}")
