@@ -1,5 +1,25 @@
 # Cambios
 
+## v1.7 · 02/12/2026
+
+Arreglos que pidió una revisión externa del código y del modelo de Power BI. No cambia ninguna cifra de las respuestas.
+
+- El script de indicadores termina en ERROR si una comprobación de una pregunta sale falsa. Antes quedaba apuntada en
+  el JSON y el estado seguía en OK; hoy no hay ninguna falsa (`b5c2244`).
+- El presupuesto de 2027 para si un centro que se flexibiliza no tiene toneladas en el cierre previsto o en el centro
+  base. Antes el factor salía infinito y el JSON lo escribía vacío (`b5c2244`).
+- La segunda vía del presupuesto de 2027 recorre sus combinaciones en orden: cambiaba en la octava decimal de una
+  ejecución a otra (`b5c2244`).
+- La prueba de la fecha del pedido antiguo lee el script que se prueba. Leía siempre el original, así que un script
+  mutado con la fecha escrita a mano pasaba (`b5c2244`).
+- La corrección de los datos fecha las decisiones el 27/11/2026, el día en que se tomaron. El JSON publicado llevaba
+  el día en que se ejecutó el script. Las huellas de `data/raw/` se buscan por su ruta, también en una subcarpeta
+  (`f27f481`).
+- En Power BI, la tasa interna solo se calcula con un único cambio de signo en los flujos y sale en blanco si no llega
+  a la tasa. Las 76 medidas de las preguntas se probaron con siete filtros de dimensión: no cambia ninguna (`99f3d9f`).
+- El README dice el tamaño de los datos y cuánto tardaría la corrección con un extracto de SAP de un millón de líneas,
+  como estimación. Los enlaces a las funciones de los indicadores apuntan a su línea nueva (`8d2157e`).
+
 ## v1.6.1 · 30/11/2026
 
 - La portada de los README deja de presentar los datos sintéticos como límite; se dice una vez, en «Los datos».
