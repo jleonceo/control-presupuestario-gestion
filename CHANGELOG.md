@@ -1,5 +1,10 @@
 # Cambios
 
+## v1.7.1 · 02/12/2026
+
+- El registro de transformaciones anota, en la ficha R-011, que las 15 cuestiones decididas llevan la fecha en que se
+  tomaron y no la del día en que se ejecuta el script (`9db594d`).
+
 ## v1.7 · 02/12/2026
 
 Arreglos que pidió una revisión externa del código y del modelo de Power BI. No cambia ninguna cifra de las respuestas.
