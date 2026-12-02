@@ -1,7 +1,7 @@
 ---
 titulo: Diccionario de medidas · las 123 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: vigente a 30/11/2026, con las 123 medidas cuadradas; los cambios, en el historial de cambios
-fecha_documento: 2026-11-30
+estado: vigente a 02/12/2026, con las 123 medidas cuadradas; los cambios, en el historial de cambios
+fecha_documento: 2026-12-02
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
 
@@ -453,8 +453,10 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
   los centros con disponible negativo o menor del 5 % de su presupuesto anual de 2026. Políticas, apartado 4».
 - Fórmula: L3. La primera cuenta `[_d] <= -0.005` y la segunda `[_d] < 0 || [_d] < 5 / 100 * [_a]`.
 - Regla: reglas, apartado 6 (F o D); políticas, apartado 4.
-- Cuadre: Python 5 y 8; diferencia 0 en las dos. Con `ALL(dim_centro_coste)` sin más salían 6 y 9, porque la tabla trae
-  una fila en blanco; el filtro `NOT ISBLANK(...)` la quita.
+- Cuadre: Python 5 y 8; diferencia 0 en las dos. Con `ALL(dim_centro_coste)` sin más salían 6 y 9 por la fila en blanco
+  que Power BI añade a la tabla de centros: 3.641 partidas y 610 pedidos no llevan centro porque son de un proyecto, de
+  un activo o de una cuenta de balance (EX-03 del diseño del modelo). Ninguno trae un centro que no exista. El filtro
+  `NOT ISBLANK(...)` la quita.
 
 ### Pregunta 5 · desviaciones
 
@@ -590,10 +592,14 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 **% TIR**
 - Carpeta: 01 Estratégicas\Pregunta 8 · inversión.
 - Etiqueta: «Cifra «tasa interna de rentabilidad». Tasa que anula la suma de hechos_flujos_proyecto[flujo] ÷ (1 + tasa)
-  elevado al año, hallada con nueve pasos de Newton desde el 10 %. Va en tanto por uno. D6».
+  elevado al año, hallada con nueve pasos de Newton desde el 10 %. Va en tanto por uno. D6. Como en Python, solo se
+  calcula con un único cambio de signo en los flujos; si los nueve pasos no dejan el VAN a menos de medio céntimo y la tasa
+  quieta, o el cálculo se dispara, sale en blanco y no da una tasa falsa».
 - Fórmula: L6. Formato `0.00%`: el valor es un tanto por uno y se enseña como porcentaje.
 - Regla: D6. DAX no tiene una función de tasa interna para flujos anuales e XIRR cuenta días y no años.
-- Cuadre: Python 0,11982509832973276; diferencia 1,9e-16.
+- Cuadre: Python 0,11982509832973276; diferencia 1,9e-16. Probada el 02/12/2026 con flujos escritos en la consulta: dos
+  cambios de signo, ningún cambio y un caso que no llega en nueve pasos salen en blanco. Tres casos de tasa conocida dan
+  10 %, 7,71 % y 25,89 %.
 
 **Plazo sin descontar años** y **Plazo descontado años**
 - Carpeta: 01 Estratégicas\Pregunta 8 · inversión.
@@ -1083,15 +1089,21 @@ RETURN DIVIDE(propio + recibido, ton)
 
 **L6 · tasa interna y plazos**
 
-La tasa interna encadena nueve pasos de Newton. Cada paso resta a la tasa anterior el valor de la suma de flujos descontados
-dividido por su derivada:
+La tasa interna cuenta primero los cambios de signo de los flujos distintos de cero, como Python. Solo con uno encadena
+nueve pasos de Newton: cada paso resta a la tasa anterior el valor de la suma de flujos descontados dividido por su
+derivada. Si al final el VAN no queda a menos de medio céntimo con la tasa quieta, o un paso se dispara, sale en blanco:
 ```
 VAR fl = ADDCOLUMNS(ALL(hechos_flujos_proyecto), "_n", VALUE(hechos_flujos_proyecto[anio]), "_f", CONVERT(hechos_flujos_proyecto[flujo], DOUBLE))
-VAR r0 = 0.1
-VAR r1 = r0 - SUMX(fl, [_f] / POWER(1 + r0, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r0, [_n] + 1))
-… (r2 a r8 igual, cada una con la anterior)
-VAR r9 = r8 - SUMX(fl, [_f] / POWER(1 + r8, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r8, [_n] + 1))
-RETURN r9
+VAR nz = FILTER(fl, [_f] <> 0)
+VAR cambios = COUNTROWS(FILTER(nz, VAR n = [_n] VAR s = SIGN([_f]) VAR ant = MAXX(FILTER(nz, [_n] < n), [_n]) RETURN NOT ISBLANK(ant) && SIGN(SUMX(FILTER(nz, [_n] = ant), [_f])) <> s))
+RETURN IF(cambios = 1, IFERROR(
+    VAR r0 = 0.1
+    VAR r1 = r0 - SUMX(fl, [_f] / POWER(1 + r0, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r0, [_n] + 1))
+    … (r2 a r8 igual, cada una con la anterior)
+    VAR r9 = r8 - SUMX(fl, [_f] / POWER(1 + r8, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r8, [_n] + 1))
+    VAR van9 = SUMX(fl, [_f] / POWER(1 + r9, [_n]))
+    RETURN IF(ABS(van9) < 0.005 && ABS(r9 - r8) < 1E-9, r9),
+    BLANK()))
 ```
 Los plazos construyen la suma acumulada de los flujos (descontados en el segundo) y buscan el primer año con acumulado no
 negativo:
@@ -1183,3 +1195,4 @@ RETURN 100 * DIVIDE(num, den)
 | 30/11/2026 | con las reglas 1.22, la amortización que queda del cierre previsto sale del registro de activos: tres medidas nuevas y cuatro cambiadas, cuadradas |
 | 30/11/2026 | las fechas del cierre salen de la medida «Mes de cierre» (58 medidas); 21 medidas sin el año en el nombre; dos medidas nuevas para el error de la amortización de julio a diciembre; prueba con otro cierre |
 | 30/11/2026 | 18 medidas nuevas en `05 Textos de las páginas`: los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas salen del cierre y no llevan escritas las conclusiones de octubre; comprobadas con el cierre de octubre y con el de septiembre |
+| 02/12/2026 | tras una revisión externa: la tasa interna solo se calcula con un único cambio de signo y sale en blanco si no llega a la tasa; las 76 medidas de las once preguntas y de la cifra que mide valor, probadas con siete filtros de dimensión sin que cambie ninguna; la fila en blanco de los centros, explicada por su causa |

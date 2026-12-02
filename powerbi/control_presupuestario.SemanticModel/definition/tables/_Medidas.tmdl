@@ -478,20 +478,25 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Pregunta 8 · inversión
 		lineageTag: b819cdb8-b3f6-45a9-80b8-6666d348f62e
 
-	/// Cifra «tasa interna de rentabilidad». Tasa que anula la suma de hechos_flujos_proyecto[flujo] ÷ (1 + tasa) elevado al año, hallada con nueve pasos de Newton desde el 10 %. Va en tanto por uno. D6.
+	/// Cifra «tasa interna de rentabilidad». Tasa que anula la suma de hechos_flujos_proyecto[flujo] ÷ (1 + tasa) elevado al año, hallada con nueve pasos de Newton desde el 10 %. Va en tanto por uno. D6. Como en Python, solo se calcula con un único cambio de signo en los flujos; si los nueve pasos no dejan el VAN a menos de medio céntimo y la tasa quieta, o el cálculo se dispara, sale en blanco y no da una tasa falsa.
 	measure '% TIR' =
 			VAR fl = ADDCOLUMNS(ALL(hechos_flujos_proyecto), "_n", VALUE(hechos_flujos_proyecto[anio]), "_f", CONVERT(hechos_flujos_proyecto[flujo], DOUBLE))
-			VAR r0 = 0.1
-			VAR r1 = r0 - SUMX(fl, [_f] / POWER(1 + r0, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r0, [_n] + 1))
-			VAR r2 = r1 - SUMX(fl, [_f] / POWER(1 + r1, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r1, [_n] + 1))
-			VAR r3 = r2 - SUMX(fl, [_f] / POWER(1 + r2, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r2, [_n] + 1))
-			VAR r4 = r3 - SUMX(fl, [_f] / POWER(1 + r3, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r3, [_n] + 1))
-			VAR r5 = r4 - SUMX(fl, [_f] / POWER(1 + r4, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r4, [_n] + 1))
-			VAR r6 = r5 - SUMX(fl, [_f] / POWER(1 + r5, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r5, [_n] + 1))
-			VAR r7 = r6 - SUMX(fl, [_f] / POWER(1 + r6, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r6, [_n] + 1))
-			VAR r8 = r7 - SUMX(fl, [_f] / POWER(1 + r7, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r7, [_n] + 1))
-			VAR r9 = r8 - SUMX(fl, [_f] / POWER(1 + r8, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r8, [_n] + 1))
-			RETURN r9
+			VAR nz = FILTER(fl, [_f] <> 0)
+			VAR cambios = COUNTROWS(FILTER(nz, VAR n = [_n] VAR s = SIGN([_f]) VAR ant = MAXX(FILTER(nz, [_n] < n), [_n]) RETURN NOT ISBLANK(ant) && SIGN(SUMX(FILTER(nz, [_n] = ant), [_f])) <> s))
+			RETURN IF(cambios = 1, IFERROR(
+			    VAR r0 = 0.1
+			    VAR r1 = r0 - SUMX(fl, [_f] / POWER(1 + r0, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r0, [_n] + 1))
+			    VAR r2 = r1 - SUMX(fl, [_f] / POWER(1 + r1, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r1, [_n] + 1))
+			    VAR r3 = r2 - SUMX(fl, [_f] / POWER(1 + r2, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r2, [_n] + 1))
+			    VAR r4 = r3 - SUMX(fl, [_f] / POWER(1 + r3, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r3, [_n] + 1))
+			    VAR r5 = r4 - SUMX(fl, [_f] / POWER(1 + r4, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r4, [_n] + 1))
+			    VAR r6 = r5 - SUMX(fl, [_f] / POWER(1 + r5, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r5, [_n] + 1))
+			    VAR r7 = r6 - SUMX(fl, [_f] / POWER(1 + r6, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r6, [_n] + 1))
+			    VAR r8 = r7 - SUMX(fl, [_f] / POWER(1 + r7, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r7, [_n] + 1))
+			    VAR r9 = r8 - SUMX(fl, [_f] / POWER(1 + r8, [_n])) / SUMX(fl, -[_n] * [_f] / POWER(1 + r8, [_n] + 1))
+			    VAR van9 = SUMX(fl, [_f] / POWER(1 + r9, [_n]))
+			    RETURN IF(ABS(van9) < 0.005 && ABS(r9 - r8) < 1E-9, r9),
+			    BLANK()))
 		formatString: 0.00%
 		displayFolder: 01 Estratégicas\Pregunta 8 · inversión
 		lineageTag: 0452912a-3938-40d8-b775-ff3c11e1ff46

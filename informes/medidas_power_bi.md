@@ -1,7 +1,7 @@
 ---
 titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
-estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026
-fecha_documento: 2026-11-30
+estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026; con la tasa interna protegida y la prueba con filtros desde el 02/12/2026
+fecha_documento: 2026-12-02
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
 ---
 
@@ -12,6 +12,21 @@ Power BI una cifra de
 `informes/indicadores.json`, desde las tablas del modelo y sin leer el JSON; la de la sensibilidad calcula diez cifras, una
 por tasa. Las 85 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
 Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la cifra que mide valor.
+
+## Qué cambió tras la revisión externa (02/12/2026)
+
+- **La tasa interna ya no puede dar una tasa falsa.** Sigue con nueve pasos de Newton desde el 10 %. Como en Python, solo
+  se calcula si los flujos cambian de signo una vez. Si los nueve pasos no dejan el VAN a menos de medio céntimo con la
+  tasa quieta, o el cálculo se dispara, la medida sale en blanco. Con los flujos del caso da lo mismo que antes,
+  0,1198250983.
+- **Cómo se probó la tasa interna.** Con flujos escritos en la consulta: dos cambios de signo y ningún cambio salen en
+  blanco, igual que un caso que no llega a la tasa en nueve pasos. Tres casos de tasa conocida dan su valor: 10 %, 7,71 %
+  y 25,89 %. Antes de la protección, los flujos sin un único cambio de signo hacían fallar la medida.
+- **Las medidas con filtros.** Las 76 medidas de las once preguntas y de la cifra que mide valor se calcularon con siete
+  filtros, uno cada vez: el centro TRIT, el año 2025, la cuenta 628, un proyecto, un proveedor, un activo y el centro con
+  el año. Ninguna cambia. La misma consulta sobre un recuento de partidas o de pedidos cambia con cada filtro, así que la
+  prueba distingue.
+- **Comprobación.** Refrescado el 02/12/2026: las 181 filas de las dos tablas de comprobación dan diferencia cero.
 
 ## Qué cambió con los textos de las páginas (30/11/2026)
 
@@ -153,17 +168,13 @@ que podrían ser tácticos. Está dicho en el diccionario.
   el importe a doble precisión antes de multiplicar.
 - **La separación de precio y cantidad perdía 97,13 €** por la misma razón. Con la conversión da −1.463.500,61, igual que
   Python.
-- **La tabla de centros trae una fila en blanco.** Con ella, los centros con disponible negativo salían 6 en lugar de 5 y los
-  centros con aviso, 9 en lugar de 8. Se excluyó la fila en blanco.
+- **La fila en blanco de los centros.** No viene de la tabla de centros: Power BI la añade porque 3.641 partidas y 610
+  pedidos no llevan centro. Son apuntes de un proyecto, de un activo o de una cuenta de balance, como dice la exclusión
+  EX-03 del diseño del modelo. Ninguno trae un centro que no exista. Con esa fila, los centros con disponible negativo
+  salían 6 en lugar de 5 y los centros con aviso, 9 en lugar de 8. Las dos medidas la dejan fuera.
 
 ## Qué no se pudo comprobar
 
-- **Las medidas con filtros de página.** Las 28 del paquete mensual se probaron por centro, por mes, por proyecto y en el total de cada tabla. Las 71
-  de las once preguntas se comprobaron sin filtros. Están escritas con `ALL` sobre las tablas de
-  hechos para que no cambien con una segmentación, pero no se probó contra ninguna dimensión.
-- **La tasa interna.** Power BI no tiene una función de tasa interna para flujos anuales. Se hace con nueve pasos de Newton
-  desde el 10 %. Coincide con Python en 1,9e-16 con estos flujos. Con otros flujos, por ejemplo con más de un cambio de signo,
-  habría que revisarla.
 - **El presupuesto de 2027 se mide por su total anual.** Los doce meses de cada combinación suman ese total porque los pesos
   del perfil suman 1. La medida no reparte por meses. Si una combinación no tuviera real de 2023 a 2025, Python para y la
   medida daría su total sin avisar.
