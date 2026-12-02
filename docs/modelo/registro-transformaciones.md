@@ -481,3 +481,35 @@ con 127, 145, 149 y 150. Las cifras del informe salen iguales antes y después, 
 recuperación de agua (propuesto)» y «Obras solares de 2023» a «Obras solares de 2026».
 
 **9. Cómo deshacer.** Quitar el paso `Mayuscula` de la consulta y volver a poner `Tipos` en su `in`.
+
+## R-011 · La fecha de las 15 cuestiones decididas, la del día en que se decidieron
+
+**1. Tabla y columna.** La `fecha` de cada elemento de `decisiones_usuario` en `informes/correccion-datos.json`. No es
+una columna de datos: `data/processed/` no cambia.
+
+**2. Cómo estaba.** Cada decisión llevaba la fecha del día en que se ejecutaba `scripts/03_correccion_datos.py`, como
+pedía la petición 07 («la fecha de ejecución»). La petición se ejecutó el 27/11/2026, pero el JSON publicado salía de una
+ejecución del 28/11/2026 y llevaba esa fecha.
+
+**3. Problema.** La fecha de una decisión cambiaba cada vez que se volvía a ejecutar el script, sin que cambiara la
+decisión. El JSON no salía igual de una ejecución a otra. Lo señaló una revisión externa del repositorio el 02/12/2026.
+
+**4. Decisión.** Cada decisión lleva la fecha en que la persona responsable la tomó, el 27/11/2026. Es la práctica
+habitual en un registro de decisiones. La persona responsable lo dejó a la buena práctica el 02/12/2026.
+
+**5. Qué se hizo.** En `scripts/03_correccion_datos.py`, apartado 1, una constante con la fecha:
+
+```python
+FECHA_DECISIONES = "2026-11-27"
+r["decisiones_usuario"] = [dict(d, fecha=FECHA_DECISIONES, fuente=FUENTE_DECISIONES) for d in DECISIONES_USUARIO]
+```
+
+**6. Quién y con qué permiso.** El equipo de análisis, al aplicar los arreglos de la revisión externa que la persona
+responsable aprobó el 02/12/2026.
+
+**7. Comprobación.** Las 15 decisiones llevan el 27/11/2026. La prueba del script falla si la fecha es otra o si el
+script vuelve a fechar con el día de la ejecución. `data/processed/` sale idéntico, fichero a fichero.
+
+**8. Cómo quedó.** `informes/correccion-datos.json`, con la fecha 2026-11-27 en las 15 decisiones.
+
+**9. Cómo deshacer.** Volver a poner `dt.date.today().isoformat()` en lugar de la constante.
