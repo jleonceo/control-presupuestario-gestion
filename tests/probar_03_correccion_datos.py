@@ -137,6 +137,19 @@ def parte_a(m):
     comprobar(not puestas, f"A8 el script no puede llevar comprobaciones con su resultado puesto: {puestas}")
     comprobar("4242" not in fuente and "4.242" not in fuente, "A8 el script no puede llevar cifras observadas fijas")
 
+    # --- A9 · Las huellas se buscan por la ruta dentro de data/raw/, también en una subcarpeta --------------------
+    # Rojo: hasta el 02/12/2026 se guardaban con su subcarpeta y se buscaban solo por el nombre del fichero
+    clave = getattr(m, "clave_raw", None)
+    comprobar(clave is not None and clave("data/raw/sub/tabla.csv") == "sub/tabla.csv"
+              and clave("data/raw/tabla.csv") == "tabla.csv",
+              "A9 la clave de una huella es la ruta dentro de data/raw/, con su subcarpeta")
+    comprobar(not re.search(r'\[Path\(e\["ruta"\]\)\.name\]|get\(Path\(e\["ruta"\]\)\.name\)|RAW / Path\(e\["ruta"\]\)\.name',
+                            fuente), "A9 ninguna huella ni tabla se busca solo por el nombre del fichero")
+
+    # --- A10 · Las decisiones llevan la fecha en que se tomaron, no la del día en que se ejecuta --------------------
+    comprobar(getattr(m, "FECHA_DECISIONES", None) == "2026-11-27", "A10 las decisiones se tomaron el 27/11/2026")
+    comprobar("date.today()" not in fuente, "A10 ninguna fecha del JSON sale del día en que se ejecuta el script")
+
 
 # =====================================================================================================================
 # Parte B · comprobación por otro camino sobre las salidas reales
@@ -270,6 +283,8 @@ def parte_b():
     comprobar(sorted(decididas) == sorted(DECISIONES) and len(decididas) == ref.get("decisiones_usuario"),
               f"B las 15 cuestiones tienen que estar en decisiones_usuario: {decididas}")
     opciones = {p["id"]: p["opciones"] for p in calidad["pendientes"]}
+    comprobar(all(d.get("fecha") == "2026-11-27" for d in r.get("decisiones_usuario", [])),
+              "B las decisiones llevan la fecha en que se tomaron, el 27/11/2026")
     comprobar(all(d["decision"] in opciones.get(d["pendiente"], []) for d in r.get("decisiones_usuario", [])),
               "B cada decisión tiene que ser una de las opciones de calidad, copiada tal cual")
     comprobar(not any(p.get("id") in DECISIONES for p in r.get("pendientes", [])), "B ninguna decidida en pendientes")

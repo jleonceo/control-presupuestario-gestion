@@ -77,6 +77,8 @@ PATRONES_PERSONALES = {
 # Van aquí, separadas de la lógica, porque la petición no prevé un fichero de decisiones aparte entre sus salidas.
 
 FUENTE_DECISIONES = "la petición de la persona responsable"
+# El día en que se tomaron, el de la petición: el JSON no puede fecharlas con el día en que se ejecuta el script
+FECHA_DECISIONES = "2026-11-27"
 
 # --- 1.1 · R-001: el tipo que toca a cada rol del diccionario del origen --------------------------------------------
 DESTINO_POR_ROL = {
@@ -162,6 +164,12 @@ def huella(ruta):
 def huellas_raw():
     """Huella de cada fichero de data/raw/, también los de sus subcarpetas, para comprobar que nada lo cambia."""
     return {str(p.relative_to(RAW)).replace("\\", "/"): huella(p) for p in sorted(RAW.rglob("*")) if p.is_file()}
+
+
+def clave_raw(ruta):
+    """La clave de un fichero de entrada en huellas_raw(): su ruta dentro de data/raw/, con la subcarpeta si la tiene.
+    `ruta` es la que escriben los JSON de entrada, relativa a la carpeta del caso."""
+    return (CASO / ruta).relative_to(RAW).as_posix()
 
 
 def leer_tabla(ruta):
@@ -317,7 +325,7 @@ def comprobar_entradas(huellas):
         if doc["resultado"]["estado"] in ("PARADO", "ERROR"):
             motivos.append(f"el JSON de {nombre} quedó en {doc['resultado']['estado']}")
         for e in doc["entradas"]:
-            if huellas.get(Path(e["ruta"]).name) != e["sha256"]:
+            if huellas.get(clave_raw(e["ruta"])) != e["sha256"]:
                 motivos.append(f"{e['ruta']}: la huella no es la que leyó {nombre}")
     return calidad, diccionario, motivos
 
@@ -542,8 +550,8 @@ def main():
     tablas = {}
     for e in diccionario["entradas"]:
         nombre = Path(e["ruta"]).stem
-        tablas[nombre] = leer_tabla(RAW / Path(e["ruta"]).name)
-        r["entradas"].append({"ruta": e["ruta"], "sha256": inicio[Path(e["ruta"]).name],
+        tablas[nombre] = leer_tabla(CASO / e["ruta"])
+        r["entradas"].append({"ruta": e["ruta"], "sha256": inicio[clave_raw(e["ruta"])],
                               "filas": len(tablas[nombre]), "columnas": tablas[nombre].shape[1]})
     tiempos["lectura"] = round(time.perf_counter() - t, 2)
 
@@ -606,10 +614,9 @@ def main():
         fallos.append("las celdas distintas del Parquet leído no son las de la tabla corregida")
 
     # 6.7 · Lo que no se cambia y lo que decide el usuario
-    hoy = dt.date.today().isoformat()
     r["sin_cambios"] = [{"problema_calidad": p["id"], "motivo": MOTIVOS[SIN_CAMBIOS[p["id"]]]}
                         for p in calidad["problemas"]]
-    r["decisiones_usuario"] = [dict(d, fecha=hoy, fuente=FUENTE_DECISIONES) for d in DECISIONES_USUARIO]
+    r["decisiones_usuario"] = [dict(d, fecha=FECHA_DECISIONES, fuente=FUENTE_DECISIONES) for d in DECISIONES_USUARIO]
     r["nombres"] = [{"tabla": n, "antes": c, "despues": c, "ficha": "R-003"} for n, df in tablas.items()
                     for c in df.columns]
     r["va_a_modelo"] = False

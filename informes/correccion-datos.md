@@ -5,7 +5,7 @@
 - Entrada: las 22 tablas CSV de data/raw/, leídas como texto (25.254 filas).
 - Diagnóstico usado: informes/calidad-datos.json (2026-11-28T20:24:53), con estado AVISO.
 - Salida: una tabla por fichero en data/processed/, con el nombre <tabla>_corregido.parquet.
-- Ejecución: 2026-11-28T20:24:57, con Python 3.13.15, pandas 3.0.6 y pyarrow 24.0.0.
+- Ejecución: 2026-12-02T09:16:03, con Python 3.13.15, pandas 3.0.6 y pyarrow 24.0.0.
 - Fecha de los datos: 2026-10-31.
 
 Huellas SHA-256 de entrada y de salida:

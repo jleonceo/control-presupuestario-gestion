@@ -3,7 +3,7 @@
  "version_metodo": "20/11/2026",
  "script": "scripts/03_correccion_datos.py",
  "fecha_datos": "2026-10-31",
- "fecha_ejecucion": "2026-11-28T20:24:57",
+ "fecha_ejecucion": "2026-12-02T09:16:03",
  "entradas": [
   {
    "ruta": "data/raw/centros_coste.csv",
@@ -3224,105 +3224,105 @@
    "pendiente": "RC-01",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-02",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-03",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-04",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-05",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-06",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-07",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-08",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-09",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-10",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-11",
    "decision": "no aprobarla",
    "motivo": "Hoy no las incumple ninguna fila y no cambian ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "RC-12",
    "decision": "no aprobarla",
    "motivo": "Chocaría con D5: los 7 restos de redondeo son los que hacen sumar 1 a su reparto.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "PQ-C-12",
    "decision": "dos apuntes reales: se quedan los dos",
    "motivo": "Las dos partidas de −9.032 € son la liquidación de las horas de enero y de febrero de 2026 de P1.03, que costaron 9.032 € cada mes.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "PQ-C-13",
    "decision": "pedidos distintos: se quedan todos",
    "motivo": "Son plazos de un mismo contrato, con meses de recepción distintos, o pedidos de obras distintas.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   },
   {
    "pendiente": "PQ-C-26",
    "decision": "el del fichero, que es el que se cobró",
    "motivo": "El importe del fichero es el cobrado; 0,01 € no cambia ninguna respuesta.",
-   "fecha": "2026-11-28",
+   "fecha": "2026-11-27",
    "fuente": "la petición de la persona responsable"
   }
  ],
@@ -4475,8 +4475,8 @@
  "huellas_iguales_al_final": true,
  "duracion_segundos": {
   "lectura": 0.11,
-  "correccion_y_validacion": 3.34,
-  "escritura_y_relectura": 1.79,
-  "total": 5.88
+  "correccion_y_validacion": 2.35,
+  "escritura_y_relectura": 1.39,
+  "total": 4.23
  }
 }
