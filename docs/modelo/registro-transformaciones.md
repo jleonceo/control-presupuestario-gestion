@@ -482,7 +482,7 @@ recuperación de agua (propuesto)» y «Obras solares de 2023» a «Obras solare
 
 **9. Cómo deshacer.** Quitar el paso `Mayuscula` de la consulta y volver a poner `Tipos` en su `in`.
 
-## R-011 · La fecha de las 15 cuestiones decididas, la del día en que se decidieron
+## R-011 · Las 15 cuestiones decididas llevan el día en que se decidieron
 
 **1. Tabla y columna.** La `fecha` de cada elemento de `decisiones_usuario` en `informes/correccion-datos.json`. No es
 una columna de datos: `data/processed/` no cambia.
