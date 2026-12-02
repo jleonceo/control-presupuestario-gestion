@@ -75,6 +75,12 @@ where the project was prepared it took 39 seconds. The two steps left out of the
 needs the 32-bit Access engine and step `09` prints the executive report to PDF with Microsoft Edge (see
 [The tools](#the-tools)).
 
+The data are small: the largest table, the SAP extract, has 11,067 rows. Script `03` checks the 370,226 cells of the 22
+tables one by one. In two runs it took between 2.1 and 3.3 seconds, that is, 6 to 9 microseconds per cell. That time
+grows in proportion to the number of cells: an extract of one million rows would take about 2 to 3 minutes to correct.
+This is an estimate, not a test. With data of that size, the three functions that walk through the cells one by one
+(`censar_formato`, `celdas_distintas` and `buscar_datos_personales`) would need to work column by column.
+
 ## The data
 
 The data are synthetic: they describe a fictitious company, Coureval, an industrial group with a copper concentrator
@@ -202,15 +208,15 @@ budgeted tonnage for November and December 2026 used by question 1, which comes 
 |---|---|---|
 | 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
 | 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
-| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
-| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
-| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
-| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
-| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
-| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
-| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
-| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L819), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L849) |
+| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L863) |
+| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L885) |
+| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L977) |
+| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1016) |
+| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1055) |
+| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1118) |
+| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1223) |
+| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1239) |
 
 ## The tests
 

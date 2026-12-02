@@ -73,6 +73,13 @@ El último comando rehace, desde los datos de entrada de [`data/raw/`](data/raw/
 se preparó tardó 39 segundos. Los dos pasos que faltan en la cadena dependen de Windows: el `08` necesita el motor de Access de 32 bits
 y el `09` imprime el PDF del informe ejecutivo con Microsoft Edge (ver [Las herramientas](#las-herramientas)).
 
+Los datos son pequeños: la tabla más grande, el extracto de SAP, tiene 11.067 líneas. El script `03` revisa una a una
+las 370.226 celdas de las 22 tablas. En dos ejecuciones tardó entre 2,1 y 3,3 segundos, es decir, de 6 a 9
+microsegundos por celda. Ese tiempo crece en proporción a las celdas: un extracto de un millón de líneas tardaría unos
+2 o 3 minutos en corregirse. Es una estimación, no se ha probado. Con datos de ese tamaño, las tres funciones que
+recorren las celdas una a una (`censar_formato`, `celdas_distintas` y `buscar_datos_personales`) tendrían que pasar a
+trabajar por columnas.
+
 ## Los datos
 
 Los datos son sintéticos: describen una empresa ficticia, Coureval, un grupo industrial con una planta concentradora
@@ -200,15 +207,15 @@ trabajo.
 |---|---|---|
 | 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
 | 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L812), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L842) |
-| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L856) |
-| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L878) |
-| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L970) |
-| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1009) |
-| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1048) |
-| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1111) |
-| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1216) |
-| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1232) |
+| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L819), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L849) |
+| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L863) |
+| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L885) |
+| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L977) |
+| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1016) |
+| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1055) |
+| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1118) |
+| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1223) |
+| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1239) |
 
 ## Las pruebas
 
