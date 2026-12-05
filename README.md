@@ -36,9 +36,9 @@ del [informe final](https://jleonceo.github.io/control-presupuestario-gestion/in
 | 5. ¿Qué desviaciones pasan del umbral y por qué? | [297 de 2.189 combinaciones de centro, cuenta y mes](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 son desfavorables |
 | 6. ¿Cuánto cuesta la tonelada en cada centro principal? | [2,6182 € en trituración y 6,3401 € en molienda](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), de enero a octubre de 2026 |
 | 7. ¿Qué proyecto acabará por encima de lo aprobado? | [La ampliación del área de flotación, con 350.000 € de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
-| 8. ¿Merece la pena la inversión propuesta? | [Valor actual neto de 324.173 € al 8,20 %; tasa interna de rentabilidad del 12,0 %](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) |
+| 8. ¿Merece la pena la inversión propuesta? | [Valor actual neto de 324.173 € al 8,20 %; tasa interna de rentabilidad del 12,0 %](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11). Baja a −151.044 € si la inversión cuesta un 14,6 % más y ahorra un 10 % menos a la vez |
 | 9. ¿Cuadra el registro de activos con el balance? | [Cuadra al céntimo los 46 meses](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) |
-| 10. ¿Cuánto separa la amortización contable de la fiscal? | [380.272 € de 2023 a 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): la fiscal es menor y la base del impuesto sube |
+| 10. ¿Cuánto separa la amortización contable de la fiscal? | [380.272 € de 2023 a 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): la fiscal es menor y la base del impuesto sube. Da un activo por impuesto diferido, sin importe porque los datos no traen el tipo |
 | 11. ¿Qué margen deja cada obra solar y cuántas horas de más lleva? | [Margen directo del 48,4 %; 320 de 558 obras con más de un 10 % de horas de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) |
 
 La planta son los ocho centros de la concentradora: cuatro principales (trituración, molienda, flotación y
@@ -205,17 +205,17 @@ trabajo.
 
 | Pregunta | Indicador (`preguntas`, `cifras`) | Función |
 |---|---|---|
-| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
-| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L819), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L849) |
-| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L863) |
-| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L885) |
-| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L977) |
-| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1016) |
-| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1055) |
-| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1118) |
-| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1223) |
-| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1239) |
+| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L629) |
+| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L531) |
+| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L831), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L861) |
+| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L875) |
+| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L897) |
+| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L989) |
+| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1069) |
+| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1108) |
+| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1194) |
+| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1299) |
+| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1315) |
 
 ## Las pruebas
 

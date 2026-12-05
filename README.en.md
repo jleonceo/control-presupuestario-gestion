@@ -36,9 +36,9 @@ to the page of the final report that explains it. The full answer, with its reco
 | 5. Which variances exceed the threshold, and why? | [297 of 2,189 combinations of cost centre, account and month](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 are adverse |
 | 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 |
 | 7. Which project will finish above its approved amount? | [The flotation area expansion, €350,000 over](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
-| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11) |
+| 8. Is the proposed investment worth it? | [Net present value of €324,173 at 8.20%; internal rate of return of 12.0%](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p11). It falls to −€151,044 if the investment costs 14.6% more and saves 10% less at the same time |
 | 9. Does the fixed asset register reconcile with the balance sheet? | [To the cent, in all 46 months](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12) |
-| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up |
+| 10. How far apart are book and tax depreciation? | [€380,272 from 2023 to 2025](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p12): tax depreciation is lower, so the taxable base goes up. This creates a deferred tax asset, with no amount because the data do not include the tax rate |
 | 11. What margin does each solar installation leave, and how many extra hours does it take? | [Direct margin of 48.4%; 320 of 558 jobs with more than 10% extra hours](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p13) |
 
 The plant is the eight cost centres of the concentrator: four production centres (crushing, grinding, flotation and
@@ -206,17 +206,17 @@ budgeted tonnage for November and December 2026 used by question 1, which comes 
 
 | Question | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|
-| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L617) |
-| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L519) |
-| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L819), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L849) |
-| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L863) |
-| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L885) |
-| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L977) |
-| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1016) |
-| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1055) |
-| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1118) |
-| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1223) |
-| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1239) |
+| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L629) |
+| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L531) |
+| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L831), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L861) |
+| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L875) |
+| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L897) |
+| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L989) |
+| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1069) |
+| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1108) |
+| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1194) |
+| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1299) |
+| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1315) |
 
 ## The tests
 
