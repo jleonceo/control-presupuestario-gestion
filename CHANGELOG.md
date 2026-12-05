@@ -19,6 +19,9 @@ las cifras de las once preguntas no cambian. Las reglas de negocio pasan a la ve
   (`0cb1867`).
 - **El README.** Las respuestas de las preguntas 8 y 10 con su frase nueva; los enlaces a las funciones del script de
   indicadores apuntan a su línea nueva (`54e1b70`).
+- **Lo que encontró la revisión de esta versión.** La tabla de la página 2 del informe final daba lo recibido de los
+  equipos de flotación con la fecha del pedido pendiente. El README contaba las medidas de antes de esta versión y daba
+  los 350.000 € de la ampliación sin la condición del pedido de 700.000 € (`18276e1`).
 
 ## v1.7.1 · 02/12/2026
 
