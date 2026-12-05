@@ -1,0 +1,28 @@
+/// Los tres escenarios de negocio de D6 al 8,20 % (reglas 1.24): el factor de la inversión, que mueve el flujo del año 0, y el de los ahorros, que mueve los de los años 1 en adelante. Tabla sin relaciones: da los factores a la medida 'VAN del escenario seleccionado €'.
+table escenarios_inversion
+	lineageTag: 9ac286c1-98f0-4d8e-a8c1-e0115dbbe3df
+
+	column orden
+		lineageTag: d4c0412b-cf4e-404e-aff8-c890a6843ffe
+		isNameInferred
+		sourceColumn: [orden]
+
+	column escenario
+		lineageTag: 90cac60f-6f4b-4a39-ae4c-c12abdc4bdd3
+		isNameInferred
+		sourceColumn: [escenario]
+
+	column factor_inversion
+		lineageTag: a9c045eb-6b32-475b-b2cd-2723735b0dcf
+		isNameInferred
+		sourceColumn: [factor_inversion]
+
+	column factor_ahorros
+		lineageTag: ddf8e34a-d883-4d06-bc7d-87e5d4dc9528
+		isNameInferred
+		sourceColumn: [factor_ahorros]
+
+	partition escenarios_inversion = calculated
+		mode: import
+		source = DATATABLE("orden", INTEGER, "escenario", STRING, "factor_inversion", DOUBLE, "factor_ahorros", DOUBLE, {{1, "inversión un 14,6 % más alta", 1.146, 1.0}, {2, "ahorros un 10 % más bajos", 1.0, 0.9}, {3, "inversión un 14,6 % más alta y ahorros un 10 % más bajos", 1.146, 0.9}})
+

@@ -839,6 +839,45 @@ table _Medidas
 		displayFolder: 01 Estratégicas\Pregunta 8 · inversión
 		lineageTag: 3cefb5f3-61a5-4da2-907f-98116986d567
 
+	/// Cifras «valor actual neto al 8,20 % con …», una por fila de escenarios_inversion. Suma hechos_flujos_proyecto[flujo] por el factor de la inversión en el año 0 y por el de los ahorros en los demás, ÷ 1,082 elevado al año. Sin escenario elegido, los dos factores valen 1 y da el valor actual neto al 8,20 %. D6, reglas 1.24.
+	measure 'VAN del escenario seleccionado €' =
+			VAR fi = IF(HASONEVALUE(escenarios_inversion[orden]), MAX(escenarios_inversion[factor_inversion]), 1.0)
+			VAR fa = IF(HASONEVALUE(escenarios_inversion[orden]), MAX(escenarios_inversion[factor_ahorros]), 1.0)
+			RETURN SUMX(ALL(hechos_flujos_proyecto), VAR n = VALUE(hechos_flujos_proyecto[anio]) RETURN CONVERT(hechos_flujos_proyecto[flujo], DOUBLE) * IF(n = 0, fi, fa) / POWER(1 + 0.082, n))
+		formatString: #,0.00
+		displayFolder: 01 Estratégicas\Pregunta 8 · inversión
+		lineageTag: ae88a8be-875a-409c-86c6-e72e8ac95b73
+
+	/// Cifras «coste de subactividad de los principales» de los 46 meses, de un año o de un mes del año: el año y el mes salen del Calendario si el contexto elige uno. En cada centro principal y mes cerrado, coste fijo × (1 − toneladas_reales ÷ toneladas_presupuestadas) cuando las reales son menores; si no, cero. El coste fijo es el real de las filas que no se flexibilizan (flexibiliza falso o sin medida de actividad), las del centro más las de cada auxiliar por su porcentaje en claves_reparto. Un mes sin toneladas presupuestadas no entra. Reglas 1.24, apartado 6. Las fechas salen de la medida «Mes de cierre».
+	measure 'Coste de subactividad €' =
+			VAR _mc = [Mes de cierre]
+			VAR anioSel = IF(HASONEVALUE(Calendario[anio]), VALUES(Calendario[anio]))
+			VAR mesSel = IF(HASONEVALUE(Calendario[mes]), VALUES(Calendario[mes]))
+			VAR R = FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes] <= _mc && real_presupuesto_mes[clase_centro] <> "division_solar")
+			VAR Fijas = FILTER(R, NOT (real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad])))
+			VAR PM = SUMMARIZE(FILTER(R, real_presupuesto_mes[clase_centro] = "principal" && (ISBLANK(anioSel) || YEAR(real_presupuesto_mes[mes]) = anioSel) && (ISBLANK(mesSel) || MONTH(real_presupuesto_mes[mes]) = mesSel)), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes])
+			VAR T = ADDCOLUMNS(PM,
+			    "_tr", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_reales]),
+			    "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]),
+			    "_fijo", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN
+			        CONVERT(SUMX(FILTER(Fijas, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
+			        + SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = c),
+			            claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(Fijas, real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)))
+			RETURN SUMX(FILTER(T, [_tp] > 0), [_fijo] * MAX(0, 1 - [_tr] / [_tp]))
+		formatString: #,0.00
+		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
+		lineageTag: 7c0ed662-0ae8-4128-b59b-b9993202e42b
+
+	/// Cifra «meses de un principal sin toneladas presupuestadas, fuera de la subactividad». Parejas de centro principal y mes cerrado sin toneladas_presupuestadas o con cero, que la medida 'Coste de subactividad €' deja fuera. Reglas 1.24.
+	measure 'Meses sin toneladas presupuestadas' =
+			VAR _mc = [Mes de cierre]
+			VAR PM = SUMMARIZE(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes] <= _mc && real_presupuesto_mes[clase_centro] = "principal"), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes])
+			VAR T = ADDCOLUMNS(PM, "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]))
+			RETURN COUNTROWS(FILTER(T, ISBLANK([_tp]) || [_tp] <= 0)) + 0
+		formatString: 0
+		displayFolder: 02 Tácticas\Pregunta 6 · coste por tonelada
+		lineageTag: dbba9c16-8cd5-4b79-a508-705e1bd5e209
+
 	/// Cifra «falsas alarmas de 2026». Real de los pedidos avisados (hechos_partidas[avisado] verdadero) de los centros de la planta sin sobrecoste de enero a octubre de 2026 ÷ real de todos los pedidos avisados de los centros de la planta, por 100. Va al lado de la cifra que mide valor. D17, reglas 1.16, CP-011. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure '% Falsas alarmas' =
 			VAR _mc = [Mes de cierre]

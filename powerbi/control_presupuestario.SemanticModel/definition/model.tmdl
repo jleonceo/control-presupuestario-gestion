@@ -39,6 +39,7 @@ ref table control_python
 ref table comprobaciones
 ref table _Medidas
 ref table sensibilidad_tasas
+ref table escenarios_inversion
 ref table comprobaciones_amortizacion
 
 ref cultureInfo es-ES
