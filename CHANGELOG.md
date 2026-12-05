@@ -1,5 +1,25 @@
 # Cambios
 
+## v1.8 · 05/12/2026
+
+Cierra tres omisiones que señalaron dos revisiones externas de la versión 1.7.1. Ninguna encontró un error de cálculo:
+las cifras de las once preguntas no cambian. Las reglas de negocio pasan a la versión 1.24.
+
+- **El coste de subactividad (pregunta 6).** Separa del coste por tonelada lo que paga capacidad sin usar: el coste
+  fijo de cada centro principal por la parte de sus toneladas presupuestadas que no trató. La capacidad normal son las
+  toneladas presupuestadas de cada mes, que ya cuentan con la parada de agosto, así que la parada no es subactividad. En
+  2026 suma 497.988 €, de ellos 134.644 € en agosto (`52d36a2`).
+- **Los escenarios de la inversión (pregunta 8).** Al 8,20 %, con la inversión un 14,6 % más alta, con los ahorros un
+  10 % más bajos y con las dos cosas a la vez. Solo el tercero deja el valor actual neto en negativo, −151.044 €, así que
+  la decisión queda condicionada a confirmar el coste y los ahorros. Los flujos no tienen valor residual y no dicen si
+  llevan impuestos (`52d36a2`).
+- **El impuesto diferido (pregunta 10).** La amortización fiscal menor que la contable da un activo por impuesto
+  diferido; se nombra sin importe porque los datos no traen el tipo del impuesto (`52d36a2`, `1affff5`).
+- **Power BI.** Una tabla de escenarios y tres medidas nuevas, hasta 126. Las 13 cifras nuevas dan lo mismo que Python
+  (`0cb1867`).
+- **El README.** Las respuestas de las preguntas 8 y 10 con su frase nueva; los enlaces a las funciones del script de
+  indicadores apuntan a su línea nueva (`54e1b70`).
+
 ## v1.7.1 · 02/12/2026
 
 - El registro de transformaciones anota, en la ficha R-011, que las 15 cuestiones decididas llevan la fecha en que se
