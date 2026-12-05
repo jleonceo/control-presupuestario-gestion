@@ -1,17 +1,30 @@
 ---
-titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
-estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026; con la tasa interna protegida y la prueba con filtros desde el 02/12/2026
-fecha_documento: 2026-12-02
+titulo: Las medidas de Power BI del caso 70 · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
+estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026; con la tasa interna protegida y la prueba con filtros desde el 02/12/2026; con la subactividad y los escenarios de la inversión (reglas 1.24) desde el 05/12/2026
+fecha_documento: 2026-12-05
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
 ---
 
 # Las medidas de Power BI
 
-El modelo `powerbi/control_presupuestario.pbip` tiene 123 medidas. Las 28 del paquete mensual y las 18 de los textos de las páginas se explican más abajo; «Mes de cierre» da a todas la fecha del cierre. Cada una de las otras 76 calcula en
+El modelo `powerbi/control_presupuestario.pbip` tiene 126 medidas. Las 28 del paquete mensual y las 18 de los textos de las páginas se explican más abajo; «Mes de cierre» da a todas la fecha del cierre. Cada una de las otras 79 calcula en
 Power BI una cifra de
 `informes/indicadores.json`, desde las tablas del modelo y sin leer el JSON; la de la sensibilidad calcula diez cifras, una
-por tasa. Las 85 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
+por tasa; la de los escenarios, tres; la de la subactividad, nueve. Las 98 filas de indicadores dan la misma cifra que Python: cero de diferencia con la tolerancia de cada unidad.
 Con eso queda hecha la segunda vía que pide D13 para las once preguntas y la cifra que mide valor.
+
+## Qué cambió con las reglas 1.24 (05/12/2026)
+
+Dos auditorías externas del repositorio publicado señalaron tres omisiones; dos de ellas llevan cifra.
+- **Pregunta 6.** Una medida nueva, `Coste de subactividad €`: en cada centro principal y mes, su coste fijo tras el
+  reparto por la parte de las toneladas presupuestadas que no trató. Toma el año y el mes del Calendario, así que una sola
+  medida da las nueve cifras del JSON. En 2026 suma 497.987,89 €, de ellos 134.643,69 € en agosto. Otra,
+  `Meses sin toneladas presupuestadas`, cuenta los meses que quedan fuera: cero.
+- **Pregunta 8.** Una tabla nueva, `escenarios_inversion`, con los tres escenarios de D6, y una medida,
+  `VAN del escenario seleccionado €`, que toma sus factores. Con la inversión un 14,6 % más alta y los ahorros un 10 % más
+  bajos a la vez, el valor actual neto baja a −151.044,18 €.
+- **El cuadre.** Las 13 cifras nuevas dan lo mismo que Python, con 4,7e-10 € de diferencia como mucho. Las 92 filas de
+  indicadores de `comprobaciones` y las 6 de `comprobaciones_amortizacion` dan cero tras actualizar el modelo.
 
 ## Qué cambió tras la revisión externa (02/12/2026)
 
@@ -181,7 +194,7 @@ que podrían ser tácticos. Está dicho en el diccionario.
 - **La medida de D11 solo rehace los años 2023 a 2025 con las fechas escritas en la fórmula.** Si cambian los años de la
   fiscal, hay que cambiar la fórmula.
 - **La tabla `sensibilidad_tasas` lleva las tasas escritas.** Si D6 cambia las tasas, hay que cambiar la tabla y las filas
-  de `comprobaciones`, una por tasa.
+  de `comprobaciones`, una por tasa. Lo mismo con `escenarios_inversion` y sus factores.
 ## Dónde está cada cosa
 
 - La ficha de cada medida, con su fórmula, su etiqueta y su cuadre: `docs/modelo/diccionario-medidas.md`.

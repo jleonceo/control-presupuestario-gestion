@@ -1,16 +1,18 @@
 ---
-titulo: Diccionario de medidas · las 123 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: vigente a 02/12/2026, con las 123 medidas cuadradas; los cambios, en el historial de cambios
-fecha_documento: 2026-12-02
+titulo: Diccionario de medidas · las 126 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
+estado: vigente a 05/12/2026, con las 126 medidas cuadradas; los cambios, en el historial de cambios
+fecha_documento: 2026-12-05
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
 
 # Diccionario de medidas de Power BI
 
 Las medidas viven en la tabla `_Medidas` del modelo de `powerbi/`, que no tiene datos.
-Son 123. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Las 18 de `05 Textos de las páginas` escriben sus títulos y notas, también con su apartado. «Mes de cierre», en `99 Auxiliares`, da a las demás la fecha del cierre. Para las otras 76, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
+Son 126. Las 28 de la carpeta `04 Paquete mensual` alimentan las cinco páginas del informe y tienen su apartado al final de las fichas. Las 18 de `05 Textos de las páginas` escriben sus títulos y notas, también con su apartado. «Mes de cierre», en `99 Auxiliares`, da a las demás la fecha del cierre. Para las otras 79, cada cifra de `informes/indicadores.json` de las once preguntas y de la cifra que mide valor tiene su medida, salvo
 las cinco que son una diferencia entre vías. Las diez cifras de la sensibilidad del valor actual neto comparten una sola
-medida, que toma la tasa de la tabla `sensibilidad_tasas`. Cada una calcula su cifra desde las tablas del modelo. Ninguna lee el JSON ni
+medida, que toma la tasa de la tabla `sensibilidad_tasas`; las tres de los escenarios de la inversión, otra, que
+toma sus factores de la tabla `escenarios_inversion`. Las nueve de la subactividad comparten también una, que toma el año
+y el mes del Calendario. Cada una calcula su cifra desde las tablas del modelo. Ninguna lee el JSON ni
 redondea dentro de la fórmula.
 
 Este documento es la fuente de la etiqueta de cada medida. Si cambia una explicación, se cambia aquí primero y después en
@@ -36,7 +38,7 @@ el modelo. Si cambia la fórmula en el modelo, la ficha queda obsoleta hasta que
 
 Cada medida tiene su fila en la tabla `comprobaciones`, grupo `indicadores`, con su cifra de Python en `esperado`, que sale de
 `control_python`. La diferencia cuenta como cero si es menor de 0,005 en euros, exacta en recuentos y menor de 1e-9 en
-porcentajes, ratios y plazos. Las 79 filas de indicadores de `comprobaciones` y las 6 de `comprobaciones_amortizacion` dan cero. La diferencia que aparece abajo es la cruda: valor de Power BI menos valor de
+porcentajes, ratios y plazos. Las 92 filas de indicadores de `comprobaciones` y las 6 de `comprobaciones_amortizacion` dan cero. La diferencia que aparece abajo es la cruda: valor de Power BI menos valor de
 Python, sin tolerancia.
 
 Las 28 del paquete mensual no tienen fila en `comprobaciones`, porque su valor depende del filtro. Se
@@ -126,6 +128,8 @@ cifra de octubre.
 | Coste por tonelada MOLI del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 5,9882698605279865 | 0 |
 | Coste por tonelada FLOT del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 4,625067606078462 | 8,9e-16 |
 | Coste por tonelada EXPE del mes de cierre € | 02 Tácticas\Pregunta 6 · coste por tonelada | 149,07372607678246 | 0 |
+| Coste de subactividad € | 02 Tácticas\Pregunta 6 · coste por tonelada | nueve cifras: 2.106.634,824743607 en los 46 meses y 497.987,89164018515 en 2026, de ellos 134.643,6946191471 en agosto | 4,7e-10 como mucho |
+| Meses sin toneladas presupuestadas | 02 Tácticas\Pregunta 6 · coste por tonelada | 0 | 0 |
 | Previsión a terminación P1 € | 01 Estratégicas\Pregunta 7 · proyectos | 1.520.644 | 0 |
 | Previsión a terminación P2 € | 01 Estratégicas\Pregunta 7 · proyectos | 2.750.000 | 0 |
 | Previsión a terminación P3 € | 01 Estratégicas\Pregunta 7 · proyectos | 1.800.000 | 0 |
@@ -136,6 +140,7 @@ cifra de octubre.
 | Plazo descontado años | 01 Estratégicas\Pregunta 8 · inversión | 7,975860618837497 | −1,8e-15 |
 | Suma de flujos sin descontar € | 01 Estratégicas\Pregunta 8 · inversión | 1.420.000 | 0 |
 | VAN a la tasa seleccionada € | 01 Estratégicas\Pregunta 8 · inversión | diez cifras, de 555.875,7491143016 al 6 % a −142.338,6277809068 al 14 % | 2,3e-11 como mucho |
+| VAN del escenario seleccionado € | 01 Estratégicas\Pregunta 8 · inversión | tres cifras: 61.373,13863894905, 111.755,82477505412 y −151.044,17522494562 | 3,2e-10 como mucho |
 | kWh por tonelada abr a oct 2025 | 02 Tácticas\Pregunta 8 · fotovoltaica | 24,929706148318534 | 0 |
 | kWh por tonelada abr a oct 2026 | 02 Tácticas\Pregunta 8 · fotovoltaica | 21,925610608076195 | 0 |
 | % Variación kWh por tonelada | 02 Tácticas\Pregunta 8 · fotovoltaica | −12,050264541304912 | 0 |
@@ -532,6 +537,30 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Cuadre: Python 2,4163062505250874, 5,9882698605279865, 4,625067606078462 y 149,07372607678246; diferencias 0, 0, 8,9e-16
   y 0.
 
+**Coste de subactividad €**
+- Carpeta: 02 Tácticas\Pregunta 6 · coste por tonelada.
+- Etiqueta: «Cifras «coste de subactividad de los principales» de los 46 meses, de un año o de un mes del año: el año y el
+  mes salen del Calendario si el contexto elige uno. En cada centro principal y mes cerrado, coste fijo × (1 −
+  toneladas_reales ÷ toneladas_presupuestadas) cuando las reales son menores; si no, cero. El coste fijo es el real de las
+  filas que no se flexibilizan (flexibiliza falso o sin medida de actividad), las del centro más las de cada auxiliar por
+  su porcentaje en claves_reparto. Un mes sin toneladas presupuestadas no entra. Reglas 1.24, apartado 6».
+- Fórmula: en «Fórmulas largas», L-subactividad.
+- Por qué una medida y no nueve: igual que la sensibilidad, una medida de DAX no recibe parámetros. Toma el año y el mes
+  del Calendario; la fila de comprobaciones de agosto de 2026 usa `CALCULATE([Coste de subactividad €], Calendario[anio] =
+  2026, Calendario[mes] = 8)`. Sin año ni mes elegidos da los 46 meses.
+- Regla: reglas 1.24, apartado 6. La capacidad normal son las toneladas presupuestadas de cada mes, que ya llevan la
+  parada de agosto (decisión 52).
+- Cuadre: Python 2.106.634,824743607 en los 46 meses; 569.770,44, 609.659,40, 429.217,09 y 497.987,89 de 2023 a 2026;
+  agosto, de 256.860,69 en 2023 a 134.643,69 en 2026. Diferencia de 4,7e-10 como mucho.
+
+**Meses sin toneladas presupuestadas**
+- Carpeta: 02 Tácticas\Pregunta 6 · coste por tonelada.
+- Etiqueta: «Cifra «meses de un principal sin toneladas presupuestadas, fuera de la subactividad». Parejas de centro
+  principal y mes cerrado sin toneladas_presupuestadas o con cero, que la medida 'Coste de subactividad €' deja fuera.
+  Reglas 1.24».
+- Regla: reglas 1.24. Da cero: todos los meses de los cuatro principales tienen toneladas presupuestadas.
+- Cuadre: Python 0; diferencia 0.
+
 ### Pregunta 7 · proyectos
 
 **Previsión a terminación P1 €, P2 € y P3 €**
@@ -588,6 +617,24 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 - Regla: D6 y reglas 1.18.
 - Cuadre: Python, de 555.875,7491143016 al 6 % a −142.338,6277809068 al 14 %; en la tasa interna, cerca de cero:
   −1.315,84 al 12 %. Al 8,20 % da 324.173,1386389488. Diferencia de 2,3e-11 como mucho.
+
+**VAN del escenario seleccionado €**
+- Carpeta: 01 Estratégicas\Pregunta 8 · inversión.
+- Etiqueta: «Cifras «valor actual neto al 8,20 % con …», una por fila de escenarios_inversion. Suma
+  hechos_flujos_proyecto[flujo] por el factor de la inversión en el año 0 y por el de los ahorros en los demás, ÷ 1,082
+  elevado al año. Sin escenario elegido, los dos factores valen 1 y da el valor actual neto al 8,20 %. D6, reglas 1.24».
+- Fórmula:
+  ```
+  VAR fi = IF(HASONEVALUE(escenarios_inversion[orden]), MAX(escenarios_inversion[factor_inversion]), 1.0)
+  VAR fa = IF(HASONEVALUE(escenarios_inversion[orden]), MAX(escenarios_inversion[factor_ahorros]), 1.0)
+  RETURN SUMX(ALL(hechos_flujos_proyecto), VAR n = VALUE(hechos_flujos_proyecto[anio]) RETURN CONVERT(hechos_flujos_proyecto[flujo], DOUBLE) * IF(n = 0, fi, fa) / POWER(1 + 0.082, n))
+  ```
+- La tabla `escenarios_inversion` (calculada, sin relaciones, con `DATATABLE`) lleva los tres escenarios de D6: la
+  inversión un 14,6 % más alta (factor 1,146 en el año 0), los ahorros un 10 % más bajos (0,9 en los años 1 a 10) y los
+  dos a la vez. La fila de comprobaciones de cada uno usa `CALCULATE([VAN del escenario seleccionado €],
+  escenarios_inversion[orden] = 1)`.
+- Regla: D6 y reglas 1.24.
+- Cuadre: Python 61.373,13863894905, 111.755,82477505412 y −151.044,17522494562; diferencia de 3,2e-10 como mucho.
 
 **% TIR**
 - Carpeta: 01 Estratégicas\Pregunta 8 · inversión.
@@ -1186,6 +1233,25 @@ RETURN 100 * DIVIDE(num, den)
 «Sobrecoste con pedidos €» devuelve `den`; «Sobrecoste avisado €» devuelve `num`; «Sobrecoste sin pedidos €» sustituye `con` por
 `FILTER(t, NOT ([_n] > 0 && ABS([_rp]) >= 0.005))` y devuelve la suma de `MAX([_des], 0)`.
 
+### L-subactividad · Coste de subactividad €
+
+```
+VAR _mc = [Mes de cierre]
+VAR anioSel = IF(HASONEVALUE(Calendario[anio]), VALUES(Calendario[anio]))
+VAR mesSel = IF(HASONEVALUE(Calendario[mes]), VALUES(Calendario[mes]))
+VAR R = FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[mes] <= _mc && real_presupuesto_mes[clase_centro] <> "division_solar")
+VAR Fijas = FILTER(R, NOT (real_presupuesto_mes[flexibiliza] && NOT ISBLANK(real_presupuesto_mes[medida_actividad])))
+VAR PM = SUMMARIZE(FILTER(R, real_presupuesto_mes[clase_centro] = "principal" && (ISBLANK(anioSel) || YEAR(real_presupuesto_mes[mes]) = anioSel) && (ISBLANK(mesSel) || MONTH(real_presupuesto_mes[mes]) = mesSel)), real_presupuesto_mes[centro_coste], real_presupuesto_mes[mes])
+VAR T = ADDCOLUMNS(PM,
+    "_tr", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_reales]),
+    "_tp", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN MAXX(FILTER(R, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[toneladas_presupuestadas]),
+    "_fijo", VAR c = real_presupuesto_mes[centro_coste] VAR m = real_presupuesto_mes[mes] RETURN
+        CONVERT(SUMX(FILTER(Fijas, real_presupuesto_mes[centro_coste] = c && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)
+        + SUMX(FILTER(ALL(claves_reparto), claves_reparto[mes] = m && claves_reparto[centro_receptor] = c),
+            claves_reparto[porcentaje] * CONVERT(SUMX(FILTER(Fijas, real_presupuesto_mes[centro_coste] = claves_reparto[centro_emisor] && real_presupuesto_mes[mes] = m), real_presupuesto_mes[real]), DOUBLE)))
+RETURN SUMX(FILTER(T, [_tp] > 0), [_fijo] * MAX(0, 1 - [_tr] / [_tp]))
+```
+
 ## Historial de cambios
 
 | Fecha | Cambio |
@@ -1196,3 +1262,4 @@ RETURN 100 * DIVIDE(num, den)
 | 30/11/2026 | las fechas del cierre salen de la medida «Mes de cierre» (58 medidas); 21 medidas sin el año en el nombre; dos medidas nuevas para el error de la amortización de julio a diciembre; prueba con otro cierre |
 | 30/11/2026 | 18 medidas nuevas en `05 Textos de las páginas`: los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas salen del cierre y no llevan escritas las conclusiones de octubre; comprobadas con el cierre de octubre y con el de septiembre |
 | 02/12/2026 | tras una revisión externa: la tasa interna solo se calcula con un único cambio de signo y sale en blanco si no llega a la tasa; las 76 medidas de las once preguntas y de la cifra que mide valor, probadas con siete filtros de dimensión sin que cambie ninguna; la fila en blanco de los centros, explicada por su causa |
+| 05/12/2026 | reglas 1.24: tres medidas nuevas, «Coste de subactividad €», «Meses sin toneladas presupuestadas» y «VAN del escenario seleccionado €», con la tabla `escenarios_inversion`; las 13 cifras nuevas del JSON, cuadradas con 4,7e-10 como mucho; las 92 filas de indicadores y las 6 de amortización dan cero |

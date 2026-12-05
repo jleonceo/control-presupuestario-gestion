@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-11
 titulo: "Reglas de negocio de Coureval para el control presupuestario y de gestión: qué es cada objeto de coste, cada importe y cada fecha; las decisiones que se toman antes de mirar los datos"
-version: "1.23"
-fecha: 2026-11-30
-estado: vigente (v1.23); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
+version: "1.24"
+fecha: 2026-12-05
+estado: vigente (v1.24); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -206,13 +206,24 @@ Todos los importes van en euros, sin IVA. El IVA queda fuera del caso.
 - **Coste por tonelada** de un centro principal = su coste real después del reparto, amortización incluida, ÷ sus
   toneladas del mismo periodo: tratadas en trituración, molienda y flotación; de concentrado en expedición. Se da por
   mes y acumulado del año.
+- **Coste de subactividad** de un centro principal en un mes = su coste fijo × (1 − toneladas reales ÷ toneladas
+  presupuestadas del mes), solo cuando las reales son menores; si no, cero. La capacidad normal de cada mes son sus
+  toneladas presupuestadas (D4, punto 3), que ya cuentan con la parada de agosto: una parada planificada forma parte de
+  la capacidad normal, como en la NIC 2, y no es subactividad. Lo que agosto trata por debajo de su presupuesto sí lo
+  es, igual que en cualquier otro mes. El coste fijo es el real de las cuentas que D4 no flexibiliza, amortización
+  incluida: las del propio centro más la parte de esas cuentas que le reparten los auxiliares, con la clave del mes
+  (D5). Un mes sin toneladas presupuestadas queda fuera y se dice cuántos son. Es un criterio de gestión: separa del
+  coste por tonelada lo que paga capacidad sin usar; no cambia la valoración de existencias (versión 1.24).
 - **Mano de obra de una obra** = sus horas reales × 22,58 €; es la que trae cada obra terminada.
 - **Margen directo de una obra** = importe − mano de obra − materiales. Los gastos generales de la división van a su
   centro y no entran.
 - **Amortización sobre gasto total** = amortización ÷ gasto total de la planta del mismo periodo, amortización
   incluida.
 - **Ajuste del impuesto por amortización** = amortización fiscal − amortización contable del año cerrado, en base. No
-  se calcula la cuota: el tipo del impuesto queda fuera del caso.
+  se calcula la cuota: el tipo del impuesto queda fuera del caso. Cuando la fiscal es menor, la diferencia es
+  temporaria y deducible: la base sube hoy y bajará cuando la fiscal alcance a la contable. Da un activo por impuesto
+  diferido (Plan General Contable, norma 13.ª; cuenta 4740), que se nombra sin importe porque sin tipo no lo tiene
+  (versión 1.24).
 - Un porcentaje de varios meses se calcula con los totales, nunca como media de los porcentajes de cada mes.
 
 ### Lo que no se puede calcular
@@ -221,6 +232,9 @@ Todos los importes van en euros, sin IVA. El IVA queda fuera del caso.
 - La tesorería, los cobros y el IVA: quedan fuera del caso.
 - Una reprevisión guardada: el presupuesto solo trae la versión inicial de cada año. La reprevisión se rehace con las
   reglas del apartado 7.
+- El importe del activo por impuesto diferido: el tipo del impuesto no está en el caso.
+- El coste C1 por libra de cobre pagable, propio del sector: los datos no traen la ley del mineral, la recuperación ni
+  la venta del concentrado.
 
 ## 7. Criterios analíticos acordados
 
@@ -233,7 +247,7 @@ Las diecisiete decisiones del control de gestión, cada una con su capa y su ori
 | D3 | pedido antiguo | abierto a la fecha de referencia y pedido el 30/04/2026 o antes, más de seis meses naturales antes; la antigüedad se cuenta desde la fecha de pedido, aunque se haya recibido una parte | petición, pregunta 3 |
 | D4 | presupuesto flexible | las cuentas, la medida de actividad, la actividad presupuestada y los estándares de abajo | dirección financiera, 27/11/2026 |
 | D5 | reparto de los auxiliares | cada mes, el real de cada auxiliar se reparte entre los cuatro principales con la clave de ese mes: mantenimiento por horas, energía por kilovatios hora, laboratorio por metros cuadrados y administración por personas. Método directo | políticas, apartado 7; el método, por medición (abajo) |
-| D6 | tasa de descuento | 8,20 %, con una tabla de sensibilidad al 6, 7, 8, 8,20, 9, 10, 11, 12, 13 y 14 %: centrada en el coste de capital y hasta más allá de la tasa interna, para que se vea dónde el valor pasa a negativo | políticas, apartado 5 (supuesto confirmado el 27/11/2026) |
+| D6 | tasa de descuento y escenarios | 8,20 %, con una tabla de sensibilidad al 6, 7, 8, 8,20, 9, 10, 11, 12, 13 y 14 %: centrada en el coste de capital y hasta más allá de la tasa interna, para que se vea dónde el valor pasa a negativo. Al 8,20 %, tres escenarios de negocio: la inversión un 14,6 % más alta, lo que la previsión a terminación del proyecto P2 pasa de lo aprobado; los ahorros un 10 % más bajos; y las dos cosas a la vez. La recomendación de aprobar queda condicionada a los escenarios en que el valor sigue positivo (versión 1.24) | políticas, apartado 5 (supuesto confirmado el 27/11/2026); los escenarios, dirección financiera, 05/12/2026 |
 | D7 | presupuesto del año siguiente | incremental desde el cierre previsto de 2026, con el perfil mensual de abajo | dirección financiera, 27/11/2026 |
 | D8 | meses cerrados | un mes está cerrado si es octubre de 2026 o anterior. Noviembre y diciembre de 2026 no tienen real | petición |
 | D9 | aviso de un proyecto | vigilancia cuando real + comprometido pasa del 90 % de lo aprobado; aviso a la dirección financiera ese mismo mes cuando la previsión a terminación pasa de lo aprobado | políticas, apartado 5 (supuesto confirmado el 27/11/2026) |
@@ -522,7 +536,8 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 - Cinco de las diecisiete decisiones (D1, D6, D9, D10 y D12) eran supuestos; quedaron confirmados al aprobar el problema, el 27/11/2026.
 - Las filas «criterio propio» de «Lo esperable» las confirma control de gestión.
 - Los flujos de caja del proyecto propuesto los entrega la empresa con el proyecto; su horizonte y su valor residual,
-  también.
+  también. El valor residual es cero. Los datos no dicen si los flujos son antes o después de impuestos ni si son
+  nominales o reales: no se puede saber, y el valor actual neto se lee con ese límite (versión 1.24).
 
 ## Fuentes
 
@@ -567,4 +582,5 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | 1.20 | 28/11/2026 | D7: la amortización se presupuesta con el calendario del registro de activos, no con el incremental (CP-012). Antes se copiaba el cierre de 2026: unos 428.000 € de más en la planta | dirección financiera | apartado 7, D7 |
 | 1.21 | 28/11/2026 | D15: una desviación es estructural con 8 meses cerrados seguidos del mismo signo, por la regla de rachas del control estadístico (NIST, apartado 6.3.2); se busca su causa y, si es el estándar, se corrige (CP-013). Antes decía «que se repite mes a mes», sin número. La cantidad de reactivos lleva 46 meses favorable y la de bolas, 11: las dos son estructurales | dirección financiera | apartado 7, D15 |
 | 1.22 | 30/11/2026 | la reprevisión: la amortización (681) de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen en el último mes cerrado; antes, de su presupuesto, que no llevaba las altas del año. La reprevisión rehecha a junio de 2023 a 2025 aplica la misma regla. D4: el motivo de flexibilizar entera la energía, semivariable en la tabla de cuentas. Lo encontró una auditoría externa del repositorio publicado | dirección financiera | apartado 7, D4 y «La reprevisión»; apartado 12 |
+| 1.24 | 05/12/2026 | Tres omisiones que señalaron dos auditorías externas del repositorio publicado. El ajuste del impuesto se nombra como diferencia temporaria deducible con su activo por impuesto diferido, sin importe. D6 añade tres escenarios de negocio al 8,20 % y condiciona la recomendación. Los flujos de la inversión, con su límite: no se sabe si son antes o después de impuestos ni si son nominales. Nueva métrica, el coste de subactividad, con las toneladas presupuestadas de cada mes como capacidad normal: la parada de agosto, planificada, no es subactividad | dirección financiera | apartado 6 (métricas, ajuste del impuesto y «Lo que no se puede calcular»), D6, apartado 13 |
 | 1.23 | 30/11/2026 | F y D: en el texto que lee quien llega sin conocer el proyecto (README, informe ejecutivo y texto del informe final) se escribe la palabra entera; la letra se queda en tablas, gráficos y documentación técnica. Lo pidió una revisión externa del repositorio por los códigos que el lector tiene que descifrar | dirección financiera | apartado 6; scripts 09 y 10 y sus pruebas; textos de los dos informes |
