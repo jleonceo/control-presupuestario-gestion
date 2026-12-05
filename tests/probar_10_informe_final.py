@@ -198,6 +198,17 @@ def parte_b():
     comprobar(html.count("activo por impuesto diferido") >= 2 and "coste por libra de cobre" in html,
               "B15 el activo por impuesto diferido en la página 12 y en el anexo; el coste por libra en los límites")
 
+    # B16 · Revisión sin memoria del 05/12/2026: lo recibido de los equipos de flotación no lleva la fecha del pedido
+    # pendiente. Lo recibido va con la fecha de los datos y el pedido sin recibir, con la suya, de la tabla de P3
+    def dma(iso):
+        """Una fecha ISO como la escribe el informe, dd/mm/aaaa."""
+        return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
+    p700 = [f for f in P["P3"]["tablas"]["antiguos"] if f["elemento_pep"] == el[0]["elemento_pep"]][0]
+    comprobar(f"Recibido a {dma(j['fecha_datos'])}" in html
+              and f"Pedido el {dma(p700['fecha_pedido'])}, sin recibir" in html
+              and f"Recibido el {dma(p700['fecha_pedido'])}" not in html,
+              "B16 la tabla de la página 2 no da por recibido en la fecha del pedido pendiente")
+
 
 if __name__ == "__main__":
     if not SCRIPT.exists():

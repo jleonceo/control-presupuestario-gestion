@@ -444,11 +444,12 @@ def pagina_ampliacion(inf, c, pos, filas):
     svg = g.barra_divergente(etiquetas, valores, decimales=0, unidad=" €", ancho=480,
                              destacar=["Ampliación del área de flotación"], medida="sobre lo aprobado")
     p.apartado("Métricas clave")
-    # Las cifras van como número, alineadas a la derecha (TB2); la F o la D, en el rótulo de la fila
+    # Las cifras van como número, alineadas a la derecha (TB2); la F o la D, en el rótulo de la fila.
+    # Lo recibido va con la fecha de los datos: la del pedido pendiente no es la de su recepción (revisión del 05/12)
     p.tabla_con_grafico(["Equipos de flotación", "Euros"], [
         ["Presupuesto", e["presupuesto"]],
-        [f"Recibido el {fecha_es(c['p700']['fecha_pedido'])}", e["real"]],
-        ["Pedido el mismo día, sin recibir", c["p700"]["comprometido"]],
+        [f"Recibido a {fecha_es(c['j']['fecha_datos'])}", e["real"]],
+        [f"Pedido el {fecha_es(c['p700']['fecha_pedido'])}, sin recibir", c["p700"]["comprometido"]],
         ["Previsión a terminación (D)", e["prevision"]]], c["fuente"], svg, "",
         f"Previsión a terminación menos lo aprobado de cada proyecto, en euros, a 31/10/2026. Fuente: {c['fuente']}",
         decimales=[0, 0])

@@ -7,7 +7,7 @@ division. The data simulate what comes out of SAP: 22 tables from January 2023 t
 
 Using the October 2026 close, the project answers the finance department's eleven questions. The plant will close 2026
 at €17,428,787 and needs a 2027 budget of €17,230,580. The flotation expansion will finish €350,000 above its approved
-amount.
+amount if a €700,000 order that has not been received yet is confirmed.
 
 Python calculates each figure in two ways. Power BI recomputes it with its own measures and Access repeats question 3.
 
@@ -120,8 +120,8 @@ the formatting rules) are in [`assets/`](assets/), with the [output rules](asset
 pattern for each report.
 
 **Power Query and Power BI.** The semantic model in [`powerbi/control_presupuestario.pbip`](powerbi/control_presupuestario.pbip) uses
-Power Query to load the tables in `data/processed/` and the control JSON files in `informes/`: 29 tables, 47
-relationships and 123 DAX measures. The 76 measures of the eleven questions recompute the Python figures
+Power Query to load the tables in `data/processed/` and the control JSON files in `informes/`: 30 tables, 47
+relationships and 126 DAX measures. The 79 measures of the eleven questions recompute the Python figures
 ([`informes/medidas_power_bi.md`](informes/medidas_power_bi.md)) and match `informes/indicadores.json` in the `comprobaciones` and `control_python` tables. The 28 dashboard measures were checked
 with pandas against `data/processed/`. Another 18 write the titles and notes of the pages. The report has five pages, with the October 2026 close and year and cost
 centre slicers. The pages are in Spanish:
@@ -131,7 +131,7 @@ centre slicers. The pages are in Spanish:
 | [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (question 2) | The plant will close 2026 at €17,428,787. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
 | [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (question 4) | −€74,622 across the ten centres. Five are below zero, with maintenance at −€698,454; three more are under 5% of their annual budget. |
 | [3. Variances](powerbi/capturas/03_desviaciones.png) | Those over the threshold by cost centre, account and month (question 5) | In 2026, 84 variances exceed both 5% and €5,000: 27 adverse and 57 favourable. |
-| [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (question 3) and investment projects (question 7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. |
+| [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (question 3) and investment projects (question 7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. It depends on a €700,000 order not yet received. |
 | [5. Cost and checks](powerbi/capturas/05_coste_y_cuadres.png) | The cost per tonne of each month (question 6) and the fixed asset reconciliation (question 9) | The asset register reconciles with the balance sheet in all 46 months. August is the most expensive month per tonne in crushing, grinding and shipping, when between 32% and 42% less ore was processed. |
 
 Colours: orange for adverse variances, overruns and negative available budget; blue for favourable variances and the
