@@ -1,5 +1,5 @@
 ---
-titulo: Las medidas de Power BI del caso 70 · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
+titulo: Las medidas de Power BI · segunda vía de las once preguntas y de la cifra que mide valor, del 28/11/2026
 estado: hecho y cuadrado; con el paquete mensual de cinco páginas desde el 28/11/2026; con las reglas 1.22, el mes de cierre y los textos de las páginas desde el 30/11/2026; con la tasa interna protegida y la prueba con filtros desde el 02/12/2026; con la subactividad y los escenarios de la inversión (reglas 1.24) desde el 05/12/2026
 fecha_documento: 2026-12-05
 dueno: dirección financiera (decide) · equipo de análisis (redacta)
