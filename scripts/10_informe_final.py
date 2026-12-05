@@ -152,6 +152,11 @@ def pct(x, d=1):
     return g.numero(x, d, " %")
 
 
+def porcentaje_corto(x):
+    """Un porcentaje de las reglas tal como se escribe: 14,6 % o 10 %, sin el decimal cuando es entero."""
+    return g.numero(x, 0 if abs(x - round(x)) < 1e-9 else 1, " %")
+
+
 def fecha_es(iso):
     """Una fecha ISO en día/mes/año."""
     return dt.date.fromisoformat(str(iso)[:10]).strftime("%d/%m/%Y")
@@ -285,6 +290,20 @@ def cifras(j, P):
     exigir(c["tir"] < 0.12 and sens[0.12] < 0 and round(100 * c["tir"], 1) == 12.0,
            "la tasa interna queda justo por debajo del 12 % y al 12 % el valor es negativo")
     c["sens"] = sens
+    # Los escenarios de D6 (reglas 1.24): el primero mueve la inversión, el segundo los ahorros y el tercero los dos
+    esc = P["P8"]["tablas"]["escenarios"]
+    exigir(len(esc) == 3 and esc[0]["factor_ahorros"] == 1 and esc[1]["factor_inversion"] == 1
+           and esc[2]["factor_inversion"] == esc[0]["factor_inversion"] and esc[2]["factor_ahorros"] == esc[1]["factor_ahorros"],
+           "los tres escenarios de D6: inversión, ahorros y los dos")
+    exigir(esc[0]["van"] > 0 and esc[1]["van"] > 0 and esc[2]["van"] < 0,
+           "cada escenario solo deja el valor positivo; los dos a la vez, negativo")
+    c["esc"] = esc
+    c["mas_inv"] = porcentaje_corto(100 * (esc[0]["factor_inversion"] - 1))
+    c["menos_aho"] = porcentaje_corto(100 * (1 - esc[1]["factor_ahorros"]))
+    # Subactividad de 2026 (reglas 1.24): lo que pagan los principales por las toneladas presupuestadas que no trataron
+    c["sub"] = cifra(P, "P6", f"coste de subactividad de los principales en {c['anio']}")
+    c["sub_ago"] = cifra(P, "P6", f"coste de subactividad de los principales en agosto de {c['anio']}")
+    exigir(0 < c["sub_ago"] < c["sub"], "la subactividad de agosto es parte de la del año")
     prop = [f for f in c["pr"].values() if f["estado"] == "creado"]
     exigir(len(prop) == 1, "la inversión propuesta es el proyecto sin empezar")
     c["inicio"] = fecha_proyecto(prop[0]["proyecto"], "fecha_inicio").strftime("%d/%m/%Y")
@@ -326,7 +345,7 @@ def decisiones(c, pos):
         ["Aprobar el presupuesto de 2027", "Dirección financiera", "Antes del 01/01/2027",
          f"{eur(c['pres27'])} para la planta (pág. {pos['presupuesto']})"],
         ["Decidir la inversión propuesta", "Dirección financiera", f"Antes del {c['inicio']}",
-         f"Valor actual neto de {eur(c['van'])} (pág. {pos['inversion']})"],
+         f"Valor actual neto de {eur(c['van'])}; negativo si cuesta más y ahorra menos (pág. {pos['inversion']})"],
         ["Revisar los pedidos antiguos de los centros", "Compras", pendiente,
          f"{eur(c['org']['centros de coste']['comprometido_antiguo'])} que restan del disponible y pueden no llegar "
          f"(pág. {pos['antiguos']})"],
@@ -361,7 +380,7 @@ def pagina_resumen(inf, c, pos, filas):
     p.cifra_clave(eur(c["pres27"]), "presupuesto de 2027 para la planta",
                   f"Con {g.numero(c['ton27'] / 1e6, 1)} millones de toneladas")
     p.cifra_clave(eur(c["van"]), f"valor actual neto de la inversión propuesta de {eur(P['P8']['tablas']['inversion'])}",
-                  "Con una tasa del 8,20 %")
+                  "Con una tasa del 8,20 %; negativo si cuesta más y ahorra menos a la vez")
     p.apartado("Análisis ejecutivo",
                f"El cierre previsto de la planta para 2026 queda un {pct(bajo)} por debajo de su presupuesto (favorable), pero no "
                "es un ahorro. "
@@ -395,11 +414,11 @@ def pagina_resumen(inf, c, pos, filas):
                                                   "(desfavorable)", f"Comprobar el pedido de {eur(c['p700']['comprometido'])}"],
         ["8. Inversión propuesta y fotovoltaica", f"Valor actual neto de {eur(c['van'])}, tasa interna del "
                                                   f"{pct(100 * c['tir'])}; {pct(-fv['variacion_pct'])} menos kWh "
-                                                  "comprados por tonelada (favorable)", "Decidir la inversión propuesta"],
+                                                  "comprados por tonelada (favorable)", "Decidir la inversión tras confirmar su coste y sus ahorros"],
         ["9. Cuadre del inmovilizado", f"Cuadra al céntimo los {cifra(P, 'P9', 'meses que cuadran al céntimo')} meses",
          "Ninguna decisión: está cuadrado"],
         ["10. Amortización contable y fiscal", "Cuadra con la contabilidad; la base del impuesto de 2023 a 2025 sube "
-                                               f"{eur(-c['ajuste'])}",
+                                               f"{eur(-c['ajuste'])}, que da un activo por impuesto diferido",
          "Ninguna decisión: el ajuste de 2026 se calcula al cerrar el año"],
         ["11. Obras solares", f"Margen directo del {pct(c['obras']['margen_pct'])}; {c['obras']['obras_en_revision']} de "
                               f"{c['obras']['obras']} obras superan en más de un 10 % sus horas presupuestadas",
@@ -706,15 +725,16 @@ def pagina_tonelada(inf, c, pos, filas):
         for x, v in zip(anios, vals):
             apuntar(filas, pos["tonelada"], "coste por tonelada", f"{nombre}, {x}", "coste por tonelada", v, "€/t")
     p.apartado("Métricas clave")
+    # El gráfico, de 165 px de alto: la página lleva además la subactividad (reglas 1.24) y cabe en 650 px
     p.tabla_con_grafico(["Centro", f"{a - 1}, €/t", f"{a}, enero a octubre, €/t"], filas_t, c["fuente"],
-              g.linea_tiempo(marcas, series, decimales=4, unidad=" €/t", ancho=480, alto=190,
+              g.linea_tiempo(marcas, series, decimales=4, unidad=" €/t", ancho=480, alto=165,
                              medida="coste por tonelada"),
               "", f"Coste por tonelada tras el reparto de trituración, molienda y flotación, en euros; 2026, de enero a "
                   f"octubre. Fuente: {c['fuente']}", decimales=[0, 4, 4])
     p.apartado("Análisis ejecutivo",
-               "El coste incluye el de los centros auxiliares, repartido con la clave de cada mes. La suma de los cuatro "
-               "centros principales da el gasto de la planta. Expedición se mide por tonelada de concentrado y no se "
-               "compara con los otros tres.")
+               "Incluye lo que reparten los auxiliares. Expedición va por tonelada de concentrado. De enero a octubre, "
+               f"los cuatro centros pagaron {eur(c['sub'])} de coste fijo por toneladas presupuestadas que no trataron, "
+               f"{eur(c['sub_ago'])} de ellos en agosto, aparte de su parada presupuestada.")
     p.apartado("Próximo paso", "Usa estas cifras como referencia del coste por tonelada en el presupuesto de 2027.")
 
 
@@ -723,8 +743,8 @@ def pagina_inversion(inf, c, pos, filas):
     P = c["P"]
     fv = P["P8"]["tablas"]["fotovoltaica"]
     anios = len(P["P8"]["tablas"]["flujos"]) - 1
-    p = inf.pagina("La inversión propuesta es rentable mientras la tasa exigida quede por debajo del 12 %", "resultado",
-                   panel="La inversión")
+    p = inf.pagina(f"La inversión deja de ser rentable si cuesta un {c['mas_inv']} más y ahorra un {c['menos_aho']} "
+                   "menos a la vez", "resultado", panel="La inversión")
     p.cifra_clave(eur(c["van"]), "valor actual neto", "Con una tasa del 8,20 %")
     p.cifra_clave(pct(100 * c["tir"]), f"tasa interna de rentabilidad sobre {anios} años",
                   f"Sin redondear, {pct(100 * c['tir'], 2)}")
@@ -746,10 +766,13 @@ def pagina_inversion(inf, c, pos, filas):
               f"Valor actual neto de la inversión propuesta según la tasa, en euros, del 6 % al 14 %. "
               f"Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
-               f"Al 12 % el valor actual neto ya es negativo, {eur(c['sens'][0.12])}. Los flujos los ha facilitado la "
-               "empresa. La fotovoltaica lleva siete meses en marcha, menos del año que piden las políticas para "
-               "revisarla.")
-    p.apartado("Próximo paso", f"Decide la inversión antes del {c['inicio']}, su inicio previsto.")
+               f"Al 12 % el valor actual neto ya es negativo. Sigue positivo con la inversión un {c['mas_inv']} más "
+               "cara, lo que se pasa hoy la ampliación, o con los ahorros un "
+               f"{c['menos_aho']} más bajos; con las dos cosas a la vez baja a {eur(c['esc'][2]['van'])}. Los flujos "
+               "los ha facilitado la empresa, sin valor residual y sin decir si llevan impuestos. La fotovoltaica lleva "
+               "siete meses, menos del año que piden las políticas para revisarla.")
+    p.apartado("Próximo paso", f"Decide la inversión antes del {c['inicio']}, después de confirmar su coste y sus "
+                               "ahorros.")
 
 
 def pagina_inmovilizado(inf, c, pos, filas):
@@ -778,7 +801,9 @@ def pagina_inmovilizado(inf, c, pos, filas):
               f"Amortización contable menos fiscal de cada clase de activo, de 2023 a 2025, en euros. Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
                "La amortización fiscal de los molinos es un 16 % menor que la contable. Por eso aumenta la base imponible "
-               "del impuesto sobre sociedades. El ajuste de 2026 no se puede calcular hasta cerrar el año.")
+               "del impuesto sobre sociedades. La diferencia es temporaria: da un activo por impuesto diferido y la base "
+               "bajará cuando la fiscal alcance a la contable. Su importe pide el tipo del impuesto, que no está en los "
+               "datos. El ajuste de 2026 no se puede calcular hasta cerrar el año.")
     p.apartado("Próximo paso", "Calcula el ajuste de 2026 con el cierre de diciembre.")
 
 
@@ -836,13 +861,15 @@ def pagina_limites(inf, c, pos, filas):
         ["Presupuesto de 2027: toneladas",
          f"Supone {g.numero(c['ton27'] / 1e6, 1)} millones, las del briefing; en 2026 lleva "
          f"{g.numero(c['ton26'], 0, ' t')} de enero a octubre"],
-        ["Inversión propuesta", "Los flujos, el horizonte y el valor residual los facilita la empresa"],
+        ["Inversión propuesta", "Los flujos los facilita la empresa, sin valor residual; no dicen si llevan impuestos "
+                                "ni inflación"],
         ["Horas de montaje", "Las horas reales no se fichan: son días por operarios por ocho horas"],
     ]
     p = inf.pagina(f"{LETRA[len(filas_t)].capitalize()} límites pueden cambiar estas decisiones", "limites",
                    panel="Límites")
     p.tabla(["Decisión", "Límite"], filas_t, c["fuente"])
-    p.apartado("Análisis ejecutivo", "El estado de cada proyecto solo consta a 31/10/2026.")
+    p.apartado("Análisis ejecutivo", "El estado de cada proyecto solo consta a 31/10/2026. El coste por libra de "
+                                     "cobre no se puede calcular con estos datos.")
     p.apartado("Próximo paso", "Fija la vida útil de la ampliación para el presupuesto de 2027.")
 
 
@@ -873,7 +900,9 @@ def paginas_anexo(inf, c, pos, filas):
                             "registro de activos"],
         ["Umbral", "Más del 5 % del presupuesto y más de 5.000 € a la vez"],
         ["Desviación estructural", "Ocho meses cerrados seguidos con el mismo signo"],
-        ["Sobrecoste avisado", "El que viene de un pedido hecho antes del mes en que llegó"]],
+        ["Sobrecoste avisado", "El que viene de un pedido hecho antes del mes en que llegó"],
+        ["Coste de subactividad", "Coste fijo que pagan las toneladas presupuestadas que no se trataron; la parada de "
+                                  "agosto está presupuestada y no cuenta"]],
         "reglas de negocio del caso")
     # El método de cada pregunta en palabras de la dirección, sin los códigos de las reglas (D1, D7…), que el lector
     # no tiene delante; sale del cuadro de planteamientos de indicadores.md y de las reglas de negocio
@@ -889,11 +918,12 @@ def paginas_anexo(inf, c, pos, filas):
         ["5. Desviaciones", "Las que superan el umbral se parten en actividad, precio, cantidad y global, cada parte con "
                             "quien responde; el correctivo de mantenimiento, por la clase de su pedido"],
         ["6. Coste por tonelada", "Coste de cada centro principal con lo que le reparten los auxiliares, con la clave de "
-                                  "cada mes, entre sus toneladas"],
+                                  "cada mes, entre sus toneladas; la subactividad, su coste fijo por la parte de las "
+                                  "toneladas presupuestadas que no trató"],
         ["7. Proyectos", "Previsión a terminación: lo gastado, lo comprometido y lo que queda por contratar de cada "
                          "partida; frente a lo aprobado"],
-        ["8. Inversión y fotovoltaica", "Valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo "
-                                        "de recuperación; kWh comprados por tonelada tratada"],
+        ["8. Inversión y fotovoltaica", "Valor actual neto al 8,20 % con su tabla de sensibilidad y tres escenarios, "
+                                        "tasa interna y plazo de recuperación; kWh comprados por tonelada tratada"],
         ["9. Inmovilizado", "Registro de activos frente al balance, mes a mes"],
         ["10. Amortización", "Contable y fiscal por separado, mes a mes desde el mes siguiente al alta"],
         ["11. Obras solares", "Margen directo: importe menos materiales y mano de obra a 22,58 € la hora; horas reales "

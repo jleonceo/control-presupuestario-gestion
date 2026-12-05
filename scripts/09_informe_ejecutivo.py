@@ -240,6 +240,12 @@ def apartados(j, P):
     tir = cifra(P, "P8", "tasa interna de rentabilidad")
     plazo = cifra(P, "P8", "plazo de recuperación descontado")
     inversion = P["P8"]["tablas"]["inversion"]
+    # Los escenarios de D6 (reglas 1.24): el tercero mueve a la vez la inversión y los ahorros
+    esc = P["P8"]["tablas"]["escenarios"]
+    exigir(len(esc) == 3 and esc[0]["van"] > 0 and esc[1]["van"] > 0 and esc[2]["van"] < 0,
+           "cada escenario solo deja el valor positivo; los dos a la vez, negativo")
+    mas_inv = g.numero(100 * (esc[2]["factor_inversion"] - 1), 1, " %")
+    menos_aho = g.numero(100 * (1 - esc[2]["factor_ahorros"]), 0, " %")
     anios_inv = len(P["P8"]["tablas"]["flujos"]) - 1
     prop = [f for f in pr.values() if f["estado"] == "creado"]
     exigir(len(prop) == 1 and abs(prop[0]["importe_aprobado"] - inversion) < 0.005,
@@ -274,7 +280,7 @@ def apartados(j, P):
         f"<li>Se propone un presupuesto de 2027 de <b>{eur(pres27)}</b> para la planta, con "
         f"{g.numero(ton27 / 1e6, 1)} millones de toneladas.</li>"
         f"<li>La inversión propuesta, de <b>{eur(inversion)}</b>, tiene un valor actual neto de <b>{eur(van)}</b> con "
-        "una tasa del 8,20 %.</li></ul>"
+        f"una tasa del 8,20 %. Pasa a negativo si cuesta un {mas_inv} más y ahorra un {menos_aho} menos a la vez.</li></ul>"
         "<p>Se pide al equipo directivo que apruebe siete acciones:</p><ol>"
         f"<li>Comprobar el pedido de {eur(p700['comprometido'])} de la ampliación.</li>"
         "<li>Explicar el sobrecoste de mantenimiento.</li><li>Aprobar el presupuesto de 2027.</li>"
@@ -300,14 +306,15 @@ def apartados(j, P):
         f"trató entre {g.numero(min(ton_hist) / 1e6, 2)} y {g.numero(max(ton_hist) / 1e6, 2)} millones de toneladas. "
         f"Quedan aparte {eur(pend)} de gasto sin presupuesto.</li>"
         f"<li><b>La inversión es rentable con poco margen.</b> Su tasa interna es del {pct(100 * tir)} sobre "
-        f"{anios_inv} años. Con los flujos descontados se recupera en {g.numero(plazo, 2, chr(160) + 'años')}.</li></ul>")
+        f"{anios_inv} años. Con los flujos descontados se recupera en {g.numero(plazo, 2, chr(160) + 'años')}. Con los "
+        f"dos escenarios a la vez, su valor actual neto sería de {eur(esc[2]['van'])}.</li></ul>")
     A["limites"] = (
         "<h3>Límites</h3><ul>"
         "<li>De 2026 hay diez meses cerrados. El cierre previsto usa el presupuesto de noviembre y diciembre, salvo la "
         "amortización, que sale del registro de activos. La previsión de un centro se ha "
         f"desviado hasta un {pct(err_centro)} en años anteriores.</li>"
         "<li>Ningún pedido indica si está anulado.</li>"
-        "<li>Los flujos de la inversión los facilita la empresa.</li>"
+        "<li>Los flujos de la inversión los facilita la empresa, sin valor residual; no dicen si llevan impuestos.</li>"
         f"<li>La amortización de 2027 no lleva la ampliación: su fin previsto es el {fin_amp} y falta decidir su vida "
         "útil.</li>"
         "<li>La fotovoltaica y el impuesto van en el informe final.</li></ul>")
@@ -321,8 +328,8 @@ def apartados(j, P):
         f"por fijar. Sale del sobrecoste de {eur(sob_ped)} (desfavorable).</li>"
         f"<li><b>Aprobar el presupuesto de 2027.</b> Dirección financiera, antes del 01/01/2027. Propone {eur(pres27)} "
         "para la planta.</li>"
-        f"<li><b>Decidir la inversión propuesta.</b> Dirección financiera, antes del {inicio}, su inicio previsto. Su "
-        f"valor actual neto es de {eur(van)}.</li>"
+        f"<li><b>Decidir la inversión propuesta.</b> Dirección financiera, antes del {inicio}, tras confirmar su coste "
+        f"y sus ahorros. Valor actual neto de {eur(van)}.</li>"
         f"<li><b>Revisar los pedidos antiguos de los centros.</b> Compras, plazo por fijar. Sus "
         f"{eur(org['centros de coste']['comprometido_antiguo'])} restan del disponible y pueden no llegar.</li>"
         f"<li><b>Revisar el consumo estándar de reactivos y bolas.</b> Flotación lleva {racha} meses por debajo. Control "

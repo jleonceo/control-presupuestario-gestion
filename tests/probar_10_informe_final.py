@@ -9,7 +9,8 @@ Parte A, siempre, con datos pequeños escritos aquí, sin leer informes/ ni data
 - el script no lleva ninguna comprobación con un sí escrito a mano.
 Parte B, con --datos: el script lee informes/indicadores.json; las cifras del texto aprobado
 (escrito en el script) salen en el HTML, rehechas aquí desde las tablas del JSON por otro
-camino; 15 páginas sin el anexo; siete decisiones, las mismas acciones del informe ejecutivo.
+camino; 15 páginas sin el anexo; siete decisiones, las mismas acciones del informe ejecutivo; las tres omisiones de
+las auditorías del 05/12/2026 (subactividad, escenarios de la inversión e impuesto diferido).
 
 Uso:
     python -W error tests/probar_10_informe_final.py           # parte A
@@ -175,6 +176,27 @@ def parte_b():
     texto_fd = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sin_tablas))
     letras = re.findall(r"\((?:F|D)\)|\d+ D y \d+ F", texto_fd)
     comprobar(not letras, f"B13 sin F ni D sueltas fuera de las tablas: {letras[:5]}")
+
+    # B15 · Las tres omisiones de las auditorías del 05/12/2026 (reglas 1.24). La subactividad de 2026 y la de agosto,
+    # sumadas desde su tabla mensual; el escenario de los dos a la vez, rehecho con los flujos de la tabla de P8
+    anio = int(j["fecha_datos"][:4])
+    sm = P["P6"]["tablas"]["subactividad_mensual"]
+    sub = sum(f["subactividad"] for f in sm if f["mes"].startswith(str(anio)))
+    sub_ago = sum(f["subactividad"] for f in sm if f["mes"].startswith(f"{anio}-08"))
+    comprobar(f"pagaron {es(sub)} de coste fijo por toneladas presupuestadas que no trataron, {es(sub_ago)} de ellos en "
+              "agosto, aparte de su parada presupuestada." in html and "Coste de subactividad" in html,
+              f"B15 la página 10 da la subactividad de 2026 ({es(sub)}) y la de agosto ({es(sub_ago)}), con su término")
+    from decimal import Decimal
+    flujos = P["P8"]["tablas"]["flujos"]
+    dos = sum(Decimal(repr(f["flujo"])) * (Decimal("1.146") if f["anio"] == 0 else Decimal("0.9"))
+              / Decimal("1.082") ** f["anio"] for f in flujos)
+    comprobar("La inversión deja de ser rentable si cuesta un 14,6 % más y ahorra un 10 % menos a la vez" in html
+              and f"con las dos cosas a la vez baja a {es(float(dos)).replace('-', '−')}" in html,
+              f"B15 la página 11 lleva los escenarios: los dos a la vez, {es(float(dos))}")
+    comprobar("sin valor residual" in html and "llevan impuestos" in html and "después de confirmar su coste y sus ahorros" in html,
+              "B15 los límites de los flujos y la decisión condicionada")
+    comprobar(html.count("activo por impuesto diferido") >= 2 and "coste por libra de cobre" in html,
+              "B15 el activo por impuesto diferido en la página 12 y en el anexo; el coste por libra en los límites")
 
 
 if __name__ == "__main__":

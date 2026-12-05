@@ -92,6 +92,11 @@ AVISO_DISPONIBLE_PCT = 5          # políticas §4 e indicadores de la ficha: av
 VIGILANCIA_PROYECTO = 0.90        # D9: vigilancia si real + comprometido pasa del 90 % de lo aprobado
 TASA_DESCUENTO = 0.082            # D6: 8,20 %, en tanto por uno
 TASAS_SENSIBILIDAD = (0.06, 0.07, 0.08, 0.082, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14)  # D6 (1.18, CP-007): la tabla de sensibilidad
+# D6 (reglas 1.24): tres escenarios de negocio a la tasa de D6, con su factor sobre la inversión (año 0) y sobre los
+# ahorros (años 1 en adelante). El 14,6 % es lo que la previsión a terminación de P2 pasa de lo aprobado, como lo
+# escriben las reglas; la pregunta 7 comprueba que sigue siendo esa cifra.
+ESCENARIOS_D6 = (("inversión un 14,6 % más alta", 1.146, 1.0), ("ahorros un 10 % más bajos", 1.0, 0.9),
+                 ("inversión un 14,6 % más alta y ahorros un 10 % más bajos", 1.146, 0.9))
 RACHA_ESTRUCTURAL = 8             # D15 (CP-013): 8 meses cerrados seguidos con el mismo signo (regla de rachas del control estadístico)
 TARIFA_HORA = 22.58               # reglas de negocio §6: mano de obra = horas reales × 22,58 €
 REVISION_HORAS = 0.10             # indicadores de la ficha: revisión si las horas de más pasan del 10 %
@@ -189,9 +194,13 @@ PLANTEAMIENTOS = {
            "funcion": "desviacion_precio_cantidad"},
     "P6": {"pregunta": "¿Cuántos euros cuesta la tonelada en cada centro principal después del reparto?",
            "decision": "el coste por tonelada", "filas": "centros principales en meses con toneladas",
-           "medida": "D5: reparto directo de los auxiliares con la clave de cada mes; coste ÷ toneladas",
-           "referencia": "la suma de los principales después del reparto da el gasto de la planta",
-           "rojo": "un auxiliar que reparte a otro auxiliar", "funcion": "reparto_secundario"},
+           "medida": "D5: reparto directo de los auxiliares con la clave de cada mes; coste ÷ toneladas. Coste de "
+                     "subactividad: coste fijo tras el reparto × (1 − toneladas reales ÷ presupuestadas), solo si las "
+                     "reales son menores (reglas 1.24)",
+           "referencia": "la suma de los principales después del reparto da el gasto de la planta; el coste fijo de "
+                         "cada principal no pasa de su coste",
+           "rojo": "un auxiliar que reparte a otro auxiliar; una cuenta que se flexibiliza contada como coste fijo",
+           "funcion": "reparto_secundario"},
     "P7": {"pregunta": "¿Qué proyecto acabará por encima de lo aprobado y por cuántos euros?",
            "decision": "si se amplía o se para un proyecto", "filas": "elementos de proyecto a 31/10/2026",
            "medida": "previsión a terminación (reglas, apartado 6); D9", "referencia": "lo aprobado",
@@ -200,7 +209,8 @@ PLANTEAMIENTOS = {
                        "propuesto? ¿Cuántos kilovatios hora por tonelada ahorra la fotovoltaica?",
            "decision": "si se aprueba la inversión; el ahorro de la fotovoltaica",
            "filas": "flujos de los años 0 a 10; abril a octubre de 2025 y de 2026",
-           "medida": "D6: valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo; kWh comprados "
+           "medida": "D6: valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo, más tres "
+                     "escenarios al 8,20 %: inversión +14,6 %, ahorros −10 % y los dos (reglas 1.24); kWh comprados "
                      "por tonelada de trituración",
            "referencia": "la tasa del 8,20 %; los mismos meses de 2025", "rojo": "flujos sumados sin descontar",
            "funcion": "van_tir_plazo"},
@@ -212,7 +222,9 @@ PLANTEAMIENTOS = {
     "P10": {"pregunta": "¿Cuadra la amortización del registro con la contabilidad? ¿Cuántos euros separan la contable de "
                         "la fiscal en cada clase?",
             "decision": "el ajuste del impuesto", "filas": "activos por año, de 2023 a 2025",
-            "medida": "D11: contable y fiscal por separado", "referencia": "el mayor de la financiera; la tabla fiscal",
+            "medida": "D11: contable y fiscal por separado; la diferencia, temporaria y deducible, da un activo por "
+                      "impuesto diferido sin importe (reglas 1.24)",
+            "referencia": "el mayor de la financiera; la tabla fiscal",
             "rojo": "una amortización que empieza el mes de alta", "funcion": "otra"},
     "P11": {"pregunta": "¿Qué margen directo deja cada obra, en euros y en porcentaje? ¿Cuántas horas de más lleva? "
                         "¿Cuánto margen se va en el descuento?",
@@ -1011,6 +1023,47 @@ def coste_por_tonelada(rpm, claves, orden=None):
             "meses_sin_toneladas": int(sin_ton.sum()), "principales": principales}
 
 
+def subactividad(rpm, claves, orden=None):
+    """Reglas 1.24: coste de subactividad de cada centro principal y mes cerrado = su coste fijo tras el reparto × (1 −
+    toneladas reales ÷ toneladas presupuestadas), solo cuando las reales son menores; si no, cero. La capacidad normal
+    son las toneladas presupuestadas del mes (D4, punto 3), que ya llevan la parada de agosto. El coste fijo es el real
+    de las cuentas que D4 no flexibiliza: las del centro más las de los auxiliares, repartidas con la clave del mes por
+    la misma función que P6 (D5). Un mes sin toneladas presupuestadas queda fuera y se cuenta."""
+    c = rpm[rpm["mes_cerrado"] & (rpm["clase_centro"] != CLASE_SOLAR)]
+    fijo = c[~(c["flexibiliza"].astype(bool) & c["medida_actividad"].notna())]
+    principales = [x for x in (orden or sorted(c["centro_coste"].unique()))
+                   if x in set(c.loc[c["clase_centro"] == "principal", "centro_coste"])]
+    real_fijo = fijo.groupby(["mes", "centro_coste"])["real"].sum()
+    ton = toneladas_por_centro(c).set_index(["mes", "centro_coste"])
+    filas, sin_presupuesto = [], 0
+    for mes in sorted(c["mes"].unique()):
+        k = claves[claves["mes"] == mes].pivot(index="centro_emisor", columns="centro_receptor", values="porcentaje")
+        if k.empty:
+            raise Parada(f"{mes_texto(mes)} no tiene claves de reparto")
+        centros = sorted(set(principales) | set(k.index) | set(k.columns))
+        costes = (real_fijo.loc[mes] if mes in real_fijo.index.get_level_values("mes") else pd.Series(dtype=float))
+        costes = costes.reindex(centros).fillna(0.0)
+        try:
+            repartido = reparto_secundario(costes, k, principales, metodo="directo")
+        except ValueError as e:
+            raise Parada(f"reparto del coste fijo de {mes_texto(mes)}: {e}")
+        for p in principales:
+            t_real = ton["toneladas_reales"].get((mes, p), np.nan)
+            t_pres = ton["toneladas_presupuestadas"].get((mes, p), np.nan)
+            if not (np.isfinite(t_pres) and t_pres > 0) or not np.isfinite(t_real):
+                sin_presupuesto += 1
+                continue
+            sin_usar = max(0.0, 1.0 - float(t_real) / float(t_pres))
+            filas.append({"mes": pd.Timestamp(mes), "centro_coste": p, "fijo_propio": float(costes[p]),
+                          "fijo_recibido": float(repartido[p] - costes[p]), "coste_fijo": float(repartido[p]),
+                          "toneladas_reales": float(t_real), "toneladas_presupuestadas": float(t_pres),
+                          "capacidad_sin_usar": sin_usar, "subactividad": float(repartido[p]) * sin_usar})
+    mensual = pd.DataFrame(filas)
+    mensual["anio"] = mensual["mes"].dt.year
+    anual = mensual.groupby(["anio", "centro_coste"])[["coste_fijo", "subactividad"]].sum()
+    return {"mensual": mensual, "anual": anual, "meses_sin_presupuesto": int(sin_presupuesto)}
+
+
 # --- 3.6 · Pregunta 7: previsión a terminación de los proyectos de inversión ---------------------------------------
 
 def prevision_proyectos(proyectos, partidas, abiertos, tipo_inversion, origen_liquidacion, vigilancia):
@@ -1092,6 +1145,29 @@ def sensibilidad_van(flujos, tasas):
         except ValueError as e:
             raise Parada(f"sensibilidad: {e}")
         filas.append({"tasa": float(tasa), "van": float(van),
+                      "signo": "positivo" if van > CENTIMO else "negativo" if van < -CENTIMO else "cero"})
+    return filas
+
+
+def escenarios_van(flujos, tasa, escenarios):
+    """D6 (reglas 1.24): el valor actual neto de cada escenario de negocio a la tasa de D6, con la función del 42.15. Cada
+    escenario multiplica el flujo del año 0, la inversión, por su primer factor y los de los años 1 en adelante, los
+    ahorros, por el segundo. Para si el año 0 no es una inversión: el factor de la inversión la abarataría."""
+    f = flujos.assign(n=flujos["anio"].astype(int)).sort_values("n")
+    if list(f["n"]) != list(range(len(f))):
+        raise Parada(f"los flujos no van seguidos desde el año 0: {list(f['n'])}")
+    base = f["flujo"].to_numpy(dtype=float)
+    if not base[0] < 0:
+        raise Parada(f"el flujo del año 0 es {base[0]:.2f} y no una inversión: los escenarios no se aplican")
+    filas = []
+    for nombre, f_inversion, f_ahorros in escenarios:
+        mov = np.concatenate([[base[0] * f_inversion], base[1:] * f_ahorros])
+        try:
+            van = van_tir_plazo(mov, tasa)["van"]
+        except ValueError as e:
+            raise Parada(f"escenario {nombre}: {e}")
+        filas.append({"escenario": nombre, "factor_inversion": float(f_inversion), "factor_ahorros": float(f_ahorros),
+                      "tasa": float(tasa), "van": float(van),
                       "signo": "positivo" if van > CENTIMO else "negativo" if van < -CENTIMO else "cero"})
     return filas
 
@@ -1908,19 +1984,71 @@ def calcular(T):
         q6["cifras"][2 + i] = cifra(f"coste por tonelada de {c} en {mes_texto(ULTIMO_MES_CERRADO)}",
                                     float(oct_.loc[c, "coste_tonelada"]), "€/t", 1, float(coste_oct[i] / t_c),
                                     "numpy con las partidas, las claves y hechos_actividad", tolerancia=1e-9)
+    # Coste de subactividad (reglas 1.24): el coste fijo tras el reparto por la parte de las toneladas presupuestadas
+    # que el centro no trató. Segunda vía: el coste fijo de las partidas de gasto sin las cuentas que se flexibilizan
+    # (dim_cuenta), repartido con producto de matrices; las toneladas reales, de hechos_actividad
+    sa = subactividad(rpm, T["claves_reparto"], orden)
+    sm = sa["mensual"]
+    flex = set(T["dim_cuenta"].loc[T["dim_cuenta"]["flexibiliza"].astype(bool), "cuenta"])
+    real_fijo_h = real_h[~real_h.index.get_level_values("cuenta").isin(list(flex))]
+    sub_h = {}
+    for mes in sorted(sm["mes"].unique()):
+        K = np.zeros((len(aux), len(pri)))
+        cm = cl[cl["mes"] == mes]
+        for e, r, p in zip(cm["centro_emisor"], cm["centro_receptor"], cm["porcentaje"]):
+            K[aux.index(e), pri.index(r)] = p
+        fijo = (np.array([m_h(real_fijo_h, [p], mes, mes) for p in pri])
+                + np.array([m_h(real_fijo_h, [a], mes, mes) for a in aux]) @ K)
+        filas_mes = sm[sm["mes"] == mes].set_index("centro_coste")
+        for i, c in enumerate(pri):
+            if c not in filas_mes.index:
+                continue
+            t_r = float(act[(act["centro_coste"] == c) & (act["medida"] == med[c]) & (act["mes"] == mes)]["cantidad"].sum())
+            t_p = float(filas_mes.loc[c, "toneladas_presupuestadas"])
+            sub_h[(pd.Timestamp(mes), c)] = float(fijo[i]) * max(0.0, 1.0 - t_r / t_p)
+    sub_h = pd.Series(sub_h)
+    anios_sa = sorted(sm["anio"].unique())
+    q6["cifras"] += [cifra("coste de subactividad de los principales, 46 meses", float(sm["subactividad"].sum()), "€",
+                           int(len(sm)), float(sub_h.sum()), "coste fijo de las partidas sin las cuentas que se "
+                           "flexibilizan, repartido con numpy; toneladas de hechos_actividad")]
+    for y in anios_sa:
+        en_y = sm["mes"].dt.year == y
+        de_agosto = en_y & (sm["mes"].dt.month == 8)
+        sel_y = [k for k in sub_h.index if k[0].year == y]
+        sel_ago = [k for k in sel_y if k[0].month == 8]
+        q6["cifras"].append(cifra(f"coste de subactividad de los principales en {y}", float(sm.loc[en_y, "subactividad"].sum()),
+                                  "€", int(en_y.sum()), float(sub_h[sel_y].sum()), "la misma segunda vía, por año"))
+        if de_agosto.any():
+            q6["cifras"].append(cifra(f"coste de subactividad de los principales en agosto de {y}",
+                                      float(sm.loc[de_agosto, "subactividad"].sum()), "€", int(de_agosto.sum()),
+                                      float(sub_h[sel_ago].sum()), "la misma segunda vía, en agosto"))
+    # Segunda vía del recuento: principales por meses cerrados de la planta, menos las filas que entran en la subactividad
+    meses_planta = rpm.loc[rpm["mes_cerrado"] & (rpm["clase_centro"] != CLASE_SOLAR), "mes"].nunique()
+    q6["cifras"].append(cifra("meses de un principal sin toneladas presupuestadas, fuera de la subactividad",
+                              int(sa["meses_sin_presupuesto"]), "meses", int(len(sm) + sa["meses_sin_presupuesto"]),
+                              int(meses_planta * len(pri) - len(sm)), "principales × meses cerrados − filas con subactividad"))
     q6["referencia"] = {"que_es": "real de la planta de los mismos meses, que tiene que dar la suma de los principales",
                         "valor": float(ct["conservacion"]["real_planta"].sum()), "filas": int(len(ct["conservacion"]))}
-    q6["comprobaciones"] = {"unidad": bool(not men.duplicated(["mes", "centro_coste"]).any()),
-                            "referencia": bool((ct["conservacion"]["real_planta"] - ct["conservacion"]["principales_tras_reparto"]).abs().max() < CENTIMO),
-                            "cobertura": bool(ct["meses_sin_toneladas"] == 0),
+    fijo_en_coste = sm.merge(men[["mes", "centro_coste", "coste"]], on=["mes", "centro_coste"], how="left")
+    q6["comprobaciones"] = {"unidad": bool(not men.duplicated(["mes", "centro_coste"]).any()
+                                           and not sm.duplicated(["mes", "centro_coste"]).any()),
+                            "referencia": bool((ct["conservacion"]["real_planta"] - ct["conservacion"]["principales_tras_reparto"]).abs().max() < CENTIMO
+                                               and (fijo_en_coste["coste_fijo"] <= fijo_en_coste["coste"] + CENTIMO).all()),
+                            "cobertura": bool(ct["meses_sin_toneladas"] == 0 and sa["meses_sin_presupuesto"] == 0),
                             "periodos": bool(men["mes"].max() <= ULTIMO_MES_CERRADO)}
-    q6["tablas"] = {"mensual": registros(men), "anual": registros(ct["anual"]), "conservacion": registros(ct["conservacion"])}
+    q6["tablas"] = {"mensual": registros(men), "anual": registros(ct["anual"]), "conservacion": registros(ct["conservacion"]),
+                    "subactividad_mensual": registros(sm), "subactividad_anual": registros(sa["anual"])}
     q6["limites"] = ["expedición se divide entre toneladas de concentrado: su coste por tonelada no se compara con los "
                      "otros tres", "las claves solo llevan coste de un auxiliar a los principales: directo, escalonado "
                      "y recíproco dan lo mismo (D5)", "el planteamiento compara con el gasto de la planta y no con un "
                      "coste por tonelada presupuestado: este paso no lo calcula, así que no lleva F ni D",
                      "en cinco meses la clave de mantenimiento da a expedición −0,0001 en lugar de cero (reconocimiento "
-                     "de los datos); se usa tal como llega y la clave suma 1"]
+                     "de los datos); se usa tal como llega y la clave suma 1",
+                     "la subactividad toma como capacidad normal las toneladas presupuestadas de cada mes, que ya llevan "
+                     "la parada de agosto: la parada planificada no es subactividad, solo lo que se trata por debajo del "
+                     "presupuesto (reglas 1.24); es un criterio de gestión y no cambia la valoración de existencias",
+                     "el coste C1 por libra de cobre pagable no se puede calcular: los datos no traen la ley del "
+                     "mineral, la recuperación ni la venta del concentrado"]
     preguntas.append(sin_grupos(q6))
 
     # --- Pregunta 7 -----------------------------------------------------------------------------------------------------
@@ -2028,18 +2156,34 @@ def calcular(T):
                     for n, x in zip(f_sorted["n"], f_sorted["flujo"]))
         q8["cifras"].append(cifra(f"sensibilidad del valor actual neto al {texto_tasa(fila_s['tasa'])} %", fila_s["van"], "€",
                                   int(len(fl)), float(van_s), "Decimal, flujo a flujo con la tasa de la tabla"))
+    # Los tres escenarios de negocio de D6 (reglas 1.24), cada uno rehecho con Decimal flujo a flujo
+    esc = escenarios_van(fl, TASA_DESCUENTO, ESCENARIOS_D6)
+    for fila_e in esc:
+        fi, fa = Decimal(repr(fila_e["factor_inversion"])), Decimal(repr(fila_e["factor_ahorros"]))
+        van_e = sum(Decimal(repr(float(x))) * (fi if int(n) == 0 else fa) / (Decimal(1) + Decimal(repr(TASA_DESCUENTO))) ** int(n)
+                    for n, x in zip(f_sorted["n"], f_sorted["flujo"]))
+        q8["cifras"].append(cifra(f"valor actual neto al {texto_tasa(TASA_DESCUENTO)} % con {fila_e['escenario']}",
+                                  fila_e["van"], "€", int(len(fl)), float(van_e), "Decimal, flujo a flujo con los factores del escenario"))
+    # El 14,6 % de las reglas es lo que la previsión de P2 pasa de lo aprobado: si P7 da otra cifra, el escenario ha caducado
+    p2_pct = float(pr.loc["P2", "sobre_aprobado_pct"]) if "P2" in pr.index else float("nan")
     q8["referencia"] = {"que_es": "tasa de descuento de D6", "valor": TASA_DESCUENTO, "filas": int(len(fl))}
     q8["comprobaciones"] = {"unidad": bool(fl["anio"].is_unique),
-                            "referencia": bool(inv["tir"] is not None and ((inv["van"] > 0) == (inv["tir"] > TASA_DESCUENTO))),
+                            "referencia": bool(inv["tir"] is not None and ((inv["van"] > 0) == (inv["tir"] > TASA_DESCUENTO))
+                                               and abs(p2_pct - 100 * (ESCENARIOS_D6[0][1] - 1)) < 0.05),
                             "cobertura": bool(all(n == len(MESES_FV) for n in fv["meses_con_dato"].values())),
                             "periodos": bool(set(fv["meses_con_dato"]) == set(ANIOS_FV))}
     q8["tablas"] = {"flujos": inv["flujos"], "cambios_de_signo": inv["cambios_de_signo"], "inversion": inv["inversion"],
-                    "fotovoltaica": {k: v for k, v in fv.items()}, "sensibilidad": sens}
+                    "fotovoltaica": {k: v for k, v in fv.items()}, "sensibilidad": sens, "escenarios": esc}
     q8["limites"] = [f"la tabla de sensibilidad va del {texto_tasa(TASAS_SENSIBILIDAD[0])} al "
                      f"{texto_tasa(TASAS_SENSIBILIDAD[-1])} %, con el {texto_tasa(TASA_DESCUENTO)} % de D6 en medio y hasta más allá "
                      "de la tasa interna, para que se vea dónde el valor pasa a negativo (reglas 1.18)",
                      "la fotovoltaica lleva siete meses: es una revisión adelantada, con menos del año que piden las "
-                     "políticas", "los flujos del proyecto los entrega la empresa; su horizonte y su valor residual, también"]
+                     "políticas", "los flujos del proyecto los entrega la empresa; su horizonte y su valor residual, "
+                     "también: el valor residual es cero", "los datos no dicen si los flujos son antes o después de "
+                     "impuestos ni si son nominales o reales: no se puede saber (reglas 1.24)",
+                     "la recomendación de aprobar queda condicionada a los escenarios de D6 (reglas 1.24). Con valor "
+                     "actual neto negativo: " + ("; ".join(e["escenario"] for e in esc if e["signo"] == "negativo")
+                                                 or "ninguno")]
     preguntas.append(sin_grupos(q8))
 
     # --- Pregunta 9 -----------------------------------------------------------------------------------------------------
@@ -2137,7 +2281,9 @@ def calcular(T):
     q10["tablas"] = {"por_anio": registros(pa_t), "contable_fiscal_por_clase": registros(cf),
                      "ajuste_por_clase_y_anio": registros(por_clase), "d11": limpio(d11)}
     q10["limites"] = ["la fiscal de 2026 no existe hasta cerrar el año", "el ajuste del impuesto va en base: el tipo y "
-                      "la cuota quedan fuera del caso", "el mes de baja cuenta como mes de uso, en la contable y en la fiscal "
+                      "la cuota quedan fuera del caso", "con la fiscal menor que la contable la diferencia es temporaria y "
+                      "deducible: da un activo por impuesto diferido (norma 13.ª del Plan General Contable; cuenta 4740), "
+                      "sin importe porque sin el tipo no lo tiene (reglas 1.24)", "el mes de baja cuenta como mes de uso, en la contable y en la fiscal "
                       "(D11, reglas 1.19, CP-006): con esa lectura la fiscal del registro sigue la tabla en todos los "
                       "activos. No es un mandato de la ley, que no lo fija: es el criterio que Coureval mantiene y explica "
                       "en la memoria"]

@@ -15,11 +15,11 @@ Cada pregunta se calcula con el planteamiento aprobado el 28/11/2026. La última
 | P3 | qué pedidos se revisan y qué gasto se reasigna | D3: pedido el 30/04/2026 o antes; D10 | el comprometido total | un pedido del 01/05/2026 contado como antiguo; una partida sin presupuesto dada por ahorro o por error |
 | P4 | qué pedido se para | disponible = presupuesto de enero a octubre − comprometido de todos sus pedidos abiertos − real | el aviso: negativo o menor del 5 % del presupuesto anual | un disponible sin los pedidos antiguos en el comprometido |
 | P5 | qué desviación se explica y a quién | D1; el cuadro de las desviaciones de D4; D15; D16 | el umbral de D1; la suma de las partes contra la total | la cantidad comparada con los kilos del presupuesto en lugar de los de las toneladas reales |
-| P6 | el coste por tonelada | D5: reparto directo de los auxiliares con la clave de cada mes; coste ÷ toneladas | la suma de los principales después del reparto da el gasto de la planta | un auxiliar que reparte a otro auxiliar |
+| P6 | el coste por tonelada | D5: reparto directo de los auxiliares con la clave de cada mes; coste ÷ toneladas. Coste de subactividad: coste fijo tras el reparto × (1 − toneladas reales ÷ presupuestadas), solo si las reales son menores (reglas 1.24) | la suma de los principales después del reparto da el gasto de la planta; el coste fijo de cada principal no pasa de su coste | un auxiliar que reparte a otro auxiliar; una cuenta que se flexibiliza contada como coste fijo |
 | P7 | si se amplía o se para un proyecto | previsión a terminación (reglas, apartado 6); D9 | lo aprobado | una previsión menor que real más comprometido |
-| P8 | si se aprueba la inversión; el ahorro de la fotovoltaica | D6: valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo; kWh comprados por tonelada de trituración | la tasa del 8,20 %; los mismos meses de 2025 | flujos sumados sin descontar |
+| P8 | si se aprueba la inversión; el ahorro de la fotovoltaica | D6: valor actual neto al 8,20 % con su tabla de sensibilidad, tasa interna y plazo, más tres escenarios al 8,20 %: inversión +14,6 %, ahorros −10 % y los dos (reglas 1.24); kWh comprados por tonelada de trituración | la tasa del 8,20 %; los mismos meses de 2025 | flujos sumados sin descontar |
 | P9 | si el inmovilizado cuadra | cuadre del inmovilizado (reglas, apartado 7) | el balance de administración | un activo dado de baja que sigue en el bruto |
-| P10 | el ajuste del impuesto | D11: contable y fiscal por separado | el mayor de la financiera; la tabla fiscal | una amortización que empieza el mes de alta |
+| P10 | el ajuste del impuesto | D11: contable y fiscal por separado; la diferencia, temporaria y deducible, da un activo por impuesto diferido sin importe (reglas 1.24) | el mayor de la financiera; la tabla fiscal | una amortización que empieza el mes de alta |
 | P11 | el precio y las horas de cada obra | margen directo (reglas, apartado 6); horas a 22,58 € | el importe de la obra; las horas presupuestadas, con la revisión si pasa del 10 % | una obra sin terminar que entra en el margen |
 | valor | decidir sobre un sobrecoste cuando todavía se puede parar o corregir | D17 | el sobrecoste de los centros con pedidos; el de los centros sin pedidos, aparte | un centro sin pedidos que entra en la cifra |
 
@@ -331,6 +331,16 @@ Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos. 
 | coste por tonelada de MOLI en 2026-10 | 5,9883 €/t |  | sí | numpy con las partidas, las claves y hechos_actividad |
 | coste por tonelada de FLOT en 2026-10 | 4,6251 €/t |  | sí | numpy con las partidas, las claves y hechos_actividad |
 | coste por tonelada de EXPE en 2026-10 | 149,0737 €/t |  | sí | numpy con las partidas, las claves y hechos_actividad |
+| coste de subactividad de los principales, 46 meses | 2.106.634,82 € |  | sí | coste fijo de las partidas sin las cuentas que se flexibilizan, repartido con numpy; toneladas de hechos_actividad |
+| coste de subactividad de los principales en 2023 | 569.770,44 € |  | sí | la misma segunda vía, por año |
+| coste de subactividad de los principales en agosto de 2023 | 256.860,69 € |  | sí | la misma segunda vía, en agosto |
+| coste de subactividad de los principales en 2024 | 609.659,40 € |  | sí | la misma segunda vía, por año |
+| coste de subactividad de los principales en agosto de 2024 | 143.584,38 € |  | sí | la misma segunda vía, en agosto |
+| coste de subactividad de los principales en 2025 | 429.217,09 € |  | sí | la misma segunda vía, por año |
+| coste de subactividad de los principales en agosto de 2025 | 167.466,04 € |  | sí | la misma segunda vía, en agosto |
+| coste de subactividad de los principales en 2026 | 497.987,89 € |  | sí | la misma segunda vía, por año |
+| coste de subactividad de los principales en agosto de 2026 | 134.643,69 € |  | sí | la misma segunda vía, en agosto |
+| meses de un principal sin toneladas presupuestadas, fuera de la subactividad | 0 meses |  | sí | principales × meses cerrados − filas con subactividad |
 
 Referencia: real de la planta de los mismos meses, que tiene que dar la suma de los principales (65.988.712,60 €).
 
@@ -402,6 +412,9 @@ Función adaptada: prevision_a_terminacion del 42.12 se aplica por elemento, con
 | sensibilidad del valor actual neto al 12 % | −1.315,84 € |  | sí | Decimal, flujo a flujo con la tasa de la tabla |
 | sensibilidad del valor actual neto al 13 % | −74.103,21 € |  | sí | Decimal, flujo a flujo con la tasa de la tabla |
 | sensibilidad del valor actual neto al 14 % | −142.338,63 € |  | sí | Decimal, flujo a flujo con la tasa de la tabla |
+| valor actual neto al 8,20 % con inversión un 14,6 % más alta | 61.373,14 € |  | sí | Decimal, flujo a flujo con los factores del escenario |
+| valor actual neto al 8,20 % con ahorros un 10 % más bajos | 111.755,82 € |  | sí | Decimal, flujo a flujo con los factores del escenario |
+| valor actual neto al 8,20 % con inversión un 14,6 % más alta y ahorros un 10 % más bajos | −151.044,18 € |  | sí | Decimal, flujo a flujo con los factores del escenario |
 
 Referencia: tasa de descuento de D6 (8,2 %).
 
@@ -643,16 +656,21 @@ No existe docs/fuentes/proteccion-datos.json: los datos no pasaron por la protec
 - P6: las claves solo llevan coste de un auxiliar a los principales: directo, escalonado y recíproco dan lo mismo (D5).
 - P6: el planteamiento compara con el gasto de la planta y no con un coste por tonelada presupuestado: este paso no lo calcula, así que no lleva F ni D.
 - P6: en cinco meses la clave de mantenimiento da a expedición −0,0001 en lugar de cero (reconocimiento de los datos); se usa tal como llega y la clave suma 1.
+- P6: la subactividad toma como capacidad normal las toneladas presupuestadas de cada mes, que ya llevan la parada de agosto: la parada planificada no es subactividad, solo lo que se trata por debajo del presupuesto (reglas 1.24); es un criterio de gestión y no cambia la valoración de existencias.
+- P6: el coste C1 por libra de cobre pagable no se puede calcular: los datos no traen la ley del mineral, la recuperación ni la venta del concentrado.
 - P7: el estado del proyecto solo consta a 31/10/2026: no se puede rehacer el aviso de cada fin de mes con el estado que tenía entonces.
 - P7: un proyecto completo acaba en su real aunque sea menor que su presupuesto: no admite costes nuevos, así que no queda nada por contratar (reglas 1.14, CP-009); si tuviera un pedido abierto, el script para.
 - P7: lo pendiente de contratar sale de la regla, no de cada jefe de proyecto: los datos no lo traen.
 - P8: la tabla de sensibilidad va del 6 al 14 %, con el 8,20 % de D6 en medio y hasta más allá de la tasa interna, para que se vea dónde el valor pasa a negativo (reglas 1.18).
 - P8: la fotovoltaica lleva siete meses: es una revisión adelantada, con menos del año que piden las políticas.
-- P8: los flujos del proyecto los entrega la empresa; su horizonte y su valor residual, también.
+- P8: los flujos del proyecto los entrega la empresa; su horizonte y su valor residual, también: el valor residual es cero.
+- P8: los datos no dicen si los flujos son antes o después de impuestos ni si son nominales o reales: no se puede saber (reglas 1.24).
+- P8: la recomendación de aprobar queda condicionada a los escenarios de D6 (reglas 1.24). Con valor actual neto negativo: inversión un 14,6 % más alta y ahorros un 10 % más bajos.
 - P9: el inmovilizado en curso se cuadra con el saldo acumulado de la cuenta 232 del extracto: el registro solo trae su coste final.
 - P9: un activo amortizado del todo no tiene filas de amortización: su acumulada es la inicial del registro.
 - P10: la fiscal de 2026 no existe hasta cerrar el año.
 - P10: el ajuste del impuesto va en base: el tipo y la cuota quedan fuera del caso.
+- P10: con la fiscal menor que la contable la diferencia es temporaria y deducible: da un activo por impuesto diferido (norma 13.ª del Plan General Contable; cuenta 4740), sin importe porque sin el tipo no lo tiene (reglas 1.24).
 - P10: el mes de baja cuenta como mes de uso, en la contable y en la fiscal (D11, reglas 1.19, CP-006): con esa lectura la fiscal del registro sigue la tabla en todos los activos. No es un mandato de la ley, que no lo fija: es el criterio que Coureval mantiene y explica en la memoria.
 - P11: el margen directo no es el resultado de la división: los gastos generales de la división van a su centro y no entran.
 - P11: las horas reales salen de una fórmula (días × operarios × 8): las horas de más miden el error del presupuesto de horas frente a esa fórmula.

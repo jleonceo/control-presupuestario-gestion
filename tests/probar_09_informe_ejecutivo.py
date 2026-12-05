@@ -152,6 +152,15 @@ def parte_b():
               "B13 los límites dicen en una frase de dónde sale la amortización de noviembre y diciembre")
     comprobar(sal["paginas"] <= 3 and sal["pagina_del_anexo"] == 3, f"B5 páginas: {sal['paginas']}, anexo en {sal['pagina_del_anexo']}")
     comprobar(all(v <= sal["topes"][k] for k, v in sal["palabras"].items()), f"B6 palabras dentro de sus topes: {sal['palabras']}")
+    # B14 · La inversión con los escenarios de las reglas 1.24: el de los dos a la vez, rehecho con los flujos de P8, y
+    # la recomendación condicionada; los límites de los flujos
+    from decimal import Decimal
+    dos = sum(Decimal(repr(f["flujo"])) * (Decimal("1.146") if f["anio"] == 0 else Decimal("0.9"))
+              / Decimal("1.082") ** f["anio"] for f in P["P8"]["tablas"]["flujos"])
+    dos_txt = f"{round(float(dos)):,}".replace(",", ".").replace("-", "−") + " €"
+    comprobar(dos_txt in texto_fd and "14,6 %" in texto_fd and "tras confirmar su coste y sus ahorros" in texto_fd,
+              f"B14 la inversión con el escenario de los dos a la vez ({round(float(dos))} €) y la recomendación condicionada")
+    comprobar("sin valor residual" in texto_fd, "B14 los límites de los flujos de la inversión")
 
 
 if __name__ == "__main__":

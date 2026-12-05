@@ -21,6 +21,8 @@ Las seis decisiones de las reglas 1.14 a 1.19 (28/11/2026) tienen su caso en roj
   abierto es un dato mal y para;
 - CP-010 (1.15), P1: el gasto de 2026 en un centro y una cuenta sin presupuesto no pasa a 2027 y se enseña aparte;
 - CP-007 (1.18), P8: la tabla de sensibilidad del valor actual neto a las diez tasas de D6, con su signo;
+- reglas 1.24, P8: los tres escenarios de negocio de D6, cada uno moviendo solo su parte de los flujos;
+- reglas 1.24, P6: el coste de subactividad, con el coste fijo propio y el recibido, cero si se trata el presupuesto o más;
 - CP-006 (1.19), P10: una sola lectura de D11, la del mes de baja como mes de uso, en la contable y en la fiscal;
 - CP-011 (1.16), cifra que mide valor: las falsas alarmas, con el real de los pedidos avisados de los centros sin
   sobrecoste;
@@ -37,7 +39,9 @@ Parte B, solo con --datos: la comprobación por otro camino, sin groupby de pand
   centro (presupuesto, partidas y pedidos); las tres partes de la desviación de reactivos y bolas, con las toneladas
   presupuestadas rehechas desde D4 (perfil de la energía y rendimientos); el coste por tonelada de octubre de 2026
   (partidas, claves y actividad); la cifra que mide valor de 2026 (fechas de los pedidos en lugar de la columna
-  avisado de las partidas). Rehace también con hashlib las huellas de data/processed/ y las compara con las del JSON.
+  avisado de las partidas); los tres escenarios de la inversión (Decimal, flujo a flujo); el coste de subactividad de
+  cada principal y mes (partidas sin las cuentas que se flexibilizan, claves y toneladas presupuestadas rehechas desde
+  D4). Rehace también con hashlib las huellas de data/processed/ y las compara con las del JSON.
 
 Uso:
     python -W error tests/probar_07_indicadores.py                  # parte A
@@ -378,6 +382,50 @@ def parte_a(m):
     comprobar(para(m, m.coste_por_tonelada, rpm6, guardar(m, pd, "claves_rojo", rojo6)),
               "A7 un auxiliar que reparte a otro auxiliar para el script")
 
+    # Rojo (reglas 1.24, D4 de la versión 1.8): coste de subactividad = coste fijo tras el reparto × (1 − toneladas
+    # reales ÷ presupuestadas), solo si las reales son menores. En marzo TRIT trata 80 de 100: su coste fijo es su 640
+    # (1.000) más el 75 % del 640 de MANT (300), y su 628, que se flexibiliza, no entra: 1.300 × 0,2 = 260. Lo que sale
+    # mal: contar la 628 (400), olvidar lo que reparte MANT (200) o dar subactividad negativa a MOLI, que trata 120 de
+    # 100. En abril TRIT trata justo su presupuesto (cero) y MOLI no tiene toneladas presupuestadas: queda fuera y se
+    # cuenta.
+    def subactividad():
+        """La subactividad por centro principal y mes, con el coste fijo propio y el recibido de los auxiliares."""
+        filas = []
+        for mes, t_trit, p_moli in (("2024-03-01", 80.0, 100.0), ("2024-04-01", 100.0, 0.0)):
+            filas += [rpm_fila(pd, "TRIT", "640", mes, 1000.0, 1000.0, "principal", False, t_trit, 100.0),
+                      rpm_fila(pd, "TRIT", "628", mes, 500.0, 500.0, "principal", True, t_trit, 100.0),
+                      rpm_fila(pd, "MOLI", "640", mes, 200.0, 200.0, "principal", False, 120.0, p_moli),
+                      rpm_fila(pd, "MANT", "640", mes, 400.0, 400.0, "auxiliar", False, t_trit, 100.0),
+                      rpm_fila(pd, "MANT", "628", mes, 100.0, 100.0, "auxiliar", True, t_trit, 100.0),
+                      rpm_fila(pd, "MONT", "640", mes, 50.0, 50.0, "division_solar", False, None, None)]
+        r = pd.DataFrame(filas)
+        r["mes"] = r["mes"].astype("datetime64[us]")
+        r = guardar(m, pd, "rpm_subactividad", r)
+        k = pd.DataFrame([("MANT", "TRIT", 0.75, mes) for mes in ("2024-03-01", "2024-04-01")]
+                         + [("MANT", "MOLI", 0.25, mes) for mes in ("2024-03-01", "2024-04-01")],
+                         columns=["centro_emisor", "centro_receptor", "porcentaje", "mes"])
+        k["mes"] = pd.to_datetime(k["mes"]).astype("datetime64[us]")
+        k = guardar(m, pd, "claves_subactividad", k)
+        res = m.subactividad(r, k)
+        men = res["mensual"].set_index(["mes", "centro_coste"])
+        mar, abr = pd.Timestamp("2024-03-01"), pd.Timestamp("2024-04-01")
+        t = men.loc[(mar, "TRIT")]
+        comprobar(cerca(t["fijo_propio"], 1000) and cerca(t["fijo_recibido"], 300) and cerca(t["coste_fijo"], 1300),
+                  f"A7 el coste fijo de TRIT: el suyo y el 75 % del de MANT, sin la 628: {t.to_dict()}")
+        comprobar(cerca(t["subactividad"], 260), f"A7 subactividad de TRIT en marzo, 1.300 × 0,2 = 260: {t['subactividad']}")
+        comprobar(not cerca(t["subactividad"], 400) and not cerca(t["subactividad"], 200),
+                  "A7 ni la cuenta que se flexibiliza ni el olvido del auxiliar")
+        comprobar(cerca(men.loc[(mar, "MOLI"), "subactividad"], 0),
+                  f"A7 un mes que trata más de su presupuesto tiene subactividad cero: {men.loc[(mar, 'MOLI'), 'subactividad']}")
+        comprobar(cerca(men.loc[(abr, "TRIT"), "subactividad"], 0), "A7 un mes que trata justo su presupuesto, cero")
+        comprobar((abr, "MOLI") not in men.index and res["meses_sin_presupuesto"] == 1,
+                  f"A7 un mes sin toneladas presupuestadas queda fuera y se cuenta: {res['meses_sin_presupuesto']}")
+        ct_s = m.coste_por_tonelada(r, k)["mensual"].set_index(["mes", "centro_coste"])
+        comprobar(bool((men["coste_fijo"] <= ct_s.loc[men.index, "coste"] + CENTIMO).all()),
+                  "A7 el coste fijo de cada principal no pasa de su coste tras el reparto")
+        comprobar(cerca(res["anual"].loc[(2024, "TRIT"), "subactividad"], 260), "A7 el acumulado del año suma los meses")
+    intentar("A7 coste de subactividad (reglas 1.24)", subactividad)
+
     # --- A8 · Pregunta 7: previsión a terminación ------------------------------------------------------------------
     proy = guardar(m, pd, "dim_proyecto", pd.DataFrame({
         "elemento_pep": ["E1", "E2", "E3", "C1"], "proyecto": ["P9", "P9", "P8", "C26"], "nombre": ["a", "b", "c", "obra"],
@@ -456,6 +504,28 @@ def parte_a(m):
         comprobar(para(m, m.sensibilidad_van, guardar(m, pd, "flujos_sens3", flujos), (8.2,)),
                   "A9 una tasa en tanto por cien (8,2 en lugar de 0,082) para el script")
     intentar("A9 sensibilidad del VAN (CP-007)", sensibilidad)
+
+    # Rojo (reglas 1.24, D6): tres escenarios de negocio a la tasa de D6. La inversión un 14,6 % más alta mueve solo el
+    # flujo del año 0; los ahorros un 10 % más bajos, solo los de los años 1 en adelante; el tercero, los dos. Lo que
+    # sale mal: un escenario que no mueve el valor, o el factor aplicado a todos los flujos.
+    def escenarios():
+        """El valor actual neto de cada escenario, con su signo."""
+        comprobar([(e[1], e[2]) for e in m.ESCENARIOS_D6] == [(1.146, 1.0), (1.0, 0.9), (1.146, 0.9)],
+                  f"A9 los tres escenarios de las reglas 1.24: {m.ESCENARIOS_D6}")
+        tabla = m.escenarios_van(guardar(m, pd, "flujos_esc", flujos), 0.10, m.ESCENARIOS_D6)
+        def van_e(fi, fa):
+            return -1000 * fi + 600 * fa / 1.1 + 600 * fa / 1.1 ** 2
+        esperado = [van_e(1.146, 1.0), van_e(1.0, 0.9), van_e(1.146, 0.9)]
+        comprobar([f["escenario"] for f in tabla] == [e[0] for e in m.ESCENARIOS_D6], f"A9 una fila por escenario: {tabla}")
+        comprobar(all(cerca(f["van"], v, 1e-9) for f, v in zip(tabla, esperado)), f"A9 el valor de cada escenario: {tabla}")
+        comprobar(all(not cerca(f["van"], van, 1e-6) for f in tabla), "A9 ningún escenario deja el valor como estaba")
+        comprobar(not cerca(tabla[0]["van"], 1.146 * van, 1e-6), "A9 la inversión mueve solo el año 0")
+        comprobar([f["signo"] for f in tabla] == ["negativo", "negativo", "negativo"],
+                  f"A9 el signo de cada escenario: {[f['signo'] for f in tabla]}")
+        sin_inversion = flujos.assign(flujo=[100.0, 600.0, 600.0])
+        comprobar(para(m, m.escenarios_van, guardar(m, pd, "flujos_esc2", sin_inversion), 0.10, m.ESCENARIOS_D6),
+                  "A9 un año 0 que no es una inversión (flujo positivo) para el script")
+    intentar("A9 escenarios de la inversión (reglas 1.24)", escenarios)
     energia = guardar(m, pd, "energia", pd.DataFrame({
         "centro_coste": ["TRIT", "MOLI", "TRIT", "MOLI"],
         "mes": pd.to_datetime(["2025-04-01", "2025-04-01", "2026-04-01", "2026-04-01"]),
@@ -1109,6 +1179,48 @@ def parte_b():
     comprobar(f10 == 0, f"B10 la fiscal del registro sigue la tabla en todos los activo-años: {f10}")
     comprobar(P["P10"]["tablas"]["d11"]["casos_fiscal"] == [] and not any("mes de baja" in x["nombre"] for x in P["P10"]["cifras"]),
               "B10 ni casos ni cifras de una segunda lectura del mes de baja")
+
+    # --- B11 · Escenarios de la inversión (reglas 1.24), con Decimal, flujo a flujo ------------------------------------
+    esc = P["P8"]["tablas"].get("escenarios") or []
+    factores = [(Decimal("1.146"), Decimal(1)), (Decimal(1), Decimal("0.9")), (Decimal("1.146"), Decimal("0.9"))]
+    comprobar(len(esc) == 3, f"B11 tres escenarios: {len(esc)}")
+    for f, (fi, fa) in zip(esc, factores):
+        van_d = sum((dec(v) * (fi if int(a_) == 0 else fa) / (Decimal(1) + Decimal("0.082")) ** int(a_)
+                     for a_, v in zip(fl["anio"], fl["flujo"])), Decimal(0))
+        comprobar(cerca(f["van"], van_d), f"B11 {f['escenario']}: JSON {f['van']}, Decimal {van_d}")
+    comprobar([f["signo"] for f in esc] == ["positivo", "positivo", "negativo"],
+              f"B11 solo los dos escenarios a la vez dejan el valor negativo: {[f['signo'] for f in esc]}")
+
+    # --- B12 · Coste de subactividad (reglas 1.24): partidas sin las cuentas que se flexibilizan, claves de cada mes y
+    # toneladas presupuestadas rehechas desde D4 (las de B3), sin real_presupuesto_mes ---------------------------------
+    cue_f = leer_listas("dim_cuenta", ["cuenta", "flexibiliza"])
+    flex = {c for c, x in zip(cue_f["cuenta"], cue_f["flexibiliza"]) if x}
+    claves_mes = {}
+    for f, e, r, p in zip(cla["periodo"], cla["centro_emisor"], cla["centro_receptor"], cla["porcentaje"]):
+        claves_mes.setdefault((f.year, f.month), []).append((e, r, dec(p)))
+    rend = {c: sum((v for (cc, y, mm), v in ton.items() if cc == c and 2023 <= y <= 2025), Decimal(0)) / base
+            for c in principales}
+    sub_d = {}
+    for (y, mm), ks in claves_mes.items():
+        if (y, mm) > (2026, 10):
+            continue
+        fijo = {c: sum((v for (cc, k, yy, m2), v in real.items() if cc == c and k not in flex and (yy, m2) == (y, mm)),
+                       Decimal(0)) for c in principales + auxiliares}
+        recibido = {c: Decimal(0) for c in principales}
+        for e, r, p in ks:
+            recibido[r] += sum((v for (cc, k, yy, m2), v in real.items() if cc == e and k not in flex and (yy, m2) == (y, mm)),
+                               Decimal(0)) * p
+        for c in principales:
+            normal = Decimal(1200000) * rend[c] / (11 + peso_ago)
+            tp = normal * peso_ago if mm == 8 else normal
+            tr = ton[(c, y, mm)]
+            sub_d[(c, f"{y:04d}-{mm:02d}")] = (fijo[c] + recibido[c]) * max(Decimal(0), 1 - tr / tp)
+    sm_j = {(f["centro_coste"], f["mes"][:7]): f["subactividad"] for f in P["P6"]["tablas"]["subactividad_mensual"]}
+    distintas = [(k, sm_j.get(k), float(v)) for k, v in sub_d.items() if not cerca(sm_j.get(k), v)]
+    comprobar(len(sub_d) == len(sm_j) == 184 and not distintas,
+              f"B12 subactividad por centro y mes, {len(sub_d)} filas; distintas: {distintas[:3]}")
+    total_j = next((x["valor"] for x in P["P6"]["cifras"] if x["nombre"] == "coste de subactividad de los principales, 46 meses"), None)
+    comprobar(cerca(total_j, sum(sub_d.values(), Decimal(0))), f"B12 total de 46 meses: JSON {total_j}")
 
 
 # =====================================================================================================================
