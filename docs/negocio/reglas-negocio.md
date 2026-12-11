@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-11
 titulo: "Reglas de negocio de Coureval para el control presupuestario y de gestión: qué es cada objeto de coste, cada importe y cada fecha; las decisiones que se toman antes de mirar los datos"
-version: "1.25"
+version: "1.26"
 fecha: 2026-12-11
-estado: vigente (v1.25); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
+estado: vigente (v1.26); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -547,6 +547,26 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
   también. El valor residual es cero. Los datos no dicen si los flujos son antes o después de impuestos ni si son
   nominales o reales: no se puede saber, y el valor actual neto se lee con ese límite (versión 1.24).
 
+- **El cierre previsto no recoge las desviaciones que se repiten.** D15 pide llevarlas a la reprevisión, que toma el
+  presupuesto de los meses que quedan. Con el ritmo de enero a octubre en lugar del presupuesto, la planta cerraría
+  90.122 € por debajo y mantenimiento, 71.629 € por encima de lo publicado. No se cambia la regla: rehecha con el
+  cierre de octubre de 2023 a 2025, se desvió en la planta menos del 0,9 % (versión 1.26).
+- **El presupuesto de mantenimiento se queda corto todos los años:** 349.086 € en 2023, 434.783 € en 2024, 401.344 € en
+  2025 y 394.487 € de enero a octubre de 2026 (versión 1.26).
+- **El presupuesto de energía de 2027 no lleva todo el ahorro de la fotovoltaica.** Parte de 2026, que tiene tres meses
+  sin ella y dos con el presupuesto anterior. El efecto es menor de 200.000 €, y no se puede afinar con siete meses de
+  datos y ninguno de invierno (versión 1.26).
+- **La capacidad normal de la subactividad es el presupuesto de 1,2 millones de toneladas,** que la planta no alcanzó
+  ningún año. La NIC 2 la define con la producción media que se espera; con una capacidad más cercana a la real, la
+  subactividad sería menor (versión 1.26).
+- **Dos equipos dados de baja tenían 10.937,50 € sin deducir** (AF0040, en 2023, y AF0039, en 2025). El ajuste de
+  380.272 € compara amortizaciones y no recoge lo que se pueda deducir al darlos de baja (versión 1.26).
+- **La cifra que mide valor es una estimación.** D17 aplica al sobrecoste la parte avisada de las compras del centro:
+  los datos no dicen qué pedido concreto causó el sobrecoste (versión 1.26).
+- **Una bomba de 85.000 € está cargada a reparaciones en la financiera,** en septiembre de 2026 y sin pedido. Es la
+  imputación errónea de D14. La analítica no la lleva, así que no cambia el sobrecoste de mantenimiento ni el
+  disponible. Falta en el registro de activos y en el balance hasta que administración la corrija (versión 1.26).
+
 ## Fuentes
 
 - `00_briefing.md` y `01_ficha_del_caso.md`.
@@ -593,3 +613,4 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | 1.24 | 05/12/2026 | Tres omisiones que señalaron dos auditorías externas del repositorio publicado. El ajuste del impuesto se nombra como diferencia temporaria deducible con su activo por impuesto diferido, sin importe. D6 añade tres escenarios de negocio al 8,20 % y condiciona la recomendación. Los flujos de la inversión, con su límite: no se sabe si son antes o después de impuestos ni si son nominales. Nueva métrica, el coste de subactividad, con las toneladas presupuestadas de cada mes como capacidad normal: la parada de agosto, planificada, no es subactividad | dirección financiera | apartado 6 (métricas, ajuste del impuesto y «Lo que no se puede calcular»), D6, apartado 13 |
 | 1.25 | 11/12/2026 | El disponible de un centro se mide con el presupuesto del año y no con el de los meses cerrados. Antes se restaban todos los pedidos abiertos del presupuesto hasta octubre: con esos dos plazos mezclados, los diez centros salían en −74.622 € y cinco en negativo. Ahora son 3.083.308 € y solo mantenimiento queda en negativo, −101.015 €. La cifra de antes se conserva con el nombre de margen. El cierre previsto dice por qué no suma los pedidos abiertos | dirección financiera | apartado 6 (métricas), apartado 7 («La reprevisión» y «Lo esperable») y apartado 12 |
 | 1.23 | 30/11/2026 | F y D: en el texto que lee quien llega sin conocer el proyecto (README, informe ejecutivo y texto del informe final) se escribe la palabra entera; la letra se queda en tablas, gráficos y documentación técnica. Lo pidió una revisión externa del repositorio por los códigos que el lector tiene que descifrar | dirección financiera | apartado 6; scripts 09 y 10 y sus pruebas; textos de los dos informes |
+| 1.26 | 11/12/2026 | Límites que faltaban, tras revisar el concepto de cada cifra: el cierre previsto y lo que se repite, el presupuesto de mantenimiento, la fotovoltaica en 2027, la capacidad normal, la baja de activos en el impuesto, la estimación de la cifra que mide valor y la bomba cargada a gasto. Ninguna regla cambia | equipo de análisis | apartado 13; informe final, páginas 3, 4 y 12 |

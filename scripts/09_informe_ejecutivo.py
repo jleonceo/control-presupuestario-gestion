@@ -339,7 +339,7 @@ def apartados(j, P):
         f"{eur(sin_cargar)} de nóminas de montaje sin cargar a ninguna obra desde 2023.</li></ol>")
     A["anexo"] = (
         "<h2>Anexo: trabajo realizado</h2><ul>"
-        "<li><b>Tablas:</b> las veintidós del ERP, de enero de 2023 a octubre de 2026, cargadas y cuadradas con la "
+        "<li><b>Tablas:</b> las veintidós del ERP, de enero de 2023 a octubre de 2026, cargadas y conciliadas con la "
         "contabilidad.</li>"
         "<li><b>Pasos:</b> reconocimiento de los datos, calidad y corrección, modelo de datos, análisis exploratorio y "
         "cálculo de las once preguntas en Python, con su segunda vía en Power Query y Power BI; la pregunta de los "

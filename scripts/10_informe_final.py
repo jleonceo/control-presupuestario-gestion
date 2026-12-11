@@ -188,6 +188,37 @@ def mant_622(anio):
     return via1
 
 
+def mant_por_anio():
+    """Desviación de mantenimiento de cada año, en meses cerrados, por dos vías que coinciden."""
+    import pandas as pd
+    rpm = pd.read_parquet(PROCESSED / "real_presupuesto_mes.parquet")
+    m = rpm[(rpm["centro_coste"] == "MANT") & rpm["mes_cerrado"]].copy()
+    m["anio"] = pd.to_datetime(m["mes"]).dt.year
+    via1 = (m.groupby("anio")["real"].sum() - m.groupby("anio")["presupuesto"].sum()).to_dict()
+    pa = pd.read_parquet(PROCESSED / "hechos_partidas.parquet")
+    pa = pa[(pa["centro_coste"] == "MANT") & pa["cuenta"].astype(str).str.startswith("6")]
+    real = pa.groupby(pd.to_datetime(pa["fecha_contabilizacion"]).dt.year)["importe"].sum()
+    pr = pd.read_parquet(PROCESSED / "hechos_presupuesto.parquet")
+    pr = pr[pr["centro_coste"] == "MANT"].copy()
+    ultimo = m["anio"].max(), int(pd.to_datetime(m["mes"]).max().month)
+    pr = pr[(pr["ejercicio"].astype(int) < ultimo[0]) | (pr["periodo"].astype(int) <= ultimo[1])]
+    pres = pr.groupby(pr["ejercicio"].astype(int))["importe"].sum()
+    for a, v in via1.items():
+        if abs(v - float(real[a] - pres[a])) >= 0.005:
+            raise Parada(f"mantenimiento en {a}: {v} por una vía y {float(real[a] - pres[a])} por otra")
+    return {int(a): float(v) for a, v in via1.items()}
+
+
+def compra_en_gasto():
+    """Importe de la factura de inmovilizado que la contabilidad financiera cargó a reparaciones (D14)."""
+    import pandas as pd
+    m = pd.read_parquet(PROCESSED / "hechos_mayor.parquet")
+    f = m[m["texto"].str.contains("bomba de pulpa nueva", na=False)]
+    if len(f) != 1 or str(f["cuenta"].iloc[0]) != "622":
+        raise Parada("la factura directa a reparaciones no es una sola")
+    return float(f["importe"].iloc[0])
+
+
 def fecha_proyecto(proyecto, columna):
     """Una fecha de un proyecto en dim_proyecto; para si no hay una sola."""
     import pandas as pd
@@ -249,6 +280,11 @@ def cifras(j, P):
            "mantenimiento es el único centro con pedidos que acaba con sobrecoste")
     c.update(vc=vc, sob=sob, planta=set(vc), rep=mant_622(c["anio"]))
     exigir(c["rep"] > 0, "reparaciones y conservación por encima del presupuesto (D)")
+    c["sob_cierre"] = next(f["frente_al_presupuesto"] for f in P["P2"]["tablas"]["por_centro"]
+                           if f["centro_coste"] == "MANT")
+    c.update(mant_anios=mant_por_anio(), bomba=compra_en_gasto())
+    exigir(abs(c["mant_anios"][c["anio"]] - sob) < 0.005 and all(v > 0 for v in c["mant_anios"].values()),
+           "mantenimiento pasa de su presupuesto los cuatro años")
     corr = {(f["anio"], f["clase"]): f for f in P["P5"]["tablas"]["correctivo_d16"]}
     anios = sorted({a for a, _ in corr})
     exigir(all(corr[(a, "correctivo")]["fd"] == "D" for a in anios), "el correctivo pasa de su presupuesto los cuatro años")
@@ -415,9 +451,10 @@ def pagina_resumen(inf, c, pos, filas):
         ["8. Inversión propuesta y fotovoltaica", f"Valor actual neto de {eur(c['van'])}, tasa interna del "
                                                   f"{pct(100 * c['tir'])}; {pct(-fv['variacion_pct'])} menos kWh "
                                                   "comprados por tonelada (favorable)", "Decidir la inversión tras confirmar su coste y sus ahorros"],
-        ["9. Cuadre del inmovilizado", f"Cuadra al céntimo los {cifra(P, 'P9', 'meses que cuadran al céntimo')} meses",
-         "Ninguna decisión: está cuadrado"],
-        ["10. Amortización contable y fiscal", "Cuadra con la contabilidad; la base del impuesto de 2023 a 2025 sube "
+        ["9. Cuadre del inmovilizado", f"Cuadra al céntimo los {cifra(P, 'P9', 'meses que cuadran al céntimo')} meses; "
+                                       f"falta una bomba de {eur(c['bomba'])} cargada a gasto",
+         "Pasar la bomba al inmovilizado"],
+        ["10. Amortización contable y fiscal", "La amortización cuadra con la contabilidad; la base del impuesto de 2023 a 2025 sube "
                                                f"{eur(-c['ajuste'])}, que da un activo por impuesto diferido",
          "Ninguna decisión: el ajuste de 2026 se calcula al cerrar el año"],
         ["11. Obras solares", f"Margen directo del {pct(c['obras']['margen_pct'])}; {c['obras']['obras_en_revision']} de "
@@ -465,7 +502,7 @@ def pagina_mantenimiento(inf, c, pos, filas):
     P = c["P"]
     disp = {f["centro_coste"]: f for f in P["P4"]["tablas"]["por_centro"]}
     corr, a = c["corr"], c["anio"]
-    p = inf.pagina(f"El cierre previsto de mantenimiento para 2026 supera su presupuesto en {eur(c['sob'])}", "resultado",
+    p = inf.pagina(f"El cierre previsto de mantenimiento para 2026 supera su presupuesto en {eur(c['sob_cierre'])}", "resultado",
                    panel="Mantenimiento")
     p.cifra_clave(eur(disp["MANT"]["disponible"]), "disponible a 31/10/2026 (desfavorable)",
                   "El presupuesto del año menos lo gastado y lo comprometido")
@@ -481,12 +518,13 @@ def pagina_mantenimiento(inf, c, pos, filas):
               f"Desviación de los repuestos del mantenimiento correctivo frente a su presupuesto, en euros (desfavorable). {a} lleva diez meses y no "
               f"se compara con los años completos. Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
-               "Reparaciones y repuestos son cuentas distintas. Los repuestos del correctivo pasan de su presupuesto los "
-               "cuatro años; de 2023 a 2025 el exceso bajó cada año. El "
+               f"No es de este año: mantenimiento se pasó {eur(c['mant_anios'][a - 3])} en {a - 3}, "
+               f"{eur(c['mant_anios'][a - 2])} en {a - 2} y {eur(c['mant_anios'][a - 1])} en {a - 1}. Su presupuesto "
+               "se queda corto todos los años. Reparaciones y repuestos son cuentas distintas. El "
                f"preventivo de 2026 va {eur(-corr[(a, 'preventivo')]['desviacion'])} por debajo (favorable). Mantenimiento es el "
                "único centro con pedidos que acaba con sobrecoste.")
     p.apartado("Próximo paso", "Pide al responsable de mantenimiento que explique el sobrecoste, empezando por las "
-                               "reparaciones.")
+                               "reparaciones. Revisa también su presupuesto.")
 
 
 def pagina_avisos(inf, c, pos, filas):
@@ -525,7 +563,7 @@ def pagina_avisos(inf, c, pos, filas):
               f"{MESES[int(hueco[5:7]) - 1]} de {hueco[:4]} no hubo sobrecoste. Va del {pct(min(rango))} al {pct(max(rango))}. "
               f"Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
-               "Un sobrecoste está avisado si viene de un pedido hecho antes del mes en que llegó. Ese pedido se pudo "
+               "Es una estimación: aplica al sobrecoste la parte de las compras que se pidió antes del mes en que llegó. Ese pedido se pudo "
                "parar o recortar con el disponible a la vista. Energía y administración no compran con pedidos y van "
                f"aparte. Su sobrecoste neto es de {eur(sin_ped)} (desfavorable). Lo empujan {eur(altas)} de amortización de "
                "activos dados de alta en marzo, que el presupuesto no llevaba; el resto de sus cuentas va por debajo y "
@@ -782,7 +820,7 @@ def pagina_inmovilizado(inf, c, pos, filas):
     meses = cifra(P, "P9", "meses que cuadran al céntimo")
     exigir(meses == len(P["P9"]["tablas"]["mensual"]) and cifra(P, "P10", "diferencia mayor entre registro y extracto en un año") == 0,
            "cuadra todos los meses y todos los años")
-    p = inf.pagina("El registro de activos cuadra al céntimo con el balance y con la contabilidad", "resultado",
+    p = inf.pagina(f"El registro de activos cuadra con el balance, pero falta una bomba de {eur(c['bomba'])} cargada a gasto", "resultado",
                    panel="El inmovilizado")
     p.cifra_clave(f"{meses} meses", f"de {len(P['P9']['tablas']['mensual'])} cuadran al céntimo con el balance")
     p.cifra_clave("0 €", "diferencia entre la amortización del registro y la contabilidad", "De 2023 a 2026")
@@ -801,11 +839,13 @@ def pagina_inmovilizado(inf, c, pos, filas):
                                  medida="contable − fiscal"), "",
               f"Amortización contable menos fiscal de cada clase de activo, de 2023 a 2025, en euros. Fuente: {c['fuente']}")
     p.apartado("Análisis ejecutivo",
+               f"La contabilidad cargó a reparaciones una bomba nueva para flotación, de {eur(c['bomba'])}, sin pedido. Es "
+               "inmovilizado: no está en el registro ni en el balance. "
                "La amortización fiscal de los molinos es un 16 % menor que la contable. Por eso aumenta la base imponible "
                "del impuesto sobre sociedades. La diferencia es temporaria: da un activo por impuesto diferido y la base "
                "bajará cuando la fiscal alcance a la contable. Su importe pide el tipo del impuesto, que no está en los "
                "datos. El ajuste de 2026 no se puede calcular hasta cerrar el año.")
-    p.apartado("Próximo paso", "Calcula el ajuste de 2026 con el cierre de diciembre.")
+    p.apartado("Próximo paso", "Pide a administración que pase la bomba al inmovilizado antes de cerrar el año.")
 
 
 def pagina_obras(inf, c, pos, filas):

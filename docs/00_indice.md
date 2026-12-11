@@ -28,7 +28,7 @@ apartado 7.5.
 | 5 | CV-CG-03 | [El sector](empresa/03_el_sector.md) | 1.1 | cómo funcionan una concentradora de cobre y una instaladora de autoconsumo, con sus cifras de referencia |
 | 6 | CV-CG-04 | [Marco normativo y encaje](empresa/04_marco_normativo.md) | 1.5 | qué parte de cada pregunta rige una norma, qué parte decide la empresa y qué parte es trabajo de datos |
 | 7 | CV-CG-05 | [Políticas y puntos de corte](empresa/05_politicas_y_puntos_de_corte.md) | 1.4 | el calendario de cierre, quién aprueba qué y a partir de qué cifra algo se explica, se avisa o se para |
-| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.25 | qué significa cada término y las diecisiete decisiones del control de gestión |
+| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.26 | qué significa cada término y las diecisiete decisiones del control de gestión |
 | 9 | CV-CG-13 | [Registro de decisiones](negocio/registro-de-decisiones.md) | 1.21 | qué decidió la dirección, cuándo y dónde quedó escrito |
 | 10 | CV-CG-12 | [Datos necesarios](fuentes/02_datos_necesarios.md) | 1.4 | qué tablas entrega el ERP, para qué pregunta sirve cada una y qué no dejan saber |
 | 11 | — | [Diccionario de datos del origen](fuentes/diccionario-datos-origen.md) | 27/11/2026 | qué contiene cada columna de las 22 tablas y dónde contradice al diccionario de la empresa |

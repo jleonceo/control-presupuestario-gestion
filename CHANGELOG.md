@@ -1,5 +1,16 @@
 # Cambios
 
+## v1.9.2 · 11/12/2026
+
+Revisión del concepto de cada cifra, pregunta a pregunta. Las respuestas de las once preguntas no cambian.
+
+- **Mantenimiento (página 3).** El titular daba como desviación del cierre previsto la de enero a octubre, 394.487 €.
+  La del cierre es 395.876 €. El informe dice ahora que el centro pasa de su presupuesto los cuatro años.
+- **El inmovilizado (página 12).** El informe no contaba que la contabilidad financiera cargó a reparaciones una bomba
+  nueva de 85.000 €. Falta en el registro y en el balance, que por eso cuadran entre sí.
+- **Los avisos (página 4).** El 38,9 % es una estimación, y ahora se dice.
+- **Reglas 1.26.** Siete límites nuevos en el apartado 13.
+
 ## v1.9.1 · 11/12/2026
 
 Completa la corrección de la 1.9 en `informes/indicadores.json`. El porcentaje gastado y comprometido de cada centro se
