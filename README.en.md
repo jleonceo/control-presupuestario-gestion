@@ -32,7 +32,7 @@ to the page of the final report that explains it. The full answer, with its reco
 | 1. How much should be budgeted for 2027? | [€17,230,580 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) |
 | 2. What will each cost centre close 2026 at? | [€17,428,787 for the plant](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) |
 | 3. Which purchase orders have been open for more than six months? Which spending has no budget? | [26 orders worth €962,471](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); €120,245 of unbudgeted spending |
-| 4. How much available budget does each cost centre have left? | [−€74,622 across the ten centres](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); five centres below zero |
+| 4. How much available budget does each cost centre have left? | [€3,083,308 of the annual budget](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16) across the ten centres; maintenance, at −€101,015. November and December have €3,157,931 budgeted: if all of it is spent and every open order arrives, the year will end €74,622 short |
 | 5. Which variances exceed the threshold, and why? | [297 of 2,189 combinations of cost centre, account and month](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 are adverse |
 | 6. What does a tonne cost in each production centre? | [€2.6182 in crushing and €6.3401 in grinding](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), January to October 2026 |
 | 7. Which project will finish above its approved amount? | [The flotation area expansion, €350,000 over](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
@@ -129,7 +129,7 @@ centre slicers. The pages are in Spanish:
 | Page | What it answers | What it shows |
 |---|---|---|
 | [1. Month summary](powerbi/capturas/01_resumen_del_mes.png) | Each month's variance and the expected close (question 2) | The plant will close 2026 at €17,428,787. From January to October it spends €261,343 less than budgeted and stays below budget in six of the ten closed months. |
-| [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (question 4) | −€74,622 across the ten centres. Five are below zero, with maintenance at −€698,454; three more are under 5% of their annual budget. |
+| [2. Available budget by cost centre](powerbi/capturas/02_disponible_por_centro.png) | What each cost centre has left (question 4) | €3,083,308 of the annual budget is left across the ten centres to pay for November and December. Maintenance is the only one below zero, at −€101,015. |
 | [3. Variances](powerbi/capturas/03_desviaciones.png) | Those over the threshold by cost centre, account and month (question 5) | In 2026, 84 variances exceed both 5% and €5,000: 27 adverse and 57 favourable. |
 | [4. Purchase orders and projects](powerbi/capturas/04_pedidos_y_proyectos.png) | Orders open for more than six months (question 3) and investment projects (question 7) | 26 orders with €962,471 committed, 82.58% of the commitment of all open orders. The flotation expansion will finish €350,000 above its approved amount, 14.6% more. It depends on a €700,000 order not yet received. |
 | [5. Cost and checks](powerbi/capturas/05_coste_y_cuadres.png) | The cost per tonne of each month (question 6) and the fixed asset reconciliation (question 9) | The asset register reconciles with the balance sheet in all 46 months. August is the most expensive month per tonne in crushing, grinding and shipping, when between 32% and 42% less ore was processed. |
@@ -206,17 +206,17 @@ budgeted tonnage for November and December 2026 used by question 1, which comes 
 
 | Question | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|
-| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L629) |
-| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L531) |
-| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L831), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L861) |
-| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L875) |
-| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L897) |
-| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L989) |
-| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1069) |
-| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1108) |
-| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1194) |
-| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1299) |
-| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1315) |
+| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L636) |
+| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L538) |
+| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L838), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L868) |
+| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L882) |
+| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L903) |
+| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L995) |
+| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1075) |
+| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1114) |
+| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1200) |
+| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1305) |
+| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1321) |
 
 ## The tests
 

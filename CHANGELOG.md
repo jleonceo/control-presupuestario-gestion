@@ -1,5 +1,23 @@
 # Cambios
 
+## v1.9 · 11/12/2026
+
+Corrige cómo se mide el disponible de cada centro (pregunta 4). Las cifras de las otras diez preguntas no cambian. Las
+reglas de negocio pasan a la versión 1.25.
+
+- **El error.** El disponible restaba todos los pedidos abiertos del presupuesto de enero a octubre. Esos pedidos se
+  reciben en los meses que quedan, así que consumen el presupuesto del año: la cuenta mezclaba dos plazos. Daba
+  −74.622 € en los diez centros y cinco centros en negativo.
+- **La corrección.** El disponible es ahora el presupuesto del año menos lo gastado y lo comprometido: 3.083.308 € en
+  los diez centros, con mantenimiento como único centro en negativo, −101.015 €. La recomendación sobre mantenimiento
+  no cambia: sigue en negativo.
+- **El margen.** La cifra de antes se conserva con ese nombre, porque dice otra cosa: lo que faltaría al acabar el año
+  si noviembre y diciembre gastan su presupuesto entero y además llegan todos los pedidos abiertos.
+- **El cierre previsto.** Las reglas explican por qué no suma los pedidos abiertos: caben en el presupuesto que queda,
+  salvo 7.571 € de reparaciones de mantenimiento.
+- **Power BI.** Cambian las medidas del disponible y los textos de la página 2. El título de esa página sirve también
+  para un cierre sin ningún centro en negativo o con uno solo. Las 188 comprobaciones del modelo dan cero.
+
 ## v1.8 · 05/12/2026
 
 Cierra tres omisiones que señalaron dos revisiones externas de la versión 1.7.1. Ninguna encontró un error de cálculo:

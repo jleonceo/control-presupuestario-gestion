@@ -32,7 +32,7 @@ del [informe final](https://jleonceo.github.io/control-presupuestario-gestion/in
 | 1. ¿Cuánto hay que presupuestar en 2027? | [17.230.580 € para la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p9) |
 | 2. ¿En cuánto cerrará 2026 cada centro? | [17.428.787 € en la planta](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p6) |
 | 3. ¿Qué pedidos llevan más de seis meses abiertos? ¿Qué gasto no tiene presupuesto? | [26 pedidos con 962.471 €](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p5); 120.245 € de gasto sin presupuesto |
-| 4. ¿Cuánto disponible le queda a cada centro? | [−74.622 € en los diez centros](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16); cinco centros en negativo |
+| 4. ¿Cuánto disponible le queda a cada centro? | [3.083.308 € del presupuesto del año](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p16) en los diez centros; mantenimiento, en −101.015 €. Noviembre y diciembre tienen 3.157.931 € presupuestados: si se gastan enteros y llegan todos los pedidos abiertos, faltarán 74.622 € |
 | 5. ¿Qué desviaciones pasan del umbral y por qué? | [297 de 2.189 combinaciones de centro, cuenta y mes](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p8); 96 son desfavorables |
 | 6. ¿Cuánto cuesta la tonelada en cada centro principal? | [2,6182 € en trituración y 6,3401 € en molienda](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p10), de enero a octubre de 2026 |
 | 7. ¿Qué proyecto acabará por encima de lo aprobado? | [La ampliación del área de flotación, con 350.000 € de más](https://jleonceo.github.io/control-presupuestario-gestion/informes/informe_final.html#p2) |
@@ -128,7 +128,7 @@ El informe tiene cinco páginas, con el cierre de octubre de 2026 y segmentadore
 | Página | Qué responde | Qué enseña |
 |---|---|---|
 | [1. Resumen del mes](powerbi/capturas/01_resumen_del_mes.png) | La desviación de cada mes y el cierre previsto (pregunta 2) | La planta cerrará 2026 en 17.428.787 €. De enero a octubre gasta 261.343 € menos de lo presupuestado y queda por debajo en seis de los diez meses cerrados. |
-| [2. Disponible por centro](powerbi/capturas/02_disponible_por_centro.png) | Lo que le queda a cada centro (pregunta 4) | −74.622 € en los diez centros. Cinco están en negativo, con mantenimiento en −698.454 €; otros tres quedan por debajo del 5 % de su presupuesto anual. |
+| [2. Disponible por centro](powerbi/capturas/02_disponible_por_centro.png) | Lo que le queda a cada centro (pregunta 4) | Quedan 3.083.308 € del presupuesto del año en los diez centros, para pagar noviembre y diciembre. Mantenimiento es el único en negativo, −101.015 €. |
 | [3. Desviaciones](powerbi/capturas/03_desviaciones.png) | Las que pasan el umbral por centro, cuenta y mes (pregunta 5) | En 2026 pasan a la vez del 5 % y de 5.000 € 84 desviaciones: 27 desfavorables y 57 favorables. |
 | [4. Pedidos y proyectos](powerbi/capturas/04_pedidos_y_proyectos.png) | Los pedidos de más de seis meses (pregunta 3) y los proyectos de inversión (pregunta 7) | 26 pedidos con 962.471 € comprometidos, el 82,58 % del comprometido de todos los pedidos abiertos. La ampliación de la flotación acabará 350.000 € por encima de lo aprobado, un 14,6 % más. Depende de un pedido de 700.000 € sin recibir. |
 | [5. Coste y cuadres](powerbi/capturas/05_coste_y_cuadres.png) | El coste por tonelada de cada mes (pregunta 6) y el cuadre del inmovilizado (pregunta 9) | El registro de activos cuadra con el balance los 46 meses. Agosto es el mes más caro por tonelada en trituración, molienda y expedición, cuando se trató entre un 32 % y un 42 % menos. |
@@ -205,17 +205,17 @@ trabajo.
 
 | Pregunta | Indicador (`preguntas`, `cifras`) | Función |
 |---|---|---|
-| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L629) |
-| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L531) |
-| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L831), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L861) |
-| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L875) |
-| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L897) |
-| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L989) |
-| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1069) |
-| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1108) |
-| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1194) |
-| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1299) |
-| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1315) |
+| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L636) |
+| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L538) |
+| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L838), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L868) |
+| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L882) |
+| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L903) |
+| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L995) |
+| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1075) |
+| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1114) |
+| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1200) |
+| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1305) |
+| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1321) |
 
 ## Las pruebas
 
