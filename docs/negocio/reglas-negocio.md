@@ -554,8 +554,8 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 - **El presupuesto de mantenimiento se queda corto todos los años:** 349.086 € en 2023, 434.783 € en 2024, 401.344 € en
   2025 y 394.487 € de enero a octubre de 2026 (versión 1.26).
 - **El presupuesto de energía de 2027 no lleva todo el ahorro de la fotovoltaica.** Parte de 2026, que tiene tres meses
-  sin ella y dos con el presupuesto anterior. El efecto es menor de 200.000 €, y no se puede afinar con siete meses de
-  datos y ninguno de invierno (versión 1.26).
+  sin ella y dos con el presupuesto anterior. El efecto es menor de 200.000 €. Para afinarlo faltan datos: hay siete meses de
+  fotovoltaica y ninguno de invierno (versión 1.26).
 - **La capacidad normal de la subactividad es el presupuesto de 1,2 millones de toneladas,** que la planta no alcanzó
   ningún año. La NIC 2 la define con la producción media que se espera; con una capacidad más cercana a la real, la
   subactividad sería menor (versión 1.26).
