@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-13
 titulo: "Registro de decisiones del proyecto: qué decidió la dirección financiera, cuándo y dónde quedó escrito"
-version: "1.20"
-fecha: 2026-12-05
+version: "1.21"
+fecha: 2026-12-11
 estado: vigente; se añade una fila con cada decisión nueva y ninguna se borra
 clasificacion: uso interno
 elabora: equipo de análisis de datos
@@ -72,6 +72,7 @@ donde se aplica. Es el registro que piden el sistema de gestión ISO (CV-CG-09, 
 | 50 | 05/12/2026 | la evaluación de la inversión añade tres escenarios de negocio al 8,20 % y condiciona la recomendación | dirección financiera | reglas 1.24, D6 |
 | 51 | 05/12/2026 | los flujos de la inversión se leen con su límite: no se sabe si son antes o después de impuestos ni si son nominales; valor residual cero | dirección financiera | reglas 1.24, apartado 13 |
 | 52 | 05/12/2026 | el coste de subactividad de un centro principal toma como capacidad normal las toneladas presupuestadas de cada mes; la parada de agosto, planificada, no es subactividad | dirección financiera | reglas 1.24, apartado 6 |
+| 53 | 11/12/2026 | el disponible de un centro se mide con el presupuesto del año; el presupuesto hasta el cierre menos lo comprometido y lo real pasa a llamarse margen. Sustituye el cálculo del disponible de la versión 1.0 de las reglas | dirección financiera | reglas 1.25, apartado 6; CV-CG-05, apartado 4 |
 
 ## 2. Cómo se lleva
 
@@ -110,3 +111,4 @@ donde se aplica. Es el registro que piden el sistema de gestión ISO (CV-CG-09, 
 | 1.18 | 28/11/2026 | decisión 46: cuándo una desviación es estructural (CP-013) |
 | 1.19 | 30/11/2026 | decisiones 47 (reglas 1.22) y 48 (reglas 1.23) |
 | 1.20 | 05/12/2026 | decisiones 49, 50, 51 y 52 (reglas 1.24) |
+| 1.21 | 11/12/2026 | decisión 53 (reglas 1.25) |

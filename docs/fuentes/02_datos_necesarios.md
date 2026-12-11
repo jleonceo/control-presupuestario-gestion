@@ -105,7 +105,7 @@ Una fila por cada factor que mueve la pregunta según el negocio.
 | 2 | lo ya pedido | comprometido de `pedidos` | — |
 | 3 · Pedidos antiguos y gasto mal imputado | la antigüedad de cada pedido abierto | fecha de pedido, importe pedido y recibido | — |
 | 3 | el centro y la cuenta con presupuesto | `presupuesto` frente al centro y la cuenta de cada partida | — |
-| 4 · Disponible de cada centro | presupuesto, comprometido y real a octubre | `presupuesto`, `pedidos` y `extracto_sap` | — |
+| 4 · Disponible de cada centro | presupuesto del año, comprometido y real a octubre | `presupuesto`, `pedidos` y `extracto_sap` | — |
 | 5 · Desviaciones, precio y cantidad | real y presupuesto de cada centro, cuenta y mes | `extracto_sap` y `presupuesto` | — |
 | 5 | la actividad del mes | toneladas tratadas y de concentrado en `actividad` | — |
 | 5 | el precio y la cantidad de reactivos y bolas | kilos, importe y precio estándar en `consumos` | — |

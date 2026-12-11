@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-05
 titulo: "Políticas internas de Coureval para el control de gestión: calendario de cierre, autorizaciones, umbrales y puntos de corte de cada pregunta"
-version: "1.3"
-fecha: 2026-11-27
+version: "1.4"
+fecha: 2026-12-11
 estado: aprobado por la dirección financiera el 27/11/2026; los supuestos, confirmados tal como están al aprobar el problema el mismo día
 clasificacion: uso interno
 elabora: equipo de análisis de datos
@@ -67,8 +67,10 @@ El orden importa: las desviaciones se explican sobre cifras ya cuadradas.
 
 ## 4. Disponible
 
-- Disponible de un centro = presupuesto del periodo − comprometido − real [C, briefing].
-- Se calcula a la fecha de cierre, el 31/10/2026, sobre el presupuesto acumulado del año [S].
+- Disponible de un centro = presupuesto del año − comprometido − real [C, briefing; el plazo, dirección financiera,
+  11/12/2026].
+- Se calcula a la fecha de cierre, el 31/10/2026, con el presupuesto de los doce meses [C, dirección financiera,
+  11/12/2026].
 - Aviso: un centro con el disponible en negativo, o por debajo del 5 % de su presupuesto anual, aparece en el
   paquete mensual [S].
 
@@ -192,3 +194,4 @@ anteriores para que se puedan comparar [S].
 | 1.1 | 27/11/2026 | revisado y aprobado por la dirección financiera: el presupuesto incremental, la separación de la desviación y quién responde de cada parte; el umbral sin signo; el presupuesto cero; la conciliación de cada cierre |
 | 1.2 | 27/11/2026 | la amortización empieza el mes siguiente a la entrada en funcionamiento, por meses enteros, como hace el registro de activos; redondeo, valor residual y fiscal; un criterio siempre el mismo, explicado en la memoria |
 | 1.3 | 27/11/2026 | los supuestos, confirmados tal como están al aprobar el problema |
+| 1.4 | 11/12/2026 | el disponible se calcula con el presupuesto del año y no con el de los meses cerrados (reglas 1.25) |

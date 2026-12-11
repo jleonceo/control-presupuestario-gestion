@@ -1,8 +1,8 @@
 ---
 codigo: CV-CG-00
 titulo: "Índice de la documentación del proyecto: qué documento contesta cada cosa y en qué orden se lee"
-version: "1.13"
-fecha: 2026-12-05
+version: "1.14"
+fecha: 2026-12-11
 estado: vigente; se añade una fila con cada documento nuevo
 clasificacion: uso interno
 elabora: equipo de análisis de datos
@@ -23,13 +23,13 @@ apartado 7.5.
 |---:|---|---|---|---|
 | 1 | CV-CG-01 | [Cómo se ha preparado el caso](empresa/01_como_se_ha_preparado_el_caso.md) | 1.17 | qué se ha hecho, dónde está cada parte y qué queda abierto |
 | 2 | — | [Briefing](negocio/00_briefing.md) | aprobado | lo que pide la dirección financiera: problema, objetivos, once preguntas, alcance y entregables |
-| 3 | CV-CG-10 | [Ficha del caso](negocio/01_ficha_del_caso.md) | 1.15 | el problema aprobado, dónde está la empresa, las palancas, los indicadores y la cifra que mide valor |
+| 3 | CV-CG-10 | [Ficha del caso](negocio/01_ficha_del_caso.md) | 1.16 | el problema aprobado, dónde está la empresa, las palancas, los indicadores y la cifra que mide valor |
 | 4 | CV-CG-02 | [Estudio previo](empresa/02_estudio_previo.md) | 1.3 | quién encarga, qué decide con el resultado, cómo gana dinero cada negocio y qué hipótesis se contrastan |
 | 5 | CV-CG-03 | [El sector](empresa/03_el_sector.md) | 1.1 | cómo funcionan una concentradora de cobre y una instaladora de autoconsumo, con sus cifras de referencia |
 | 6 | CV-CG-04 | [Marco normativo y encaje](empresa/04_marco_normativo.md) | 1.5 | qué parte de cada pregunta rige una norma, qué parte decide la empresa y qué parte es trabajo de datos |
-| 7 | CV-CG-05 | [Políticas y puntos de corte](empresa/05_politicas_y_puntos_de_corte.md) | 1.3 | el calendario de cierre, quién aprueba qué y a partir de qué cifra algo se explica, se avisa o se para |
-| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.24 | qué significa cada término y las diecisiete decisiones del control de gestión |
-| 9 | CV-CG-13 | [Registro de decisiones](negocio/registro-de-decisiones.md) | 1.20 | qué decidió la dirección, cuándo y dónde quedó escrito |
+| 7 | CV-CG-05 | [Políticas y puntos de corte](empresa/05_politicas_y_puntos_de_corte.md) | 1.4 | el calendario de cierre, quién aprueba qué y a partir de qué cifra algo se explica, se avisa o se para |
+| 8 | CV-CG-11 | [Reglas de negocio](negocio/reglas-negocio.md) | 1.25 | qué significa cada término y las diecisiete decisiones del control de gestión |
+| 9 | CV-CG-13 | [Registro de decisiones](negocio/registro-de-decisiones.md) | 1.21 | qué decidió la dirección, cuándo y dónde quedó escrito |
 | 10 | CV-CG-12 | [Datos necesarios](fuentes/02_datos_necesarios.md) | 1.4 | qué tablas entrega el ERP, para qué pregunta sirve cada una y qué no dejan saber |
 | 11 | — | [Diccionario de datos del origen](fuentes/diccionario-datos-origen.md) | 27/11/2026 | qué contiene cada columna de las 22 tablas y dónde contradice al diccionario de la empresa |
 | 12 | — | [Modelo de datos](modelo/modelo-datos.md) | aprobado | qué es una fila en cada tabla, cómo se relacionan, el calendario y el orden de los cruces |
@@ -37,7 +37,7 @@ apartado 7.5.
 | 14 | — | [Cuestiones pendientes](negocio/cuestiones-pendientes.md) | vivo | qué criterio de negocio faltaba, qué se decidió y dónde quedó |
 | 15 | CV-CG-14 | [Reglas de transformación](negocio/reglas-transformacion.md) | 1.3 | qué se calcula en cada tabla antes del análisis, qué cruces se hacen y qué queda fuera |
 | 16 | — | [Planteamientos](metodo/04_planteamientos.md) | aprobado | qué se calcula en cada pregunta, sobre qué filas, contra qué se compara y qué caso tiene que fallar |
-| 17 | — | [Diccionario de medidas](modelo/diccionario-medidas.md) | 05/12/2026 | las medidas de Power BI, una por una, con su regla y la cifra de Python con la que cuadran |
+| 17 | — | [Diccionario de medidas](modelo/diccionario-medidas.md) | 11/12/2026 | las medidas de Power BI, una por una, con su regla y la cifra de Python con la que cuadran |
 
 ## 2. La documentación de gobierno
 
@@ -90,3 +90,4 @@ Cada documento nuevo entra en este índice al crearse, con su fila en el orden d
 | 1.11 | 30/11/2026 | la documentación de gobierno, en un apartado propio después del orden de lectura; versiones al día tras las reglas 1.22 |
 | 1.12 | 30/11/2026 | versiones al día tras las reglas 1.23 y las decisiones 47 y 48 |
 | 1.13 | 05/12/2026 | versiones al día tras las reglas 1.24 y las decisiones 49 a 52 |
+| 1.14 | 11/12/2026 | versiones al día tras las reglas 1.25 y la decisión 53 |

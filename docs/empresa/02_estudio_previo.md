@@ -71,7 +71,7 @@ Las palabras que más se confunden, con lo que significan en Coureval. Su glosar
 |---|---|---|
 | comprometido | lo pedido que todavía no se ha recibido: pedido menos recibido | [C, decisión del 26/11/2026] |
 | real | el gasto con la mercancía ya recibida, aunque no haya llegado la factura | [C, ídem] |
-| disponible | presupuesto menos comprometido menos real | [C, briefing, pregunta 4] |
+| disponible | presupuesto del año menos comprometido menos real | [C, briefing, pregunta 4] |
 | previsión a terminación | lo que costará un proyecto al acabar: por cada elemento, lo mayor entre su presupuesto y su real más su comprometido, sin las liquidaciones | [C, reglas de negocio, apartado 6] |
 | centro principal | trituración, molienda, flotación o expedición: los que tratan toneladas | [C, dirección financiera] |
 | centro auxiliar o de apoyo | mantenimiento, energía y servicios, laboratorio y administración: su coste se reparte | [C, ídem] |

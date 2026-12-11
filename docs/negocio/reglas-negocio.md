@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-11
 titulo: "Reglas de negocio de Coureval para el control presupuestario y de gestión: qué es cada objeto de coste, cada importe y cada fecha; las decisiones que se toman antes de mirar los datos"
-version: "1.24"
-fecha: 2026-12-05
-estado: vigente (v1.24); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
+version: "1.25"
+fecha: 2026-12-11
+estado: vigente (v1.25); aprobado por la dirección financiera el 27/11/2026; cada versión, con su fecha y quién la decidió, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -197,8 +197,13 @@ Todos los importes van en euros, sin IVA. El IVA queda fuera del caso.
 
 - **Ejecución** = real acumulado desde enero de cada año ÷ presupuesto de los mismos meses cerrados. El real es todo
   el del centro, también el de cuentas sin presupuesto.
-- **Disponible** de un centro = presupuesto de enero a octubre de 2026 − comprometido de todos sus pedidos abiertos,
-  antiguos incluidos − real de enero a octubre de 2026.
+- **Disponible** de un centro = presupuesto de los doce meses de 2026 − comprometido de todos sus pedidos abiertos,
+  antiguos incluidos − real de enero a octubre de 2026. Un pedido abierto se recibe en los meses que quedan, así que
+  consume el presupuesto del año; restarlo del presupuesto de los meses cerrados mezclaría dos plazos. Del disponible
+  sale también el gasto fijo de noviembre y diciembre, que no pasa por pedidos (versión 1.25).
+- **Margen** de un centro = presupuesto de enero a octubre de 2026 − comprometido − real de esos meses. Es lo que
+  sobraría al acabar el año si los meses que quedan gastan su presupuesto entero y además llegan todos los pedidos
+  abiertos: el caso más desfavorable. No lleva aviso (versión 1.25).
 - **Previsión a terminación** de un proyecto de inversión = la suma, en cada elemento de proyecto, de lo mayor entre su
   presupuesto y su real más su comprometido. El real de un elemento son sus partidas sin las de liquidación. Lo que
   queda por contratar es esa diferencia cuando el presupuesto es mayor. Un proyecto completo no admite costes nuevos (apartado 3): su previsión es su real. Un proyecto creado, sin costes, tiene de
@@ -404,6 +409,8 @@ con planes de actividad que los datos no traen.
 **Cierre previsto de un año** = real de los meses cerrados + presupuesto de los meses que quedan, salvo la amortización
 (681): la de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen
 en el último mes cerrado (versión 1.22). El presupuesto de la 681 se aprobó antes de las altas del año y no las lleva.
+No suma los pedidos abiertos: lo que llegue en los meses que quedan sale de su presupuesto. A 31/10/2026 cabe en él en
+todos los centros y cuentas menos en las reparaciones de mantenimiento, donde lo pedido lo supera en 7.571 €.
 Para medir cuánto acierta, se rehace a junio de 2023, 2024 y 2025 con la misma regla, con los activos que había en
 junio, y se compara con el real de cada año.
 
@@ -451,7 +458,7 @@ fuera no se corrige ni se quita, se pregunta.
 | desviación mensual de un centro y una cuenta | entre −10 y +10 % del presupuesto | desviaciones de más de ±30 % repetidas en una cuenta grande; un −100 %; desviaciones positivas en todos los centros | real menos presupuesto en euros; el umbral de D1 | un porcentaje de varios meses se calcula con los totales; una cuenta sin presupuesto no tiene porcentaje | criterio propio |
 | desviaciones que pasan del umbral en un mes | hasta el 10 % de las combinaciones de centro y cuenta con presupuesto | ninguna nunca; más del 30 % | las dos condiciones de D1 a la vez | no cuentan los meses sin cerrar | criterio propio |
 | ejecución del presupuesto | del 95 al 105 % de los meses cerrados | por debajo del 85 % o por encima del 115 %; una ejecución cerca del 83 %, señal de que se dividió entre el presupuesto del año entero | el disponible | no es la media de las ejecuciones de cada mes | criterio propio |
-| disponible a la fecha de referencia | de −3 a +10 % del presupuesto acumulado | un disponible grande con comprometido alto; muchos centros en negativo a la vez | presupuesto acumulado − comprometido − real | el disponible va sobre el acumulado; su aviso, sobre el presupuesto anual | criterio propio; el aviso es de las políticas, apartado 4 |
+| margen a la fecha de referencia (hasta la versión 1.24 se llamaba disponible) | de −3 a +10 % del presupuesto acumulado | un disponible grande con comprometido alto; muchos centros en negativo a la vez | presupuesto acumulado − comprometido − real | el margen va sobre el presupuesto acumulado; el disponible y su aviso, sobre el anual | criterio propio; el aviso es de las políticas, apartado 4 |
 | comprometido sobre el presupuesto | del 1 al 8 % del presupuesto acumulado de cada centro | más del 15 %; cero en un centro que compra por pedido; comprometido en electricidad, seguros o gasóleo | lo pedido menos lo recibido | un pedido recibido sin factura ya es real | criterio propio: pocas semanas de compras |
 | comprometido en pedidos de más de seis meses | del 0 al 15 % del comprometido | más del 25 %; un cero exacto cada mes con pedidos abiertos | la antigüedad contada desde la fecha de referencia | se mide contra el comprometido, no contra el presupuesto | criterio propio |
 | previsión a terminación frente a lo aprobado | del 90 al 105 % de lo aprobado; el proyecto ya señalado puede pasar del 100 % | por debajo del 80 % o por encima del 130 %; una previsión menor que real más comprometido | D9 | lo aprobado es el techo de toda la vida del proyecto | criterio propio |
@@ -516,7 +523,8 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 |---|---|---|
 | real | lo recibido o apuntado | lo facturado |
 | comprometido | lo pedido que no se ha recibido | lo pedido |
-| disponible | presupuesto acumulado − comprometido − real | presupuesto que queda sin gastar |
+| disponible | presupuesto del año − comprometido − real | presupuesto del año sin gastar, que no descuenta los pedidos abiertos |
+| margen | presupuesto hasta el cierre − comprometido − real | disponible, que cuenta el presupuesto del año entero |
 | previsión a terminación | lo que costará un proyecto al acabar | lo gastado hasta hoy |
 | centro principal | trituración, molienda, flotación o expedición | centro de beneficio |
 | centro auxiliar | mantenimiento, energía y servicios, laboratorio o administración | centro sin coste propio |
@@ -583,4 +591,5 @@ La documentación técnica que se genere durante el proyecto se mantiene separad
 | 1.21 | 28/11/2026 | D15: una desviación es estructural con 8 meses cerrados seguidos del mismo signo, por la regla de rachas del control estadístico (NIST, apartado 6.3.2); se busca su causa y, si es el estándar, se corrige (CP-013). Antes decía «que se repite mes a mes», sin número. La cantidad de reactivos lleva 46 meses favorable y la de bolas, 11: las dos son estructurales | dirección financiera | apartado 7, D15 |
 | 1.22 | 30/11/2026 | la reprevisión: la amortización (681) de los meses que quedan sale del calendario del registro de activos, como en D7, con los activos que existen en el último mes cerrado; antes, de su presupuesto, que no llevaba las altas del año. La reprevisión rehecha a junio de 2023 a 2025 aplica la misma regla. D4: el motivo de flexibilizar entera la energía, semivariable en la tabla de cuentas. Lo encontró una auditoría externa del repositorio publicado | dirección financiera | apartado 7, D4 y «La reprevisión»; apartado 12 |
 | 1.24 | 05/12/2026 | Tres omisiones que señalaron dos auditorías externas del repositorio publicado. El ajuste del impuesto se nombra como diferencia temporaria deducible con su activo por impuesto diferido, sin importe. D6 añade tres escenarios de negocio al 8,20 % y condiciona la recomendación. Los flujos de la inversión, con su límite: no se sabe si son antes o después de impuestos ni si son nominales. Nueva métrica, el coste de subactividad, con las toneladas presupuestadas de cada mes como capacidad normal: la parada de agosto, planificada, no es subactividad | dirección financiera | apartado 6 (métricas, ajuste del impuesto y «Lo que no se puede calcular»), D6, apartado 13 |
+| 1.25 | 11/12/2026 | El disponible de un centro se mide con el presupuesto del año y no con el de los meses cerrados. Antes se restaban todos los pedidos abiertos del presupuesto hasta octubre: con esos dos plazos mezclados, los diez centros salían en −74.622 € y cinco en negativo. Ahora son 3.083.308 € y solo mantenimiento queda en negativo, −101.015 €. La cifra de antes se conserva con el nombre de margen. El cierre previsto dice por qué no suma los pedidos abiertos | dirección financiera | apartado 6 (métricas), apartado 7 («La reprevisión» y «Lo esperable») y apartado 12 |
 | 1.23 | 30/11/2026 | F y D: en el texto que lee quien llega sin conocer el proyecto (README, informe ejecutivo y texto del informe final) se escribe la palabra entera; la letra se queda en tablas, gráficos y documentación técnica. Lo pidió una revisión externa del repositorio por los códigos que el lector tiene que descifrar | dirección financiera | apartado 6; scripts 09 y 10 y sus pruebas; textos de los dos informes |

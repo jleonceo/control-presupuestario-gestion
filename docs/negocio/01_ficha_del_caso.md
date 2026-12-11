@@ -1,9 +1,9 @@
 ---
 codigo: CV-CG-10
 titulo: "Ficha del caso: qué pide la dirección financiera de Coureval, en qué punto está la empresa, por qué es buen momento y qué palancas e indicadores mueven su gasto"
-version: "1.15"
-fecha: 2026-12-05
-estado: vigente (v1.15); aprobada entera por la dirección financiera el 27/11/2026; cada versión, en el historial de cambios
+version: "1.16"
+fecha: 2026-12-11
+estado: vigente (v1.16); aprobada entera por la dirección financiera el 27/11/2026; cada versión, en el historial de cambios
 clasificacion: uso interno
 elabora: equipo de análisis de datos
 revisa: control de gestión
@@ -147,7 +147,7 @@ inmovilizado, que son la base sobre la que se leen las dos.
 |---|---|---|---|---|
 | Ejecución del presupuesto | real acumulado entre presupuesto acumulado de los mismos meses cerrados | cerca del 100 % | ninguno | pasa del 100 % en un gasto |
 | Desviación | real menos presupuesto, en euros y en %, por centro, cuenta y mes, con su palabra: favorable o desfavorable | cerca de 0 | se explica si pasa a la vez del 5 % y de 5.000 € | es positiva en un gasto |
-| Disponible | presupuesto acumulado menos comprometido menos real, a 31/10/2026 | por encima del aviso | aviso si es negativo o menor del 5 % del presupuesto anual | es negativo |
+| Disponible | presupuesto del año menos comprometido menos real, a 31/10/2026 | por encima del aviso | aviso si es negativo o menor del 5 % del presupuesto anual | es negativo |
 | Previsión a terminación | real más comprometido más lo pendiente de contratar, por proyecto | por debajo de lo aprobado | vigilancia si real más comprometido pasa del 90 % de lo aprobado; aviso si la previsión pasa de lo aprobado | pasa de lo aprobado |
 | Coste por tonelada | coste del centro principal tras el reparto entre las toneladas tratadas | baja | ninguno | no se compara con un presupuesto: no hay coste por tonelada presupuestado |
 | Coste de subactividad | coste fijo del centro principal tras el reparto por la parte de sus toneladas presupuestadas que no trató; la parada de agosto está presupuestada y no cuenta | cerca de 0 | ninguno | es mayor que cero: el mes trató menos de lo presupuestado |
@@ -240,3 +240,4 @@ Nada.
 | 1.13 | 28/11/2026 | la situación da la causa del sobrecoste de energía y administración: la amortización de las altas del 31/03/2026, sin presupuestar; el coste por tonelada no lleva F ni D porque no tiene presupuesto. Lo encontró la segunda auditoría sin memoria |
 | 1.14 | 30/11/2026 | preguntas 1 y 2: la amortización de los meses que quedan sale del registro de activos (reglas 1.22); el error de la reprevisión de la planta pasa del 1,2 % al 2,0 % como mucho. Lo encontró una auditoría técnica externa del repositorio |
 | 1.15 | 05/12/2026 | nuevo indicador, el coste de subactividad de los centros principales (reglas 1.24). Lo pidieron dos auditorías externas del repositorio publicado: agosto salía el mes más caro por tonelada sin separar la capacidad sin usar |
+| 1.16 | 11/12/2026 | el indicador del disponible se mide con el presupuesto del año (reglas 1.25) |
