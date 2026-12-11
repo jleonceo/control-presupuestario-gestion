@@ -181,9 +181,10 @@ PLANTEAMIENTOS = {
            "funcion": "otra"},
     "P4": {"pregunta": "¿Cuántos euros le quedan disponibles a cada centro a 31/10/2026?", "decision": "qué pedido se para",
            "filas": "cada centro a 31/10/2026",
-           "medida": "disponible = presupuesto de enero a octubre − comprometido de todos sus pedidos abiertos − real",
+           "medida": "disponible = presupuesto del año − comprometido de todos sus pedidos abiertos − real",
            "referencia": "el aviso: negativo o menor del 5 % del presupuesto anual",
-           "rojo": "un disponible sin los pedidos antiguos en el comprometido", "funcion": "disponible"},
+           "rojo": "un disponible sin los pedidos antiguos en el comprometido; un disponible con el presupuesto de los meses "
+                   "cerrados en lugar del del año", "funcion": "disponible"},
     "P5": {"pregunta": "¿Qué desviaciones pasan del umbral? ¿Cuántos euros de cada una se deben a la actividad, al "
                        "precio y a la cantidad?",
            "decision": "qué desviación se explica y a quién",
@@ -409,9 +410,13 @@ def tir_por_raices(flujos):
 # =====================================================================================================================
 
 def disponible(presupuesto, real, comprometido, objeto, mes, importe, ultimo_mes_cerrado):
-    """Presupuesto y real acumulados hasta el último mes cerrado, comprometido, disponible y desviación de cada objeto
-    (centro de coste o proyecto). `presupuesto` y `real`: una fila por objeto y mes. `comprometido`: lo pedido y no
-    recibido a esa fecha, una o varias filas por objeto. Disponible = presupuesto − comprometido − real."""
+    """Presupuesto y real acumulados hasta el último mes cerrado, presupuesto anual, comprometido, disponible, margen y
+    desviación de cada objeto (centro de coste o proyecto). `presupuesto`: una fila por objeto y mes, con los doce meses
+    del año; `real`: igual, hasta el último cerrado. `comprometido`: lo pedido y no recibido a esa fecha, una o varias
+    filas por objeto. Disponible = presupuesto anual − comprometido − real: un pedido abierto se recibe en los meses que
+    quedan, así que consume el presupuesto del año y no solo el de los meses cerrados. Margen = presupuesto hasta el
+    cierre − comprometido − real: lo que sobraría al acabar el año si los meses que quedan gastan su presupuesto entero
+    y además llegan todos los pedidos abiertos."""
     cierre = pd.Period(ultimo_mes_cerrado, "M")
     ultimo_real = pd.PeriodIndex(real[mes], freq="M").max()
     if ultimo_real < cierre:
@@ -421,8 +426,10 @@ def disponible(presupuesto, real, comprometido, objeto, mes, importe, ultimo_mes
         return t[pd.PeriodIndex(t[mes], freq="M") <= cierre].groupby(objeto)[importe].sum()
 
     t = pd.concat({"presupuesto": hasta_cierre(presupuesto), "real": hasta_cierre(real),
+                   "presupuesto_anual": presupuesto.groupby(objeto)[importe].sum(),
                    "comprometido": comprometido.groupby(objeto)[importe].sum()}, axis=1).fillna(0.0)
-    t["disponible"] = t["presupuesto"] - t["comprometido"] - t["real"]
+    t["disponible"] = t["presupuesto_anual"] - t["comprometido"] - t["real"]
+    t["margen"] = t["presupuesto"] - t["comprometido"] - t["real"]
     t["desviacion"] = t["real"] - t["presupuesto"]
     con_presupuesto = t["presupuesto"].where(t["presupuesto"] != 0)
     t["ejecutado_pct"] = 100 * t["real"] / con_presupuesto
@@ -873,9 +880,9 @@ def gasto_sin_presupuesto(partidas_gasto, presupuesto):
 # --- 3.3 · Pregunta 4: disponible de cada centro --------------------------------------------------------------------
 
 def disponible_centros(rpm, abiertos, anio, ultimo_mes, aviso_pct):
-    """Disponible de cada centro (reglas de negocio §6) con la función del 42.11: presupuesto de enero al último mes cerrado del
-    año − comprometido de todos sus pedidos abiertos, antiguos incluidos − real de esos meses. Aviso si es negativo o
-    menor que el porcentaje del presupuesto anual."""
+    """Disponible de cada centro (reglas de negocio §6) con la función del 42.11: presupuesto de los doce meses del
+    año − comprometido de todos sus pedidos abiertos, antiguos incluidos − real de enero al último mes cerrado. Aviso si
+    es negativo o menor que el porcentaje del presupuesto anual."""
     t = rpm[rpm["mes"].dt.year == anio]
     pres = t[t["presupuesto"].notna()][["centro_coste", "mes", "presupuesto"]].rename(columns={"presupuesto": "importe"})
     real = t[t["mes_cerrado"]][["centro_coste", "mes", "real"]].rename(columns={"real": "importe"})
@@ -885,7 +892,6 @@ def disponible_centros(rpm, abiertos, anio, ultimo_mes, aviso_pct):
         d = disponible(pres, real, comp, "centro_coste", "mes", "importe", ultimo_mes)
     except ValueError as e:
         raise Parada(f"disponible: {e}")
-    d["presupuesto_anual"] = t.groupby("centro_coste")["presupuesto"].sum().reindex(d.index).fillna(0.0)
     d["aviso"] = (d["disponible"] < 0) | (d["disponible"] < aviso_pct / 100 * d["presupuesto_anual"])
     d["fd"] = [fd_disponible(x) for x in d["disponible"]]
     d["fd_desviacion"] = [fd(x) for x in d["desviacion"]]
@@ -1771,10 +1777,11 @@ def calcular(T):
     disp = disp.reindex([c for c in orden if c in disp.index])
     # Segunda vía: presupuesto y real de las tablas de hechos; comprometido con las partidas del extracto
     comp_c = (abiertos.assign(c=comp_p)[abiertos["centro_coste"].notna()].groupby("centro_coste")["c"].sum())
-    disp_h = {c: m_h(pres_h, [c], ini, ULTIMO_MES_CERRADO) - float(comp_c.get(c, 0.0)) - m_h(real_h, [c], ini, ULTIMO_MES_CERRADO)
+    fin_anio = pd.Timestamp(ANIO_CIERRE, 12, 1)
+    disp_h = {c: m_h(pres_h, [c], ini, fin_anio) - float(comp_c.get(c, 0.0)) - m_h(real_h, [c], ini, ULTIMO_MES_CERRADO)
               for c in disp.index}
     dif_disp = max(abs(disp.loc[c, "disponible"] - disp_h[c]) for c in disp.index)
-    q4["poblacion"] = {"regla": "cada centro: presupuesto y real de enero a octubre de 2026; comprometido de todos sus "
+    q4["poblacion"] = {"regla": "cada centro: presupuesto de 2026, real de enero a octubre y comprometido de todos sus "
                                 "pedidos abiertos", "periodo": "enero a octubre de 2026, a 31/10/2026",
                        "filas": int(len(disp)), "unidad": "centro", "entidades": int(len(disp))}
     q4["cifras"] = [
@@ -1799,7 +1806,11 @@ def calcular(T):
     q4["tablas"] = {"por_centro": registros(disp), "recuento_fd": recuento_fd(disp["fd"])}
     q4["limites"] = [f"{int(abiertos['centro_coste'].isna().sum())} pedidos abiertos no van a un centro (son de "
                      "proyectos u obras): su comprometido no entra en el disponible de ningún centro",
-                     "un centro sin pedidos, porque gasta en contratos, nóminas o amortización, no tiene comprometido"]
+                     "un centro sin pedidos, porque gasta en contratos, nóminas o amortización, no tiene comprometido",
+                     "el disponible paga también el gasto de los meses que quedan: en los diez centros, "
+                     f"{eur(float((disp['presupuesto_anual'] - disp['presupuesto']).sum()))} presupuestados. Si se gastan "
+                     f"enteros y llegan todos los pedidos abiertos, el año acabaría con un margen de "
+                     f"{eur(float(disp['margen'].sum()))}"]
     preguntas.append(sin_grupos(q4))
 
     # --- Pregunta 5 -----------------------------------------------------------------------------------------------------
@@ -2616,9 +2627,11 @@ def detalle_md(q):
                        [[f["anio"], f["centro_coste"], f["cuenta"], f["partidas"], eur(f["importe"]), "punto de revisión (D10)"]
                         for f in t["sin_presupuesto"]]), ""]
     elif q["id"] == "P4":
-        L += [tabla_md(["Centro", "Presupuesto ene-oct", "Comprometido", "Real ene-oct", "Disponible", "F o D", "Aviso"],
-                       [[f["centro_coste"], eur(f["presupuesto"]), eur(f["comprometido"]), eur(f["real"]),
-                         eur(f["disponible"]), f["fd"], "sí" if f["aviso"] else "no"] for f in t["por_centro"]]), ""]
+        L += [tabla_md(["Centro", "Presupuesto del año", "Comprometido", "Real ene-oct", "Disponible", "F o D", "Aviso", "Margen"],
+                       [[f["centro_coste"], eur(f["presupuesto_anual"]), eur(f["comprometido"]), eur(f["real"]),
+                         eur(f["disponible"]), f["fd"], "sí" if f["aviso"] else "no", eur(f["margen"])] for f in t["por_centro"]]), "",
+              "El margen es lo que sobraría al acabar el año si los meses que quedan gastan su presupuesto entero y además "
+              "llegan todos los pedidos abiertos.", ""]
     elif q["id"] == "P5":
         r = t["recuento"]
         s = t["partes_de_las_que_pasan"]

@@ -307,15 +307,21 @@ def parte_a(m):
     for mes in pd.date_range("2026-01-01", "2026-12-01", freq="MS"):
         filas.append(rpm_fila(pd, "MANT", "602", mes, 1000.0, 1050.0, "auxiliar", True, 100.0, 100.0))
         filas.append(rpm_fila(pd, "ENER", "628", mes, 1000.0, 900.0, "auxiliar", True, 100.0, 100.0))
+        filas.append(rpm_fila(pd, "TRIT", "602", mes, 1000.0, 1300.0, "principal", True, 100.0, 100.0))
     rpm4 = pd.DataFrame(filas)
     rpm4["mes"] = rpm4["mes"].astype("datetime64[us]")
     rpm4 = guardar(m, pd, "rpm_disp", rpm4)
     disp = m.disponible_centros(rpm4, ab, 2026, "2026-10", 5)
-    # Rojo: sin el pedido antiguo P1 el disponible de MANT saldría −1.000 y no −1.600
-    comprobar(cerca(disp.loc["MANT", "disponible"], 10000 - 1100 - 10500), f"A5 disponible de MANT: {disp.loc['MANT'].to_dict()}")
-    comprobar(disp.loc["MANT", "fd"] == "D" and bool(disp.loc["MANT", "aviso"]), "A5 MANT en negativo: D y con aviso")
-    # Control que no debe disparar: ENER sin pedidos, disponible 1.000 por encima del 5 % de 12.000
-    comprobar(cerca(disp.loc["ENER", "disponible"], 1000) and disp.loc["ENER", "fd"] == "F" and not bool(disp.loc["ENER", "aviso"]),
+    # Rojo: sin el pedido antiguo P1 el disponible de MANT saldría 1.000 y no 400; con el presupuesto de los diez meses
+    # cerrados en lugar del del año, −1.600, que es el margen
+    comprobar(cerca(disp.loc["MANT", "disponible"], 12000 - 1100 - 10500), f"A5 disponible de MANT: {disp.loc['MANT'].to_dict()}")
+    comprobar(cerca(disp.loc["MANT", "margen"], 10000 - 1100 - 10500), f"A5 margen de MANT: {disp.loc['MANT'].to_dict()}")
+    comprobar(disp.loc["MANT", "fd"] == "F" and bool(disp.loc["MANT", "aviso"]), "A5 MANT por debajo del 5 %: F y con aviso")
+    # Rojo: TRIT ha gastado más que su presupuesto del año entero
+    comprobar(cerca(disp.loc["TRIT", "disponible"], 12000 - 13000) and disp.loc["TRIT", "fd"] == "D"
+              and bool(disp.loc["TRIT", "aviso"]), f"A5 TRIT en negativo: D y con aviso: {disp.loc['TRIT'].to_dict()}")
+    # Control que no debe disparar: ENER sin pedidos, disponible 3.000 por encima del 5 % de 12.000
+    comprobar(cerca(disp.loc["ENER", "disponible"], 3000) and disp.loc["ENER", "fd"] == "F" and not bool(disp.loc["ENER", "aviso"]),
               f"A5 ENER holgado: F y sin aviso: {disp.loc['ENER'].to_dict()}")
 
     # --- A6 · Pregunta 5: umbral de D1 y partes de la desviación ----------------------------------------------------
@@ -1015,11 +1021,14 @@ def parte_b():
             comp[c] = comp.get(c, Decimal(0)) + dec(imp_p) - dec(imp_r)
     tabla = {f["centro_coste"]: f for f in P["P4"]["tablas"]["por_centro"]}
     for c in clase:
-        p_ = sum((v for (cc, k, y, mm), v in pres.items() if cc == c and y == 2026 and mm <= 10), Decimal(0))
+        p_ = sum((v for (cc, k, y, mm), v in pres.items() if cc == c and y == 2026), Decimal(0))
+        m_ = sum((v for (cc, k, y, mm), v in pres.items() if cc == c and y == 2026 and mm <= 10), Decimal(0))
         r_ = sum((v for (cc, k, y, mm), v in real.items() if cc == c and y == 2026 and mm <= 10), Decimal(0))
         d_ = p_ - comp.get(c, Decimal(0)) - r_
         v = tabla.get(c, {}).get("disponible")
         comprobar(cerca(v, d_), f"B2 disponible de {c}: JSON {v}, Decimal {d_}")
+        mg = tabla.get(c, {}).get("margen")
+        comprobar(cerca(mg, m_ - comp.get(c, Decimal(0)) - r_), f"B2 margen de {c}: JSON {mg}")
 
     # --- B3 · Tres partes de la desviación de reactivos y bolas ----------------------------------------------------
     act = leer_listas("hechos_actividad", ["centro_coste", "medida", "periodo", "cantidad"])

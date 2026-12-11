@@ -401,7 +401,7 @@ def pagina_resumen(inf, c, pos, filas):
          f"{eur(cifra(P, 'P3', 'comprometido de los pedidos antiguos'))}; "
          f"{eur(cifra(P, 'P3', 'gasto sin presupuesto en su centro y cuenta (D10)'))} de gasto sin presupuesto de 2023 "
          "a 2026", "Revisar los pedidos antiguos y el gasto sin presupuesto con su responsable"],
-        ["4. Disponible de cada centro", f"{eur(cifra(P, 'P4', 'disponible de los diez centros'))} en los diez centros; "
+        ["4. Disponible de cada centro", f"{eur(cifra(P, 'P4', 'disponible de los diez centros'))} del presupuesto del año en los diez centros; "
                                          f"mantenimiento, {eur(disp['MANT']['disponible'])} (desfavorable)",
          "Explicar el sobrecoste de mantenimiento"],
         ["5. Desviaciones que superan el umbral", f"{rec['pasan']} de {g.numero(rec['filas_con_presupuesto'], 0)}; en "
@@ -468,7 +468,7 @@ def pagina_mantenimiento(inf, c, pos, filas):
     p = inf.pagina(f"El cierre previsto de mantenimiento para 2026 supera su presupuesto en {eur(c['sob'])}", "resultado",
                    panel="Mantenimiento")
     p.cifra_clave(eur(disp["MANT"]["disponible"]), "disponible a 31/10/2026 (desfavorable)",
-                  "El presupuesto de enero a octubre menos lo gastado y lo comprometido")
+                  "El presupuesto del año menos lo gastado y lo comprometido")
     p.cifra_clave(eur(c["rep"]), "por encima del presupuesto en reparaciones y conservación (desfavorable)", "De enero a octubre")
     # El correctivo es de la cuenta de repuestos y las reparaciones, de otra: las dos cifras se suman, no se solapan
     p.cifra_clave(eur(corr[(a, "correctivo")]["desviacion"]),
@@ -896,7 +896,7 @@ def paginas_anexo(inf, c, pos, filas):
     a.tabla(["Término", "Definición"], [
         ["Comprometido", "Lo pedido y todavía sin recibir"],
         ["Pedido antiguo", "El que lleva más de seis meses abierto"],
-        ["Disponible", "Presupuesto de enero a octubre menos lo gastado y lo comprometido"],
+        ["Disponible", "Presupuesto del año menos lo gastado y lo comprometido; paga también los meses que quedan"],
         ["Cierre previsto", "Lo gastado más el presupuesto de los meses que quedan; la amortización que queda, del "
                             "registro de activos"],
         ["Umbral", "Más del 5 % del presupuesto y más de 5.000 € a la vez"],
@@ -914,7 +914,7 @@ def paginas_anexo(inf, c, pos, filas):
         ["2. Cierre de 2026", "Real de los meses cerrados más el presupuesto de los que quedan; la amortización que queda, del registro de activos"],
         ["3. Pedidos antiguos", "Pedidos abiertos hechos el 30/04/2026 o antes; gasto sin presupuesto: real en un centro y "
                                 "una cuenta sin presupuesto ese año"],
-        ["4. Disponible", "Presupuesto de enero a octubre menos lo comprometido en todos sus pedidos abiertos menos lo "
+        ["4. Disponible", "Presupuesto del año menos lo comprometido en todos sus pedidos abiertos menos lo "
                           "gastado"],
         ["5. Desviaciones", "Las que superan el umbral se parten en actividad, precio, cantidad y global, cada parte con "
                             "quien responde; el correctivo de mantenimiento, por la clase de su pedido"],

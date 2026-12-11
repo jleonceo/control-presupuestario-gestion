@@ -123,9 +123,10 @@ def esperado_textos(m, T, mes_cierre):
          "desviación de la planta"),
         ("Texto encabezado de las tarjetas", f"Planta, {periodo} de {anio} ·", "periodo"),
         ("Título meses por debajo", f"en {NUMEROS[debajo]} de los {TOTALES[mes]} meses cerrados de {anio}", "meses por debajo"),
-        ("Título disponible", f"{NUMEROS[negativos].capitalize()} centros tienen el disponible en negativo", "centros en negativo"),
-        ("Título disponible", f"es de {euros(peor)} €", "el disponible más bajo"),
-        ("Texto nota del disponible", f"A {f}. Disponible = presupuesto de {periodo} − real de {periodo} −", "fecha y periodo"),
+        ("Título disponible", {0: "Ningún centro tiene", 1: "Un centro tiene"}.get(
+            negativos, f"{NUMEROS[negativos].capitalize()} centros tienen") + " el disponible en negativo", "centros en negativo"),
+        ("Título disponible", f"de {euros(peor)} €" if negativos else "en negativo", "el disponible más bajo"),
+        ("Texto nota del disponible", f"A {f}. Disponible = presupuesto de {anio} − real de {periodo} −", "fecha y periodo"),
         ("Texto alternativo del disponible", f"disponible de cada centro a {f},", "fecha"),
         ("Título desviaciones del año", f"En {anio} pasan el umbral {len(um)} desviaciones, {desf} de ellas desfavorables",
          "desviaciones sobre el umbral"),
@@ -135,7 +136,7 @@ def esperado_textos(m, T, mes_cierre):
          "fecha del pedido antiguo"),
         ("Título tabla de pedidos antiguos", f"Los {n_antiguos} pedidos antiguos", "pedidos antiguos"),
         ("Texto nota de los cuadres", f"Cuadres de 2023 a {anio}, {meses_cuadre} meses", "meses de cuadre"),
-        ("Texto alternativo de la tabla del disponible", f"presupuesto y real de {periodo}, comprometido", "periodo"),
+        ("Texto alternativo de la tabla del disponible", f"presupuesto de {anio}, real de {periodo}, comprometido", "periodo"),
     ]
 
 

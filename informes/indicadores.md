@@ -13,7 +13,7 @@ Cada pregunta se calcula con el planteamiento aprobado el 28/11/2026. La última
 | P1 | el presupuesto de 2027 | D7: incremental; las cuentas que se flexibilizan, por las toneladas de 2027 ÷ las del cierre previsto; reparto por meses con el peso de cada mes en el real de 2023 a 2025 | el cierre previsto de 2026 de cada centro y cuenta | un reparto por meses con el peso del presupuesto en lugar del real |
 | P2 | el cierre del año | cierre previsto = real de los meses cerrados + presupuesto de los que quedan, salvo la amortización (681), que sale del registro de activos (reglas 1.22) | el presupuesto de 2026; la reprevisión rehecha a junio de 2023 a 2025, con la misma regla, frente a su real | un mes sin cerrar que entra con real cero; la amortización que queda tomada del presupuesto |
 | P3 | qué pedidos se revisan y qué gasto se reasigna | D3: pedido el 30/04/2026 o antes; D10 | el comprometido total | un pedido del 01/05/2026 contado como antiguo; una partida sin presupuesto dada por ahorro o por error |
-| P4 | qué pedido se para | disponible = presupuesto de enero a octubre − comprometido de todos sus pedidos abiertos − real | el aviso: negativo o menor del 5 % del presupuesto anual | un disponible sin los pedidos antiguos en el comprometido |
+| P4 | qué pedido se para | disponible = presupuesto del año − comprometido de todos sus pedidos abiertos − real | el aviso: negativo o menor del 5 % del presupuesto anual | un disponible sin los pedidos antiguos en el comprometido; un disponible con el presupuesto de los meses cerrados en lugar del del año |
 | P5 | qué desviación se explica y a quién | D1; el cuadro de las desviaciones de D4; D15; D16 | el umbral de D1; la suma de las partes contra la total | la cantidad comparada con los kilos del presupuesto en lugar de los de las toneladas reales |
 | P6 | el coste por tonelada | D5: reparto directo de los auxiliares con la clave de cada mes; coste ÷ toneladas. Coste de subactividad: coste fijo tras el reparto × (1 − toneladas reales ÷ presupuestadas), solo si las reales son menores (reglas 1.24) | la suma de los principales después del reparto da el gasto de la planta; el coste fijo de cada principal no pasa de su coste | un auxiliar que reparte a otro auxiliar; una cuenta que se flexibiliza contada como coste fijo |
 | P7 | si se amplía o se para un proyecto | previsión a terminación (reglas, apartado 6); D9 | lo aprobado | una previsión menor que real más comprometido |
@@ -206,25 +206,27 @@ Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos. 
 
 | Cifra | Valor | F o D | Segunda vía coincide | Segunda vía |
 |---|---|---|---|---|
-| disponible de los diez centros | −74.622,23 € |  | sí | hechos_presupuesto, partidas de gasto y pedidos menos sus partidas |
+| disponible de los diez centros | 3.083.308,37 € |  | sí | hechos_presupuesto, partidas de gasto y pedidos menos sus partidas |
 | diferencia mayor entre las dos vías en un centro | 0,00 € |  | sí | cero, si las dos vías coinciden centro a centro |
-| centros con disponible negativo (D) | 5 centros |  | sí | las tablas de hechos |
-| centros con aviso | 8 centros |  | sí | las tablas de hechos |
+| centros con disponible negativo (D) | 1 centro |  | sí | las tablas de hechos |
+| centros con aviso | 1 centro |  | sí | las tablas de hechos |
 
 Referencia: el aviso, un disponible negativo o menor del 5 % del presupuesto anual de cada centro; entre paréntesis, ese 5 % sumado en los diez (909.301,19 €).
 
-| Centro | Presupuesto ene-oct | Comprometido | Real ene-oct | Disponible | F o D | Aviso |
-|---|---|---|---|---|---|---|
-| TRIT | 1.174.626,26 € | 0,00 € | 1.115.880,83 € | 58.745,43 € | F | sí |
-| MOLI | 3.823.966,05 € | 0,00 € | 3.527.076,08 € | 296.889,97 € | F | no |
-| FLOT | 3.227.611,21 € | 17.922,28 € | 3.029.599,23 € | 180.089,70 € | F | sí |
-| EXPE | 1.216.161,84 € | 0,00 € | 1.083.957,12 € | 132.204,72 € | F | no |
-| MANT | 2.980.727,04 € | 303.967,21 € | 3.375.214,23 € | −698.454,40 € | D | sí |
-| ENER | 444.354,39 € | 0,00 € | 491.777,46 € | −47.423,07 € | D | sí |
-| LABO | 663.026,73 € | 9.204,61 € | 621.903,18 € | 31.918,94 € | F | sí |
-| ADMI | 1.075.279,97 € | 0,00 € | 1.099.001,88 € | −23.721,91 € | D | sí |
-| MONT | 164.613,66 € | 0,00 € | 165.704,68 € | −1.091,02 € | D | sí |
-| GGSO | 257.726,06 € | 0,00 € | 261.506,65 € | −3.780,59 € | D | sí |
+| Centro | Presupuesto del año | Comprometido | Real ene-oct | Disponible | F o D | Aviso | Margen |
+|---|---|---|---|---|---|---|---|
+| TRIT | 1.431.666,67 € | 0,00 € | 1.115.880,83 € | 315.785,84 € | F | no | 58.745,43 € |
+| MOLI | 4.603.766,55 € | 0,00 € | 3.527.076,08 € | 1.076.690,47 € | F | no | 296.889,97 € |
+| FLOT | 3.895.733,85 € | 17.922,28 € | 3.029.599,23 € | 848.212,34 € | F | no | 180.089,70 € |
+| EXPE | 1.469.233,44 € | 0,00 € | 1.083.957,12 € | 385.276,32 € | F | no | 132.204,72 € |
+| MANT | 3.578.166,55 € | 303.967,21 € | 3.375.214,23 € | −101.014,89 € | D | sí | −698.454,40 € |
+| ENER | 545.499,99 € | 0,00 € | 491.777,46 € | 53.722,53 € | F | no | −47.423,07 € |
+| LABO | 810.666,89 € | 9.204,61 € | 621.903,18 € | 179.559,10 € | F | no | 31.918,94 € |
+| ADMI | 1.326.000,03 € | 0,00 € | 1.099.001,88 € | 226.998,15 € | F | no | −23.721,91 € |
+| MONT | 206.203,96 € | 0,00 € | 165.704,68 € | 40.499,28 € | F | no | −1.091,02 € |
+| GGSO | 319.085,88 € | 0,00 € | 261.506,65 € | 57.579,23 € | F | no | −3.780,59 € |
+
+El margen es lo que sobraría al acabar el año si los meses que quedan gastan su presupuesto entero y además llegan todos los pedidos abiertos.
 
 Comprobaciones que pasan: la unidad; la referencia; la cobertura; los periodos. Que fallan: ninguna. Las del mínimo de casos, los empates, el azar en grupos y los pesos no tocan a esta pregunta, que no compara grupos con el total.
 
@@ -647,6 +649,7 @@ No existe docs/fuentes/proteccion-datos.json: los datos no pasaron por la protec
 - P3: el gasto sin presupuesto no se da por ahorro ni por error hasta revisarlo con su responsable (D10); por eso no lleva F ni D.
 - P4: 11 pedidos abiertos no van a un centro (son de proyectos u obras): su comprometido no entra en el disponible de ningún centro.
 - P4: un centro sin pedidos, porque gasta en contratos, nóminas o amortización, no tiene comprometido.
+- P4: el disponible paga también el gasto de los meses que quedan: en los diez centros, 3.157.930,60 € presupuestados. Si se gastan enteros y llegan todos los pedidos abiertos, el año acabaría con un margen de −74.622,23 €.
 - P5: una desviación en cantidad es estructural si lleva 8 meses cerrados seguidos con el mismo signo hasta octubre de 2026 (D15, reglas 1.21, CP-013): se busca la causa y, si es el estándar de consumo, se corrige el estándar y el presupuesto; no se presenta como ahorro ni como exceso del centro. Meses seguidos de cada centro: FLOT 46, MOLI 11.
 - P5: solo los reactivos (flotación) y las bolas (molienda) se separan en precio y cantidad; las demás cuentas que se flexibilizan, en actividad y desviación global; las que no se flexibilizan (fijas, reparaciones) se explican por su causa y no se parten.
 - P5: la energía se separa en actividad y global: con un solo precio, su desviación en precio es cero (D4).

@@ -293,7 +293,7 @@ def apartados(j, P):
         f"presupuesto y ya se han recibido {eur(e['real'])}. El pedido de {eur(p700['comprometido'])} es del mismo día "
         f"que lo recibido. Si no hace falta, la ampliación acaba en lo aprobado, {eur(amp['importe_aprobado'])}.</li>"
         f"<li><b>La mayor parte está en reparaciones.</b> Mantenimiento se pasa {eur(rep)} en reparaciones y conservación "
-        f"(desfavorable). Su disponible, el presupuesto menos lo gastado y lo comprometido, es de {eur(disp['MANT']['disponible'])} "
+        f"(desfavorable). Su disponible, el presupuesto del año menos lo gastado y lo comprometido, es de {eur(disp['MANT']['disponible'])} "
         f"(desfavorable). De todo lo avisado con pedidos en la planta, el {pct(falsas)} era de centros que acabaron sin "
         "sobrecoste.</li>"
         f"<li><b>Los reactivos se consumen menos y se pagan más.</b> De enero a octubre, la cantidad va "
