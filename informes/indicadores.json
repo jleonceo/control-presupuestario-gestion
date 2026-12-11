@@ -3,7 +3,7 @@
   "version_metodo": "27/11/2026",
   "script": "scripts/07_indicadores.py",
   "fecha_datos": "2026-10-31",
-  "fecha_ejecucion": "2026-12-11T12:36:11",
+  "fecha_ejecucion": "2026-12-11T13:40:10",
   "entradas": [
     {
       "ruta": "data/processed/real_presupuesto_mes.parquet",
@@ -7178,7 +7178,7 @@
             "margen": 58745.429999999935,
             "desviacion": -58745.429999999935,
             "ejecutado_pct": 94.99879817091778,
-            "con_comprometido_pct": 94.99879817091778,
+            "con_comprometido_pct": 77.94278189070366,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "F"
@@ -7193,7 +7193,7 @@
             "margen": 296889.9700000002,
             "desviacion": -296889.9700000002,
             "ejecutado_pct": 92.23607202265825,
-            "con_comprometido_pct": 92.23607202265825,
+            "con_comprometido_pct": 76.6128352012115,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "F"
@@ -7208,7 +7208,7 @@
             "margen": 180089.7000000002,
             "desviacion": -198011.97999999998,
             "ejecutado_pct": 93.86506096562975,
-            "con_comprometido_pct": 94.42034098028802,
+            "con_comprometido_pct": 78.2271486539051,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "F"
@@ -7223,7 +7223,7 @@
             "margen": 132204.71999999997,
             "desviacion": -132204.71999999997,
             "ejecutado_pct": 89.1293481137346,
-            "con_comprometido_pct": 89.1293481137346,
+            "con_comprometido_pct": 73.77705206600797,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "F"
@@ -7238,7 +7238,7 @@
             "margen": -698454.3999999999,
             "desviacion": 394487.18999999994,
             "ejecutado_pct": 113.2345962815837,
-            "con_comprometido_pct": 123.43235024968942,
+            "con_comprometido_pct": 102.82309078094758,
             "aviso": true,
             "fd": "D",
             "fd_desviacion": "D"
@@ -7253,7 +7253,7 @@
             "margen": -47423.06999999995,
             "desviacion": 47423.06999999995,
             "ejecutado_pct": 110.67235320888807,
-            "con_comprometido_pct": 110.67235320888807,
+            "con_comprometido_pct": 90.15169001194666,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "D"
@@ -7268,7 +7268,7 @@
             "margen": 31918.939999999944,
             "desviacion": -41123.54999999993,
             "ejecutado_pct": 93.79760300161655,
-            "con_comprometido_pct": 95.18587433119023,
+            "con_comprometido_pct": 77.85044606916165,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "F"
@@ -7283,7 +7283,7 @@
             "margen": -23721.909999999916,
             "desviacion": 23721.909999999916,
             "ejecutado_pct": 102.20611474795722,
-            "con_comprometido_pct": 102.20611474795722,
+            "con_comprometido_pct": 82.88098455020396,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "D"
@@ -7298,7 +7298,7 @@
             "margen": -1091.0199999999895,
             "desviacion": 1091.0199999999895,
             "ejecutado_pct": 100.66277610254215,
-            "con_comprometido_pct": 100.66277610254215,
+            "con_comprometido_pct": 80.35960124141167,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "D"
@@ -7313,7 +7313,7 @@
             "margen": -3780.5899999999965,
             "desviacion": 3780.5899999999965,
             "ejecutado_pct": 101.46690249329075,
-            "con_comprometido_pct": 101.46690249329075,
+            "con_comprometido_pct": 81.95494266308494,
             "aviso": false,
             "fd": "F",
             "fd_desviacion": "D"
@@ -32947,5 +32947,5 @@
       "por_que": "porcentajes de varios meses u obras con los totales, nunca media de porcentajes"
     }
   ],
-  "duracion_segundos": 5.37
+  "duracion_segundos": 4.94
 }

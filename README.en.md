@@ -206,17 +206,17 @@ budgeted tonnage for November and December 2026 used by question 1, which comes 
 
 | Question | Indicator (`preguntas`, `cifras`) | Function |
 |---|---|---|
-| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L636) |
-| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L538) |
-| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L838), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L868) |
-| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L882) |
-| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L903) |
-| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L995) |
-| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1075) |
-| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1114) |
-| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1200) |
-| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1305) |
-| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1321) |
+| 1. 2027 budget | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L637) |
+| 2. 2026 close | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L539) |
+| 3. Old orders and unbudgeted spending | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L839), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L869) |
+| 4. Available budget of each centre | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L883) |
+| 5. Variances over the threshold | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L904) |
+| 6. Cost per tonne | P6 · table `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L996) |
+| 7. Project over its approved amount | P7 · previsión a terminación de P2; table `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1076) |
+| 8. Proposed investment | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1115) |
+| 9. Fixed asset reconciliation | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1201) |
+| 10. Book and tax depreciation | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1306) |
+| 11. Solar installations | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1322) |
 
 ## The tests
 

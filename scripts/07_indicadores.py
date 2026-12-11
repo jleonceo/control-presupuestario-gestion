@@ -433,7 +433,8 @@ def disponible(presupuesto, real, comprometido, objeto, mes, importe, ultimo_mes
     t["desviacion"] = t["real"] - t["presupuesto"]
     con_presupuesto = t["presupuesto"].where(t["presupuesto"] != 0)
     t["ejecutado_pct"] = 100 * t["real"] / con_presupuesto
-    t["con_comprometido_pct"] = 100 * (t["real"] + t["comprometido"]) / con_presupuesto
+    anual = t["presupuesto_anual"].where(t["presupuesto_anual"] != 0)
+    t["con_comprometido_pct"] = 100 * (t["real"] + t["comprometido"]) / anual
     return t
 
 

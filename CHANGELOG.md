@@ -1,5 +1,11 @@
 # Cambios
 
+## v1.9.1 · 11/12/2026
+
+Completa la corrección de la 1.9 en `informes/indicadores.json`. El porcentaje gastado y comprometido de cada centro se
+medía todavía contra el presupuesto de enero a octubre, y ahora va contra el del año: en mantenimiento, del 123,4 % al
+102,8 %. No lo usa ningún informe, ni el README, ni el modelo de Power BI.
+
 ## v1.9 · 11/12/2026
 
 Corrige cómo se mide el disponible de cada centro (pregunta 4). Las cifras de las otras diez preguntas no cambian. Las

@@ -205,17 +205,17 @@ trabajo.
 
 | Pregunta | Indicador (`preguntas`, `cifras`) | Función |
 |---|---|---|
-| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L636) |
-| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L538) |
-| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L838), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L868) |
-| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L882) |
-| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L903) |
-| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L995) |
-| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1075) |
-| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1114) |
-| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1200) |
-| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1305) |
-| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1321) |
+| 1. Presupuesto de 2027 | P1 · presupuesto de 2027 de la planta | [`presupuesto_siguiente`](scripts/07_indicadores.py#L637) |
+| 2. Cierre de 2026 | P2 · cierre previsto de 2026 de la planta | [`cierre_previsto`](scripts/07_indicadores.py#L539) |
+| 3. Pedidos antiguos y gasto sin presupuesto | P3 · comprometido de los pedidos antiguos; gasto sin presupuesto en su centro y cuenta (D10) | [`pedidos_abiertos`](scripts/07_indicadores.py#L839), [`gasto_sin_presupuesto`](scripts/07_indicadores.py#L869) |
+| 4. Disponible de cada centro | P4 · disponible de los diez centros | [`disponible_centros`](scripts/07_indicadores.py#L883) |
+| 5. Desviaciones que pasan del umbral | P5 · filas que pasan el umbral de D1 | [`umbral_d1`](scripts/07_indicadores.py#L904) |
+| 6. Coste por tonelada | P6 · tabla `anual` | [`coste_por_tonelada`](scripts/07_indicadores.py#L996) |
+| 7. Proyecto por encima de lo aprobado | P7 · previsión a terminación de P2; tabla `proyectos` | [`prevision_proyectos`](scripts/07_indicadores.py#L1076) |
+| 8. Inversión propuesta | P8 · valor actual neto al 8,20 %; tasa interna de rentabilidad | [`evaluar_inversion`](scripts/07_indicadores.py#L1115) |
+| 9. Cuadre del inmovilizado | P9 · meses que cuadran al céntimo | [`cuadre_inmovilizado`](scripts/07_indicadores.py#L1201) |
+| 10. Amortización contable y fiscal | P10 · ajuste del impuesto de 2023 a 2025 (fiscal − contable) | [`contable_fiscal_por_clase`](scripts/07_indicadores.py#L1306) |
+| 11. Obras solares | P11 · margen directo sobre el importe; obras en revisión | [`obras_terminadas`](scripts/07_indicadores.py#L1322) |
 
 ## Las pruebas
 
