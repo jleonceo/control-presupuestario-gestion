@@ -1,7 +1,7 @@
 {
   "mes_cierre": "2026-09-01",
   "como_se_lanza": "Con el modelo abierto en Power BI Desktop, la medida 'Mes de cierre' se cambia en memoria a DATE(2026, 9, 1), se evalúan con EVALUATE las siete medidas de «medidas» y las dieciocho de «textos» (carpeta «05 Textos de las páginas») y la medida se devuelve a su fórmula, sin guardar. Una consulta con DEFINE MEASURE no sirve: las medidas del modelo siguen leyendo la suya.",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-11",
   "medidas": {
     "Real hasta el cierre €": 13382773.11,
     "Presupuesto de los meses abiertos €": 4619923.49,
@@ -18,8 +18,8 @@
     "Texto encabezado de las tarjetas": "Planta, enero a septiembre de 2026 · no cambian con los filtros · azul: a favor, naranja: en contra. La desviación es real menos presupuesto: negativa es ahorro",
     "Rótulo cierre previsto": "Cierre previsto 2026 (€)",
     "Título meses por debajo": "El real queda por debajo del presupuesto en cinco de los nueve meses cerrados de 2026",
-    "Título disponible": "Cinco centros tienen el disponible en negativo; el de mantenimiento es de −702.502 €",
-    "Texto nota del disponible": "A 30/09/2026. Disponible = presupuesto de enero a septiembre − real de enero a septiembre − comprometido de los pedidos abiertos. Hay aviso si es negativo o si queda por debajo del 5 % del presupuesto de 2026.",
+    "Título disponible": "Ningún centro tiene el disponible en negativo",
+    "Texto nota del disponible": "A 30/09/2026. Disponible = presupuesto de 2026 − real de enero a septiembre − comprometido de los pedidos abiertos. Hay aviso si es negativo o si queda por debajo del 5 % del presupuesto de 2026.",
     "Texto alternativo del disponible": "Gráfico de barras: disponible de cada centro a 30/09/2026, en naranja si es negativo, en ámbar si está por debajo del 5 % y en gris si no tiene aviso",
     "Título desviaciones del año": "En 2026 pasan el umbral 74 desviaciones, 24 de ellas desfavorables",
     "Título pedidos y proyectos": "La ampliación de la flotación pasará 350.000 € de lo aprobado y 20 pedidos llevan más de seis meses abiertos",
@@ -29,6 +29,6 @@
     "Texto nota de los cuadres": "Cuadres de 2023 a 2026, 45 meses · no cambian con el filtro",
     "Título coste por tonelada": "Agosto es el mes más caro por tonelada en tres centros: se trató entre un 32 % y un 42 % menos",
     "Título favorables y desfavorables por mes": "Las favorables pasan el umbral más que las desfavorables en ocho de los nueve meses",
-    "Texto alternativo de la tabla del disponible": "Tabla por centro: presupuesto y real de enero a septiembre, comprometido, disponible y su parte del presupuesto anual"
+    "Texto alternativo de la tabla del disponible": "Tabla por centro: presupuesto de 2026, real de enero a septiembre, comprometido, disponible y su parte del presupuesto anual"
   }
 }

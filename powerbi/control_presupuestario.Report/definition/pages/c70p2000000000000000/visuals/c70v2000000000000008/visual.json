@@ -38,12 +38,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Presupuesto hasta el cierre €"
+                  "Property": "Presupuesto anual €"
                 }
               },
-              "queryRef": "_Medidas.Presupuesto hasta el cierre €",
-              "nativeQueryRef": "Presupuesto hasta el cierre €",
-              "displayName": "Ppto. hasta el cierre"
+              "queryRef": "_Medidas.Presupuesto anual €",
+              "nativeQueryRef": "Presupuesto anual €",
+              "displayName": "Ppto. del año"
             },
             {
               "field": {
@@ -339,7 +339,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'En €. Presupuesto − real − comprometido = disponible'"
+                  "Value": "'En €. Presupuesto del año − real − comprometido = disponible'"
                 }
               }
             },

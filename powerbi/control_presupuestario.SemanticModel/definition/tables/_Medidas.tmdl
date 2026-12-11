@@ -254,24 +254,24 @@ table _Medidas
 		displayFolder: 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto
 		lineageTag: 548d738c-6162-4ec6-8bbd-22cf2b32d19c
 
-	/// Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de enero a octubre de 2026 menos el comprometido de todos los pedidos abiertos con centro menos [real] de esos meses. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	/// Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de los doce meses de 2026 menos el comprometido de todos los pedidos abiertos con centro menos [real] de enero a octubre. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Disponible diez centros €' =
 			VAR _mc = [Mes de cierre]
 			VAR _ac = YEAR(_mc)
-			VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+			VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto])
 			VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real])
 			VAR comp = SUMX(FILTER(ALL(hechos_pedidos), NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			RETURN pres - comp - rea
 		displayFolder: 02 Tácticas\Pregunta 4 · disponible
 		lineageTag: 3014ccd7-37a6-4a82-8c87-bd06a2c93179
 
-	/// Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de enero a octubre de 2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	/// Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de 2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Centros con disponible negativo' =
 			VAR _mc = [Mes de cierre]
 			VAR _ac = YEAR(_mc)
 			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto])
 			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]))
 			RETURN COUNTROWS(FILTER(t, [_d] <= -0.005))
@@ -285,7 +285,7 @@ table _Medidas
 			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])),
 			    "_d",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto])
 			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
 			        - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]),
 			    "_a",
@@ -974,17 +974,17 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: 78b6cf5c-7a53-4ac1-9098-cfd32ca049f6
 
-	/// Paquete mensual. Presupuesto de enero a octubre de 2026 menos el comprometido menos el real de esos meses, del centro o centros elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	/// Paquete mensual. Presupuesto de los doce meses de 2026 menos el comprometido menos el real de enero a octubre, del centro o centros elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Disponible €' =
 			VAR _mc = [Mes de cierre]
 			VAR _ac = YEAR(_mc)
-			VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
+			VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto] - IF(real_presupuesto_mes[mes] <= _mc, real_presupuesto_mes[real])), REMOVEFILTERS(Calendario))
 			RETURN presMenosReal - [Comprometido €]
 		formatString: #,0
 		displayFolder: 04 Paquete mensual
 		lineageTag: be9eb6ca-2ad1-42b2-a91d-bf0a570ecfaa
 
-	/// Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es la base del aviso del 5 %. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	/// Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es el primer término del disponible y la base del aviso del 5 %. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Presupuesto anual €' =
 			VAR _mc = [Mes de cierre]
 			VAR _ac = YEAR(_mc)
@@ -1071,7 +1071,7 @@ table _Medidas
 		displayFolder: 04 Paquete mensual
 		lineageTag: becca56d-1b92-4203-824f-82a4804f9dc8
 
-	/// Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos. Es el primer término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
+	/// Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos, el que se compara con el real. No depende del año ni del mes elegidos. Las fechas salen de la medida «Mes de cierre», el último mes cerrado del Calendario (hoy, octubre de 2026).
 	measure 'Presupuesto hasta el cierre €' =
 			VAR _mc = [Mes de cierre]
 			VAR _ac = YEAR(_mc)
@@ -1233,7 +1233,7 @@ table _Medidas
 			VAR _ac = YEAR(_mc)
 			VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
 			    VAR cv = [c]
-			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real])
+			    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto] - IF(real_presupuesto_mes[mes] <= _mc, real_presupuesto_mes[real]))
 			        - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido]))
 			VAR n = COUNTROWS(FILTER(t, [_d] < 0))
 			VAR peor = TOPN(1, t, [_d], ASC)
@@ -1242,7 +1242,8 @@ table _Medidas
 			VAR valor = MAXX(peor, [_d])
 			VAR inicio = SWITCH(n, 1, "Un centro tiene", 2, "Dos centros tienen", 3, "Tres centros tienen", 4, "Cuatro centros tienen", 5, "Cinco centros tienen", 6, "Seis centros tienen", 7, "Siete centros tienen", 8, "Ocho centros tienen", 9, "Nueve centros tienen", 10, "Diez centros tienen")
 			RETURN IF(n = 0, "Ningún centro tiene el disponible en negativo",
-			    inicio & " el disponible en negativo; el de " & nombre & " es de −" & FORMAT(ABS(valor), "#,0") & " €")
+			    IF(n = 1, "Un centro tiene el disponible en negativo, el de " & nombre & ", de −" & FORMAT(ABS(valor), "#,0") & " €",
+			    inicio & " el disponible en negativo; el de " & nombre & " es de −" & FORMAT(ABS(valor), "#,0") & " €"))
 		displayFolder: 05 Textos de las páginas
 		lineageTag: b3e9471f-b5a5-567b-8955-ad4e930b8a35
 
@@ -1250,7 +1251,7 @@ table _Medidas
 	measure 'Texto nota del disponible' =
 			VAR _mc = [Mes de cierre]
 			VAR hasta = IF(MONTH(_mc) = 1, "enero", "enero a " & FORMAT(_mc, "mmmm"))
-			RETURN "A " & [Texto fecha de cierre] & ". Disponible = presupuesto de " & hasta & " − real de " & hasta
+			RETURN "A " & [Texto fecha de cierre] & ". Disponible = presupuesto de " & YEAR(_mc) & " − real de " & hasta
 			    & " − comprometido de los pedidos abiertos. Hay aviso si es negativo o si queda por debajo del 5 % del presupuesto de "
 			    & YEAR(_mc) & "."
 		displayFolder: 05 Textos de las páginas
@@ -1364,7 +1365,7 @@ table _Medidas
 	measure 'Texto alternativo de la tabla del disponible' =
 			VAR _mc = [Mes de cierre]
 			VAR hasta = IF(MONTH(_mc) = 1, "enero", "enero a " & FORMAT(_mc, "mmmm"))
-			RETURN "Tabla por centro: presupuesto y real de " & hasta & ", comprometido, disponible y su parte del presupuesto anual"
+			RETURN "Tabla por centro: presupuesto de " & YEAR(_mc) & ", real de " & hasta & ", comprometido, disponible y su parte del presupuesto anual"
 		displayFolder: 05 Textos de las páginas
 		lineageTag: 77275f52-1f46-5487-96f0-7bec26a9fc8b
 

@@ -41,6 +41,14 @@ Dos auditorías externas del repositorio publicado señalaron tres omisiones; do
   prueba distingue.
 - **Comprobación.** Refrescado el 02/12/2026: las 181 filas de las dos tablas de comprobación dan diferencia cero.
 
+## Qué cambió con el disponible (11/12/2026)
+
+- **El disponible se mide con el presupuesto del año** (reglas 1.25). Cambian «Disponible diez centros €», «Centros con
+  disponible negativo», «Centros con aviso», «Disponible €» y los textos de la página 2. La tabla de esa página enseña
+  «Ppto. del año».
+- **Comprobación.** Refrescado el 11/12/2026: las 188 filas de `comprobaciones` dan diferencia cero. Con el cierre puesto
+  en septiembre ningún centro queda en negativo, y el título lo dice.
+
 ## Qué cambió con los textos de las páginas (30/11/2026)
 
 - **Los textos salen del cierre.** Los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas
@@ -184,7 +192,7 @@ que podrían ser tácticos. Está dicho en el diccionario.
 - **La fila en blanco de los centros.** No viene de la tabla de centros: Power BI la añade porque 3.641 partidas y 610
   pedidos no llevan centro. Son apuntes de un proyecto, de un activo o de una cuenta de balance, como dice la exclusión
   EX-03 del diseño del modelo. Ninguno trae un centro que no exista. Con esa fila, los centros con disponible negativo
-  salían 6 en lugar de 5 y los centros con aviso, 9 en lugar de 8. Las dos medidas la dejan fuera.
+  y los centros con aviso salían con uno de más. Las dos medidas la dejan fuera.
 
 ## Qué no se pudo comprobar
 

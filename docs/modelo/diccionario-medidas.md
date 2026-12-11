@@ -1,7 +1,7 @@
 ---
 titulo: Diccionario de medidas · las 126 medidas de Power BI, una por una, con su etiqueta, su regla y la cifra de Python con la que cuadran
-estado: vigente a 05/12/2026, con las 126 medidas cuadradas; los cambios, en el historial de cambios
-fecha_documento: 2026-12-05
+estado: vigente a 11/12/2026, con las 126 medidas cuadradas; los cambios, en el historial de cambios
+fecha_documento: 2026-12-11
 dueno: dirección financiera (decide) · equipo de análisis (mantiene)
 ---
 
@@ -113,9 +113,9 @@ cifra de octubre.
 | Partidas sin presupuesto | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 49 | 0 |
 | Gasto sin presupuesto € | 02 Tácticas\Pregunta 3 · pedidos y gasto sin presupuesto | 120.244,61 | 1,5e-11 |
 | Combinaciones sin presupuesto | 03 Operativas\Pregunta 3 · pedidos y gasto sin presupuesto | 9 | 0 |
-| Disponible diez centros € | 02 Tácticas\Pregunta 4 · disponible | −74.622,23 | −4,8e-10 |
-| Centros con disponible negativo | 02 Tácticas\Pregunta 4 · disponible | 5 | 0 |
-| Centros con aviso | 02 Tácticas\Pregunta 4 · disponible | 8 | 0 |
+| Disponible diez centros € | 02 Tácticas\Pregunta 4 · disponible | 3.083.308,37 | 4,7e-10 |
+| Centros con disponible negativo | 02 Tácticas\Pregunta 4 · disponible | 1 | 0 |
+| Centros con aviso | 02 Tácticas\Pregunta 4 · disponible | 1 | 0 |
 | Filas con presupuesto | 03 Operativas\Pregunta 5 · desviaciones | 2.189 | 0 |
 | Filas sobre el umbral | 03 Operativas\Pregunta 5 · desviaciones | 297 | 0 |
 | Filas sobre el umbral D | 03 Operativas\Pregunta 5 · desviaciones | 96 | 0 |
@@ -168,7 +168,7 @@ cifra de octubre.
 | Desviación € | 04 Paquete mensual | −256.471,87 en 2026 | 0 |
 | % Desviación | 04 Paquete mensual | −0,017066161782210557 en 2026 | 3e-18 |
 | Comprometido € | 04 Paquete mensual | 331.094,10; centro a centro, la tabla de la pregunta 4 | 0 |
-| Disponible € | 04 Paquete mensual | −74.622,23; centro a centro, la tabla de la pregunta 4 | 0 |
+| Disponible € | 04 Paquete mensual | 3.083.308,37; centro a centro, la tabla de la pregunta 4 | 0 |
 | Presupuesto anual € | 04 Paquete mensual | 18.186.023,81 | 0 |
 | Aviso del disponible | 04 Paquete mensual | el aviso de cada centro en la tabla de la pregunta 4 | igual en los diez |
 | Desviaciones sobre el umbral | 04 Paquete mensual | 297; 84 en 2026 | 0 |
@@ -180,7 +180,7 @@ cifra de octubre.
 | Coste por tonelada € | 04 Paquete mensual | 40 cifras de 2026; las de octubre, las cuatro de la pregunta 6 | 0 en octubre; menos de 0,0001 en el resto |
 | Presupuesto hasta el cierre € | 04 Paquete mensual | 15.028.093,21; centro a centro, el de pandas | 0 |
 | Real hasta el cierre € | 04 Paquete mensual | 14.771.621,34; centro a centro, el de pandas | 0 |
-| % Disponible sobre el anual | 04 Paquete mensual | de −0,195199 en mantenimiento a 0,089982 en expedición | menos de 1e-6 |
+| % Disponible sobre el anual | 04 Paquete mensual | de −0,028231 en mantenimiento a 0,262230 en expedición | menos de 1e-6 |
 | Comprometido antiguo del pedido € | 04 Paquete mensual | 962.470,92 de 26 pedidos | 0 |
 | Previsión por encima de lo aprobado € | 04 Paquete mensual | 350.000 en la ampliación de la flotación; en blanco en los otros dos | 0 |
 | Desviación D sobre el umbral € | 04 Paquete mensual | 768.680,98 en 2026 | 0 |
@@ -439,26 +439,26 @@ al final, en «Fórmulas largas»; la ficha dice cuál usa. El resto está copia
 
 **Disponible diez centros €**
 - Carpeta: 02 Tácticas\Pregunta 4 · disponible.
-- Etiqueta: «Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de enero a octubre de 2026
-  menos el comprometido de todos los pedidos abiertos con centro menos [real] de esos meses. Reglas 6, Disponible».
+- Etiqueta: «Cifra «disponible de los diez centros». Suma real_presupuesto_mes[presupuesto] de los doce meses de
+  2026 menos el comprometido de todos los pedidos abiertos con centro menos [real] de enero a octubre. Reglas 6, Disponible».
 - Fórmula:
   ```
-  VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+  VAR pres = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto])
   VAR rea = SUMX(FILTER(ALL(real_presupuesto_mes), YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real])
   VAR comp = SUMX(FILTER(ALL(hechos_pedidos), NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
   RETURN pres - comp - rea
   ```
 - Regla: reglas, apartado 6, «Disponible».
-- Cuadre: Python −74.622,23; diferencia −4,8e-10.
+- Cuadre: Python 3.083.308,37; diferencia 4,7e-10.
 
 **Centros con disponible negativo** y **Centros con aviso**
 - Carpeta: 02 Tácticas\Pregunta 4 · disponible.
-- Etiquetas: «Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de enero
-  a octubre de 2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D» · «Cifra «centros con aviso». Cuenta
+- Etiquetas: «Cifra «centros con disponible negativo (D)». Cuenta los centros de dim_centro_coste cuyo disponible de
+  2026 es menor o igual que −0,005: desfavorables (D). Reglas 6, F o D» · «Cifra «centros con aviso». Cuenta
   los centros con disponible negativo o menor del 5 % de su presupuesto anual de 2026. Políticas, apartado 4».
 - Fórmula: L3. La primera cuenta `[_d] <= -0.005` y la segunda `[_d] < 0 || [_d] < 5 / 100 * [_a]`.
 - Regla: reglas, apartado 6 (F o D); políticas, apartado 4.
-- Cuadre: Python 5 y 8; diferencia 0 en las dos. Con `ALL(dim_centro_coste)` sin más salían 6 y 9 por la fila en blanco
+- Cuadre: Python 1 y 1; diferencia 0 en las dos. Con `ALL(dim_centro_coste)` sin más salía uno de más en cada una por la fila en blanco
   que Power BI añade a la tabla de centros: 3.641 partidas y 610 pedidos no llevan centro porque son de un proyecto, de
   un activo o de una cuenta de balance (EX-03 del diseño del modelo). Ninguno trae un centro que no exista. El filtro
   `NOT ISBLANK(...)` la quita.
@@ -830,10 +830,10 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 - Etiquetas: «Paquete mensual. Importe pedido menos recibido de los pedidos abiertos con centro de coste, a 31/10/2026.
   No depende del año ni del mes elegidos: el comprometido es el de la fecha de corte. Un centro sin pedidos abiertos da 0.
   Reglas 6, Disponible» · «Paquete
-  mensual. Presupuesto de enero a octubre de 2026 menos el comprometido menos el real de esos meses, del centro o centros
-  elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6,
-  Disponible» · «Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es la base del aviso
-  del 5 %» · «Paquete mensual. Para un solo centro; en blanco en la fila sin centro de los hechos que no van a ninguno:
+  mensual. Presupuesto de los doce meses de 2026 menos el comprometido menos el real de enero a octubre, del centro o
+  centros elegidos. Con todos los centros da 'Disponible diez centros €'. No depende del año ni del mes elegidos. Reglas 6,
+  Disponible» · «Paquete mensual. Presupuesto de los doce meses de 2026 del centro o centros elegidos. Es el primer
+  término del disponible y la base del aviso del 5 %» · «Paquete mensual. Para un solo centro; en blanco en la fila sin centro de los hechos que no van a ninguno:
   «Negativo» si su disponible es de −0,005 € o menos; «Menos del 5 % del anual» si queda por debajo del 5 % de su
   presupuesto de 2026; si no, «Sin aviso». Políticas, apartado 4».
 - Fórmula:
@@ -842,7 +842,7 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   VAR v = CALCULATE(SUMX(FILTER(hechos_pedidos, NOT ISBLANK(hechos_pedidos[centro_coste]) && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido]), REMOVEFILTERS(Calendario))
   RETURN IF(ISBLANK(v) && NOT ISBLANK(SELECTEDVALUE(dim_centro_coste[centro_coste])), 0, v)
   'Disponible €' =
-  VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto] - real_presupuesto_mes[real]), REMOVEFILTERS(Calendario))
+  VAR presMenosReal = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto] - IF(real_presupuesto_mes[mes] <= _mc, real_presupuesto_mes[real])), REMOVEFILTERS(Calendario))
   RETURN presMenosReal - [Comprometido €]
   'Presupuesto anual €' = CALCULATE(SUMX(FILTER(real_presupuesto_mes, YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto]), REMOVEFILTERS(Calendario))
   'Aviso del disponible' =
@@ -853,8 +853,8 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   ```
 - Regla: reglas, apartado 6, «Disponible»; políticas, apartado 4.
 - Cuadre: los diez centros coinciden al céntimo con la tabla por centro de la pregunta 4 en el comprometido, el
-  disponible y el aviso. Sin filtro dan 331.094,10 €, −74.622,23 € y 18.186.023,81 €. Cinco centros salen en «Negativo», tres
-  en «Menos del 5 % del anual» y dos en «Sin aviso», como las 5 y 8 de las medidas de la pregunta 4. La primera versión del
+  disponible y el aviso. Sin filtro dan 331.094,10 €, 3.083.308,37 € y 18.186.023,81 €. Mantenimiento sale en «Negativo» y
+  los otros nueve en «Sin aviso», como el 1 y el 1 de las medidas de la pregunta 4. La primera versión del
   aviso usaba `HASONEVALUE` y ponía «Sin aviso» en la fila sin centro; se cambió por un `SELECTEDVALUE` que no esté en blanco.
   El comprometido de un centro sin pedidos abiertos salía en blanco en la tabla del disponible; ahora da 0.
 
@@ -909,8 +909,8 @@ sobre `data/processed/` en el mismo corte que usa cada página.
 
 **Presupuesto hasta el cierre €**, **Real hasta el cierre €** y **% Disponible sobre el anual**
 - Carpeta: 04 Paquete mensual.
-- Etiquetas: «Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos. Es el primer
-  término del disponible. No depende del año ni del mes elegidos. Reglas 6, Disponible» · «Paquete mensual. Real de enero a
+- Etiquetas: «Paquete mensual. Presupuesto de enero a octubre de 2026 del centro o centros elegidos, el
+  que se compara con el real. No depende del año ni del mes elegidos» · «Paquete mensual. Real de enero a
   octubre de 2026 del centro o centros elegidos. Es el tercer término del disponible. No depende del año ni del mes
   elegidos. Reglas 6, Disponible» · «Paquete mensual. El disponible sobre el presupuesto anual de 2026 del centro o centros
   elegidos. Por debajo del 5 % hay aviso. Políticas, apartado 4».
@@ -922,7 +922,7 @@ sobre `data/processed/` en el mismo corte que usa cada página.
   ```
 - Regla: reglas, apartado 6, «Disponible»; políticas, apartado 4.
 - Cuadre: los diez centros coinciden al céntimo con pandas. Sin filtro dan 15.028.093,21 € de presupuesto y
-  14.771.621,34 € de real. El porcentaje va de −0,195199 en mantenimiento a 0,089982 en expedición, igual que pandas a seis
+  14.771.621,34 € de real. El porcentaje va de −0,028231 en mantenimiento a 0,262230 en expedición, igual que pandas a seis
   decimales.
 
 **Comprometido antiguo del pedido €**
@@ -1024,8 +1024,8 @@ las cifras del cierre de «Mes de cierre». Las cifras van en euros enteros y lo
 
 Los títulos y las notas de cada página son cuadros de texto vacíos que muestran la medida en su título, que se parte en
 varias líneas y no pinta marco. Los títulos de los gráficos y de las tablas, el subtítulo de los proyectos, el rótulo de
-la tarjeta y los textos alternativos toman la medida en lugar del literal. Las dos cabeceras de la tabla del disponible
-dicen «Ppto. hasta el cierre» y «Real hasta el cierre», sin meses.
+la tarjeta y los textos alternativos toman la medida en lugar del literal. Las dos primeras cabeceras de cifras de la tabla del
+disponible dicen «Ppto. del año» y «Real hasta el cierre», sin meses.
 
 | Medida | Dónde se ve | De qué sale |
 |---|---|---|
@@ -1098,7 +1098,7 @@ RETURN SUMX(sin, [gn])
 ```
 VAR t = ADDCOLUMNS(DISTINCT(SELECTCOLUMNS(FILTER(ALL(dim_centro_coste), NOT ISBLANK(dim_centro_coste[centro_coste])), "c", dim_centro_coste[centro_coste])), "_d",
     VAR cv = [c]
-    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[presupuesto])
+    RETURN SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac), real_presupuesto_mes[presupuesto])
         - SUMX(FILTER(ALL(hechos_pedidos), hechos_pedidos[centro_coste] = cv && hechos_pedidos[importe_recibido] < hechos_pedidos[importe_pedido]), hechos_pedidos[importe_pedido] - hechos_pedidos[importe_recibido])
         - SUMX(FILTER(ALL(real_presupuesto_mes), real_presupuesto_mes[centro_coste] = cv && YEAR(real_presupuesto_mes[mes]) = _ac && real_presupuesto_mes[mes] <= _mc), real_presupuesto_mes[real]))
 RETURN COUNTROWS(FILTER(t, [_d] <= -0.005))
@@ -1263,3 +1263,4 @@ RETURN SUMX(FILTER(T, [_tp] > 0), [_fijo] * MAX(0, 1 - [_tr] / [_tp]))
 | 30/11/2026 | 18 medidas nuevas en `05 Textos de las páginas`: los títulos, las notas, los rótulos y los textos alternativos de las cinco páginas salen del cierre y no llevan escritas las conclusiones de octubre; comprobadas con el cierre de octubre y con el de septiembre |
 | 02/12/2026 | tras una revisión externa: la tasa interna solo se calcula con un único cambio de signo y sale en blanco si no llega a la tasa; las 76 medidas de las once preguntas y de la cifra que mide valor, probadas con siete filtros de dimensión sin que cambie ninguna; la fila en blanco de los centros, explicada por su causa |
 | 05/12/2026 | reglas 1.24: tres medidas nuevas, «Coste de subactividad €», «Meses sin toneladas presupuestadas» y «VAN del escenario seleccionado €», con la tabla `escenarios_inversion`; las 13 cifras nuevas del JSON, cuadradas con 4,7e-10 como mucho; las 92 filas de indicadores y las 6 de amortización dan cero |
+| 11/12/2026 | reglas 1.25: el disponible, los centros en negativo y los que llevan aviso se calculan con el presupuesto del año; cambian cinco medidas y tres textos de la página 2, y la tabla de esa página enseña «Ppto. del año» |
